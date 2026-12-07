@@ -1,4 +1,4 @@
-export const canton = { id: 9, name: 'Canton of Zug', lon: 8.52, lat: 47.155, width: 26000, elevation: 580 }
+export const canton = { id: 9, name: 'Canton of Zug', lon: 8.511, lat: 47.161, width: 29000, elevation: 580 }
 export const places = [
   { id: 1711, name: 'Zug', detail: 'Altstadt & lakefront', lon: 8.513, lat: 47.1697, width: 2650, elevation: 445 },
   { id: 1701, name: 'Baar', detail: 'Lorze valley', lon: 8.5276, lat: 47.1948, width: 2500, elevation: 465 },

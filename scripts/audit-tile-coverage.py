@@ -91,11 +91,21 @@ def buildings_in(blob, polygons):
     _, _, _, feature_json, feature_bin, batch_json, _ = struct.unpack_from('<4s6I', blob)
     start = 28 + feature_json + feature_bin
     batch = json.loads(blob[start:start + batch_json])
+    egids = batch.get('EGID', [])
     for index, (x, y) in enumerate(zip(batch['Longitude'], batch['Latitude'])):
         if within(x, y, polygons):
-            yield batch.get('EGID', [None] * len(batch['Longitude']))[index]
+            yield egids[index] if index < len(egids) else None
 
 def vegetation_instances(blob):
+    if blob[:4] == b'cmpt':
+        part_count = struct.unpack_from('<I', blob, 12)[0]
+        offset = 16
+        instances = 0
+        for _ in range(part_count):
+            length = struct.unpack_from('<I', blob, offset + 8)[0]
+            instances += vegetation_instances(blob[offset:offset + length])
+            offset += length
+        return instances
     assert blob[:4] == b'i3dm'
     length = struct.unpack_from('<I', blob, 12)[0]
     return json.loads(blob[32:32 + length])['INSTANCES_LENGTH']

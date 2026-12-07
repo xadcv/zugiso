@@ -69,12 +69,16 @@ function Atlas() {
   const credits = useRef(null)
   const controller = useRef(null)
   const sources = useRef(null)
-  const initialLoad = useRef(false)
+  const pending = useRef({ place: firstPlace, flags: initialFlags })
 
   useEffect(() => {
     let mounted = true
     import('./atlas').then(({ createAtlas }) => {
-      if (mounted) controller.current = createAtlas(canvas.current, credits.current, setView, setSelection, setAvailability)
+      if (!mounted) return
+      const atlas = createAtlas(canvas.current, credits.current, setView, setSelection, setAvailability)
+      controller.current = atlas
+      if (pending.current.place !== firstPlace) atlas.go(pending.current.place)
+      if (pending.current.flags !== initialFlags) atlas.setFlags(pending.current.flags)
     }).catch(cause => {
       console.error(cause)
       if (mounted) setError(true)
@@ -86,8 +90,6 @@ function Atlas() {
     }
   }, [])
 
-  const available = availability.buildings === 'ready' || availability.buildings === 'partial'
-  if (available) initialLoad.current = true
   const topDown = view.pitch > 1.55
   const metresPerPixel = view.width / (canvas.current?.clientWidth || 1000)
   const proposedScale = metresPerPixel * 92
@@ -95,6 +97,7 @@ function Atlas() {
   const scale = [1, 2, 5, 10].map(v => v * exponent).findLast(value => value <= proposedScale) || exponent
 
   function go(target) {
+    pending.current.place = target
     controller.current?.go(target)
     setPlace(target)
     setDirectoryOpen(false)
@@ -102,6 +105,7 @@ function Atlas() {
 
   function toggle(key) {
     const next = { ...flags, [key]: !flags[key] }
+    pending.current.flags = next
     setFlags(next)
     controller.current?.setFlags({ [key]: next[key] })
   }
@@ -171,7 +175,7 @@ function Atlas() {
               <button type="button" aria-pressed={flags.aerial} onClick={() => !flags.aerial && toggle('aerial')}>Aerial</button>
             </div>
           </div>
-          {!initialLoad.current && !error && availability.buildings !== 'error' && (
+          {flags.buildings && !error && availability.buildings === 'loading' && (
             <div className="map-status" role="status"><span className="loading-dot" /> Loading 3D map</div>
           )}
           {error && <div className="map-status map-error" role="alert">The 3D map requires WebGL 2. <button onClick={() => location.reload()}>Retry</button></div>}
