@@ -76,11 +76,15 @@ export class Engine {
   }
 
   // Ease device-pixel scale to an integer (or 1/2^n) so pixels stay square.
-  snap(px = this.W / 2, py = this.H / 2) {
+  // dir > 0 after a zoom-in gesture, < 0 after a zoom-out: round that way, so a
+  // single wheel notch always lands on the next step instead of springing back.
+  snap(px = this.W / 2, py = this.H / 2, dir = 0) {
     const d = this.s * this.dpr
+    const eps = 1e-6
+    const r = dir > 0 ? x => Math.ceil(x - eps) : dir < 0 ? x => Math.floor(x + eps) : Math.round
     let t
-    if (d >= 1) t = Math.round(d)
-    else t = 2 ** Math.round(Math.log2(d))
+    if (d >= 1) t = Math.max(1, r(d))
+    else t = 2 ** r(Math.log2(d))
     const target = Math.min(this.maxS, Math.max(this.minS, t / this.dpr))
     if (Math.abs(target - this.s) / this.s < 0.003) return
     const [wx, wy] = this.toWorld(px, py)

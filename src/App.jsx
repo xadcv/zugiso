@@ -54,7 +54,7 @@ export default function App() {
     const el = canvas.current
     if (!el || !atlas) return
     const pts = new Map()
-    let moved = 0, vx = 0, vy = 0, lt = 0, inertia = 0, wheelT = 0, pinch = null
+    let moved = 0, vx = 0, vy = 0, lt = 0, inertia = 0, wheelT = 0, wheelS0 = 0, pinch = null
     const rel = ev => { const r = el.getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top] }
     const down = ev => {
       el.setPointerCapture(ev.pointerId)
@@ -63,7 +63,7 @@ export default function App() {
       moved = 0; vx = vy = 0; lt = performance.now()
       if (pts.size === 2) {
         const [a, b] = [...pts.values()]
-        pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) }
+        pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), s0: eng.current.s }
       }
     }
     const move = ev => {
@@ -93,7 +93,7 @@ export default function App() {
       const p = rel(ev)
       pts.delete(ev.pointerId)
       const e = eng.current
-      if (pinch) { if (pts.size < 2) { pinch = null; e.snap() } return }
+      if (pinch) { if (pts.size < 2) { const dir = Math.sign(e.s - pinch.s0); pinch = null; e.snap(e.W / 2, e.H / 2, dir) } return }
       if (moved < 5) {
         const [wx, wy] = e.toWorld(p[0], p[1])
         const b = picker.current && picker.current.pick(wx, wy)
@@ -115,9 +115,10 @@ export default function App() {
       const e = eng.current
       const [x, y] = rel(ev)
       const k = ev.deltaMode === 1 ? 0.05 : 0.0022
+      if (!wheelT) wheelS0 = e.s
       e.zoomAt(x, y, Math.exp(-ev.deltaY * k))
       clearTimeout(wheelT)
-      wheelT = setTimeout(() => e.snap(x, y), 180)
+      wheelT = setTimeout(() => { wheelT = 0; e.snap(x, y, Math.sign(e.s - wheelS0)) }, 180)
     }
     const dbl = ev => {
       const [x, y] = rel(ev)
