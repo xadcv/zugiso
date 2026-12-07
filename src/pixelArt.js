@@ -1,7 +1,8 @@
 import {
-  Cartesian3, CustomShader, LightingModel, Matrix4, PostProcessStage,
-  PostProcessStageSampleMode, UniformType,
+  Cartesian3, Cartesian4, CustomShader, LightingModel, Matrix4, PostProcessStage,
+  PostProcessStageSampleMode, TextureUniform, UniformType,
 } from 'cesium'
+import { extent } from './municipalities'
 
 const surface = /* glsl */ `
 vec3 localPosition(FragmentInput fsInput) {
@@ -13,6 +14,17 @@ vec3 localNormal(FragmentInput fsInput) {
     vec3 normal = normalize(cross(dFdx(fsInput.attributes.positionEC), dFdy(fsInput.attributes.positionEC)));
     vec3 world = czm_inverseViewRotation * normal;
     return vec3(dot(world, u_east), dot(world, u_north), dot(world, u_up));
+}
+
+bool insideCanton(vec3 world) {
+    float radius = length(world.xy);
+    float theta = atan(world.z * 1.00336409, radius);
+    float s = sin(theta), c = cos(theta);
+    vec2 position = vec2(atan(world.y, world.x),
+                         atan(world.z + 42841.31 * s*s*s, radius - 42697.67 * c*c*c)) * 57.29577951;
+    vec2 uv = (position - u_cantonBounds.xy) / u_cantonBounds.zw;
+    return all(greaterThanEqual(uv, vec2(0.0))) && all(lessThanEqual(uv, vec2(1.0)))
+           && texture(u_cantonMask, uv).a >= 0.5;
 }
 
 float grain(vec3 cell) {
@@ -34,101 +46,145 @@ const building = /* glsl */ `
 void fragmentMain(FragmentInput fsInput, inout czm_modelMaterial material) {
     vec3 p = localPosition(fsInput);
     vec3 n = localNormal(fsInput);
+    if (!insideCanton(fsInput.attributes.positionWC)) discard;
     vec3 base = czm_linearToSrgb(material.diffuse);
-    float warm = smoothstep(0.055, 0.29, base.r - base.b);
-    float detail = 1.0 - smoothstep(0.52, 1.75, u_scale);
-    float fleck = grain(floor(p * 2.0)) - 0.5;
+    float detail = 1.0 - smoothstep(0.56, 1.65, u_scale);
 
     if (n.z > 0.36) {
         float steep = 1.0 - smoothstep(0.90, 0.99, n.z);
-        vec3 terracotta = mix(vec3(0.55, 0.29, 0.22), vec3(0.72, 0.42, 0.30), steep);
-        vec3 slate = mix(vec3(0.61, 0.60, 0.55), vec3(0.51, 0.53, 0.52), steep);
-        vec3 roof = mix(slate, terracotta, warm * mix(0.44, 1.0, steep));
-        vec2 seamAxis = length(n.xy) > 0.08 ? normalize(n.xy) : vec2(1.0, 0.0);
-        float course = fract(dot(p.xy, seamAxis) / mix(1.7, 0.72, steep));
-        float seams = (step(0.83, course) - 0.16) * detail * mix(0.063, 0.13, steep);
-        roof *= 0.66 + 0.49 * shadeStep(sunlight(n), 6.0);
-        material.diffuse = czm_srgbToLinear(clamp(roof - seams + fleck * (0.035 + detail * 0.08), 0.0, 1.0));
+        float warm = smoothstep(0.08, 0.29, base.r - base.b);
+        vec3 roof = mix(vec3(0.54, 0.54, 0.52), vec3(0.67, 0.39, 0.27), warm * mix(0.55, 1.0, steep));
+        #ifdef HAS_IMAGERY
+            // Cesium's drape samples an orthophoto in the actual model's map coordinates.
+            vec4 observation = blendBaseColorWithImagery(vec4(0.0));
+            vec3 photo = czm_linearToSrgb(observation.rgb);
+            float foliage = smoothstep(0.035, 0.13, photo.g - max(photo.r, photo.b));
+            float luminance = dot(photo, vec3(0.2126, 0.7152, 0.0722));
+            vec3 paint = clamp(mix(vec3(luminance), photo, 1.12), 0.0, 1.0);
+            paint = pow(paint, vec3(0.84));
+            paint = floor(paint * 25.0 + 0.5) / 25.0;
+            roof = mix(roof, paint, observation.a * mix(0.91, 0.28, foliage));
+        #endif
+        vec2 axis = length(n.xy) > 0.08 ? normalize(n.xy) : vec2(1.0, 0.0);
+        float phase = dot(p.xy, axis) / mix(1.8, 0.81, steep);
+        float seams = (step(0.86, fract(phase)) - 0.14) * detail * mix(0.038, 0.074, steep);
+        float light = 0.70 + 0.38 * shadeStep(sunlight(n), 6.0);
+        material.diffuse = czm_srgbToLinear(clamp(roof * light - seams, 0.0, 1.0));
     } else {
-        vec3 plaster = vec3(0.80, 0.75, 0.64);
-        vec3 masonry = vec3(0.74, 0.55, 0.43);
-        vec3 wall = mix(plaster, masonry, warm * 0.42);
+        vec3 plaster = vec3(0.82, 0.78, 0.67);
+        vec3 sand = vec3(0.70, 0.63, 0.52);
+        vec3 wall = mix(plaster, sand, smoothstep(0.08, 0.35, base.r - base.b));
         vec2 alongWall = normalize(vec2(-n.y, n.x) + vec2(0.00001, 0.0));
-        vec2 grid = fract(vec2(dot(p.xy, alongWall) / 2.64, (p.z + 0.6) / 3.12));
-        float sill = step(0.20, grid.x) * step(grid.x, 0.81) * step(0.22, grid.y) * step(grid.y, 0.29);
-        float pane = step(0.29, grid.x) * step(grid.x, 0.72) * step(0.29, grid.y) * step(grid.y, 0.76);
-        float mullion = step(0.475, grid.x) * step(grid.x, 0.54);
-        float stringcourse = step(0.95, grid.y) * 0.045;
-        wall += (sill * 0.12 - stringcourse) * detail + fleck * (0.023 + detail * 0.035);
-        wall = mix(wall, vec3(0.22, 0.29, 0.32), pane * (1.0 - mullion * 0.60) * detail * 0.74);
-        wall *= 0.61 + 0.52 * shadeStep(sunlight(n), 4.0);
+        vec2 grid = fract(vec2(dot(p.xy, alongWall) / 2.7, (p.z + 0.6) / 3.13));
+        float sill = step(0.22, grid.x) * step(grid.x, 0.79) * step(0.22, grid.y) * step(grid.y, 0.30);
+        float pane = step(0.31, grid.x) * step(grid.x, 0.69) * step(0.30, grid.y) * step(grid.y, 0.75);
+        float mullion = step(0.46, grid.x) * step(grid.x, 0.55);
+        wall += sill * detail * 0.13;
+        wall = mix(wall, vec3(0.25, 0.29, 0.31), pane * (1.0 - mullion * 0.53) * detail * 0.61);
+        wall *= 0.57 + 0.55 * shadeStep(sunlight(n), 4.0);
         material.diffuse = czm_srgbToLinear(clamp(wall, 0.0, 1.0));
     }
 }
 `
 
 const canopy = /* glsl */ `
+float leafCluster(vec3 p, float size) {
+    vec3 cell = floor(p / size);
+    vec3 shift = vec3(grain(cell), grain(cell.zxy + 13.0), grain(cell.yzx + 28.0));
+    vec3 lobe = fract(p / size) - mix(vec3(0.25), vec3(0.75), shift);
+    return max(0.0, 1.0 - 1.45 * length(lobe));
+}
+
 void fragmentMain(FragmentInput fsInput, inout czm_modelMaterial material) {
     vec3 p = localPosition(fsInput);
     vec3 n = localNormal(fsInput);
+    if (!insideCanton(fsInput.attributes.positionWC)) discard;
     vec3 base = czm_linearToSrgb(material.diffuse);
-    float tip = smoothstep(-0.35, 0.9, n.z);
-    float light = shadeStep(sunlight(n) * 0.70 + tip * 0.30, 5.0);
-    float cluster = grain(floor(p * 0.96));
-    float leaves = grain(floor(p * 2.7));
-    float detail = 1.0 - smoothstep(0.45, 1.9, u_scale);
-    float tint = smoothstep(0.0, 0.31, base.g - base.b);
-    vec3 shade = mix(vec3(0.15, 0.30, 0.25), vec3(0.22, 0.34, 0.16), tint);
-    vec3 lit = mix(vec3(0.37, 0.56, 0.34), vec3(0.57, 0.64, 0.29), tint);
-    vec3 foliage = mix(shade, lit, clamp(light + (cluster - 0.5) * 0.24 + (leaves - 0.5) * detail * 0.22, 0.0, 1.0));
+    float tip = smoothstep(-0.38, 0.96, n.z);
+    float exposure = sunlight(n) * 0.74 + tip * 0.26;
+    float lobes = leafCluster(p, 1.43) * 0.9 + leafCluster(p + 0.57, 0.7) * 0.32;
+    float detail = 1.0 - smoothstep(0.68, 2.1, u_scale);
+    float light = clamp(shadeStep(exposure + (lobes - 0.50) * detail * 0.67, 5.0), 0.0, 1.0);
+    float tint = smoothstep(0.035, 0.31, base.g - base.b);
+    vec3 dark = mix(vec3(0.09, 0.23, 0.19), vec3(0.19, 0.29, 0.12), tint);
+    vec3 middle = mix(vec3(0.23, 0.40, 0.27), vec3(0.35, 0.46, 0.19), tint);
+    vec3 sun = mix(vec3(0.49, 0.60, 0.34), vec3(0.65, 0.69, 0.30), tint);
+    vec3 foliage = mix(mix(dark, middle, min(light * 2.0, 1.0)), sun, max(0.0, 2.0 * light - 1.0));
     float bark = smoothstep(0.04, 0.19, base.r - base.g);
-    vec3 trunk = mix(vec3(0.30, 0.23, 0.16), vec3(0.57, 0.43, 0.29), light);
+    vec3 trunk = mix(vec3(0.25, 0.19, 0.13), vec3(0.49, 0.36, 0.23), light);
     material.diffuse = czm_srgbToLinear(mix(foliage, trunk, bark));
 }
 `
 
-const plate = /* glsl */ `
+const illustration = /* glsl */ `
 uniform sampler2D colorTexture;
 uniform sampler2D depthTexture;
 uniform float u_pixelSize;
 uniform float u_groundScale;
 in vec2 v_textureCoordinates;
 
-float bayer(vec2 cell) {
-    vec2 a = mod(cell, 2.0);
-    vec2 b = mod(floor(cell * 0.5), 2.0);
-    return (4.0 * (2.0 * a.x + 3.0 * a.y - 4.0 * a.x * a.y)
-          + 2.0 * b.x + 3.0 * b.y - 4.0 * b.x * b.y) / 16.0;
-}
-
-float contactShade(vec2 uv, vec2 pixel) {
-    float scale = max(0.2, u_groundScale);
-    float center = czm_readDepth(depthTexture, uv);
-    float left = czm_readDepth(depthTexture, uv - pixel * vec2(1.0, 0.0));
-    float lower = czm_readDepth(depthTexture, uv - pixel * vec2(0.0, 1.0));
-    float difference = (center - min(left, lower)) * (czm_currentFrustum.y - czm_currentFrustum.x);
-    return smoothstep(3.4 * scale, 9.0 * scale, difference) * (1.0 - smoothstep(1.9, 4.0, scale));
+vec2 depthEdges(vec2 uv, vec2 pixel, float center) {
+    float left = czm_readDepth(depthTexture, uv - vec2(pixel.x, 0.0));
+    float right = czm_readDepth(depthTexture, uv + vec2(pixel.x, 0.0));
+    float below = czm_readDepth(depthTexture, uv - vec2(0.0, pixel.y));
+    float above = czm_readDepth(depthTexture, uv + vec2(0.0, pixel.y));
+    float span = czm_currentFrustum.y - czm_currentFrustum.x;
+    float scale = max(0.24, u_groundScale);
+    float crease = max(abs(2.0 * center - left - right), abs(2.0 * center - above - below)) * span;
+    float contact = max(0.0, center - min(left, below)) * span;
+    return vec2(smoothstep(1.9 * scale, 4.6 * scale, crease),
+                smoothstep(2.4 * scale, 7.0 * scale, contact))
+           * (1.0 - smoothstep(2.1, 4.9, scale));
 }
 
 void main() {
     vec2 resolution = vec2(textureSize(colorTexture, 0));
     vec2 cell = floor(v_textureCoordinates * resolution / u_pixelSize);
     vec2 uv = (cell + 0.5) * u_pixelSize / resolution;
-    vec4 sampleColor = texture(colorTexture, uv);
-    vec3 rgb = sampleColor.rgb;
-    float water = smoothstep(0.035, 0.105, rgb.b - rgb.r)
-                * smoothstep(0.36, 0.56, rgb.g)
-                * smoothstep(0.025, 0.085, rgb.g - rgb.r);
-    vec3 lake = mix(vec3(0.18, 0.35, 0.41), vec3(0.43, 0.67, 0.70), rgb.g);
-    vec3 ink = mix(rgb, lake, water * 0.76);
-    ink *= 1.0 - contactShade(uv, vec2(u_pixelSize) / resolution) * 0.19;
-    float threshold = mix(0.19, 0.81, bayer(cell));
-    ink = floor(clamp(ink, 0.0, 1.0) * 30.0 + threshold) / 30.0;
-    out_FragColor = vec4(ink, sampleColor.a);
+    float depth = czm_readDepth(depthTexture, uv);
+    vec3 rgb = texture(colorTexture, uv).rgb;
+    float luminance = dot(rgb, vec3(0.2126, 0.7152, 0.0722));
+    float chroma = max(max(rgb.r, rgb.g), rgb.b) - min(min(rgb.r, rgb.g), rgb.b);
+    float shadow = (1.0 - smoothstep(0.10, 0.42, luminance))
+                   * (1.0 - smoothstep(0.025, 0.15, chroma));
+    vec3 paint = rgb + vec3(0.015, 0.064, 0.075) * shadow;
+    paint = mix(paint, floor(paint * 17.0 + 0.5) / 17.0, 0.46);
+    vec2 edges = depthEdges(uv, vec2(u_pixelSize) / resolution, depth);
+    paint *= 1.0 - max(edges.x * 0.15, edges.y * 0.30);
+    paint = floor(clamp(paint, 0.0, 1.0) * 34.0 + 0.5) / 34.0;
+    out_FragColor = vec4(paint, 1.0);
 }
 `
 
+function cantonTexture(polygons) {
+  const { west, south, east, north } = extent(polygons)
+  const canvas = document.createElement('canvas')
+  canvas.width = 3072
+  canvas.height = 2048
+  const context = canvas.getContext('2d')
+  context.fillStyle = '#fff'
+  context.beginPath()
+  for (const polygon of polygons) for (const ring of polygon) {
+    ring.forEach(([lon, lat], index) => {
+      const x = (lon - west) / (east - west) * canvas.width
+      // TextureUniform reads rows from south to north.
+      const y = (lat - south) / (north - south) * canvas.height
+      if (!index) context.moveTo(x, y)
+      else context.lineTo(x, y)
+    })
+    context.closePath()
+  }
+  context.fill('evenodd')
+  const { width, height } = canvas
+  const data = context.getImageData(0, 0, width, height).data
+  return {
+    bounds: new Cartesian4(west, south, east - west, north - south),
+    mask: new TextureUniform({ typedArray: new Uint8Array(data.buffer), width, height, repeat: false }),
+  }
+}
+
 export function createPixelArt(scene, origin, frame) {
+  const placeholder = new TextureUniform({ typedArray: new Uint8Array(4), width: 1, height: 1 })
   function axis(vector) {
     return Matrix4.multiplyByPointAsVector(frame, vector, new Cartesian3())
   }
@@ -142,6 +198,8 @@ export function createPixelArt(scene, origin, frame) {
         u_north: { type: UniformType.VEC3, value: axis(Cartesian3.UNIT_Y) },
         u_up: { type: UniformType.VEC3, value: axis(Cartesian3.UNIT_Z) },
         u_scale: { type: UniformType.FLOAT, value: 1 },
+        u_cantonBounds: { type: UniformType.VEC4, value: new Cartesian4(0, 0, 1, 1) },
+        u_cantonMask: { type: UniformType.SAMPLER_2D, value: placeholder },
       },
       fragmentShaderText: surface + fragment,
     })
@@ -150,19 +208,25 @@ export function createPixelArt(scene, origin, frame) {
   const buildings = material(building)
   const trees = material(canopy)
   const pixels = scene.postProcessStages.add(new PostProcessStage({
-    fragmentShader: plate,
+    fragmentShader: illustration,
     sampleMode: PostProcessStageSampleMode.NEAREST,
-    uniforms: { u_pixelSize: 2, u_groundScale: 1 },
+    uniforms: { u_pixelSize: 1, u_groundScale: 1 },
   }))
 
   return {
     buildings,
     trees,
-    update(metresPerPixel, density, enabled) {
+    setCanton(polygons) {
+      const { mask, bounds } = cantonTexture(polygons)
+      for (const shader of [buildings, trees]) {
+        shader.setUniform('u_cantonMask', mask)
+        shader.setUniform('u_cantonBounds', bounds)
+      }
+    },
+    update(metresPerPixel, density) {
       buildings.setUniform('u_scale', metresPerPixel)
       trees.setUniform('u_scale', metresPerPixel)
-      pixels.enabled = enabled
-      pixels.uniforms.u_pixelSize = Math.max(2, Math.round(density * 1.75))
+      pixels.uniforms.u_pixelSize = Math.max(1, Math.round(density))
       pixels.uniforms.u_groundScale = metresPerPixel
     },
     destroy() {

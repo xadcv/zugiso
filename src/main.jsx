@@ -1,15 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
-  ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Box, ChevronDown, Crosshair, Layers,
-  Map, Minus, Plus, RotateCcw, X,
+  ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, Crosshair, Layers,
+  Minus, Plus, RotateCcw, X,
 } from 'lucide-react'
 import { canton, places } from './places'
 import './style.css'
 
 const firstPlace = places[0]
-const initialFlags = { buildings: true, vegetation: true, boundary: true, inventory: false, aerial: false }
-const initialView = { lon: firstPlace.lon, lat: firstPlace.lat, heading: Math.PI / 4, width: firstPlace.width, pitch: Math.asin(1 / Math.sqrt(3)) }
+const initialFlags = { buildings: true, vegetation: true, boundary: true, inventory: false }
+const initialView = { lon: firstPlace.lon, lat: firstPlace.lat, width: firstPlace.width, municipalityId: firstPlace.id }
 const initialState = { terrain: 'loading', buildings: 'loading', vegetation: 'loading', boundaries: 'loading', inventory: 'loading' }
 const siteSources = [
   ['Buildings', 'swissBUILDINGS³D 3.0 Beta', 'https://www.swisstopo.admin.ch/en/landscape-model-swissbuildings3d-3-0-beta',
@@ -43,7 +43,7 @@ function Sources({ dialogRef }) {
           <h2>Sources & coverage</h2>
           <IconButton label="Close sources" onClick={() => dialogRef.current.close()}><X size={19} /></IconButton>
         </header>
-        <p className="source-intro">The pixel-art map uses surveyed building geometry and mapped tree locations. Roof textures, façade patterns and canopy shading are illustrative. Switch to Aerial for the orthophoto basemap.</p>
+        <p className="source-intro">SWISSIMAGE supplies the aerial background and roof colour reference. Surveyed building geometry and mapped trees anchor the illustration. Façade patterns and canopy shading are illustrated.</p>
         <div className="source-list">
           {siteSources.map(([type, name, url, detail]) => <section key={type}>
             <h3>{type}</h3>
@@ -57,7 +57,6 @@ function Sources({ dialogRef }) {
 }
 
 function Atlas() {
-  const [place, setPlace] = useState(firstPlace)
   const [flags, setFlags] = useState(initialFlags)
   const [view, setView] = useState(initialView)
   const [availability, setAvailability] = useState(initialState)
@@ -90,7 +89,7 @@ function Atlas() {
     }
   }, [])
 
-  const topDown = view.pitch > 1.55
+  const place = view.municipalityId === canton.id ? canton : places.find(item => item.id === view.municipalityId)
   const metresPerPixel = view.width / (canvas.current?.clientWidth || 1000)
   const proposedScale = metresPerPixel * 92
   const exponent = 10 ** Math.floor(Math.log10(proposedScale))
@@ -99,7 +98,6 @@ function Atlas() {
   function go(target) {
     pending.current.place = target
     controller.current?.go(target)
-    setPlace(target)
     setDirectoryOpen(false)
   }
 
@@ -125,7 +123,7 @@ function Atlas() {
       <header className="masthead">
         <a className="wordmark" href="/" aria-label="Zug Isometric home"><span className="flag-mark" aria-hidden="true" /> <span>Zug Isometric</span></a>
         <nav aria-label="Atlas">
-          <button type="button" onClick={() => go(canton)} className={place.id === canton.id ? 'active-nav' : ''}>Canton overview <ArrowUpRight size={15} /></button>
+          <button type="button" onClick={() => go(canton)} className={place?.id === canton.id ? 'active-nav' : ''}>Canton overview <ArrowUpRight size={15} /></button>
           <button type="button" onClick={() => sources.current.showModal()}>Sources <ArrowUpRight size={15} /></button>
         </nav>
       </header>
@@ -138,14 +136,14 @@ function Atlas() {
           <section className={'directory ' + (directoryOpen ? 'open' : '')}>
             <h2>Municipalities</h2>
             <button type="button" className="directory-toggle" aria-expanded={directoryOpen} aria-controls="municipal-list" onClick={() => setDirectoryOpen(!directoryOpen)}>
-              <span>{place.name}</span><ChevronDown size={17} />
+              <span>{place?.name || 'Outside Zug'}</span><ChevronDown size={17} />
             </button>
             <ul id="municipal-list">
               {places.map(item => (
                 <li key={item.id}>
-                  <button type="button" onClick={() => go(item)} aria-current={place.id === item.id ? 'location' : undefined}>
+                  <button type="button" onClick={() => go(item)} aria-current={place?.id === item.id ? 'location' : undefined}>
                     <span>{item.name}</span>
-                    {place.id === item.id ? <ArrowDownRight size={15} /> : <ArrowRight size={15} />}
+                    {place?.id === item.id ? <ArrowDownRight size={15} /> : <ArrowRight size={15} />}
                   </button>
                 </li>
               ))}
@@ -166,19 +164,15 @@ function Atlas() {
           </section>
         </aside>
 
-        <section className="map" aria-label="Interactive 3D map of Zug">
-          <canvas tabIndex={0} ref={canvas} aria-label="3D map. Drag or use arrow keys to pan. Use plus and minus to zoom, and Q and E to rotate." />
+        <section className="map" aria-label="Interactive isometric map of Zug">
+          <canvas tabIndex={0} ref={canvas} aria-label="Isometric map. Drag or use arrow keys to pan. Use plus and minus to zoom." />
           <div className="map-top">
-            <div className="map-title"><span className="index-tick" /><div><strong>{place.name}</strong><small>{place.detail || 'All municipalities'}</small></div></div>
-            <div className="segmented" role="group" aria-label="Basemap">
-              <button type="button" aria-pressed={!flags.aerial} onClick={() => flags.aerial && toggle('aerial')}>Map</button>
-              <button type="button" aria-pressed={flags.aerial} onClick={() => !flags.aerial && toggle('aerial')}>Aerial</button>
-            </div>
+            <div className="map-title"><span className="index-tick" /><div><strong>{place?.name || 'Outside Zug'}</strong><small>{place ? place.detail || 'All municipalities' : 'Kanton Zug boundary'}</small></div></div>
           </div>
-          {flags.buildings && !error && availability.buildings === 'loading' && (
-            <div className="map-status" role="status"><span className="loading-dot" /> Loading 3D map</div>
+          {flags.buildings && view.width < 9500 && !error && availability.buildings === 'loading' && (
+            <div className="map-status" role="status"><span className="loading-dot" /> Loading map</div>
           )}
-          {error && <div className="map-status map-error" role="alert">The 3D map requires WebGL 2. <button onClick={() => location.reload()}>Retry</button></div>}
+          {error && <div className="map-status map-error" role="alert">The atlas requires WebGL 2. <button onClick={() => location.reload()}>Retry</button></div>}
           {!error && issues.length > 0 && <div className="network-note" role="status">Some map data unavailable · {issues.join(', ')}</div>}
           {flags.inventory && view.width >= 7800 && <div className="network-note inventory-note" role="status">Zoom in to see registered trees</div>}
           {selection && (
@@ -192,18 +186,17 @@ function Atlas() {
           )}
 
           <div className="map-controls" aria-label="Map controls">
-            <button type="button" className="north icon-button" title="Rotate 45°" aria-label="Rotate map 45 degrees" onClick={() => controller.current?.rotate(Math.PI / 4)}>
-              <span>N</span><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" style={{ transform: 'rotate(' + (-view.heading) + 'rad)' }}>
+            <div className="north" title="North">
+              <span>N</span><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
                 <path d="M12 2l6.5 18-6.5-4-6.5 4L12 2Z" fill="currentColor" />
                 <path d="M12 2v14l6.5 4L12 2Z" fill="#9b9b91" />
               </svg>
-            </button>
+            </div>
             <div className="control-group">
               <IconButton label="Zoom in" onClick={() => controller.current?.zoom(0.70)}><Plus size={19} /></IconButton>
               <IconButton label="Zoom out" onClick={() => controller.current?.zoom(1 / 0.70)}><Minus size={19} /></IconButton>
             </div>
             <div className="control-group">
-              <IconButton label={topDown ? 'Isometric view' : 'Top-down view'} aria-pressed={topDown} onClick={() => controller.current?.overhead()}>{topDown ? <Box size={18} /> : <Map size={18} />}</IconButton>
               <IconButton label="Reset view" onClick={() => controller.current?.reset()}><RotateCcw size={18} /></IconButton>
             </div>
           </div>
@@ -221,7 +214,7 @@ function Atlas() {
       <footer className="statusbar">
         <span className="coord"><Crosshair size={13} /> {view.lat.toFixed(5)}° N <span> / </span> {view.lon.toFixed(5)}° E</span>
         <span className="map-help">Drag to pan · Scroll to zoom · Click a building to inspect</span>
-        <span className="projection">{topDown ? 'TOP DOWN' : 'ISOMETRIC'}</span>
+        <span className="projection">ISOMETRIC</span>
       </footer>
       <Sources dialogRef={sources} />
     </div>

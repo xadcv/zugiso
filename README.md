@@ -1,6 +1,6 @@
 # Zug Isometric
 
-An isometric pixel-art atlas of all eleven municipalities in the Canton of Zug. Drag to pan, scroll or pinch to zoom, and click a building to inspect its swisstopo metadata. The canton overview shows the cantonal boundary and municipality names. The Map view illustrates façades, roof textures and foliage over surveyed geometry. Switch to Aerial for orthophotography, or enable Tree inventory to inspect registered trees in Cham and Zug and locations in the cantonal K5 programme.
+An isometric pixel-art atlas of all eleven municipalities in the Canton of Zug. Drag to pan, scroll or pinch to zoom, and click a building to inspect its swisstopo metadata. The fixed isometric view uses SWISSIMAGE as its background and as a roof colour reference. The official canton boundary clips the terrain, buildings and vegetation. At local zoom levels the municipality selector follows the centre of the viewport. Enable Tree inventory to inspect registered trees in Cham and Zug and locations in the cantonal K5 programme.
 
 ## Run locally
 
@@ -19,8 +19,8 @@ The static build is in `dist/`. Vercel uses the Vite preset. Swiss terrain, imag
 
 | Layer | Source and coverage |
 | --- | --- |
-| Buildings | [swissBUILDINGS³D 3.0 Beta, 16 November 2026 release](https://www.swisstopo.admin.ch/en/landscape-model-swissbuildings3d-update-20261124), streamed from the official revisioned tileset. Zug's 3.0 models include photogrammetric roof and building volumes, with EGID and measured heights where available. The combined federal tileset also provides surrounding context. |
-| Terrain and base imagery | [GeoAdmin terrain service](https://docs.geo.admin.ch/visualize-data/terrain-service.html), topographic imagery based on swissTLM3D, and [SWISSIMAGE](https://www.swisstopo.admin.ch/en/orthoimage-swissimage-10-cm). |
+| Buildings | [swissBUILDINGS³D 3.0 Beta, 16 November 2026 release](https://www.swisstopo.admin.ch/en/landscape-model-swissbuildings3d-update-20261124), streamed from the official revisioned tileset. Zug's 3.0 models include photogrammetric roof and building volumes, with EGID and measured heights where available. The atlas clips the combined federal tileset to the Canton of Zug. |
+| Terrain and base imagery | [GeoAdmin terrain service](https://docs.geo.admin.ch/visualize-data/terrain-service.html), and [SWISSIMAGE](https://www.swisstopo.admin.ch/en/orthoimage-swissimage-10). |
 | Vegetation | [GeoAdmin 3D vegetation service](https://docs.geo.admin.ch/visualize-data/3d-tiles.html). The atlas displays the federal geometry as supplied, with distance-dependent detail. |
 | Registered trees | [Canton of Zug tree inventories and K5](https://zg.ch/de/planen-bauen/geoinformation/geoinformationen-nutzen/geoinformationen-von-a-bis-z). Snapshot includes 6,781 Zug records, 6,344 Cham records and 223 cantonal landscape-tree points. Species, crown diameter, height and planting year are displayed where published. |
 | Administrative geography | [swissBOUNDARIES³D](https://www.swisstopo.admin.ch/en/landscape-model-swissboundaries3d), 2026 municipal dataset. |
