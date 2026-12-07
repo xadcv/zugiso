@@ -1,0 +1,1127 @@
+"""Render Canton Zug as one seamless isometric pixel-art canvas, chunk by chunk.
+
+Every rule below depends only on global pixel / world coordinates, so chunks
+(and the 512 px tiles cut from them) join without seams by construction.
+
+Pipeline per chunk:
+  1. gather terrain cells, buildings, structures, trees, land cover for the
+     ground region the chunk can see (plus the sun-ward shadow casters)
+  2. z-buffer rasterise all triangles -> depth + triangle id (G-buffer)
+  3. orthographic shadow map from the sun
+  4. deferred pixel-art shading: palette ramps, cel tones, ordered dither,
+     window grids, roof tile rows, field stripes, water, earth cross-section
+  5. selective outlines, eave shadows, ground contact lines
+  6. painter's-order tree sprites with depth test
+"""
+import json
+import math
+import os
+import pickle
+import sys
+import time
+from pathlib import Path
+
+import numba as nb
+import numpy as np
+import shapely
+from PIL import Image
+from rasterio import features
+from rasterio.transform import from_origin
+
+import sprites
+from common import E0, KH, N0, S, SUN, TILE, VIEW, WORK
+from fetch_rasters import GX0, GY0, open_mm
+from palette import BASE, LEN, PAL, PAPER, RAMP_BASE, RAMP_ID, RAMP_LEN
+
+CW = 2048                    # chunk size (px)
+M = 192                      # margin (px)
+GR = 0.5                     # ground class raster resolution (m)
+SR = 0.4                     # shadow map resolution (m)
+XO, YO = -43008, -54272      # canvas origin in global screen coordinates
+CANVAS_W, CANVAS_H = 168 * TILE, 92 * TILE
+C_VIEW = VIEW[0]             # 0.6124
+UDEN = S / 2 + 2 * KH * C_VIEW
+OUT = Path(os.environ.get("ZUG_TILES", str(WORK / "tiles")))
+
+# light space basis
+_s = SUN / np.linalg.norm(SUN)
+_e1 = np.array([-_s[1], _s[0], 0.0])
+_e1 /= np.linalg.norm(_e1)
+_e2 = np.cross(_s, _e1)
+LBASIS = np.stack([_e1, _e2, _s])
+
+BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]], np.float64)
+
+# ------------------------------------------------------------------ classes
+# ground codes (AV art index); extra: 100 sleepers, 101 rails, 255 none
+GROUND_RAMP = np.full(256, RAMP_ID["meadow"], np.int32)
+_gr = {0: "plaza", 1: "asphalt", 2: "pave", 3: "garden", 4: "ballast", 5: "asphalt", 6: "pool", 7: "plaza",
+       8: "meadow", 9: "orchard", 10: "orchard", 11: "garden", 12: "moor", 13: "meadow", 14: "water", 15: "water",
+       16: "reed", 17: "forest", 18: "forest", 19: "meadow", 20: "garden", 21: "rock", 22: "rock", 23: "rock",
+       24: "sand", 25: "rock", 100: "wood", 101: "rail"}
+for k, v in _gr.items():
+    GROUND_RAMP[k] = RAMP_ID[v]
+CROP_RAMPS = np.array([RAMP_ID[n] for n in ("lush", "meadow", "hay", "wheat", "plough")], np.int32)
+
+
+# ------------------------------------------------------------------ kernels
+@nb.njit(cache=True, fastmath=True)
+def raster(sx, sy, sz, tris, off, zbuf, ibuf, keep_min):
+    H, W = zbuf.shape
+    for t in range(tris.shape[0]):
+        i0, i1, i2 = tris[t, 0], tris[t, 1], tris[t, 2]
+        x0, y0, z0 = sx[i0], sy[i0], sz[i0]
+        x1, y1, z1 = sx[i1], sy[i1], sz[i1]
+        x2, y2, z2 = sx[i2], sy[i2], sz[i2]
+        area = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0)
+        if abs(area) < 1e-9:
+            continue
+        minx = max(int(math.floor(min(x0, min(x1, x2)))), 0)
+        maxx = min(int(math.ceil(max(x0, max(x1, x2)))), W - 1)
+        miny = max(int(math.floor(min(y0, min(y1, y2)))), 0)
+        maxy = min(int(math.ceil(max(y0, max(y1, y2)))), H - 1)
+        if minx > maxx or miny > maxy:
+            continue
+        inv = 1.0 / area
+        for py in range(miny, maxy + 1):
+            cy = py + 0.5
+            for px in range(minx, maxx + 1):
+                cx = px + 0.5
+                w0 = ((x1 - cx) * (y2 - cy) - (x2 - cx) * (y1 - cy)) * inv
+                if w0 < -1e-6:
+                    continue
+                w1 = ((x2 - cx) * (y0 - cy) - (x0 - cx) * (y2 - cy)) * inv
+                if w1 < -1e-6:
+                    continue
+                w2 = 1.0 - w0 - w1
+                if w2 < -1e-6:
+                    continue
+                z = w0 * z0 + w1 * z1 + w2 * z2
+                if keep_min:
+                    if z < zbuf[py, px]:
+                        zbuf[py, px] = z
+                        ibuf[py, px] = t + off
+                else:
+                    if z > zbuf[py, px]:
+                        zbuf[py, px] = z
+
+
+@nb.njit(cache=True)
+def shadow_discs(lx, ly, lz, rad, smap):
+    H, W = smap.shape
+    for i in range(lx.shape[0]):
+        r = rad[i]
+        x0 = max(int(lx[i] - r), 0)
+        x1 = min(int(lx[i] + r) + 1, W - 1)
+        y0 = max(int(ly[i] - r), 0)
+        y1 = min(int(ly[i] + r) + 1, H - 1)
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                dx = x + 0.5 - lx[i]
+                dy = y + 0.5 - ly[i]
+                if dx * dx + dy * dy <= r * r and lz[i] > smap[y, x]:
+                    smap[y, x] = lz[i]
+
+
+@nb.njit(cache=True)
+def h32(x, y, s):
+    h = (x * 374761393 + y * 668265263 + s * 2147483647) & 0xFFFFFFFF
+    h = ((h ^ (h >> 13)) * 1274126177) & 0xFFFFFFFF
+    return ((h ^ (h >> 16)) & 0xFFFF) / 65536.0
+
+
+@nb.njit(cache=True)
+def quant(tf, gx, gy, bayer):
+    """Cel-band quantisation with a checker dither only near band edges."""
+    fl = math.floor(tf)
+    fr = tf - fl
+    if fr < 0.38:
+        return int(fl)
+    if fr > 0.62:
+        return int(fl) + 1
+    return int(fl) + (1 if ((gx + gy) & 1) == 0 else 0)
+
+
+@nb.njit(cache=True)
+def tone_idx(ramp, t, rbase, rlen):
+    n = rlen[ramp]
+    if t < 0:
+        t = 0
+    if t > n - 1:
+        t = n - 1
+    return rbase[ramp] + t
+
+
+@nb.njit(cache=True, fastmath=True)
+def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
+          # terrain
+          nT, tnorm_grid, tg_a0, tg_b1, tg_res,
+          ground, gr_a0, gr_b1, gr_res, pcls, pang, gdist,
+          crop, cr_a0, cr_b1, ground_ramp, crop_ramps,
+          # buildings
+          nB, b_kind, b_bld, b_surf, b_n, bld_roof, surf_ramp, bld_wall, bld_style, bld_base, bld_top,
+          # structures
+          nS, s_kind, s_n,
+          # slab
+          nL, l_n, dtm_top, slab_water,
+          # shadow
+          smap, lb, l_x0, l_y0, l_res, sun,
+          rbase, rlen, bayer, out, grp, surf_out):
+    H, W = zbuf.shape
+    for py in range(H):
+        for px in range(W):
+            tid = ibuf[py, px]
+            if tid < 0:
+                out[py, px] = -1
+                grp[py, px] = -1
+                continue
+            gx = gx0 + px
+            gy = gy0 + py
+            X = gx + 0.5
+            Y = gy + 0.5
+            d = zbuf[py, px]
+            u = (2 * KH_ * d - Y) / UDEN_
+            h = 2.0 * (CV * u - d)
+            v = X / S_
+            a = 0.5 * (u + v)
+            b = 0.5 * (u - v)
+            # shadow
+            lx = a * lb[0, 0] + b * lb[0, 1] + h * lb[0, 2]
+            ly = a * lb[1, 0] + b * lb[1, 1] + h * lb[1, 2]
+            lz = a * lb[2, 0] + b * lb[2, 1] + h * lb[2, 2]
+            sxi = int((lx - l_x0) / l_res)
+            syi = int((ly - l_y0) / l_res)
+            shadow = False
+            if 0 <= sxi < smap.shape[1] and 0 <= syi < smap.shape[0]:
+                if smap[syi, sxi] > lz + 0.45:
+                    shadow = True
+            col = PAPER_IDX
+            if tid < nT:
+                # ---------------------------------------------------- terrain
+                grp[py, px] = 0
+                surf_out[py, px] = 0
+                gc = int((a - gr_a0) / gr_res)
+                grr = int((gr_b1 - b) / gr_res)
+                pid = -1
+                if 0 <= gc < ground.shape[1] and 0 <= grr < ground.shape[0]:
+                    pid = ground[grr, gc]
+                cls = 13
+                ang = 0.0
+                if pid >= 0:
+                    cls = pcls[pid]
+                    ang = pang[pid]
+                tc = int((a - tg_a0) / tg_res)
+                tr = int((tg_b1 - b) / tg_res)
+                tc = min(max(tc, 0), tnorm_grid.shape[1] - 1)
+                tr = min(max(tr, 0), tnorm_grid.shape[0] - 1)
+                nx = tnorm_grid[tr, tc, 0]
+                ny = tnorm_grid[tr, tc, 1]
+                nz = tnorm_grid[tr, tc, 2]
+                lam = nx * sun[0] + ny * sun[1] + nz * sun[2]
+                if lam < 0:
+                    lam = 0.0
+                tf = 3.0 + 4.2 * (lam - sun[2])
+                if shadow:
+                    tf -= 1.7
+                ramp = ground_ramp[cls]
+                if cls == 14 or cls == 15:
+                    # water: depth by distance to shore
+                    dist = gdist[grr, gc] if (0 <= gc < ground.shape[1] and 0 <= grr < ground.shape[0]) else 99.0
+                    if cls == 15 and dist < 4:
+                        col = tone_idx(RID_SHALLOW, 3 if not shadow else 1, rbase, rlen)
+                    elif dist < 1.2:
+                        ramp = 22  # foam placeholder replaced below
+                        col = tone_idx(RID_FOAM, 3 if not shadow else 1, rbase, rlen)
+                    else:
+                        if dist < 7:
+                            ramp = RID_SHALLOW
+                            tf = 4.2 - dist * 0.25
+                        else:
+                            ramp = RID_WATER
+                            tf = 4.6 - min(dist, 140.0) / 34.0
+                        if cls == 15:
+                            tf -= 0.3
+                        if shadow:
+                            tf -= 1.0
+                        t = quant(tf, gx, gy, bayer)
+                        # wave glints
+                        cxq = gx // 14
+                        cyq = gy // 7
+                        hq = h32(cxq, cyq, 7)
+                        if hq < 0.28 and dist > 10:
+                            ox = int(h32(cxq, cyq, 8) * 9)
+                            oy = int(h32(cxq, cyq, 9) * 6)
+                            lxp = gx - cxq * 14 - ox
+                            if gy - cyq * 7 == oy and 0 <= lxp < 3:
+                                t += 2
+                            elif gy - cyq * 7 == oy + 1 and 1 <= lxp < 2:
+                                t += 1
+                        col = tone_idx(ramp, t, rbase, rlen)
+                    out[py, px] = col
+                    continue
+                if cls == 8 or cls == 13 or cls == 19:
+                    cc = int((a - cr_a0) / 2.0)
+                    cr = int((cr_b1 - b) / 2.0)
+                    if 0 <= cc < crop.shape[1] and 0 <= cr < crop.shape[0]:
+                        ramp = crop_ramps[crop[cr, cc]]
+                    if cls == 8:
+                        # mowing / furrow stripes along the parcel's long axis
+                        ca = math.cos(ang)
+                        sa = math.sin(ang)
+                        s = (-a * sa + b * ca) / 2.2
+                        if (int(math.floor(s)) & 3) == 0:
+                            tf -= 0.75
+                        elif (int(math.floor(s)) & 3) == 2:
+                            tf += 0.4
+                elif cls == 11 or cls == 3:
+                    hq = h32(int(math.floor(a * 1.2)), int(math.floor(b * 1.2)), 3)
+                    if hq < 0.10:
+                        tf += 1.0
+                    elif hq < 0.16:
+                        tf -= 1.0
+                elif cls == 17 or cls == 18:
+                    hq = h32(int(math.floor(a)), int(math.floor(b)), 4)
+                    if hq < 0.2:
+                        tf -= 1.0
+                elif cls == 12 or cls == 16:
+                    if h32(gx, gy, 5) < 0.18:
+                        tf -= 1.0
+                    elif h32(gx, gy, 6) < 0.1:
+                        tf += 1.0
+                elif cls == 1:
+                    tf -= 0.2
+                elif cls == 2 or cls == 7 or cls == 0:
+                    # paving joints
+                    if (int(math.floor(a / 1.1)) + int(math.floor(b / 1.1))) % 7 == 0 and h32(gx, gy, 11) < 0.3:
+                        tf -= 1.0
+                elif cls == 100:
+                    ca = math.cos(ang)
+                    sa = math.sin(ang)
+                    s = (a * ca + b * sa) / 0.62
+                    if (int(math.floor(s)) & 1) == 0:
+                        tf += 0.6
+                    else:
+                        ramp = RID_BALLAST
+                elif cls == 6:
+                    # swimming pool: rim + water
+                    dist = gdist[grr, gc] if (0 <= gc < ground.shape[1] and 0 <= grr < ground.shape[0]) else 9.0
+                    if dist < 0.6:
+                        ramp = RID_WHITE
+                        tf = 4.0
+                    else:
+                        tf = 3.6
+                t = quant(tf, gx, gy, bayer)
+                out[py, px] = tone_idx(ramp, t, rbase, rlen)
+            elif tid < nT + nB:
+                # ---------------------------------------------------- building
+                k = tid - nT
+                kind = b_kind[k]
+                bi = b_bld[k]
+                grp[py, px] = 1 + bi
+                surf_out[py, px] = 1 + b_surf[k]
+                nx = b_n[k, 0]
+                ny = b_n[k, 1]
+                nz = b_n[k, 2]
+                if kind == 0:
+                    ramp = surf_ramp[b_surf[k]]
+                    lam = nx * sun[0] + ny * sun[1] + nz * sun[2]
+                    if lam < 0:
+                        lam = 0.0
+                    if nz > 0.985:
+                        tf = 4.0
+                        if h32(gx, gy, 21) < 0.08:
+                            tf -= 1.0
+                        if ramp == RID_SOLAR:
+                            if (gx % 4 == 0) or (gy % 3 == 0):
+                                tf = 5.0
+                    else:
+                        tf = 2.2 + 4.0 * lam
+                        if ramp == RID_SOLAR:
+                            if (gx % 4 == 0) or (gy % 3 == 0):
+                                tf += 1.5
+                        else:
+                            # tile courses: contour lines of height on the roof plane
+                            rowp = h * KH_
+                            if (int(math.floor(rowp)) % 3) == 0:
+                                tf -= 0.8
+                    if shadow:
+                        tf -= 1.8
+                    t = quant(tf, gx, gy, bayer)
+                    if ramp == RID_BLUE and ((int(math.floor(h * KH_ / 2.0)) + gx // 2) & 1) == 0:
+                        ramp = RID_WHITE
+                        t += 1
+                    out[py, px] = tone_idx(ramp, t, rbase, rlen)
+                else:
+                    # wall: orient normal towards the camera
+                    if nx * VIEW_A + ny * VIEW_B > 0:
+                        nx = -nx
+                        ny = -ny
+                    lam = nx * sun[0] + ny * sun[1]
+                    ramp = bld_wall[bi]
+                    style = bld_style[bi]
+                    tf = 3.1 + 2.6 * lam
+                    if shadow:
+                        tf -= 1.6
+                    # wall-local pixel coordinates
+                    hl = math.sqrt(nx * nx + ny * ny) + 1e-9
+                    tx = ny / hl
+                    ty = -nx / hl
+                    kpx = abs(S_ * (tx - ty))
+                    um = a * tx + b * ty
+                    zrel = h - bld_base[bi]
+                    ztop = bld_top[bi] - h
+                    pu = int(math.floor(um * max(kpx, 0.25)))
+                    pz = int(math.floor(zrel * KH_))
+                    win = False
+                    lit = False
+                    t = quant(tf, gx, gy, bayer)
+                    if style == 6:
+                        # timber barn: vertical boards
+                        if pu % 2 == 0:
+                            t -= 1
+                    elif kpx > 0.9 and ztop > 0.6 and zrel > 0.5:
+                        if style == 2:
+                            # office ribbons
+                            ps = 9
+                            rz = pz % ps
+                            if 2 <= rz <= 5:
+                                win = True
+                                if pu % 4 == 0:
+                                    win = False
+                        elif style == 3:
+                            # glass tower: full curtain with spandrels
+                            if pz % 9 != 0:
+                                win = True
+                                if pu % 5 == 0:
+                                    win = False
+                        elif style == 4:
+                            # industrial: high strip, corrugation
+                            if pz >= int(3.5 * KH_) and pz % 12 in (8, 9) and pu % 6 < 4:
+                                win = True
+                            elif pu % 2 == 0:
+                                t -= 1
+                        elif style == 7:
+                            # church: tall arched windows
+                            per = max(5, int(round(4.5 * kpx)))
+                            if pu % per in (2, 3) and 6 <= pz <= 22 and pz < (bld_top[bi] - bld_base[bi]) * KH_ - 10:
+                                win = True
+                        elif style == 8:
+                            # garage doors
+                            per = max(6, int(round(3.0 * kpx)))
+                            if pu % per < per - 2 and pz < 5:
+                                win = True
+                                if pz % 2 == 0:
+                                    lit = True
+                        else:
+                            ps = 7
+                            per = max(4, int(round(2.7 * kpx)))
+                            wwid = max(1, int(round(1.15 * kpx)))
+                            rz = pz % ps
+                            cu = pu % per
+                            if 2 <= rz <= 4 and 1 <= cu <= wwid:
+                                win = True
+                                if rz == 4 and cu == 1:
+                                    lit = True
+                            elif style == 1 and 2 <= rz <= 4 and (cu == 0 or cu == wwid + 1):
+                                # shutters on old houses
+                                out[py, px] = tone_idx(RID_SHUTTER, 2 if lam > 0.3 else 1, rbase, rlen)
+                                continue
+                            elif style == 5 and pz < 7 and 1 <= rz <= 5 and cu != 0:
+                                win = True  # shop fronts
+                    if win:
+                        wt = 1 if not shadow else 0
+                        if lit:
+                            wt = 3
+                        elif style == 3 or style == 2:
+                            wt = 2 + (1 if lam > 0.5 else 0) - (1 if shadow else 0)
+                        out[py, px] = tone_idx(RID_WINDOW, wt, rbase, rlen)
+                    else:
+                        out[py, px] = tone_idx(ramp, t, rbase, rlen)
+            elif tid < nT + nB + nS:
+                k = tid - nT - nB
+                kind = s_kind[k]
+                grp[py, px] = 900000 + kind
+                surf_out[py, px] = 0
+                nx = s_n[k, 0]
+                ny = s_n[k, 1]
+                nz = s_n[k, 2]
+                if abs(nz) > 0.7:
+                    tf = 4.0
+                else:
+                    if nx * VIEW_A + ny * VIEW_B > 0:
+                        nx = -nx
+                        ny = -ny
+                    tf = 2.4 + 2.4 * (nx * sun[0] + ny * sun[1])
+                if shadow:
+                    tf -= 1.6
+                ramp = RID_ROCK if kind == 0 else (RID_WOOD if kind == 1 else RID_PAVE)
+                if kind == 1 and abs(nz) > 0.7 and (int(math.floor((a + b) * 1.6)) % 2 == 0):
+                    tf -= 1.0
+                t = quant(tf, gx, gy, bayer)
+                out[py, px] = tone_idx(ramp, t, rbase, rlen)
+            else:
+                # ------------------------------------------------ earth slab
+                k = tid - nT - nB - nS
+                grp[py, px] = 800000
+                surf_out[py, px] = 0
+                nx = l_n[k, 0]
+                ny = l_n[k, 1]
+                lam = nx * sun[0] + ny * sun[1]
+                tf = 2.6 + 2.2 * lam
+                # depth below the terrain top at this point
+                top = dtm_top[k]
+                below = top - h
+                water = slab_water[k]
+                if water > 0 and below < water:
+                    ramp = RID_WATER
+                    tf = 3.0 - below / 18.0 + 1.6 * lam
+                    t = quant(tf, gx, gy, bayer)
+                elif below < 0.7:
+                    ramp = RID_GARDEN
+                    t = 1
+                else:
+                    band = int(math.floor((h + 3.0 * math.sin(a * 0.013) ) / 5.0))
+                    ramp = RID_SOIL if band % 2 == 0 else RID_CLAY
+                    t = quant(tf - (0.0 if band % 3 else 0.6), gx, gy, bayer)
+                    if h32(int(a * 2.0 + b), int(h * 2.0), 12) < 0.05:
+                        t += 2
+                out[py, px] = tone_idx(ramp, t, rbase, rlen)
+
+
+@nb.njit(cache=True)
+def outlines(out, grp, surf, zbuf, ibuf, nT, b_kind_full, nB, rbase, rlen, ink, bn):
+    H, W = out.shape
+    res = out.copy()
+    for y in range(1, H - 1):
+        for x in range(1, W - 1):
+            g = grp[y, x]
+            if g < 0:
+                continue
+            d = zbuf[y, x]
+            edge = False
+            for k in range(4):
+                if k == 0:
+                    yy, xx = y, x + 1
+                elif k == 1:
+                    yy, xx = y + 1, x
+                elif k == 2:
+                    yy, xx = y, x - 1
+                else:
+                    yy, xx = y - 1, x
+                g2 = grp[yy, xx]
+                if g2 < 0:
+                    if g > 0:
+                        edge = True
+                    continue
+                if g2 != g:
+                    if g > 0 and zbuf[yy, xx] > d + 0.8:
+                        edge = True
+                elif g == 0:
+                    if zbuf[yy, xx] > d + 9.0:
+                        edge = True
+            c = out[y, x]
+            if c < 0:
+                continue
+            if edge:
+                res[y, x] = ink
+                continue
+            tid = ibuf[y, x]
+            if nT <= tid < nT + nB:
+                k = tid - nT
+                kind = b_kind_full[k]
+                s = surf[y, x]
+                up = ibuf[y - 1, x]
+                # eave shadow: wall pixel directly below a roof pixel of the same building
+                if kind != 0 and grp[y - 1, x] == g and nT <= up < nT + nB and b_kind_full[up - nT] == 0:
+                    res[y, x] = max(c - 2, _ramp_floor(c, rbase, rlen))
+                    continue
+                # roof creases (one-sided, 1 px)
+                if kind == 0:
+                    s2 = surf[y, x + 1]
+                    s3 = surf[y + 1, x]
+                    crease = False
+                    for (yy, xx, s4) in ((y, x + 1, s2), (y + 1, x, s3)):
+                        if grp[yy, xx] == g and s4 != s and s4 > 0:
+                            t2 = ibuf[yy, xx] - nT
+                            if 0 <= t2 < nB:
+                                dot = bn[k, 0] * bn[t2, 0] + bn[k, 1] * bn[t2, 1] + bn[k, 2] * bn[t2, 2]
+                                if abs(dot) < 0.985:
+                                    crease = True
+                    if crease:
+                        res[y, x] = max(c - 1, _ramp_floor(c, rbase, rlen))
+                        continue
+                    # flat-roof parapet highlight on the top edge
+                # wall vertical corners
+                if kind != 0:
+                    s2 = surf[y, x + 1]
+                    if grp[y, x + 1] == g and s2 != s and s2 > 0:
+                        down2 = ibuf[y, x + 1]
+                        if nT <= down2 < nT + nB and b_kind_full[down2 - nT] != 0:
+                            res[y, x] = max(c - 1, _ramp_floor(c, rbase, rlen))
+                            continue
+                    # ground contact
+                    if grp[y + 1, x] == 0:
+                        res[y, x] = max(c - 2, _ramp_floor(c, rbase, rlen))
+    return res
+
+
+@nb.njit(cache=True)
+def _ramp_floor(c, rbase, rlen):
+    lo = 0
+    for i in range(rbase.shape[0]):
+        if rbase[i] <= c:
+            lo = rbase[i]
+    return lo
+
+
+@nb.njit(cache=True)
+def blit_trees(order, sx, sy, sd, spr_id, spr_off, spr_w, spr_h, spr_ax, spr_ay, spr_data, out, zbuf, KH_, shadow_flags, shade_shift):
+    H, W = out.shape
+    for oi in range(order.shape[0]):
+        i = order[oi]
+        sid = spr_id[i]
+        w = spr_w[sid]
+        hh = spr_h[sid]
+        ax = spr_ax[sid]
+        ay = spr_ay[sid]
+        off = spr_off[sid]
+        x0 = int(math.floor(sx[i])) - ax
+        y0 = int(math.floor(sy[i])) - ay
+        base_d = sd[i]
+        if x0 + w < 0 or y0 + hh < 0 or x0 >= W or y0 >= H:
+            continue
+        for yy in range(hh):
+            py = y0 + yy
+            if py < 0 or py >= H:
+                continue
+            hm = (ay - yy) / KH_
+            dpix = base_d - 0.5 * hm - 0.3
+            for xx in range(w):
+                px = x0 + xx
+                if px < 0 or px >= W:
+                    continue
+                c = spr_data[off + yy * w + xx]
+                if c == 0xFFFF:
+                    continue
+                if dpix < zbuf[py, px] + 0.6:
+                    v = c
+                    if shadow_flags[i]:
+                        v = shade_shift[c]
+                    out[py, px] = v
+
+
+# ------------------------------------------------------------------ helpers
+RID_WATER = RAMP_ID["water"]
+RID_SHALLOW = RAMP_ID["shallow"]
+RID_FOAM = RAMP_ID["foam"]
+RID_SOLAR = RAMP_ID["r_solar"]
+RID_WINDOW = RAMP_ID["window"]
+RID_SHUTTER = RAMP_ID["shutter"]
+RID_ROCK = RAMP_ID["rock"]
+RID_WOOD = RAMP_ID["wood"]
+RID_PAVE = RAMP_ID["pave"]
+RID_SOIL = RAMP_ID["soil"]
+RID_CLAY = RAMP_ID["clay"]
+RID_GARDEN = RAMP_ID["garden"]
+RID_BALLAST = RAMP_ID["ballast"]
+RID_WHITE = RAMP_ID["white"]
+RID_BLUE = RAMP_ID["blue"]
+PAPER_IDX = PAPER
+VIEW_A, VIEW_B = VIEW[0], VIEW[1]
+
+
+def wall_style(info):
+    """style: 0 punched, 1 old punched+shutters, 2 office ribbon, 3 glass, 4 industrial,
+    5 shop ground floor, 6 timber barn, 7 church, 8 garage."""
+    k = info["gklas"]
+    art = info["art"]
+    era = info["gbaup"]
+    if art in ("Sakrales Gebaeude", "Kapelle", "Sakraler Turm") or k == 1272:
+        return 7
+    if art == "Hochhaus":
+        return 3 if era >= 8019 or era == 0 else 2
+    if k in (1271, 1276, 1278):
+        return 6
+    if k == 1242:
+        return 8
+    if k in (1251, 1252):
+        return 4
+    if k in (1220, 1263, 1264, 1211, 1241):
+        return 3 if era >= 8020 else 2
+    if k == 1230:
+        return 5
+    if era and era <= 8012:
+        return 1
+    if k in (1122, 1130) and era >= 8020:
+        return 0
+    return 0
+
+
+WALLS_OLD = ["w_cream", "w_ochre", "w_salmon", "w_white", "w_green", "w_cream", "w_white"]
+WALLS_MID = ["w_white", "w_cream", "w_grey", "w_salmon", "w_ochre", "w_white", "w_white"]
+WALLS_NEW = ["w_white", "w_grey", "w_conc", "w_white", "w_wood", "w_cream"]
+WALLS_OFFICE = ["w_conc", "w_grey", "w_blue", "w_white"]
+WALLS_IND = ["w_grey", "w_conc", "w_blue", "w_grey"]
+
+
+def wall_ramp(info, style, i):
+    rng = (info["egid"] or i) * 2654435761 % 4294967296
+    if style == 6:
+        return RAMP_ID["w_wood"]
+    if style == 7:
+        return RAMP_ID["w_white"]
+    if style == 3:
+        return RAMP_ID["w_glass"]
+    if style in (2,):
+        lst = WALLS_OFFICE
+    elif style in (4, 8):
+        lst = WALLS_IND
+    elif style == 1:
+        lst = WALLS_OLD
+    elif info["gbaup"] >= 8020:
+        lst = WALLS_NEW
+    else:
+        lst = WALLS_MID
+    return RAMP_ID[lst[rng % len(lst)]]
+
+
+class World:
+    def __init__(self):
+        t0 = time.time()
+        self.dtm = np.array(open_mm("dtm2"))
+        self.mask = np.fromfile(WORK / "mask2.u8", np.uint8).reshape(self.dtm.shape)
+        H2, W2 = self.dtm.shape
+        self.crop = np.fromfile(WORK / "crop2.u8", np.uint8).reshape(H2, W2)
+        # buildings
+        d = np.load(WORK / "bldg.npz")
+        self.bv = d["verts"].astype(np.float64)
+        self.bt = d["tris"]
+        self.b_kind = d["tri_k"]
+        self.b_bld = d["tri_b"]
+        self.b_surf = d["tri_s"]
+        self.b_n = d["tri_n"].astype(np.float64)
+        info = json.loads(str(d["info"]))
+        self.info = info
+        nb_ = len(info)
+        self.bld_style = np.array([wall_style(b) for b in info], np.int32)
+        self.bld_wall = np.array([wall_ramp(b, self.bld_style[i], i) for i, b in enumerate(info)], np.int32)
+        self.bmin = d["bmin"].astype(np.float64)
+        self.bmax = d["bmax"].astype(np.float64)
+        surf_ramp = np.load(WORK / "surf_ramp.npy").astype(np.int32)
+        plane = np.load(WORK / "tri_plane.npy").astype(np.int32)
+        self.surf_ramp = np.full(plane.max() + 1, RAMP_ID["r_slate"], np.int32)
+        self.surf_ramp[plane] = surf_ramp[self.b_surf]
+        self.b_surf = plane
+        # landmarks: Zytturm's blue-and-white glazed tile roof (EGID 191781411)
+        egids = np.array([b["egid"] for b in info])
+        for egid in (191781411,):
+            for bi in np.nonzero(egids == egid)[0]:
+                self.surf_ramp[plane[(self.b_bld == bi) & (self.b_kind == 0)]] = RAMP_ID["blue"]
+        # drop ground surfaces (never visible from above)
+        keep = self.b_kind != 2
+        self.bt, self.b_kind, self.b_bld, self.b_surf, self.b_n = (self.bt[keep], self.b_kind[keep], self.b_bld[keep],
+                                                                   self.b_surf[keep], self.b_n[keep])
+        tri_c = self.bv[self.bt].mean(1)
+        self.b_u = tri_c[:, 0] + tri_c[:, 1]
+        self.b_v = tri_c[:, 0] - tri_c[:, 1]
+        # structures
+        s = np.load(WORK / "struct.npz")
+        self.sv = s["verts"].astype(np.float64)
+        self.st = s["tris"]
+        self.s_kind = s["kind"]
+        self.s_n = s["n"].astype(np.float64)
+        sc = self.sv[self.st].mean(1)
+        self.s_u = sc[:, 0] + sc[:, 1]
+        self.s_v = sc[:, 0] - sc[:, 1]
+        # trees
+        t = np.load(WORK / "trees.npz")
+        self.ta, self.tb, self.tz, self.th, self.tr, self.tk = (t["a"].astype(np.float64), t["b"].astype(np.float64),
+                                                                t["z"].astype(np.float64), t["h"], t["r"], t["kind"])
+        self.t_u = self.ta + self.tb
+        self.t_v = self.ta - self.tb
+        # land cover
+        L = pickle.load(open(WORK / "land.pkl", "rb"))
+        self.lpoly = [shapely.from_wkb(w) for w in L["wkb"]]
+        self.lcls = L["cls"].astype(np.int32)
+        self.lang = L["ang"].astype(np.float64)
+        self.ltree = shapely.STRtree(self.lpoly)
+        # coarse height for visibility culling (32 m)
+        c = 16
+        Hc, Wc = H2 // c, W2 // c
+        blk = self.dtm[:Hc * c, :Wc * c].reshape(Hc, c, Wc, c)
+        self.cmax = blk.max((1, 3)) + 60
+        self.cmin = np.where(blk > 0, blk, 9999).min((1, 3))
+        cmask = self.mask[:Hc * c, :Wc * c].reshape(Hc, c, Wc, c).max((1, 3))
+        self.cmask = cmask
+        cy, cx = np.mgrid[0:Hc, 0:Wc]
+        cE = GX0 + (cx + 0.5) * c * 2
+        cN = GY0 - (cy + 0.5) * c * 2
+        self.ca = (cE - E0).ravel()
+        self.cb = (cN - N0).ravel()
+        self.cmax = self.cmax.ravel()
+        self.cmin = self.cmin.ravel()
+        self.cmask = self.cmask.ravel()
+        self.shade_shift = np.arange(1024, dtype=np.uint16)
+        for name in ("decid", "conifer", "fruit", "trunk"):
+            b0, n = BASE[name], LEN[name]
+            for i in range(n):
+                self.shade_shift[b0 + i] = b0 + max(0, i - 2)
+        self.ink = BASE["ink"]
+        print(f"world loaded in {time.time() - t0:.1f}s", flush=True)
+
+    # ------------------------------------------------------------------
+    def region(self, X0, Y0, w, h):
+        """Ground (u, v) range of everything that can project into the rect."""
+        Xa, Xb = X0 - M, X0 + w + M
+        Ya, Yb = Y0 - M, Y0 + h + M
+        va, vb = Xa / S, Xb / S
+        cv = self.ca - self.cb
+        cu = self.ca + self.cb
+        pad = 32 * 1.5
+        sel = (cv >= va - pad) & (cv <= vb + pad) & (self.cmask > 0)
+        if not sel.any():
+            return None
+        y_hi = -S / 2 * cu[sel] - KH * self.cmin[sel]       # lowest point on screen (largest y)
+        y_lo = -S / 2 * cu[sel] - KH * self.cmax[sel]
+        vis = (y_hi >= Ya - 40) & (y_lo <= Yb + 40)
+        if not vis.any():
+            return None
+        ua, ub = cu[sel][vis].min() - 50, cu[sel][vis].max() + 50
+        return va, vb, ua, ub
+
+    def render_chunk(self, X0, Y0):
+        w = h = CW
+        reg = self.region(X0, Y0, w, h)
+        if reg is None:
+            return None
+        va, vb, ua, ub = reg
+        # shadow casters lie sun-ward: expand
+        sv = SUN[0] - SUN[1]
+        su = SUN[0] + SUN[1]
+        L_sh = 260.0
+        va2 = va + min(0, sv * L_sh / math.hypot(SUN[0], SUN[1]) * 1.0)
+        vb2 = vb + max(0, sv * L_sh)
+        ua2 = ua + min(0, su * L_sh)
+        ub2 = ub + max(0, su * L_sh)
+        # (a, b) bbox
+        a_lo = (ua2 + va2) / 2
+        a_hi = (ub2 + vb2) / 2
+        b_lo = (ua2 - vb2) / 2
+        b_hi = (ub2 - va2) / 2
+        bw, bh = w + 2 * M, h + 2 * M
+        gx0, gy0 = X0 - M, Y0 - M
+        zbuf = np.full((bh, bw), np.inf, np.float64)
+        ibuf = np.full((bh, bw), -1, np.int32)
+        # ------------------------------------------------ terrain mesh
+        c0 = max(0, int(math.floor((a_lo + E0 - GX0) / 2 - 0.5)))
+        c1 = min(self.dtm.shape[1] - 1, int(math.ceil((a_hi + E0 - GX0) / 2 - 0.5)) + 1)
+        r0 = max(0, int(math.floor((GY0 - (b_hi + N0)) / 2 - 0.5)))
+        r1 = min(self.dtm.shape[0] - 1, int(math.ceil((GY0 - (b_lo + N0)) / 2 - 0.5)) + 1)
+        D = self.dtm[r0:r1 + 1, c0:c1 + 1].astype(np.float64)
+        Mk = self.mask[r0:r1 + 1, c0:c1 + 1]
+        nr, nc = D.shape
+        jj, ii = np.meshgrid(np.arange(nc), np.arange(nr))
+        A = GX0 + (c0 + jj + 0.5) * 2 - E0
+        Bm = GY0 - (r0 + ii + 0.5) * 2 - N0
+        # cells between nodes: inside if the node at the cell's top-left is inside (consistent staircase)
+        cell = Mk[:-1, :-1] > 0
+        cu_ = (A[:-1, :-1] + Bm[:-1, :-1]) + 2
+        cv_ = (A[:-1, :-1] - Bm[:-1, :-1])
+        cell &= (cv_ >= va2 - 4) & (cv_ <= vb2 + 4) & (cu_ >= ua2 - 4) & (cu_ <= ub2 + 4)
+        ci, cj = np.nonzero(cell)
+        n00 = ci * nc + cj
+        n01 = n00 + 1
+        n10 = n00 + nc
+        n11 = n10 + 1
+        ttris = np.concatenate([np.stack([n00, n10, n01], 1), np.stack([n01, n10, n11], 1)]).astype(np.int32)
+        ta, tb, tz = A.ravel(), Bm.ravel(), D.ravel()
+        nT = len(ttris)
+        # ------------------------------------------------ buildings
+        bsel = np.nonzero((self.b_v >= va2 - 60) & (self.b_v <= vb2 + 60) & (self.b_u >= ua2 - 60) & (self.b_u <= ub2 + 60))[0]
+        btr = self.bt[bsel]
+        nB = len(btr)
+        # ------------------------------------------------ structures
+        ssel = np.nonzero((self.s_v >= va2 - 30) & (self.s_v <= vb2 + 30) & (self.s_u >= ua2 - 30) & (self.s_u <= ub2 + 30))[0]
+        str_ = self.st[ssel]
+        nS = len(str_)
+        # ------------------------------------------------ earth slab (camera-facing boundary edges)
+        slab_v, slab_t, slab_n, slab_top, slab_w = self.slab(Mk, D, A, Bm, va2, vb2, ua2, ub2)
+        nL = len(slab_t)
+        # combined vertex array
+        allv = np.concatenate([np.column_stack([ta, tb, tz]), self.bv, self.sv, slab_v]) if nL else \
+            np.concatenate([np.column_stack([ta, tb, tz]), self.bv, self.sv])
+        off_b = len(ta)
+        off_s = off_b + len(self.bv)
+        off_l = off_s + len(self.sv)
+        # use only referenced vertices of buildings/structures (map lazily by offsets)
+        all_t = [ttris, btr + off_b, str_ + off_s]
+        if nL:
+            all_t.append(slab_t + off_l)
+        tris_all = np.concatenate(all_t).astype(np.int32)
+        used = np.unique(tris_all)
+        remap = np.full(len(allv), -1, np.int64)
+        remap[used] = np.arange(len(used))
+        tris_all = remap[tris_all].astype(np.int32)
+        V = allv[used]
+        sxv = S * (V[:, 0] - V[:, 1]) - gx0
+        syv = -S / 2 * (V[:, 0] + V[:, 1]) - KH * V[:, 2] - gy0
+        sdv = VIEW[0] * V[:, 0] + VIEW[1] * V[:, 1] + VIEW[2] * V[:, 2]
+        raster(sxv, syv, sdv, tris_all, 0, zbuf, ibuf, True)
+        if (ibuf >= 0).sum() == 0:
+            return None
+        # ------------------------------------------------ shadow map
+        L_ = V @ LBASIS.T
+        lx0, ly0 = L_[:, 0].min() - 5, L_[:, 1].min() - 5
+        sw = int((L_[:, 0].max() + 5 - lx0) / SR) + 1
+        sh = int((L_[:, 1].max() + 5 - ly0) / SR) + 1
+        smap = np.full((sh, sw), -np.inf, np.float64)
+        dummy = np.zeros((1, 1), np.int32)
+        raster((L_[:, 0] - lx0) / SR, (L_[:, 1] - ly0) / SR, L_[:, 2], tris_all, 0, smap, dummy, False)
+        # trees in region
+        tsel = np.nonzero((self.t_v >= va2 - 20) & (self.t_v <= vb2 + 20) & (self.t_u >= ua2 - 20) & (self.t_u <= ub2 + 20))[0]
+        th = self.th[tsel].astype(np.float64)
+        tr = self.tr[tsel].astype(np.float64)
+        tk = self.tk[tsel]
+        crown_c = self.tz[tsel] + np.where(tk == 4, th * 0.55, 0) * 0 + np.where(tk == 1, th * 0.45, th - np.minimum(th * 0.37, 1.35 * tr))
+        P = np.column_stack([self.ta[tsel], self.tb[tsel], crown_c]) @ LBASIS.T
+        rad = np.where(tk == 1, np.minimum(tr, 0.2 * th + 1.0) * 0.75, tr * 0.85) / SR
+        shadow_discs((P[:, 0] - lx0) / SR, (P[:, 1] - ly0) / SR, P[:, 2], rad, smap)
+        # ------------------------------------------------ ground classes
+        gw = int((a_hi - a_lo) / GR) + 2
+        gh = int((b_hi - b_lo) / GR) + 2
+        ga0, gb1 = a_lo, b_hi
+        win = shapely.box(a_lo + E0, b_lo + N0, a_hi + E0, b_hi + N0)
+        ids = self.ltree.query(win)
+        trf = from_origin(ga0 + E0, gb1 + N0, GR, GR)
+        order = ids[np.argsort(self.lcls[ids] >= 100, kind="stable")]
+        if len(order):
+            ground = features.rasterize(((self.lpoly[i], int(i)) for i in order), out_shape=(gh, gw),
+                                        transform=trf, fill=-1, dtype=np.int32, all_touched=False)
+        else:
+            ground = np.full((gh, gw), -1, np.int32)
+        # distance to non-water / non-pool for shore foam and depth
+        gcls = np.where(ground >= 0, self.lcls[np.maximum(ground, 0)], 255)
+        from scipy import ndimage as ndi
+        waterish = (gcls == 14) | (gcls == 15)
+        pool = gcls == 6
+        dist = np.full(ground.shape, 99.0, np.float32)
+        if waterish.any():
+            dist = ndi.distance_transform_edt(waterish).astype(np.float32) * GR
+        if pool.any():
+            dp = ndi.distance_transform_edt(pool).astype(np.float32) * GR
+            dist = np.where(pool, dp, dist)
+        # crop family window (2 m grid aligned with dtm)
+        cc0 = max(0, int((a_lo + E0 - GX0) / 2))
+        cr0 = max(0, int((GY0 - (b_hi + N0)) / 2))
+        cc1 = min(self.crop.shape[1], int((a_hi + E0 - GX0) / 2) + 2)
+        cr1 = min(self.crop.shape[0], int((GY0 - (b_lo + N0)) / 2) + 2)
+        crop = np.ascontiguousarray(self.crop[cr0:cr1, cc0:cc1])
+        cr_a0 = GX0 + cc0 * 2 - E0
+        cr_b1 = GY0 - cr0 * 2 - N0
+        # terrain normals on dtm nodes (smoothed)
+        Ds = ndi.gaussian_filter(np.where(D > 0, D, np.nan_to_num(D)), 1.0)
+        gy_, gx_ = np.gradient(Ds, 2.0)
+        nrm = np.stack([-gx_, gy_, np.ones_like(Ds)], -1)
+        nrm /= np.linalg.norm(nrm, axis=-1, keepdims=True)
+        tg_a0 = GX0 + c0 * 2 - E0
+        tg_b1 = GY0 - r0 * 2 - N0
+        out = np.zeros((bh, bw), np.int32)
+        grp = np.zeros((bh, bw), np.int32)
+        surf = np.zeros((bh, bw), np.int32)
+        b_kind_c = self.b_kind[bsel]
+        shade(zbuf, ibuf, gx0, gy0, S, KH, C_VIEW, UDEN,
+              nT, nrm, tg_a0, tg_b1, 2.0,
+              ground, ga0, gb1, GR, self.lcls, self.lang, dist,
+              crop, cr_a0, cr_b1, GROUND_RAMP, CROP_RAMPS,
+              nB, b_kind_c, self.b_bld[bsel], self.b_surf[bsel], self.b_n[bsel],
+              self.surf_ramp, self.surf_ramp, self.bld_wall, self.bld_style, self.bmin[:, 2], self.bmax[:, 2],
+              nS, self.s_kind[ssel], self.s_n[ssel],
+              nL, slab_n if nL else np.zeros((1, 3)), slab_top if nL else np.zeros(1), slab_w if nL else np.zeros(1),
+              smap, LBASIS, lx0, ly0, SR, SUN,
+              RAMP_BASE, RAMP_LEN, BAYER, out, grp, surf)
+        out = outlines(out, grp, surf, zbuf, ibuf, nT, b_kind_c, nB, RAMP_BASE, RAMP_LEN, self.ink, self.b_n[bsel])
+        # ------------------------------------------------ trees
+        if len(tsel):
+            sxt = S * (self.t_v[tsel]) - gx0
+            syt = -S / 2 * self.t_u[tsel] - KH * self.tz[tsel] - gy0
+            sdt = VIEW[0] * self.t_u[tsel] - 0.5 * self.tz[tsel]
+            onscreen = (sxt > -80) & (sxt < bw + 80) & (syt > -10) & (syt < bh + 260)
+            idx = np.nonzero(onscreen)[0]
+            if len(idx):
+                sids, data, offs, ws, hs, axs, ays = [], [], [], [], [], [], []
+                keymap = {}
+                pos = 0
+                spr_id = np.zeros(len(idx), np.int32)
+                for j, i in enumerate(idx):
+                    gi = tsel[i]
+                    var = int(abs(self.ta[gi] * 7.3 + self.tb[gi] * 3.1)) % 3
+                    kind = int(tk[i])
+                    key = (kind, int(round(th[i])), round(tr[i] * 2) / 2, var)
+                    sid = keymap.get(key)
+                    if sid is None:
+                        im, ax, ay = sprites.get(kind, th[i], tr[i], var)
+                        sid = len(ws)
+                        keymap[key] = sid
+                        offs.append(pos)
+                        ws.append(im.shape[1])
+                        hs.append(im.shape[0])
+                        axs.append(ax)
+                        ays.append(ay)
+                        data.append(im.ravel())
+                        pos += im.size
+                    spr_id[j] = sid
+                # tree in shadow of a building/terrain? test crown centre
+                Pc = np.column_stack([self.ta[tsel[idx]], self.tb[tsel[idx]], self.tz[tsel[idx]] + th[idx] * 0.8]) @ LBASIS.T
+                si = ((Pc[:, 0] - lx0) / SR).astype(int).clip(0, sw - 1)
+                sj = ((Pc[:, 1] - ly0) / SR).astype(int).clip(0, sh - 1)
+                shf = smap[sj, si] > Pc[:, 2] + max(2.0, 0) + th[idx] * 0.25
+                order = np.argsort(-sdt[idx], kind="stable")
+                blit_trees(order.astype(np.int64), sxt[idx], syt[idx], sdt[idx], spr_id, np.array(offs, np.int64),
+                           np.array(ws, np.int64), np.array(hs, np.int64), np.array(axs, np.int64),
+                           np.array(ays, np.int64), np.concatenate(data).astype(np.uint16), out, zbuf, KH,
+                           shf, self.shade_shift)
+        out = np.where(out < 0, PAPER, out)
+        return out[M:M + h, M:M + w]
+
+    def slab(self, Mk, D, A, Bm, va, vb, ua, ub):
+        """Vertical earth cross-section along the canton edge, camera-facing sides."""
+        depth = 34.0
+        V, T, Nn, TOP, WAT = [], [], [], [], []
+        cell = Mk[:-1, :-1] > 0
+        nr, nc = cell.shape
+        # edges: cell inside, neighbour outside. Camera sees faces whose outward normal has negative a+b.
+        # south edge (row i+1 boundary): outward normal (0,-1) -> visible. west edge: (-1,0) -> visible.
+        pad = np.pad(cell, 1)
+        south = cell & ~pad[2:, 1:-1]
+        west = cell & ~pad[1:-1, :-2]
+        nv = 0
+        for which, msk in (("s", south), ("w", west)):
+            ii, jj = np.nonzero(msk)
+            if not len(ii):
+                continue
+            if which == "s":
+                p0 = (ii + 1, jj)
+                p1 = (ii + 1, jj + 1)
+                n = (0.0, -1.0, 0.0)
+            else:
+                p0 = (ii + 1, jj)
+                p1 = (ii, jj)
+                n = (-1.0, 0.0, 0.0)
+            ok = (p0[0] < D.shape[0]) & (p1[0] < D.shape[0]) & (p0[1] < D.shape[1]) & (p1[1] < D.shape[1])
+            p0 = (p0[0][ok], p0[1][ok])
+            p1 = (p1[0][ok], p1[1][ok])
+            cu_ = A[p0] + Bm[p0]
+            cv_ = A[p0] - Bm[p0]
+            vis = (cv_ >= va) & (cv_ <= vb) & (cu_ >= ua) & (cu_ <= ub)
+            p0 = (p0[0][vis], p0[1][vis])
+            p1 = (p1[0][vis], p1[1][vis])
+            k = len(p0[0])
+            if not k:
+                continue
+            z0 = D[p0]
+            z1 = D[p1]
+            top = np.column_stack([A[p0], Bm[p0], z0])
+            top1 = np.column_stack([A[p1], Bm[p1], z1])
+            bot = top.copy()
+            bot[:, 2] -= depth
+            bot1 = top1.copy()
+            bot1[:, 2] -= depth
+            base = nv + np.arange(k) * 4
+            V.append(np.stack([top, top1, bot1, bot], 1).reshape(-1, 3))
+            T.append(np.stack([base, base + 1, base + 2], 1))
+            T.append(np.stack([base, base + 2, base + 3], 1))
+            Nn.append(np.tile(np.array(n), (2 * k, 1)))
+            tz = np.maximum(z0, z1)
+            TOP.append(np.concatenate([tz, tz]))
+            # water: flat near-lake-level edges get a water layer (from the lake surface)
+            wl = (np.abs(z0 - z1) < 0.05) & ((z0 < 414.5) | ((z0 > 723.0) & (z0 < 725.0)))
+            WAT.append(np.concatenate([wl * 14.0, wl * 14.0]))
+            nv += 4 * k
+        if not V:
+            return None, np.zeros((0, 3), np.int32), None, None, None
+        return (np.concatenate(V), np.concatenate(T).astype(np.int32), np.concatenate(Nn),
+                np.concatenate(TOP), np.concatenate(WAT))
+
+
+def chunk_list(world):
+    out = []
+    for cy in range(CANVAS_H // CW):
+        for cx in range(CANVAS_W // CW):
+            X0 = XO + cx * CW
+            Y0 = YO + cy * CW
+            if world.region(X0, Y0, CW, CW) is not None:
+                out.append((cx, cy))
+    return out
+
+
+def save_tiles(img_idx, cx, cy):
+    rgb = PAL[img_idx]
+    n = CW // TILE
+    d = OUT / "0"
+    d.mkdir(parents=True, exist_ok=True)
+    for j in range(n):
+        for i in range(n):
+            t = img_idx[j * TILE:(j + 1) * TILE, i * TILE:(i + 1) * TILE]
+            if (t == PAPER).all():
+                continue
+            tx, ty = cx * n + i, cy * n + j
+            Image.fromarray(rgb[j * TILE:(j + 1) * TILE, i * TILE:(i + 1) * TILE]).save(
+                d / f"{tx}_{ty}.webp", lossless=True, quality=60, method=4)
+
+
+def worker(args):
+    wid, nw, chunks = args
+    world = World()
+    for k, (cx, cy) in enumerate(chunks):
+        if k % nw != wid:
+            continue
+        flag = OUT / "done" / f"{cx}_{cy}"
+        if flag.exists():
+            continue
+        t0 = time.time()
+        img = world.render_chunk(XO + cx * CW, YO + cy * CW)
+        if img is not None:
+            save_tiles(img, cx, cy)
+        flag.parent.mkdir(parents=True, exist_ok=True)
+        flag.touch()
+        print(f"[{wid}] chunk {cx},{cy} {time.time() - t0:.1f}s", flush=True)
+
+
+def preview(E, N, z, w=1600, h=1000, name="preview.png", scale=1):
+    world = World()
+    a, b = E - E0, N - N0
+    X = S * (a - b)
+    Y = -S / 2 * (a + b) - KH * z
+    global CW
+    X0 = int(X - w / 2)
+    Y0 = int(Y - h / 2)
+    cw0 = CW
+    CW = max(w, h)
+    t0 = time.time()
+    img = world.render_chunk(X0, Y0)
+    print("render", time.time() - t0)
+    CW = cw0
+    rgb = PAL[img[:h, :w]]
+    im = Image.fromarray(rgb)
+    if scale > 1:
+        im = im.resize((w * scale, h * scale), Image.NEAREST)
+    im.save(WORK.parent / name)
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "preview":
+        E, N, z = map(float, sys.argv[2:5])
+        w = int(sys.argv[5]) if len(sys.argv) > 5 else 1600
+        h = int(sys.argv[6]) if len(sys.argv) > 6 else 1000
+        name = sys.argv[7] if len(sys.argv) > 7 else "preview.png"
+        scale = int(sys.argv[8]) if len(sys.argv) > 8 else 1
+        preview(E, N, z, w, h, name, scale)
+    elif sys.argv[1] == "all":
+        from multiprocessing import Pool
+        nw = int(sys.argv[2]) if len(sys.argv) > 2 else 4
+        w = World()
+        chunks = chunk_list(w)
+        print(len(chunks), "chunks", flush=True)
+        del w
+        with Pool(nw) as p:
+            p.map(worker, [(i, nw, chunks) for i in range(nw)])

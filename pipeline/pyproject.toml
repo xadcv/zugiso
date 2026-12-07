@@ -1,0 +1,18 @@
+[project]
+name = "zugiso-pipeline"
+version = "2.0.0"
+description = "Renders the Canton of Zug as isometric pixel art from Swiss survey data"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy",
+  "numba",
+  "scipy",
+  "shapely>=2",
+  "pyproj",
+  "rasterio",
+  "pyogrio",
+  "pillow",
+  "mapbox-earcut>=2.1.0",
+  "lxml>=6.2.1",
+]

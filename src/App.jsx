@@ -1,0 +1,299 @@
+import { useEffect, useRef, useState, useCallback } from 'react'
+import { Engine, Picker } from './engine.js'
+import { klass } from './gwr.js'
+
+const M_PER_PX = Math.SQRT1_2 / 2 // metres per level-0 pixel along the screen horizontal
+
+function readHash() {
+  const m = location.hash.match(/^#\/(\d+)\/(\d+)\/([\d.]+)/)
+  return m ? { x: +m[1], y: +m[2], s: +m[3] } : null
+}
+
+export default function App() {
+  const canvas = useRef(null)
+  const eng = useRef(null)
+  const picker = useRef(null)
+  const [atlas, setAtlas] = useState(null)
+  const [view, setView] = useState({ s: 1, cx: 0, cy: 0, W: 1, H: 1 })
+  const [sel, setSel] = useState(null)
+  const [about, setAbout] = useState(false)
+  const [panel, setPanel] = useState(() => window.innerWidth > 760)
+  const [ready, setReady] = useState(false)
+
+  useEffect(() => {
+    fetch('/data/atlas.json').then(r => r.json()).then(setAtlas)
+  }, [])
+
+  useEffect(() => {
+    if (!atlas) return
+    let last = 0
+    const e = new Engine(canvas.current, atlas, en => {
+      setView({ s: en.s, cx: en.cx, cy: en.cy, W: en.W, H: en.H })
+      const now = performance.now()
+      if (now - last > 250 && !en.anim) {
+        last = now
+        history.replaceState(null, '', `#/${Math.round(en.cx)}/${Math.round(en.cy)}/${+en.s.toFixed(3)}`)
+      }
+    })
+    e.labels = atlas.places.filter(p => p.kind === 'municipality')
+    const h = readHash()
+    const zyt = atlas.places.find(p => p.name === 'Zytturm')
+    const off = window.innerWidth > 760 ? 80 : 0
+    if (h) { e.cx = h.x; e.cy = h.y; e.s = h.s } else { e.cx = zyt.x - off; e.cy = zyt.y - 70; e.s = 2 / e.dpr }
+    e.clamp()
+    eng.current = e
+    window.__engine = e
+    const ro = new ResizeObserver(() => e.resize())
+    ro.observe(canvas.current)
+    fetch('/data/buildings.json').then(r => r.json()).then(rows => { picker.current = new Picker(rows); setReady(true) })
+    return () => { ro.disconnect(); e.destroy() }
+  }, [atlas])
+
+  // pointer interaction: drag, inertia, pinch, wheel, click-to-pick
+  useEffect(() => {
+    const el = canvas.current
+    if (!el || !atlas) return
+    const pts = new Map()
+    let moved = 0, vx = 0, vy = 0, lt = 0, inertia = 0, wheelT = 0, pinch = null
+    const rel = ev => { const r = el.getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top] }
+    const down = ev => {
+      el.setPointerCapture(ev.pointerId)
+      pts.set(ev.pointerId, rel(ev))
+      cancelAnimationFrame(inertia)
+      moved = 0; vx = vy = 0; lt = performance.now()
+      if (pts.size === 2) {
+        const [a, b] = [...pts.values()]
+        pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) }
+      }
+    }
+    const move = ev => {
+      if (!pts.has(ev.pointerId)) return
+      const e = eng.current
+      const p = rel(ev), q = pts.get(ev.pointerId)
+      if (pts.size === 2 && pinch) {
+        pts.set(ev.pointerId, p)
+        const [a, b] = [...pts.values()]
+        const d = Math.hypot(a[0] - b[0], a[1] - b[1])
+        const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2
+        e.zoomAt(mx, my, d / pinch.d)
+        e.pan((p[0] - q[0]) / 2, (p[1] - q[1]) / 2)
+        pinch.d = d
+        moved += 10
+        return
+      }
+      const dx = p[0] - q[0], dy = p[1] - q[1]
+      moved += Math.abs(dx) + Math.abs(dy)
+      const now = performance.now(), dt = Math.max(1, now - lt)
+      vx = 0.8 * (dx / dt) + 0.2 * vx; vy = 0.8 * (dy / dt) + 0.2 * vy; lt = now
+      e.pan(dx, dy)
+      pts.set(ev.pointerId, p)
+    }
+    const up = ev => {
+      if (!pts.has(ev.pointerId)) return
+      const p = rel(ev)
+      pts.delete(ev.pointerId)
+      const e = eng.current
+      if (pinch) { if (pts.size < 2) { pinch = null; e.snap() } return }
+      if (moved < 5) {
+        const [wx, wy] = e.toWorld(p[0], p[1])
+        const b = picker.current && picker.current.pick(wx, wy)
+        e.sel = b; e.dirty = true
+        setSel(b)
+        return
+      }
+      if (performance.now() - lt > 60) return
+      let ix = vx * 16, iy = vy * 16
+      const glide = () => {
+        ix *= 0.92; iy *= 0.92
+        e.pan(ix, iy)
+        if (Math.abs(ix) + Math.abs(iy) > 0.4) inertia = requestAnimationFrame(glide)
+      }
+      inertia = requestAnimationFrame(glide)
+    }
+    const wheel = ev => {
+      ev.preventDefault()
+      const e = eng.current
+      const [x, y] = rel(ev)
+      const k = ev.deltaMode === 1 ? 0.05 : 0.0022
+      e.zoomAt(x, y, Math.exp(-ev.deltaY * k))
+      clearTimeout(wheelT)
+      wheelT = setTimeout(() => e.snap(x, y), 180)
+    }
+    const dbl = ev => {
+      const [x, y] = rel(ev)
+      const e = eng.current
+      const f = ev.shiftKey ? 0.5 : 2
+      const [wx, wy] = e.toWorld(x, y)
+      const t = Math.min(e.maxS, Math.max(e.minS, e.s * f))
+      e.animate(wx - (x - e.W / 2) / t, wy - (y - e.H / 2) / t, t, 300, false)
+    }
+    el.addEventListener('pointerdown', down)
+    el.addEventListener('pointermove', move)
+    el.addEventListener('pointerup', up)
+    el.addEventListener('pointercancel', up)
+    el.addEventListener('wheel', wheel, { passive: false })
+    el.addEventListener('dblclick', dbl)
+    return () => {
+      el.removeEventListener('pointerdown', down)
+      el.removeEventListener('pointermove', move)
+      el.removeEventListener('pointerup', up)
+      el.removeEventListener('pointercancel', up)
+      el.removeEventListener('wheel', wheel)
+      el.removeEventListener('dblclick', dbl)
+    }
+  }, [atlas])
+
+  useEffect(() => {
+    const key = ev => {
+      if (ev.target.tagName === 'INPUT') return
+      const e = eng.current
+      if (!e) return
+      const step = 160
+      const m = { ArrowLeft: [step, 0], ArrowRight: [-step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] }[ev.key]
+      if (m) { e.animate(e.cx - m[0] / e.s, e.cy - m[1] / e.s, e.s, 200, false); ev.preventDefault() }
+      if (ev.key === '+' || ev.key === '=') zoom(2)
+      if (ev.key === '-') zoom(0.5)
+      if (ev.key === 'Escape') { setAbout(false); e.sel = null; e.dirty = true; setSel(null) }
+    }
+    window.addEventListener('keydown', key)
+    return () => window.removeEventListener('keydown', key)
+  })
+
+  const zoom = useCallback(f => {
+    const e = eng.current
+    if (!e) return
+    const d = e.s * e.dpr * f
+    const t = (d >= 1 ? Math.round(d) : 2 ** Math.round(Math.log2(d))) / e.dpr
+    e.animate(e.cx, e.cy, Math.min(e.maxS, Math.max(e.minS, t)), 260, false)
+  }, [])
+
+  const go = p => {
+    const e = eng.current
+    e.flyTo(p.x, p.y - (p.kind === 'landmark' ? 40 : 0), (p.kind === 'landmark' ? 2 : 0.5) / e.dpr)
+    if (window.innerWidth <= 760) setPanel(false)
+  }
+
+  const fit = () => {
+    const e = eng.current
+    e.flyTo(atlas.width / 2, atlas.height / 2, e.minS / 0.9)
+  }
+
+  if (!atlas) return <div className="boot">Zug</div>
+
+  const muni = atlas.places.filter(p => p.kind === 'municipality')
+  const marks = atlas.places.filter(p => p.kind === 'landmark')
+
+  // scale bar
+  const mpp = M_PER_PX / view.s
+  const nice = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000]
+  const metres = nice.reduce((b, n) => (n / mpp <= 120 ? n : b), 1)
+  const barW = metres / mpp
+  const top = atlas.levels - 1
+  const ow = atlas.width / 2 ** top, oh = atlas.height / 2 ** top
+  const OW = 224, ok = OW / ow, OH = oh * ok
+  const vr = {
+    left: (view.cx - view.W / 2 / view.s) / atlas.width * OW,
+    top: (view.cy - view.H / 2 / view.s) / atlas.height * OH,
+    width: view.W / view.s / atlas.width * OW,
+    height: view.H / view.s / atlas.height * OH,
+  }
+
+  return (
+    <div className="app">
+      <canvas ref={canvas} className="map" tabIndex={0} aria-label="Isometric pixel map of the Canton of Zug" />
+
+      <header className="mast">
+        <button className="mast-title" onClick={() => setPanel(v => !v)} aria-expanded={panel}>
+          <span className="flag" aria-hidden="true" />
+          <span className="wm"><b>Zug</b> <i>Isometrisch</i></span>
+          <span className="chev" aria-hidden="true">{panel ? '–' : '+'}</span>
+        </button>
+        {panel && (
+          <div className="mast-body">
+            <p className="lede">The Canton of Zug, 238.7 km², drawn as pixel art from federal survey data. Every building, every tree.</p>
+            <h2>Gemeinden</h2>
+            <ol className="places cols">
+              {muni.map((p, i) => (
+                <li key={p.name}><button onClick={() => go(p)}><span className="n">{String(i + 1).padStart(2, '0')}</span>{p.name}</button></li>
+              ))}
+            </ol>
+            <h2>Orte</h2>
+            <ul className="places">
+              {marks.map(p => (
+                <li key={p.name}><button onClick={() => go(p)}>{p.name}<span className="d">{p.detail}</span></button></li>
+              ))}
+            </ul>
+            <div className="mast-foot">
+              <button onClick={fit}>Whole canton</button>
+              <button onClick={() => setAbout(true)}>Method & sources</button>
+            </div>
+          </div>
+        )}
+      </header>
+
+      {sel && (
+        <aside className="card" aria-live="polite">
+          <button className="x" onClick={() => { const e = eng.current; e.sel = null; e.dirty = true; setSel(null) }} aria-label="Close">×</button>
+          <div className="kicker">{klass(sel[2])}</div>
+          <h3>{sel[1] || (sel[0] ? `Building ${sel[0]}` : 'Unregistered structure')}</h3>
+          <dl>
+            <dt>Built</dt><dd>{sel[3] || '—'}</dd>
+            <dt>Floors</dt><dd>{sel[4] || '—'}</dd>
+            <dt>Height</dt><dd>{sel[5].toFixed(1)} m</dd>
+            <dt>EGID</dt><dd>{sel[0] || '—'}</dd>
+            <dt>LV95</dt><dd>{sel[6]} / {sel[7]}</dd>
+          </dl>
+          <div className="links">
+            {sel[0] > 0 && <a href={`https://www.housing-stat.ch/de/query/egid.html?egid=${sel[0]}`} target="_blank" rel="noreferrer">GWR record ↗</a>}
+            <a href={`https://map.geo.admin.ch/?lang=en&E=${sel[6]}&N=${sel[7]}&zoom=12&bgLayer=ch.swisstopo.swissimage`} target="_blank" rel="noreferrer">Aerial ↗</a>
+          </div>
+        </aside>
+      )}
+
+      <div className="hud">
+        <div className="overview" style={{ width: OW, height: OH }}
+          onClick={ev => {
+            const r = ev.currentTarget.getBoundingClientRect()
+            const e = eng.current
+            e.flyTo((ev.clientX - r.left) / OW * atlas.width, (ev.clientY - r.top) / OH * atlas.height, e.s)
+          }}>
+          <img src={`/tiles/${top}/0_0.webp`} alt="" style={{ width: 512 * ok, height: 512 * ok }} draggable={false} />
+          <span className="vp" style={vr} />
+        </div>
+        <div className="ctrl">
+          <div className="scale"><span style={{ width: barW }} /><em>{metres >= 1000 ? `${metres / 1000} km` : `${metres} m`}</em></div>
+          <div className="north" title="North"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 L13 12 L10 10.5 L7 12 Z" transform="rotate(-63.4 10 10)" /></svg>N</div>
+          <button onClick={() => zoom(0.5)} aria-label="Zoom out">−</button>
+          <button onClick={() => zoom(2)} aria-label="Zoom in">+</button>
+        </div>
+      </div>
+
+      <footer className="attr">
+        © <a href="https://www.swisstopo.admin.ch" target="_blank" rel="noreferrer">swisstopo</a>, Kanton Zug (AV), BFS (GWR) · Map <a href="https://github.com/xadcv/zugiso/blob/main/LICENSE-DATA.md" target="_blank" rel="noreferrer">CC BY 4.0</a> · Code <a href="https://github.com/xadcv/zugiso/blob/main/LICENSE" target="_blank" rel="noreferrer">MIT</a> · <a href="https://github.com/xadcv/zugiso" target="_blank" rel="noreferrer">GitHub</a>
+      </footer>
+
+      {!ready && <div className="loading">Loading 25,561 buildings…</div>}
+
+      {about && (
+        <div className="scrim" onClick={() => setAbout(false)}>
+          <article className="about" onClick={ev => ev.stopPropagation()} role="dialog" aria-modal="true" aria-label="Method and sources">
+            <button className="x" onClick={() => setAbout(false)} aria-label="Close">×</button>
+            <h2>Method</h2>
+            <p>No photograph is pasted on this map, and no model invented it. Every pixel is computed from Swiss federal and cantonal survey data, then drawn with a fixed 341-colour palette under one sun, from one camera.</p>
+            <p>Buildings are the 25,561 swissBUILDINGS3D 3.0 solids in the canton, with real roof planes. Roof colours are read from SWISSIMAGE per roof plane, then snapped to the palette. Façade colour and window rhythm are stylised from each building’s GWR class and construction year. The 743,507 trees are individual crowns found in the swissSURFACE3D LiDAR canopy height model; species group and crown size come from the same scan. Land cover, roads, rail, walls and jetties come from the cantonal cadastral survey (AV).</p>
+            <p>Projection: 2:1 dimetric, camera from the south-west at 30° elevation, 0.354 m per pixel. The sun stands in the west-south-west at 38°. Shadows come from a shadow map cast by every roof and tree crown.</p>
+            <h2>Sources</h2>
+            <ul>
+              <li>swisstopo: swissBUILDINGS3D 3.0, swissALTI3D, swissSURFACE3D, SWISSIMAGE 10 cm (OGD)</li>
+              <li>Kanton Zug via geodienste.ch: Amtliche Vermessung DM.01-AV-CH (OGD)</li>
+              <li>BFS: Eidg. Gebäude- und Wohnungsregister (GWR)</li>
+            </ul>
+            <h2>Licence</h2>
+            <p>Map tiles: CC BY 4.0, with the source notices above. Code: MIT. The Zug flag is a public emblem and is covered by neither licence. This is not an official product of the Canton of Zug. <a href="https://github.com/xadcv/zugiso" target="_blank" rel="noreferrer">Source on GitHub</a>.</p>
+            <p className="small">Click any building for its register entry. Drag to pan, scroll or pinch to zoom; zoom snaps to whole pixels.</p>
+          </article>
+        </div>
+      )}
+    </div>
+  )
+}

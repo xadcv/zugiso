@@ -1,16 +1,49 @@
-# Zug geodata research
+# Method, sources and validation
 
-Isometric NYC and Tiny London draw the full map as a single visual treatment. Zug Isometric uses a fixed orthographic projection and paints the ground, buildings and trees from registered sources. Roads, rail, paths, water edges, and mapped land cover are traced from the federal Base vectors. A 168-tile SWISSIMAGE sample is reduced to nine ground colours, so field and settlement tones come from aerial observations. Roof colours use separate samples projected on the surveyed roof geometry. The initial view is centred on Zug's Altstadt, and the canton boundary clips the rendering. [Isometric NYC project notes](https://cannoneyed.com/projects/isometric-nyc) · [Tiny London project notes](https://tiny.london/how/) · [SWISSIMAGE](https://www.swisstopo.admin.ch/en/orthoimage-swissimage-10)
+## Why not a diffusion model
 
-## Source decisions
+isometric.nyc and tiny.london render Google photogrammetry tiles with an orthographic camera. A fine-tuned image-edit model then repaints each tile as pixel art. That pipeline needs seam repair and hallucination review. It also inherits the colours of a textured mesh. Zug has better raw material than either city: survey-grade roof solids, a cadastral survey with every wall and jetty, and LiDAR. With that data, the pixel art can be computed directly. The result is deterministic, with no seams, and every pixel traces back to a survey record.
 
-- **Buildings.** The 16 November 2026 GeoAdmin release provides a swissBUILDINGS³D 3.0 branch with EGID-linked models for Zug. The product uses stereo aerial photography to reconstruct roofs, roof overhangs and exterior building volumes. The application reads the source's measured height and highest roof elevation as separate fields. It also shows capture year and federal ID when present. The wider area is served by the combined 2.0/3.0 tileset, with 3.0 geometry for Zug. The product's download catalogue includes historical and neighboring-area files, so selecting an arbitrary STAC record by date alone would give uneven regional coverage. [Product](https://www.swisstopo.admin.ch/en/landscape-model-swissbuildings3d-3-0-beta) · [Zug release](https://www.swisstopo.admin.ch/en/landscape-model-swissbuildings3d-update-20261124) · [Download catalogue](https://data.geo.admin.ch/browser/index.html#/collections/ch.swisstopo.swissbuildings3d_3_0)
-- **Trees.** The federal 3D vegetation service provides ready-to-render, georeferenced tree instances. The local inventory adds observed points and published attributes from the combined Zug–Cham tree service, plus the K5 landscape-tree programme. The standalone City of Zug export contained 8,523 records while the combined cantonal service attributed 6,781 records to Zug. The two products may differ in inclusion criteria or snapshot date. The combined cantonal dataset is used as a single inventory source and the standalone file is kept out of the overlay to avoid duplicate points. The inventories are a partial record of tracked trees. [GeoAdmin 3D Tiles](https://docs.geo.admin.ch/visualize-data/3d-tiles.html) · [Cantonal catalogue](https://zg.ch/de/planen-bauen/geoinformation/geoinformationen-nutzen/geoinformationen-von-a-bis-z) · [City export](https://opendata.swiss/de/dataset/baumkataster-stadt-zug)
-- **Canopy and source coverage.** swissSURFACE³D is classified airborne LiDAR. The Swiss National Forest Inventory vegetation height model represents measured canopy height, and WSL's urban-tree work segments crowns from LiDAR. These sources provide reference evidence for canopy and acquisition coverage. They are distinct from a census of private trees, understory or individual stems in forest stands. The rendering uses the published vegetation instances without inferring new placements or species. [swissSURFACE³D](https://www.swisstopo.admin.ch/en/height-model-swisssurface3d) · [Vegetation Height Model NFI](https://www.envidat.ch/metadata/vegetation-height-model-nfi) · [WSL crown segmentation](https://isprs-archives.copernicus.org/articles/L-M-1-2026/461/2026/index.html)
-- **Landmarks.** The Zytturm's alternating blue and ivory glazed tiles follow the tourism photograph and the federal ISOS inventory. The tower's rendering is located on the surveyed tower (EGID 191781411). Burg Zug's red timber and pale plaster follow the museum's exterior images and the castle model (EGID 322322). These are painted interpretations of observed materials. Other façade patterns are illustrative. [Zytturm photo](https://www.zug-tourismus.ch/en/zytturm/) · [ISOS Zug inventory](https://api.isos.bak.admin.ch/ob/5216/doc/ISOS_5216.pdf) · [Museum Burg Zug exterior photographs](https://www.burgzug.ch/page/en/museum/presse)
-- **Ground and borders.** GeoAdmin serves the quantized terrain mesh, Base vector tiles and SWISSIMAGE orthophotography. The atlas paints the mapped surfaces with a shared palette. It derives short illustrated shadows from the building footprints and published heights. The data bundle contains the 2026 federal boundary geometries for Zug and each municipality, including polygon parts and holes. Vegetation, building and imagery acquisition dates can differ. [Terrain service](https://docs.geo.admin.ch/visualize-data/terrain-service.html) · [Federal boundaries](https://www.swisstopo.admin.ch/en/landscape-model-swissboundaries3d)
-- **Design.** The atlas uses Helvetica and the Zug flag's white–blue–white palette. The accent color follows the canton's published RGB blue. The floating map controls use an original implementation informed by Bencho's canvas toolbar interaction. [Swiss Army flag reference](https://www.vtg.admin.ch/dam/de/sd-web/gCN93U9irCnR/250101%20Der%20Umgang%20mit%20Fahnen%2C%20Standarten%20und%20Fanions%20%28Fahnenreglement%29%2C%2051.340_d.pdf#page=76) · [Canton design manual](https://cdn.zg.ch/dam/jcr%3Af100b3ba-fa8b-457c-86bd-283001a7269d/Manual%20CD%20Kanton%20Zug.pdf)
+## Sources (all open government data)
 
-## Coverage audit
+| Layer | Source | Use |
+|---|---|---|
+| Buildings | swisstopo swissBUILDINGS3D 3.0, CityGML, 49 sheets | 25,561 solids, 1.78 M triangles, roof/wall/ground semantics |
+| Register | BFS Gebäude- und Wohnungsregister (GWR), Canton Zug | name, class, year, floors for 22,581 buildings |
+| Land cover | Amtliche Vermessung DM.01-AV-CH via geodienste.ch, INTERLIS 1 | 81 k land-cover polygons; walls, jetties, rail, bridges |
+| Terrain | swissALTI3D 2 m | ground height, slope shading |
+| Canopy | swissSURFACE3D minus swissALTI3D, 1 m | canopy height model → 743,507 individual trees |
+| Colour evidence | SWISSIMAGE 10 cm, resampled to 1 m | roof material per plane, conifer/broadleaf, crop state |
 
-`python3 scripts/audit-tile-coverage.py` traverses the published 3.0 building and vegetation tileset branches over the bounding rectangle of Zug. It verifies sampled building payloads at all eleven municipal centers, filters sampled building coordinates by the corresponding municipal polygon, and checks that nearby vegetation payloads contain instances. It is a spatial coverage check. It does not establish completeness against a parcel-by-parcel building or tree census.
+## Method
+
+**Camera.** 2:1 pixel-art dimetric projection, looking north-east from 30° elevation. Scale: 0.354 m per pixel. One world-space projection drives everything: `x = 2(a − b)`, `y = −(a + b) − 2.449 h`, with `a`, `b` in LV95 metres from (2 670 000, 1 210 000).
+
+**Geometry.** A numba z-buffer rasteriser draws terrain, buildings and structures into a G-buffer of depth, normal, surface id and material. The canton is 304 chunks of 2048 px with a 192 px margin. All textures key to global pixel or world coordinates, so chunk edges are invisible by construction.
+
+**Light.** An orthographic shadow map from a sun at azimuth 250°, elevation 38° includes every building and every tree crown. Shading is cel-banded into palette ramps. A checker dither is applied only at band edges, as a pixel artist would.
+
+**Roofs.** Roof triangles are grouped into planes by normal and offset. Each plane's SWISSIMAGE colour is classified by chroma ratios into red tile, brown tile, slate, light, green, copper, glass, solar or white. Pitched roofs take one colour per building, which suppresses shadow noise in the orthophoto. Outlines and creases are drawn only where the normal changes by more than 10°.
+
+**Façades.** Window grid, shutters, shop fronts, ribbons or timber cladding are chosen from GWR class and construction year. Wall colour is chosen per EGID from a period-appropriate palette. These two layers are stylised. All other layers are observed.
+
+**Trees.** Local maxima of the canopy height model with a height-dependent window give tree tops. A marker-based Voronoi partition gives each crown its extent. Orthophoto brightness and crown peakedness separate conifers from broadleaves. Small trees on farmland become orchard trees. Each tree is a sprite drawn to its measured height and crown radius, depth-tested against buildings.
+
+**Ground.** AV land cover gives the class. Fields are striped along the long axis of each parcel. The crop state comes from the orthophoto. Water is shaded by distance to shore, with foam and glints. A SimCity 2000-style earth slab closes the canton edge; it shows a water layer where the border crosses the lake.
+
+**Tiles.** Level 0 is lossless WebP, palette-exact. Eight box-filtered levels above it are lossy WebP.
+
+## Validation
+
+`pipeline/validate.py` checks the output against evidence the renderer did not use. The results are in `public/data/validation.json`.
+
+| Check | Independent evidence | Result |
+|---|---|---|
+| Registration | GWR coordinate (GKODE/GKODN) of 23,656 buildings, projected with the map camera | 98.6 % fall inside the building's drawn silhouette |
+| Picking | Click at that projected point | 93.9 % return the same EGID; the rest are hidden behind a taller building in front |
+| Palette | 104.9 M level-0 pixels from 400 random tiles | 0 off-palette pixels |
+| Seams | Mean RGB step across 301 chunk borders (separate render processes) vs 301 in-chunk tile borders vs inside a tile | 32.3 vs 31.8 vs 32.3: chunk borders are statistically invisible |
+| Buildings | AV cadastral building polygons | 25,561 3D solids vs 26,233 AV footprints (97.4 %); 23,657 carry an EGID |
+| Trees | swissSURFACE3D canopy | 743,507 individual trees; forest area in AV 61.9 km² |
+
+The decisive visual test is the one any Zuger can run: open the map at the Zytturm, the Landsgemeindeplatz, the Siemens-Areal or a farm you know, and compare it with the street.

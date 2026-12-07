@@ -1,30 +1,191 @@
-# Zug Isometric
+# Zug Isometrisch
 
-An isometric pixel-art atlas of all eleven municipalities in the Canton of Zug. Drag to pan, scroll or pinch to zoom, and click a building to inspect its swisstopo metadata. The fixed isometric view repaints the ground from SWISSIMAGE colour regions and swisstopo vectors. Roof colours come from SWISSIMAGE, with landmark-specific details referenced to photographs. The official canton boundary clips the terrain, buildings and vegetation. At local zoom levels the municipality selector follows the centre of the viewport. Enable Tree inventory to inspect registered trees in Cham and Zug and locations in the cantonal K5 programme.
+**The Canton of Zug as one hand-drawn-looking isometric pixel-art map, computed from Swiss survey data.**
+**De Kanton Zug als isometrischi Pixel-Art-Charte, grächnet us de Vermässigsdate vom Bund und vom Kanton.**
 
-## Run locally
+[**zugiso.app**](https://zugiso.app) · [English](#english) · [Schwiizertüütsch](#schwiizertüütsch) · [Method & validation](GEODATA.md) · [Licence](#licence)
 
-Requires Node.js 22.12 or later and a WebGL 2 browser with internet access.
+![Zug Altstadt with the Zytturm, rendered at 2× native pixels](docs/altstadt.png)
 
-```sh
-npm ci
+<sub>Zug Altstadt at 2× native resolution. The Zytturm has its blue-and-white tiled roof. Every roof outline is a surveyed swissBUILDINGS3D roof plane.</sub>
+
+---
+
+## English
+
+### What it is
+
+One continuous drawing of the whole canton, served as map tiles. Pan, zoom, and click any building to see its entry in the federal building register.
+
+| | |
+|---|---|
+| Area | 238.7 km², all eleven municipalities |
+| Canvas | 86,016 × 47,104 px at 0.354 m per pixel |
+| Buildings | 25,561 surveyed 3D solids; 22,581 joined to the federal register |
+| Trees | 743,507, each one found individually in airborne LiDAR |
+| Palette | 341 colours, fixed |
+| Tiles | 5,374 WebP files in 9 zoom levels, 212 MB |
+
+![Zug town centre, the railway and the lakefront](docs/zug.webp)
+
+<sub>Zug from the railway station to the lakefront and the Altstadt, zoom level 1.</sub>
+
+### Why no diffusion model
+
+[isometric.nyc](https://cannoneyed.com/projects/isometric-nyc) and [tiny.london](https://tiny.london/how/) render photogrammetry meshes with an orthographic camera. A fine-tuned image model then repaints each tile as pixel art. That method needs seam repair and a human check for invented detail, and it takes its colours from a photo texture.
+
+Zug has better raw material than New York or London. It has survey-grade roof solids, a cadastral survey that records every wall and jetty, and LiDAR for the whole canton. With that data, the pixel art can be computed directly. The result is deterministic and has no seams. Every pixel traces back to a public record.
+
+### How it works
+
+| Step | Input | Output |
+|---|---|---|
+| Acquire | swissBUILDINGS3D 3.0 CityGML, cadastral survey (INTERLIS 1), GWR, swissALTI3D, swissSURFACE3D, SWISSIMAGE | triangulated buildings, land-cover polygons, height rasters |
+| Analyse | canopy height model (surface minus terrain) | 743,507 trees with height, crown radius and type |
+| Analyse | SWISSIMAGE colour per roof plane | roof material: red tile, brown tile, slate, solar, green, … |
+| Render | one camera, one sun, one palette | 304 chunks of 2048 px: depth, normal and material per pixel, then cel shading, dither and outlines |
+| Publish | level-0 tiles | 9-level WebP pyramid, building outlines for picking |
+| View | React and one `<canvas>` | zoom snaps to whole device pixels, so the art stays crisp |
+
+The projection is 2:1 dimetric. The camera looks north-east from 30° elevation. The sun stands at 250° azimuth and 38° elevation. All textures, stripes and dither patterns are tied to world coordinates, so the chunks join without seams.
+
+![Farmland at the edge of Zug with orchard trees and striped meadows](docs/farm.png)
+
+<sub>Farmland at the edge of Zug, at 2×. Fields are striped along each parcel's long axis. Single LiDAR trees on farmland become orchard trees.</sub>
+
+### Observed and stylised
+
+**Observed:** building geometry, roof planes and roof colour, terrain, land cover, roads, rail, walls, jetties, every tree position, its height, crown size and type.
+**Stylised:** façade colour and window pattern. These are chosen from each building's register class and construction year. A 1650 town house gets shutters; a 1990 office block gets window bands.
+
+### Validation
+
+[`pipeline/validate.py`](pipeline/validate.py) tests the output against evidence that the renderer did not use.
+
+| Check | Result |
+|---|---|
+| The register's own coordinate for 23,656 buildings, projected with the map camera | 98.6 % fall inside the drawn building |
+| Click at that point | 93.9 % return the right building; the rest are behind a taller building in front |
+| 104.9 M pixels from 400 random tiles | 0 off-palette pixels |
+| Colour step across 301 chunk borders, 301 tile borders, and inside a tile | 32.3, 31.8, 32.3: the chunk borders cannot be seen |
+| 3D buildings against cadastral footprints | 25,561 against 26,233 (97.4 %) |
+
+Details: [GEODATA.md](GEODATA.md).
+
+### Run it
+
+Viewer (Node 22):
+
+```bash
+npm install
 npm run dev
-npm run build
-npm run preview
 ```
 
-The static build is in `dist/`. Vercel uses the Vite preset. Swiss terrain, vectors, roof imagery and building and vegetation models stream from federal geoservices. Boundaries, tree inventory records and the compact ground palette are served with the app. Run `python3 scripts/prepare-geodata.py` to refresh boundaries and tree inventories. Run `python3 scripts/prepare-ground.py` with ImageMagick installed to rebuild the ground palette from SWISSIMAGE.
+Pipeline (Python 3.12 and [uv](https://docs.astral.sh/uv/); about 10 GB RAM with 3 render workers and 4 GB disk). The data is downloaded to `pipeline/.raw` and intermediate products go to `pipeline/.work`. Set `ZUG_RAW` and `ZUG_WORK` to use other folders.
 
-## Geodata and coverage
+```bash
+cd pipeline
+uv sync
+uv run python fetch_buildings.py   # swissBUILDINGS3D 3.0, 49 sheets
+uv run python parse_av.py          # cadastral survey -> land cover, walls, jetties
+uv run python fetch_rasters.py     # swissALTI3D, swissSURFACE3D, SWISSIMAGE
+uv run python buildings.py         # merge, clip, join the building register
+uv run python trees.py             # trees from the canopy height model
+uv run python prep.py              # roof colours, crops, land polygons, structures
+uv run python render.py all 3      # about 15 min on 4 cores
+uv run python pyramid.py           # zoom pyramid and viewer data
+uv run python validate.py          # the checks above
+```
 
-| Layer | Source and coverage |
-| --- | --- |
-| Buildings | [swissBUILDINGS³D 3.0 Beta, 16 November 2026 release](https://www.swisstopo.admin.ch/en/landscape-model-swissbuildings3d-update-20261124), streamed from the official revisioned tileset. Zug's 3.0 models include photogrammetric roof and building volumes, with EGID and measured heights where available. The atlas clips the combined federal tileset to the Canton of Zug. |
-| Terrain and base imagery | [GeoAdmin terrain service](https://docs.geo.admin.ch/visualize-data/terrain-service.html), [swisstopo Base vector tiles](https://docs.geo.admin.ch/visualize-data/vector-tiles.html), and [SWISSIMAGE](https://www.swisstopo.admin.ch/en/orthoimage-swissimage-10). |
-| Vegetation | [GeoAdmin 3D vegetation service](https://docs.geo.admin.ch/visualize-data/3d-tiles.html). The atlas displays the federal geometry as supplied, with distance-dependent detail. |
-| Registered trees | [Canton of Zug tree inventories and K5](https://zg.ch/de/planen-bauen/geoinformation/geoinformationen-nutzen/geoinformationen-von-a-bis-z). Snapshot includes 6,781 Zug records, 6,344 Cham records and 223 cantonal landscape-tree points. Species, crown diameter, height and planting year are displayed where published. |
-| Administrative geography | [swissBOUNDARIES³D](https://www.swisstopo.admin.ch/en/landscape-model-swissboundaries3d), 2026 municipal dataset. |
+Render one place without the full run (LV95 east, north, height, width, height in px, name, scale):
 
-The models show the surveyed exterior volumes. Capture dates vary by feature. Windows, material finishes, and interiors are outside the scope of the source building geometry. The tree inventories cover specific trees and management programmes, and the federal vegetation layer generalizes trees and canopy. See [research and validation notes](GEODATA.md) for source comparisons and the coverage audit.
+```bash
+uv run python render.py preview 2681616 1224461 430 1600 1000 zytturm 2
+```
 
-Map data © swisstopo under the [federal OGD terms](https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices). Tree inventories are attributed to the Canton of Zug, Municipality of Cham, and City of Zug.
+### Repository
+
+```
+pipeline/   acquisition, analysis, renderer, pyramid, validation (Python)
+src/        viewer: tile engine, building picker, interface (React)
+public/     tiles/{level}/{x}_{y}.webp and data/*.json
+docs/       images for this page
+```
+
+---
+
+## Schwiizertüütsch
+
+### Was es isch
+
+Ei einzigi Zeichnig vom ganze Kanton, als Kachle uf em Netz. Mer chan schiebe, zoome und uf jedes Huus klicke, und denn chunnt de Iitrag us em eidgenössische Gebäuderegister.
+
+| | |
+|---|---|
+| Flächi | 238,7 km², alli elf Gmeinde |
+| Bild | 86 016 × 47 104 Pixel, 0,354 m pro Pixel |
+| Hüüser | 25 561 vermässni 3D-Körper; 22 581 mit em Gebäuderegister verchnüpft |
+| Bäum | 743 507, jede einzeln us de Lidar-Laserdate usegläse |
+| Farbe | 341, fix |
+| Kachle | 5374 WebP-Dateie i 9 Zoomstuefe, 212 MB |
+
+![De ganz Kanton Zug als Diorama](docs/canton.webp)
+
+<sub>De ganz Kanton, mit em Zugersee, em Ägerisee und em Erdschnitt am Rand, wie bi SimCity 2000.</sub>
+
+### Werum kei KI-Bildmodell
+
+Bi [isometric.nyc](https://cannoneyed.com/projects/isometric-nyc) und [tiny.london](https://tiny.london/how/) wird es 3D-Fotomodell vo de Stadt fotografiert, und es trainierts Bildmodell malt denn jedi Kachle als Pixel-Art neu. Das git Nööt a de Kachlegränze, s Modell erfindet Sache dezue, und d Farbe chömed vo de Foto.
+
+Z Zug händ mer besseri Rohdate: vermässni Dächer, d amtlichi Vermässig mit jeder Muur und jedem Steg, und Lidar für de ganz Kanton. Drum wird jedes Pixel diräkt grächnet. Es git kei Zuefall und kei Nööt, und jedes Pixel gaht uf en öffentliche Datesatz zrugg.
+
+### Wie s funktioniert
+
+| Schritt | Iigab | Resultat |
+|---|---|---|
+| Hole | swissBUILDINGS3D 3.0, amtlichi Vermässig (INTERLIS 1), GWR, swissALTI3D, swissSURFACE3D, SWISSIMAGE | Hüüser als Drüecksnetz, Bodebedeckig, Höchimodell |
+| Uswerte | Vegetationshöchi (Oberflächi minus Terrain) | 743 507 Bäum mit Höchi, Chronebreiti und Art |
+| Uswerte | SWISSIMAGE-Farb pro Dachflächi | Dachmaterial: rots Ziegel, bruuns Ziegel, Schiefer, Solar, grüen … |
+| Zeichne | ei Kamera, ei Sunne, ei Farbpalette | 304 Stück à 2048 Pixel: Tüüfi, Normale und Material pro Pixel, denn Schattierig, Raster und Umriss |
+| Publiziere | Kachle uf Stuefe 0 | WebP-Pyramide mit 9 Stuefe, Hüüserumriss zum Aaklicke |
+| Aaluege | React und ei `<canvas>` | de Zoom rastet uf ganzi Pixel ii, drum bliibt s Bild scharf |
+
+D Kamera luegt vo Südweste här uf 30° Höchi. D Sunne staht im Westsüdweste uf 38°. Alli Muster sind a de Wältkoordinate feschtgmacht, drum gseht mer d Gränze zwüsche de Stück nöd.
+
+### Was gmässe und was erfunde isch
+
+**Gmässe:** d Form vo jedem Huus, d Dachflächene und ihri Farb, s Terrain, d Bodebedeckig, Strasse, Bahn, Muure, Steg, und vo jedem Baum de Standort, d Höchi, d Chrone und d Art.
+**Stilisiert:** d Fassadefarb und d Fänschter. Die wärded us de Gebäudeklass und em Baujahr im Register abgleitet. Es Altstadthuus vo 1650 überchunnt Fänschterläde, es Büro vo 1990 Fänschterbänder.
+
+### Prüefig
+
+[`pipeline/validate.py`](pipeline/validate.py) prüeft s Resultat gäge Date, wo de Renderer nie gseh hät.
+
+| Prüefig | Resultat |
+|---|---|
+| Registerkoordinate vo 23 656 Hüüser, mit de Kamera projiziert | 98,6 % landed im zeichnete Huus |
+| Klick uf de Punkt | 93,9 % gänd s richtige Huus; de Räst staht hinder emene höchere Huus |
+| 104,9 Mio. Pixel us 400 Zuefallskachle | 0 Pixel usserhalb vo de Palette |
+| Farbsprung a 301 Stückgränze, 301 Kachlegränze und innerhalb vo de Kachle | 32,3, 31,8, 32,3: kei Naht |
+| 3D-Hüüser gäge Grundriss vo de amtliche Vermässig | 25 561 gäge 26 233 (97,4 %) |
+
+### Sälber laufe lah
+
+De Viewer: `npm install` und `npm run dev`. D Pipeline: `cd pipeline`, `uv sync`, denn d Skript i de Reihefolg wie im englische Teil obe. Die ganz Zeichnig bruucht öppe 15 Minute uf 4 Kärn.
+
+---
+
+## Licence
+
+| What / Was | Licence / Lizänz |
+|---|---|
+| Code: `src/`, `pipeline/`, config | [MIT](LICENSE) |
+| Map tiles and images / Kachle und Bilder: `public/tiles/`, `docs/` | [CC BY 4.0](LICENSE-DATA.md) |
+| Data files / Datedateie: `public/data/`, `pipeline/places.json` | Upstream terms, see [LICENSE-DATA.md](LICENSE-DATA.md) |
+
+When you reuse the map, credit it like this / Bi de Wiiterverwändig bitte so aagä:
+
+> Zug Isometrisch by xadcv, CC BY 4.0. Contains data © swisstopo, © Kanton Zug (Amtliche Vermessung), © BFS (GWR).
+
+The Zug flag is a public emblem and is covered by neither licence. This is not an official product of the Canton of Zug, swisstopo or the BFS.
+D Zuger Fahne isch es öffentlichs Hoheitszeiche und under keinere vo dene Lizänze. Das isch kei offiziells Produkt vom Kanton Zug, vo swisstopo oder vom BFS.

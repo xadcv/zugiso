@@ -2,3 +2,7 @@ node_modules/
 dist/
 .vercel/
 .env*
+pipeline/.venv/
+pipeline/.work/
+pipeline/.raw/
+__pycache__/

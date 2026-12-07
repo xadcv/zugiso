@@ -1,0 +1,229 @@
+[
+ {
+  "kind": "municipality",
+  "id": 1711,
+  "name": "Zug",
+  "detail": "Altstadt & lakefront",
+  "E": 2681684,
+  "N": 1224542,
+  "zoom": 0.5
+ },
+ {
+  "kind": "municipality",
+  "id": 1701,
+  "name": "Baar",
+  "detail": "Lorze valley",
+  "E": 2682520,
+  "N": 1227667,
+  "zoom": 0.5
+ },
+ {
+  "kind": "municipality",
+  "id": 1702,
+  "name": "Cham",
+  "detail": "Villette & Lorze",
+  "E": 2677447,
+  "N": 1226153,
+  "zoom": 0.5
+ },
+ {
+  "kind": "municipality",
+  "id": 1703,
+  "name": "Hünenberg",
+  "detail": "Reuss valley",
+  "E": 2674939,
+  "N": 1225465,
+  "zoom": 0.5
+ },
+ {
+  "kind": "municipality",
+  "id": 1704,
+  "name": "Menzingen",
+  "detail": "Moraine hills",
+  "E": 2687314,
+  "N": 1225867,
+  "zoom": 0.5
+ },
+ {
+  "kind": "municipality",
+  "id": 1705,
+  "name": "Neuheim",
+  "detail": "Above the Sihl",
+  "E": 2686329,
+  "N": 1228922,
+  "zoom": 0.5
+ },
+ {
+  "kind": "municipality",
+  "id": 1706,
+  "name": "Oberägeri",
+  "detail": "Upper Lake Ägeri",
+  "E": 2689265,
+  "N": 1221104,
+  "zoom": 0.5
+ },
+ {
+  "kind": "municipality",
+  "id": 1707,
+  "name": "Risch",
+  "detail": "Rotkreuz",
+  "E": 2675252,
+  "N": 1221711,
+  "zoom": 0.5
+ },
+ {
+  "kind": "municipality",
+  "id": 1708,
+  "name": "Steinhausen",
+  "detail": "North of Lake Zug",
+  "E": 2679236,
+  "N": 1227834,
+  "zoom": 0.5
+ },
+ {
+  "kind": "municipality",
+  "id": 1709,
+  "name": "Unterägeri",
+  "detail": "Lower Lake Ägeri",
+  "E": 2686721,
+  "N": 1221300,
+  "zoom": 0.5
+ },
+ {
+  "kind": "municipality",
+  "id": 1710,
+  "name": "Walchwil",
+  "detail": "East shore",
+  "E": 2681714,
+  "N": 1217360,
+  "zoom": 0.5
+ },
+ {
+  "kind": "landmark",
+  "name": "Zytturm",
+  "detail": "Clock tower, 1557",
+  "E": 2681616,
+  "N": 1224466,
+  "zoom": 1.5
+ },
+ {
+  "kind": "landmark",
+  "name": "St. Oswald",
+  "detail": "Late-Gothic church",
+  "E": 2681678,
+  "N": 1224362,
+  "zoom": 1.5
+ },
+ {
+  "kind": "landmark",
+  "name": "Burg Zug",
+  "detail": "Castle museum",
+  "E": 2681740,
+  "N": 1224358,
+  "zoom": 1.5
+ },
+ {
+  "kind": "landmark",
+  "name": "Rathaus Zug",
+  "detail": "Town hall, 1509",
+  "E": 2681592,
+  "N": 1224456,
+  "zoom": 1.5
+ },
+ {
+  "kind": "landmark",
+  "name": "Theater Casino",
+  "detail": "Lakeside theatre",
+  "E": 2681527,
+  "N": 1224254,
+  "zoom": 1.5
+ },
+ {
+  "kind": "landmark",
+  "name": "Regierungsgebäude",
+  "detail": "Cantonal government",
+  "E": 2681585,
+  "N": 1224659,
+  "zoom": 1.5
+ },
+ {
+  "kind": "landmark",
+  "name": "Bahnhof Zug",
+  "detail": "Station",
+  "E": 2681615,
+  "N": 1225341,
+  "zoom": 1.5
+ },
+ {
+  "kind": "landmark",
+  "name": "Park Tower",
+  "detail": "81 m tower",
+  "E": 2681524,
+  "N": 1225449,
+  "zoom": 1.5
+ },
+ {
+  "kind": "landmark",
+  "name": "Siemens-Areal",
+  "detail": "Former Landis+Gyr works",
+  "E": 2681500,
+  "N": 1225650,
+  "zoom": 1.5
+ },
+ {
+  "kind": "landmark",
+  "name": "Uptown",
+  "detail": "Residential towers",
+  "E": 2680985,
+  "N": 1225586,
+  "zoom": 1.5
+ },
+ {
+  "kind": "landmark",
+  "name": "Kantonsspital",
+  "detail": "Baar",
+  "E": 2681781,
+  "N": 1227563,
+  "zoom": 1.5
+ },
+ {
+  "kind": "landmark",
+  "name": "Schloss St. Andreas",
+  "detail": "Cham",
+  "E": 2677893,
+  "N": 1225817,
+  "zoom": 1.5
+ },
+ {
+  "kind": "landmark",
+  "name": "Kloster Frauenthal",
+  "detail": "Cistercian convent, Hagendorn",
+  "E": 2674629,
+  "N": 1229627,
+  "zoom": 1.5
+ },
+ {
+  "kind": "landmark",
+  "name": "Ägerisee",
+  "detail": "Lake",
+  "E": 2687900,
+  "N": 1219600,
+  "zoom": 1.5
+ },
+ {
+  "kind": "landmark",
+  "name": "Zugerberg",
+  "detail": "988 m",
+  "E": 2684400,
+  "N": 1222900,
+  "zoom": 1.5
+ },
+ {
+  "kind": "landmark",
+  "name": "Morgarten",
+  "detail": "Battle site, 1315",
+  "E": 2691230,
+  "N": 1217640,
+  "zoom": 1.5
+ }
+]

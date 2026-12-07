@@ -1,23 +1,25 @@
 {
-  "dependencies": {
-    "@mapbox/vector-tile": "3.0.0",
-    "cesium": "1.148.1",
-    "lucide-react": "1.88.0",
-    "pbf": "5.2.1",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
-  },
-  "devDependencies": {
-    "@vitejs/plugin-react": "6.3.1",
-    "vite": "8.4.1"
-  },
   "name": "zugiso",
-  "version": "1.0.0",
+  "version": "2.0.0",
+  "description": "The Canton of Zug as isometric pixel art, computed from Swiss survey data",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xadcv/zugiso"
+  },
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.3.1",
+    "vite": "8.4.1"
   }
 }
