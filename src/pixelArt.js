@@ -60,16 +60,32 @@ void fragmentMain(FragmentInput fsInput, inout czm_modelMaterial material) {
             vec3 photo = czm_linearToSrgb(observation.rgb);
             float foliage = smoothstep(0.035, 0.13, photo.g - max(photo.r, photo.b));
             float luminance = dot(photo, vec3(0.2126, 0.7152, 0.0722));
-            vec3 paint = clamp(mix(vec3(luminance), photo, 1.12), 0.0, 1.0);
-            paint = pow(paint, vec3(0.84));
-            paint = floor(paint * 25.0 + 0.5) / 25.0;
-            roof = mix(roof, paint, observation.a * mix(0.91, 0.28, foliage));
+            // Pick ink and paper from the observed hue. Keep major value changes such as solar arrays.
+            float clay = smoothstep(0.045, 0.20, photo.r - photo.b);
+            float glass = smoothstep(0.044, 0.16, photo.b - photo.r);
+            float value = shadeStep(smoothstep(0.12, 0.79, luminance), 6.0);
+            vec3 cool = mix(vec3(0.29, 0.31, 0.35), vec3(0.79, 0.77, 0.70), value);
+            vec3 warmPaper = mix(vec3(0.44, 0.24, 0.18), vec3(0.85, 0.56, 0.37), value);
+            vec3 blueGlass = mix(vec3(0.23, 0.36, 0.43), vec3(0.61, 0.72, 0.72), value);
+            vec3 paint = mix(mix(cool, warmPaper, clay), blueGlass, glass);
+            roof = mix(roof, paint, observation.a * mix(0.94, 0.27, foliage));
         #endif
         vec2 axis = length(n.xy) > 0.08 ? normalize(n.xy) : vec2(1.0, 0.0);
-        float phase = dot(p.xy, axis) / mix(1.8, 0.81, steep);
-        float seams = (step(0.86, fract(phase)) - 0.14) * detail * mix(0.038, 0.074, steep);
-        float light = 0.70 + 0.38 * shadeStep(sunlight(n), 6.0);
-        material.diffuse = czm_srgbToLinear(clamp(roof * light - seams, 0.0, 1.0));
+        vec2 across = vec2(-axis.y, axis.x);
+        vec3 tower = p - u_zytturm;
+        if (length(tower.xy) < 6.2 && tower.z >= 0.0) {
+            // The Zytturm's glazed tiles are blue and ivory in the reference photographs.
+            float rib = abs(dot(tower.xy, across));
+            float band = step(0.45, fract((rib + tower.z * 0.22) / 1.42));
+            roof = mix(vec3(0.18, 0.35, 0.52), vec3(0.92, 0.88, 0.73), band);
+        }
+        float phase = dot(p.xy, axis) / mix(1.8, 0.76, steep);
+        float bond = fract(dot(p.xy, across) / 1.25 + mod(floor(phase), 2.0) * 0.5);
+        float fineDetail = 1.0 - smoothstep(0.40, 1.04, u_scale);
+        float seams = (step(0.86, fract(phase)) + step(0.91, bond) * steep * 0.4) * fineDetail;
+        float light = 0.64 + 0.48 * shadeStep(sunlight(n), 5.0);
+        vec3 ink = vec3(0.27, 0.24, 0.26);
+        material.diffuse = czm_srgbToLinear(clamp(mix(roof * light, ink, seams * 0.17), 0.0, 1.0));
     } else {
         vec3 plaster = vec3(0.82, 0.78, 0.67);
         vec3 sand = vec3(0.70, 0.63, 0.52);
@@ -81,7 +97,14 @@ void fragmentMain(FragmentInput fsInput, inout czm_modelMaterial material) {
         float mullion = step(0.46, grid.x) * step(grid.x, 0.55);
         wall += sill * detail * 0.13;
         wall = mix(wall, vec3(0.25, 0.29, 0.31), pane * (1.0 - mullion * 0.53) * detail * 0.61);
-        wall *= 0.57 + 0.55 * shadeStep(sunlight(n), 4.0);
+        vec3 castle = p - u_burgZug;
+        if (length(castle.xy) < 12.0 && castle.z >= 0.0) {
+            float beam = max(step(0.91, grid.x), step(0.94, grid.y));
+            float brace = 1.0 - step(0.055, abs(grid.x - grid.y));
+            wall = mix(vec3(0.91, 0.86, 0.71), vec3(0.56, 0.24, 0.20),
+                        max(beam, brace * detail));
+        }
+        wall *= 0.64 + 0.47 * shadeStep(sunlight(n), 4.0);
         material.diffuse = czm_srgbToLinear(clamp(wall, 0.0, 1.0));
     }
 }
@@ -150,7 +173,7 @@ void main() {
     vec3 paint = rgb + vec3(0.015, 0.064, 0.075) * shadow;
     paint = mix(paint, floor(paint * 17.0 + 0.5) / 17.0, 0.46);
     vec2 edges = depthEdges(uv, vec2(u_pixelSize) / resolution, depth);
-    paint *= 1.0 - max(edges.x * 0.15, edges.y * 0.30);
+    paint = mix(paint, paint * vec3(0.54, 0.49, 0.58), max(edges.x * 0.38, edges.y * 0.68));
     paint = floor(clamp(paint, 0.0, 1.0) * 34.0 + 0.5) / 34.0;
     out_FragColor = vec4(paint, 1.0);
 }
@@ -189,7 +212,12 @@ export function createPixelArt(scene, origin, frame) {
     return Matrix4.multiplyByPointAsVector(frame, vector, new Cartesian3())
   }
 
-  function material(fragment) {
+  function localLandmark(longitude, latitude, height) {
+    const world = Cartesian3.fromDegrees(longitude, latitude, height)
+    return Matrix4.multiplyByPoint(Matrix4.inverseTransformation(frame, new Matrix4()), world, new Cartesian3())
+  }
+
+  function material(fragment, landmarkUniforms = {}) {
     return new CustomShader({
       lightingModel: LightingModel.UNLIT,
       uniforms: {
@@ -200,12 +228,16 @@ export function createPixelArt(scene, origin, frame) {
         u_scale: { type: UniformType.FLOAT, value: 1 },
         u_cantonBounds: { type: UniformType.VEC4, value: new Cartesian4(0, 0, 1, 1) },
         u_cantonMask: { type: UniformType.SAMPLER_2D, value: placeholder },
+        ...landmarkUniforms,
       },
       fragmentShaderText: surface + fragment,
     })
   }
 
-  const buildings = material(building)
+  const buildings = material(building, {
+    u_zytturm: { type: UniformType.VEC3, value: localLandmark(8.51514466, 47.16611650, 444) },
+    u_burgZug: { type: UniformType.VEC3, value: localLandmark(8.51674079, 47.16513562, 444) },
+  })
   const trees = material(canopy)
   const pixels = scene.postProcessStages.add(new PostProcessStage({
     fragmentShader: illustration,

@@ -19,7 +19,7 @@ const siteSources = [
   ['Tree inventory', 'Canton of Zug · Geoinformation', 'https://zg.ch/de/planen-bauen/geoinformation/geoinformationen-nutzen/geoinformationen-von-a-bis-z',
     'The optional inventory layer shows 13,125 Cham and Zug records and 223 landscape trees from the cantonal K5 programme. The inventories cover specific trees and management programmes.'],
   ['Terrain and boundaries', 'Federal geodata services', 'https://www.swisstopo.admin.ch/en/geoservices-with-swisstopo-geodata',
-    'Federal terrain meshes, the swisstopo topographic basemap, SWISSIMAGE aerial imagery and national administrative boundaries. Map attribution © swisstopo.'],
+    'Federal terrain, mapped roads and shorelines, SWISSIMAGE colour references and national administrative boundaries. Map attribution © swisstopo.'],
 ]
 
 const layerOptions = [
@@ -43,7 +43,7 @@ function Sources({ dialogRef }) {
           <h2>Sources & coverage</h2>
           <IconButton label="Close sources" onClick={() => dialogRef.current.close()}><X size={19} /></IconButton>
         </header>
-        <p className="source-intro">SWISSIMAGE supplies the aerial background and roof colour reference. Surveyed building geometry and mapped trees anchor the illustration. Façade patterns and canopy shading are illustrated.</p>
+        <p className="source-intro">The ground is repainted from SWISSIMAGE colour regions and federal map vectors. The illustration follows surveyed roofs and mapped trees. Landmark photographs guide the Zytturm’s glazed roof and Burg Zug’s timber framing.</p>
         <div className="source-list">
           {siteSources.map(([type, name, url, detail]) => <section key={type}>
             <h3>{type}</h3>

@@ -7,6 +7,7 @@ import {
 } from 'cesium'
 import { canton, places } from './places'
 import { createPixelArt } from './pixelArt'
+import { createPaintedGround } from './paintedGround'
 import { createBoundaryLookup } from './municipalities'
 
 const tiles = 'https://3d.geo.admin.ch'
@@ -97,10 +98,7 @@ export function createAtlas(canvas, credits, onView, onSelection, onState) {
   scene.screenSpaceCameraController.enableInputs = false
   scene.shadowMap.enabled = false
 
-  const aerial = imagery('ch.swisstopo.swissimage', 'jpeg', {
-    brightness: 1.20, contrast: 0.90, saturation: 0.81,
-  })
-  globe.imageryLayers.add(aerial)
+  globe.imageryLayers.add(new ImageryLayer(createPaintedGround()))
 
   const labels = scene.primitives.add(new LabelCollection({ scene }))
   const labelStyle = {
@@ -415,8 +413,15 @@ export function createAtlas(canvas, credits, onView, onSelection, onState) {
       const removeFirstVisible = tileset.tileVisible.addEventListener(tile => {
         if (!tile.content?.featuresLength && !tile.content?.trianglesLength) return
         removeFirstVisible()
-        if (state[key] === 'loading') queueMicrotask(() => {
-          if (!disposed && state[key] === 'loading') report(key, 'ready')
+        queueMicrotask(() => {
+          if (disposed) return
+          if (state[key] === 'loading') report(key, 'ready')
+          if (key === 'buildings') {
+            roofImagery = imagery('ch.swisstopo.swissimage', 'jpeg', {})
+            roofImagery.show = view.width < 4000
+            tileset.imageryLayers.add(roofImagery)
+            scene.requestRender()
+          }
         })
       })
       scene.primitives.add(tileset)
@@ -436,13 +441,7 @@ export function createAtlas(canvas, credits, onView, onSelection, onState) {
   addTiles(buildingsUrl, 'buildings', {
     maximumScreenSpaceError: 4, dynamicScreenSpaceError: false, customShader: art.buildings,
     cacheBytes: 160 * 1024 * 1024, maximumCacheOverflowBytes: 140 * 1024 * 1024,
-  }, tileset => {
-    buildings = tileset
-    // Drape the orthophoto on model coordinates so the shader can paint individual roofs.
-    roofImagery = imagery('ch.swisstopo.swissimage', 'jpeg', {})
-    roofImagery.show = view.width < 4000
-    tileset.imageryLayers.add(roofImagery)
-  })
+  }, tileset => { buildings = tileset })
   addTiles(vegetationUrl, 'vegetation', {
     maximumScreenSpaceError: 8, dynamicScreenSpaceError: false, customShader: art.trees,
     cacheBytes: 120 * 1024 * 1024, maximumCacheOverflowBytes: 100 * 1024 * 1024,
