@@ -1,6 +1,6 @@
 # Zug Isometric
 
-A 3D atlas of all eleven municipalities in the Canton of Zug. Drag to pan, scroll or pinch to zoom, and click a building to inspect its swisstopo metadata. The canton overview shows the cantonal boundary and municipality names. Switch to Aerial for orthophotography, or enable Tree inventory to inspect registered trees in Cham and Zug and locations in the cantonal K5 programme.
+An isometric pixel-art atlas of all eleven municipalities in the Canton of Zug. Drag to pan, scroll or pinch to zoom, and click a building to inspect its swisstopo metadata. The canton overview shows the cantonal boundary and municipality names. The Map view illustrates façades, roof textures and foliage over surveyed geometry. Switch to Aerial for orthophotography, or enable Tree inventory to inspect registered trees in Cham and Zug and locations in the cantonal K5 programme.
 
 ## Run locally
 

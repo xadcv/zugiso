@@ -43,7 +43,7 @@ function Sources({ dialogRef }) {
           <h2>Sources & coverage</h2>
           <IconButton label="Close sources" onClick={() => dialogRef.current.close()}><X size={19} /></IconButton>
         </header>
-        <p className="source-intro">The atlas uses observed Swiss geodata and an orthographic camera. Zoom in to see individual roof forms and tree models.</p>
+        <p className="source-intro">The pixel-art map uses surveyed building geometry and mapped tree locations. Roof textures, façade patterns and canopy shading are illustrative. Switch to Aerial for the orthophoto basemap.</p>
         <div className="source-list">
           {siteSources.map(([type, name, url, detail]) => <section key={type}>
             <h3>{type}</h3>

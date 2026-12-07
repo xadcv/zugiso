@@ -1,11 +1,12 @@
 import {
-  BillboardCollection, Cartesian2, Cartesian3, Cartographic, Cesium3DTileStyle, Cesium3DTileset,
+  BillboardCollection, Cartesian2, Cartesian3, Cartographic, Cesium3DTileset,
   CesiumTerrainProvider, Color, Credit, CreditDisplay, DirectionalLight, DistanceDisplayCondition, Globe, GroundPolylineGeometry,
   GroundPolylinePrimitive, HeadingPitchRange, HeightReference, ImageryLayer, LabelCollection, LabelStyle,
   Math as CesiumMath, Matrix4, PolylineColorAppearance, ColorGeometryInstanceAttribute, GeometryInstance,
   OrthographicFrustum, Rectangle, Scene, Transforms, UrlTemplateImageryProvider, VerticalOrigin,
 } from 'cesium'
 import { canton, places } from './places'
+import { createPixelArt } from './pixelArt'
 
 const tiles = 'https://3d.geo.admin.ch'
 const buildingsUrl = tiles + '/ch.swisstopo.swissbuildings3d.3d/v1/20261116/tileset.json'
@@ -80,13 +81,13 @@ export function createAtlas(canvas, credits, onView, onSelection, onState) {
     requestRenderMode: true,
     maximumRenderTimeChange: Infinity,
     scene3DOnly: true,
-    msaaSamples: 4,
+    msaaSamples: 2,
   })
   const { camera } = scene
   const globe = new Globe()
   scene.globe = globe
-  scene.backgroundColor = Color.fromCssColorString('#e8e8df')
-  globe.baseColor = Color.fromCssColorString('#c8cec1')
+  scene.backgroundColor = Color.fromCssColorString('#d6d9c6')
+  globe.baseColor = Color.fromCssColorString('#bfc4a6')
   globe.showGroundAtmosphere = false
   globe.depthTestAgainstTerrain = true
   globe.maximumScreenSpaceError = 2
@@ -95,12 +96,11 @@ export function createAtlas(canvas, credits, onView, onSelection, onState) {
   scene.shadowMap.enabled = false
 
   const survey = imagery('ch.swisstopo.swisstlm3d-karte-farbe.3d', 'jpeg', {
-    brightness: 1.03, saturation: 0.7, contrast: 0.92,
+    brightness: 0.97, saturation: 0.82, contrast: 0.97,
   })
   const aerial = imagery('ch.swisstopo.swissimage', 'jpeg', {
-    saturation: 0.68, contrast: 0.95, brightness: 1.08,
+    alpha: 0.56, saturation: 0.88, contrast: 1.06, brightness: 1.06,
   })
-  aerial.show = false
   globe.imageryLayers.add(survey)
   globe.imageryLayers.add(aerial)
 
@@ -150,10 +150,12 @@ export function createAtlas(canvas, credits, onView, onSelection, onState) {
     onState({ ...state })
   }
 
-  const local = Transforms.eastNorthUpToFixedFrame(Cartesian3.fromDegrees(canton.lon, canton.lat))
+  const origin = Cartesian3.fromDegrees(canton.lon, canton.lat, 400)
+  const local = Transforms.eastNorthUpToFixedFrame(origin)
+  const art = createPixelArt(scene, origin, local)
   scene.light = new DirectionalLight({
     direction: Cartesian3.normalize(
-      Matrix4.multiplyByPointAsVector(local, new Cartesian3(0.62, 0.53, -0.90), new Cartesian3()),
+      Matrix4.multiplyByPointAsVector(local, new Cartesian3(0.66, 0.48, -0.68), new Cartesian3()),
       new Cartesian3(),
     ),
     intensity: 2.25,
@@ -192,6 +194,9 @@ export function createAtlas(canvas, credits, onView, onSelection, onState) {
     const range = Math.max(1350, view.width * 1.15)
     camera.lookAt(center, new HeadingPitchRange(view.heading, -view.pitch, range))
     camera.frustum.width = view.width
+    const artMode = !flags.aerial && view.pitch < 1.55
+    const width = Math.max(canvas.clientWidth, 1)
+    art.update(view.width / width, canvas.width / width, artMode)
     for (const label of overviewLabels) label.show = view.width >= 9500
     if (cantonLine) cantonLine.show = flags.boundary
     if (municipalLine) municipalLine.show = flags.boundary && view.width >= 4600
@@ -214,7 +219,7 @@ export function createAtlas(canvas, credits, onView, onSelection, onState) {
     const previous = view
     const next = {
       ...target,
-      width: target.width * (canvas.clientWidth < 650 ? 1.22 : 1),
+      width: target.width * (canvas.clientWidth < 650 ? (target.id === canton.id ? 1.22 : 0.86) : 1),
       heading: startHeading,
       pitch,
     }
@@ -392,11 +397,11 @@ export function createAtlas(canvas, credits, onView, onSelection, onState) {
   }
   for (const [event, listener] of Object.entries(events)) canvas.addEventListener(event, listener, { passive: false })
 
-  function addTiles(url, key, options, color, receive) {
+  function addTiles(url, key, options, receive) {
     Cesium3DTileset.fromUrl(url, options).then(tileset => {
       if (disposed) { tileset.destroy(); return }
-      if (color) tileset.style = new Cesium3DTileStyle({ color: "color('" + color + "')" })
       tileset.show = flags[key]
+      if (flags.aerial) tileset.customShader = undefined
       tileset.tileFailed.addEventListener(() => report(key, 'partial'))
       const removeFirstVisible = tileset.tileVisible.addEventListener(tile => {
         if (!tile.content?.featuresLength && !tile.content?.trianglesLength) return
@@ -420,13 +425,13 @@ export function createAtlas(canvas, credits, onView, onSelection, onState) {
   }).catch(() => { if (!disposed) report('terrain', 'error') })
 
   addTiles(buildingsUrl, 'buildings', {
-    maximumScreenSpaceError: 6, dynamicScreenSpaceError: false,
+    maximumScreenSpaceError: 5, dynamicScreenSpaceError: false, customShader: art.buildings,
     cacheBytes: 160 * 1024 * 1024, maximumCacheOverflowBytes: 140 * 1024 * 1024,
-  }, '#e1d7c6', tileset => { buildings = tileset })
+  }, tileset => { buildings = tileset })
   addTiles(vegetationUrl, 'vegetation', {
-    maximumScreenSpaceError: 14, dynamicScreenSpaceError: false,
+    maximumScreenSpaceError: 9, dynamicScreenSpaceError: false, customShader: art.trees,
     cacheBytes: 120 * 1024 * 1024, maximumCacheOverflowBytes: 100 * 1024 * 1024,
-  }, null, tileset => { vegetation = tileset })
+  }, tileset => { vegetation = tileset })
 
   function localData(name, key, receive) {
     fetch('/data/' + name + '.json').then(response => {
@@ -476,9 +481,15 @@ export function createAtlas(canvas, credits, onView, onSelection, onState) {
     },
     setFlags(next) {
       Object.assign(flags, next)
-      if (buildings) buildings.show = flags.buildings
-      if (vegetation) vegetation.show = flags.vegetation
-      aerial.show = flags.aerial
+      if (buildings) {
+        buildings.show = flags.buildings
+        buildings.customShader = flags.aerial ? undefined : art.buildings
+      }
+      if (vegetation) {
+        vegetation.show = flags.vegetation
+        vegetation.customShader = flags.aerial ? undefined : art.trees
+      }
+      aerial.alpha = flags.aerial ? 1 : 0.56
       survey.show = !flags.aerial
       if ((!flags.buildings && selectedTile) || !flags.inventory && next.inventory === false) clearSelection()
       update()
@@ -491,6 +502,7 @@ export function createAtlas(canvas, credits, onView, onSelection, onState) {
       resize.disconnect()
       for (const [event, listener] of Object.entries(events)) canvas.removeEventListener(event, listener)
       scene.destroy()
+      art.destroy()
     },
   }
 }

@@ -1,6 +1,6 @@
 # Zug geodata research
 
-The reference project starts from real building geometry and imagery and generates a stylized tile atlas. Zug Isometric preserves official exterior geometry, terrain, and vegetation placements and renders them directly with an orthographic camera. The initial view centers on the City of Zug lakefront. The surrounding landscape remains visible as geographic context. [Isometric NYC project notes](https://cannoneyed.com/projects/isometric-nyc)
+The reference project starts from real building geometry and imagery and generates a stylized tile atlas. Zug Isometric preserves official exterior geometry, terrain, and vegetation placements and renders them with an orthographic camera. The Map view uses world-aligned façade and roof patterns, shaded canopy meshes and a quantized pixel palette. Window placements and surface finishes are illustrative. The position, height and shape of the source models are retained. The initial view centers on Zug's Altstadt and lakefront. The surrounding landscape remains visible as geographic context. [Isometric NYC project notes](https://cannoneyed.com/projects/isometric-nyc)
 
 ## Source decisions
 
