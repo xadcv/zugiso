@@ -1,12 +1,20 @@
-// Pixel-art tile engine: a single canvas, integer-snapped device pixels,
-// nearest-neighbour when magnifying, box-filtered pyramid when minifying.
+// Pixel-art tile engine: one canvas, continuous zoom, nearest-neighbour when
+// magnifying, box-filtered pyramid when minifying. Outside the canton the tiles
+// are transparent, so the fog layer underneath shows through.
 
 const LRU_MAX = 700
+
+export const THEMES = {
+  light: { label: '#ffffff', labelInk: '#006fb5', select: '#006fb5' },
+  dark: { label: '#10151b', labelInk: '#6db6ee', select: '#6db6ee' },
+}
 
 export class Engine {
   constructor(canvas, atlas, onChange) {
     this.c = canvas
-    this.ctx = canvas.getContext('2d', { alpha: false })
+    this.ctx = canvas.getContext('2d')
+    this.theme = THEMES.light
+    this.wz = null
     this.a = atlas
     this.T = atlas.tile
     this.LV = atlas.levels
@@ -58,14 +66,16 @@ export class Engine {
 
   pan(dx, dy) {
     this.anim = null
+    if (this.wz) { this.wz.px += dx; this.wz.py += dy }
     this.cx -= dx / this.s
     this.cy -= dy / this.s
     this.clamp()
     this.dirty = true
   }
 
-  zoomAt(px, py, f) {
+  zoomAt(px, py, f, keepWheel = false) {
     this.anim = null
+    if (!keepWheel) this.wz = null
     const [wx, wy] = this.toWorld(px, py)
     this.s *= f
     this.clamp()
@@ -75,25 +85,18 @@ export class Engine {
     this.dirty = true
   }
 
-  // Ease device-pixel scale to an integer (or 1/2^n) so pixels stay square.
-  // dir > 0 after a zoom-in gesture, < 0 after a zoom-out: round that way, so a
-  // single wheel notch always lands on the next step instead of springing back.
-  snap(px = this.W / 2, py = this.H / 2, dir = 0) {
-    const d = this.s * this.dpr
-    const eps = 1e-6
-    const r = dir > 0 ? x => Math.ceil(x - eps) : dir < 0 ? x => Math.floor(x + eps) : Math.round
-    let t
-    if (d >= 1) t = Math.max(1, r(d))
-    else t = 2 ** r(Math.log2(d))
-    const target = Math.min(this.maxS, Math.max(this.minS, t / this.dpr))
-    if (Math.abs(target - this.s) / this.s < 0.003) return
-    const [wx, wy] = this.toWorld(px, py)
-    const cx = wx - (px - this.W / 2) / target
-    const cy = wy - (py - this.H / 2) / target
-    this.animate(cx, cy, target, 220, false)
+  // Smooth wheel zoom: accumulate a target scale, ease toward it each frame,
+  // keeping the world point under the cursor fixed.
+  wheelZoom(px, py, f) {
+    this.anim = null
+    const base = this.wz ? this.wz.t : this.s
+    const t = Math.min(this.maxS, Math.max(this.minS, base * f))
+    this.wz = { px, py, t }
+    this.dirty = true
   }
 
   animate(cx, cy, s, ms = 1100, arc = true) {
+    this.wz = null
     const from = { cx: this.cx, cy: this.cy, s: this.s }
     const dist = Math.hypot(cx - from.cx, cy - from.cy)
     const viewW = this.W / Math.min(from.s, s)
@@ -105,6 +108,13 @@ export class Engine {
   flyTo(x, y, s) { this.animate(x, y, Math.max(this.minS, Math.min(this.maxS, s))) }
 
   step(now) {
+    if (this.wz) {
+      const { px, py, t } = this.wz
+      const r = t / this.s
+      const f = Math.abs(Math.log(r)) < 0.002 ? r : r ** 0.28
+      this.zoomAt(px, py, f, true)
+      if (f === r) this.wz = null
+    }
     const A = this.anim
     if (!A) return
     let t = Math.min(1, (now - A.t0) / A.ms)
@@ -148,8 +158,7 @@ export class Engine {
   draw() {
     const { ctx, dpr, T } = this
     ctx.setTransform(1, 0, 0, 1, 0, 0)
-    ctx.fillStyle = '#ffffff'
-    ctx.fillRect(0, 0, this.c.width, this.c.height)
+    ctx.clearRect(0, 0, this.c.width, this.c.height)
     const L = this.level()
     const span = T * 2 ** L
     const d = this.s * dpr
@@ -202,7 +211,7 @@ export class Engine {
     ctx.closePath()
     ctx.lineJoin = 'miter'
     ctx.lineWidth = 2 * this.dpr
-    ctx.strokeStyle = '#006fb5'
+    ctx.strokeStyle = this.theme.select
     ctx.setLineDash([4 * this.dpr, 3 * this.dpr])
     ctx.stroke()
     ctx.setLineDash([])
@@ -219,9 +228,9 @@ export class Engine {
       const X = sx * this.dpr, Y = sy * this.dpr
       const t = p.name.toUpperCase()
       const w = ctx.measureText(t).width + 10 * this.dpr
-      ctx.fillStyle = '#ffffff'
+      ctx.fillStyle = this.theme.label
       ctx.fillRect(Math.round(X - w / 2), Math.round(Y - fs * 0.8), Math.round(w), Math.round(fs * 1.6))
-      ctx.fillStyle = '#006fb5'
+      ctx.fillStyle = this.theme.labelInk
       ctx.fillText(t, Math.round(X), Math.round(Y + this.dpr * 0.5))
     }
   }

@@ -24,7 +24,7 @@ One continuous drawing of the whole canton, served as map tiles. Pan, zoom, and 
 | Buildings | 25,561 surveyed 3D solids; 22,581 joined to the federal register |
 | Trees | 743,507, each one found individually in airborne LiDAR |
 | Palette | 341 colours, fixed |
-| Tiles | 5,374 WebP files in 9 zoom levels, 212 MB |
+| Tiles | 5,372 WebP files in 9 zoom levels, 212 MB, transparent outside the canton |
 
 ![Zug town centre, the railway and the lakefront](docs/zug.webp)
 
@@ -45,7 +45,7 @@ Zug has better raw material than New York or London. It has survey-grade roof so
 | Analyse | SWISSIMAGE colour per roof plane | roof material: red tile, brown tile, slate, solar, green, … |
 | Render | one camera, one sun, one palette | 304 chunks of 2048 px: depth, normal and material per pixel, then cel shading, dither and outlines |
 | Publish | level-0 tiles | 9-level WebP pyramid, building outlines for picking |
-| View | React and one `<canvas>` | zoom snaps to whole device pixels, so the art stays crisp |
+| View | React and one `<canvas>` | continuous zoom, nearest-neighbour pixels when magnified, an ink-fog surround that follows light and dark mode |
 
 The projection is 2:1 dimetric. The camera looks north-east from 30° elevation. The sun stands at 250° azimuth and 38° elevation. All textures, stripes and dither patterns are tied to world coordinates, so the chunks join without seams.
 
@@ -66,8 +66,8 @@ The projection is 2:1 dimetric. The camera looks north-east from 30° elevation.
 |---|---|
 | The register's own coordinate for 23,656 buildings, projected with the map camera | 98.6 % fall inside the drawn building |
 | Click at that point | 93.9 % return the right building; the rest are behind a taller building in front |
-| 104.9 M pixels from 400 random tiles | 0 off-palette pixels |
-| Colour step across 301 chunk borders, 301 tile borders, and inside a tile | 32.3, 31.8, 32.3: the chunk borders cannot be seen |
+| 97.5 M visible pixels from 400 random tiles | 0 off-palette pixels |
+| Colour step across 301 chunk borders, 301 tile borders, and inside a tile | 32.8, 33.0, 33.4: the chunk borders cannot be seen |
 | 3D buildings against cadastral footprints | 25,561 against 26,233 (97.4 %) |
 
 Details: [GEODATA.md](GEODATA.md).
@@ -127,7 +127,7 @@ Ei einzigi Zeichnig vom ganze Kanton, als Kachle uf em Netz. Mer chan schiebe, z
 | Hüüser | 25 561 vermässni 3D-Körper; 22 581 mit em Gebäuderegister verchnüpft |
 | Bäum | 743 507, jede einzeln us de Lidar-Laserdate usegläse |
 | Farbe | 341, fix |
-| Kachle | 5374 WebP-Dateie i 9 Zoomstuefe, 212 MB |
+| Kachle | 5372 WebP-Dateie i 9 Zoomstuefe, 212 MB, dusse transparänt |
 
 ![De ganz Kanton Zug als Diorama](docs/canton.webp)
 
@@ -148,7 +148,7 @@ Z Zug händ mer besseri Rohdate: vermässni Dächer, d amtlichi Vermässig mit j
 | Uswerte | SWISSIMAGE-Farb pro Dachflächi | Dachmaterial: rots Ziegel, bruuns Ziegel, Schiefer, Solar, grüen … |
 | Zeichne | ei Kamera, ei Sunne, ei Farbpalette | 304 Stück à 2048 Pixel: Tüüfi, Normale und Material pro Pixel, denn Schattierig, Raster und Umriss |
 | Publiziere | Kachle uf Stuefe 0 | WebP-Pyramide mit 9 Stuefe, Hüüserumriss zum Aaklicke |
-| Aaluege | React und ei `<canvas>` | de Zoom rastet uf ganzi Pixel ii, drum bliibt s Bild scharf |
+| Aaluege | React und ei `<canvas>` | stuefeloses Zoome, scharfi Pixel bim Vergrössere, Tinte-Näbel rundume, hell oder dunkel je nach Iistellig |
 
 D Kamera luegt vo Südweste här uf 30° Höchi. D Sunne staht im Westsüdweste uf 38°. Alli Muster sind a de Wältkoordinate feschtgmacht, drum gseht mer d Gränze zwüsche de Stück nöd.
 
@@ -165,8 +165,8 @@ D Kamera luegt vo Südweste här uf 30° Höchi. D Sunne staht im Westsüdweste 
 |---|---|
 | Registerkoordinate vo 23 656 Hüüser, mit de Kamera projiziert | 98,6 % landed im zeichnete Huus |
 | Klick uf de Punkt | 93,9 % gänd s richtige Huus; de Räst staht hinder emene höchere Huus |
-| 104,9 Mio. Pixel us 400 Zuefallskachle | 0 Pixel usserhalb vo de Palette |
-| Farbsprung a 301 Stückgränze, 301 Kachlegränze und innerhalb vo de Kachle | 32,3, 31,8, 32,3: kei Naht |
+| 97,5 Mio. sichtbari Pixel us 400 Zuefallskachle | 0 Pixel usserhalb vo de Palette |
+| Farbsprung a 301 Stückgränze, 301 Kachlegränze und innerhalb vo de Kachle | 32,8, 33,0, 33,4: kei Naht |
 | 3D-Hüüser gäge Grundriss vo de amtliche Vermässig | 25 561 gäge 26 233 (97,4 %) |
 
 ### Sälber laufe lah

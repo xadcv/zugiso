@@ -18,7 +18,7 @@ from fetch_rasters import GX0, GY0, open_mm
 from render import CANVAS_H, CANVAS_W, OUT, XO, YO
 
 DEST = REPO / "public" / "tiles"
-WHITE = (255, 255, 255)
+CLEAR = (0, 0, 0, 0)
 
 
 def build():
@@ -40,15 +40,15 @@ def build():
         (DEST / str(L)).mkdir()
         cur = set()
         for (x, y) in sorted({(px // 2, py // 2) for px, py in prev}):
-            im = Image.new("RGB", (2 * TILE, 2 * TILE), WHITE)
+            im = Image.new("RGBa", (2 * TILE, 2 * TILE), CLEAR)
             for dy in (0, 1):
                 for dx in (0, 1):
                     k = (2 * x + dx, 2 * y + dy)
                     if k in prev:
-                        src = Image.open(DEST / str(L - 1) / f"{k[0]}_{k[1]}.webp").convert("RGB")
+                        src = Image.open(DEST / str(L - 1) / f"{k[0]}_{k[1]}.webp").convert("RGBA").convert("RGBa")
                         im.paste(src, (dx * TILE, dy * TILE))
-            im = im.reduce(2)
-            im.save(DEST / str(L) / f"{x}_{y}.webp", quality=84, method=5)
+            im = im.reduce(2).convert("RGBA")  # box filter in premultiplied space: no light fringe at the edge
+            im.save(DEST / str(L) / f"{x}_{y}.webp", quality=84, alpha_quality=90, method=5)
             cur.add((x, y))
         levels.append(sorted(cur))
         prev = cur

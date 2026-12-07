@@ -31,7 +31,7 @@ isometric.nyc and tiny.london render Google photogrammetry tiles with an orthogr
 
 **Ground.** AV land cover gives the class. Fields are striped along the long axis of each parcel. The crop state comes from the orthophoto. Water is shaded by distance to shore, with foam and glints. A SimCity 2000-style earth slab closes the canton edge; it shows a water layer where the border crosses the lake.
 
-**Tiles.** Level 0 is lossless WebP, palette-exact. Eight box-filtered levels above it are lossy WebP.
+**Tiles.** Level 0 is lossless WebP, palette-exact, with alpha: pixels where the renderer drew nothing are transparent, so the viewer's ink fog shows around the canton. Eight levels above it are box-filtered in premultiplied alpha and stored as lossy WebP.
 
 ## Validation
 
@@ -41,8 +41,8 @@ isometric.nyc and tiny.london render Google photogrammetry tiles with an orthogr
 |---|---|---|
 | Registration | GWR coordinate (GKODE/GKODN) of 23,656 buildings, projected with the map camera | 98.6 % fall inside the building's drawn silhouette |
 | Picking | Click at that projected point | 93.9 % return the same EGID; the rest are hidden behind a taller building in front |
-| Palette | 104.9 M level-0 pixels from 400 random tiles | 0 off-palette pixels |
-| Seams | Mean RGB step across 301 chunk borders (separate render processes) vs 301 in-chunk tile borders vs inside a tile | 32.3 vs 31.8 vs 32.3: chunk borders are statistically invisible |
+| Palette | 97.5 M visible level-0 pixels from 400 random tiles | 0 off-palette pixels |
+| Seams | Mean RGB step across 301 chunk borders (separate render processes) vs 301 in-chunk tile borders vs inside a tile | 32.8 vs 33.0 vs 33.4: chunk borders are statistically invisible |
 | Buildings | AV cadastral building polygons | 25,561 3D solids vs 26,233 AV footprints (97.4 %); 23,657 carry an EGID |
 | Trees | swissSURFACE3D canopy | 743,507 individual trees; forest area in AV 61.9 km² |
 

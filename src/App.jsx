@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from 'react'
-import { Engine, Picker } from './engine.js'
+import { Engine, Picker, THEMES } from './engine.js'
+import { Fog } from './fog.js'
 import { klass } from './gwr.js'
 
 const M_PER_PX = Math.SQRT1_2 / 2 // metres per level-0 pixel along the screen horizontal
@@ -11,13 +12,15 @@ function readHash() {
 
 export default function App() {
   const canvas = useRef(null)
+  const fogCanvas = useRef(null)
+  const fog = useRef(null)
   const eng = useRef(null)
   const picker = useRef(null)
   const [atlas, setAtlas] = useState(null)
   const [view, setView] = useState({ s: 1, cx: 0, cy: 0, W: 1, H: 1 })
   const [sel, setSel] = useState(null)
   const [about, setAbout] = useState(false)
-  const [panel, setPanel] = useState(() => window.innerWidth > 760)
+  const [panel, setPanel] = useState(() => window.innerWidth > 760 && window.innerHeight > 560)
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
@@ -27,7 +30,10 @@ export default function App() {
   useEffect(() => {
     if (!atlas) return
     let last = 0
+    const f = new Fog(fogCanvas.current)
+    fog.current = f
     const e = new Engine(canvas.current, atlas, en => {
+      f.follow(en.cx, en.cy, en.s)
       setView({ s: en.s, cx: en.cx, cy: en.cy, W: en.W, H: en.H })
       const now = performance.now()
       if (now - last > 250 && !en.anim) {
@@ -43,10 +49,28 @@ export default function App() {
     e.clamp()
     eng.current = e
     window.__engine = e
-    const ro = new ResizeObserver(() => e.resize())
+    const dark = window.matchMedia('(prefers-color-scheme: dark)')
+    const theme = () => {
+      const name = dark.matches ? 'dark' : 'light'
+      e.theme = THEMES[name]; e.dirty = true
+      f.setTheme(name)
+    }
+    theme()
+    dark.addEventListener('change', theme)
+    const fit = () => { e.resize(); f.resize(e.W, e.H) }
+    fit()
+    const ro = new ResizeObserver(fit)
     ro.observe(canvas.current)
+    // moving the window to a screen with another pixel density
+    let dprQuery
+    const watchDpr = () => {
+      dprQuery = window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`)
+      dprQuery.addEventListener('change', onDpr, { once: true })
+    }
+    const onDpr = () => { fit(); watchDpr() }
+    watchDpr()
     fetch('/data/buildings.json').then(r => r.json()).then(rows => { picker.current = new Picker(rows); setReady(true) })
-    return () => { ro.disconnect(); e.destroy() }
+    return () => { ro.disconnect(); dark.removeEventListener('change', theme); dprQuery.removeEventListener('change', onDpr); e.destroy(); f.destroy() }
   }, [atlas])
 
   // pointer interaction: drag, inertia, pinch, wheel, click-to-pick
@@ -54,7 +78,7 @@ export default function App() {
     const el = canvas.current
     if (!el || !atlas) return
     const pts = new Map()
-    let moved = 0, vx = 0, vy = 0, lt = 0, inertia = 0, wheelT = 0, wheelS0 = 0, pinch = null
+    let moved = 0, vx = 0, vy = 0, lt = 0, inertia = 0, pinch = null, gesture = null
     const rel = ev => { const r = el.getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top] }
     const down = ev => {
       el.setPointerCapture(ev.pointerId)
@@ -63,7 +87,7 @@ export default function App() {
       moved = 0; vx = vy = 0; lt = performance.now()
       if (pts.size === 2) {
         const [a, b] = [...pts.values()]
-        pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), s0: eng.current.s }
+        pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) }
       }
     }
     const move = ev => {
@@ -93,7 +117,7 @@ export default function App() {
       const p = rel(ev)
       pts.delete(ev.pointerId)
       const e = eng.current
-      if (pinch) { if (pts.size < 2) { const dir = Math.sign(e.s - pinch.s0); pinch = null; e.snap(e.W / 2, e.H / 2, dir) } return }
+      if (pinch) { if (pts.size < 2) pinch = null; return }
       if (moved < 5) {
         const [wx, wy] = e.toWorld(p[0], p[1])
         const b = picker.current && picker.current.pick(wx, wy)
@@ -114,11 +138,11 @@ export default function App() {
       ev.preventDefault()
       const e = eng.current
       const [x, y] = rel(ev)
-      const k = ev.deltaMode === 1 ? 0.05 : 0.0022
-      if (!wheelT) wheelS0 = e.s
-      e.zoomAt(x, y, Math.exp(-ev.deltaY * k))
-      clearTimeout(wheelT)
-      wheelT = setTimeout(() => { wheelT = 0; e.snap(x, y, Math.sign(e.s - wheelS0)) }, 180)
+      // ctrlKey: trackpad pinch in Chrome/Firefox/Edge; deltaMode 1: line-based wheels
+      const k = ev.ctrlKey ? 0.012 : ev.deltaMode === 1 ? 0.05 : 0.0022
+      const dy = Math.max(-240, Math.min(240, ev.deltaY))
+      if (ev.ctrlKey) e.zoomAt(x, y, Math.exp(-dy * k))
+      else e.wheelZoom(x, y, Math.exp(-dy * k))
     }
     const dbl = ev => {
       const [x, y] = rel(ev)
@@ -132,8 +156,21 @@ export default function App() {
     el.addEventListener('pointermove', move)
     el.addEventListener('pointerup', up)
     el.addEventListener('pointercancel', up)
+    // Safari trackpad pinch
+    const gStart = ev => { ev.preventDefault(); gesture = { scale: 1 } }
+    const gChange = ev => {
+      if (!gesture) return
+      ev.preventDefault()
+      const [x, y] = rel(ev)
+      eng.current.zoomAt(x, y, ev.scale / gesture.scale)
+      gesture.scale = ev.scale
+    }
+    const gEnd = ev => { ev.preventDefault(); gesture = null }
     el.addEventListener('wheel', wheel, { passive: false })
     el.addEventListener('dblclick', dbl)
+    el.addEventListener('gesturestart', gStart)
+    el.addEventListener('gesturechange', gChange)
+    el.addEventListener('gestureend', gEnd)
     return () => {
       el.removeEventListener('pointerdown', down)
       el.removeEventListener('pointermove', move)
@@ -141,6 +178,9 @@ export default function App() {
       el.removeEventListener('pointercancel', up)
       el.removeEventListener('wheel', wheel)
       el.removeEventListener('dblclick', dbl)
+      el.removeEventListener('gesturestart', gStart)
+      el.removeEventListener('gesturechange', gChange)
+      el.removeEventListener('gestureend', gEnd)
     }
   }, [atlas])
 
@@ -163,15 +203,14 @@ export default function App() {
   const zoom = useCallback(f => {
     const e = eng.current
     if (!e) return
-    const d = e.s * e.dpr * f
-    const t = (d >= 1 ? Math.round(d) : 2 ** Math.round(Math.log2(d))) / e.dpr
-    e.animate(e.cx, e.cy, Math.min(e.maxS, Math.max(e.minS, t)), 260, false)
+    const base = e.wz ? e.wz.t : e.s
+    e.animate(e.cx, e.cy, Math.min(e.maxS, Math.max(e.minS, base * f)), 260, false)
   }, [])
 
   const go = p => {
     const e = eng.current
     e.flyTo(p.x, p.y - (p.kind === 'landmark' ? 40 : 0), (p.kind === 'landmark' ? 2 : 0.5) / e.dpr)
-    if (window.innerWidth <= 760) setPanel(false)
+    if (window.innerWidth <= 760 || window.innerHeight <= 560) setPanel(false)
   }
 
   const fit = () => {
@@ -191,7 +230,7 @@ export default function App() {
   const barW = metres / mpp
   const top = atlas.levels - 1
   const ow = atlas.width / 2 ** top, oh = atlas.height / 2 ** top
-  const OW = 224, ok = OW / ow, OH = oh * ok
+  const OW = view.W > 1100 ? 224 : 168, ok = OW / ow, OH = oh * ok
   const vr = {
     left: (view.cx - view.W / 2 / view.s) / atlas.width * OW,
     top: (view.cy - view.H / 2 / view.s) / atlas.height * OH,
@@ -201,6 +240,7 @@ export default function App() {
 
   return (
     <div className="app">
+      <canvas ref={fogCanvas} className="fog" aria-hidden="true" />
       <canvas ref={canvas} className="map" tabIndex={0} aria-label="Isometric pixel map of the Canton of Zug" />
 
       <header className="mast">
@@ -291,7 +331,7 @@ export default function App() {
             </ul>
             <h2>Licence</h2>
             <p>Map tiles: CC BY 4.0, with the source notices above. Code: MIT. The Zug flag is a public emblem and is covered by neither licence. This is not an official product of the Canton of Zug. <a href="https://github.com/xadcv/zugiso" target="_blank" rel="noreferrer">Source on GitHub</a>.</p>
-            <p className="small">Click any building for its register entry. Drag to pan, scroll or pinch to zoom; zoom snaps to whole pixels.</p>
+            <p className="small">Click any building for its register entry. Drag to pan, scroll or pinch to zoom.</p>
           </article>
         </div>
       )}

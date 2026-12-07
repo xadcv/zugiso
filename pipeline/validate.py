@@ -94,8 +94,8 @@ random.seed(7)
 sample = random.sample(sorted(names), min(400, len(names)))
 bad = tot = 0
 for s in sample:
-    a = np.asarray(Image.open(T / f"{s}.webp").convert("RGB"))
-    c = code(a).ravel()
+    a = np.asarray(Image.open(T / f"{s}.webp").convert("RGBA"))
+    c = code(a[..., :3][a[..., 3] > 0])  # transparent pixels (outside the canton) carry no colour
     bad += int((~np.isin(c, palcode)).sum())
     tot += c.size
 out["palette"] = dict(pixels_checked=tot, off_palette=bad)
@@ -109,12 +109,13 @@ for s in sorted(names):
     kind = "chunk" if tx % 4 == 0 else "tile"
     if len(step[kind]) > 300:
         continue
-    L = np.asarray(Image.open(T / f"{tx - 1}_{ty}.webp").convert("RGB")).astype(np.int16)
-    R = np.asarray(Image.open(T / f"{tx}_{ty}.webp").convert("RGB")).astype(np.int16)
+    La = np.asarray(Image.open(T / f"{tx - 1}_{ty}.webp").convert("RGBA")).astype(np.int16)
+    Ra = np.asarray(Image.open(T / f"{tx}_{ty}.webp").convert("RGBA")).astype(np.int16)
+    if not ((La[:, -1, 3] > 0).all() and (Ra[:, :2, 3] > 0).all()):
+        continue  # compare only fully opaque border columns
+    L, R = La[..., :3], Ra[..., :3]
     across = np.abs(L[:, -1] - R[:, 0]).sum(1)
     within = np.abs(R[:, 0] - R[:, 1]).sum(1)
-    if (L[:, -1] == 255).all() or (R[:, 0] == 255).all():
-        continue
     step[kind].append((across.mean(), within.mean()))
 c, t = np.array(step["chunk"]), np.array(step["tile"])
 out["seams"] = dict(chunk_borders=len(c), tile_borders=len(t),

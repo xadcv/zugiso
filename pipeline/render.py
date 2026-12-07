@@ -980,7 +980,7 @@ class World:
                            np.array(ws, np.int64), np.array(hs, np.int64), np.array(axs, np.int64),
                            np.array(ays, np.int64), np.concatenate(data).astype(np.uint16), out, zbuf, KH,
                            shf, self.shade_shift)
-        out = np.where(out < 0, PAPER, out)
+        out = np.where(out < 0, -1, out)  # -1: nothing drawn (outside the canton) -> transparent
         return out[M:M + h, M:M + w]
 
     def slab(self, Mk, D, A, Bm, va, vb, ua, ub):
@@ -1055,18 +1055,21 @@ def chunk_list(world):
 
 
 def save_tiles(img_idx, cx, cy):
-    rgb = PAL[img_idx]
+    """Write RGBA level-0 tiles; pixels outside the canton get alpha 0."""
+    clear = img_idx < 0
+    rgba = np.empty(img_idx.shape + (4,), np.uint8)
+    rgba[..., :3] = PAL[np.where(clear, PAPER, img_idx)]
+    rgba[..., 3] = np.where(clear, 0, 255)
     n = CW // TILE
     d = OUT / "0"
     d.mkdir(parents=True, exist_ok=True)
     for j in range(n):
         for i in range(n):
-            t = img_idx[j * TILE:(j + 1) * TILE, i * TILE:(i + 1) * TILE]
-            if (t == PAPER).all():
+            sl = (slice(j * TILE, (j + 1) * TILE), slice(i * TILE, (i + 1) * TILE))
+            if clear[sl].all():
                 continue
             tx, ty = cx * n + i, cy * n + j
-            Image.fromarray(rgb[j * TILE:(j + 1) * TILE, i * TILE:(i + 1) * TILE]).save(
-                d / f"{tx}_{ty}.webp", lossless=True, quality=60, method=4)
+            Image.fromarray(rgba[sl]).save(d / f"{tx}_{ty}.webp", lossless=True, quality=60, method=4, exact=False)
 
 
 def worker(args):
@@ -1101,7 +1104,7 @@ def preview(E, N, z, w=1600, h=1000, name="preview.png", scale=1):
     img = world.render_chunk(X0, Y0)
     print("render", time.time() - t0)
     CW = cw0
-    rgb = PAL[img[:h, :w]]
+    rgb = PAL[np.where(img[:h, :w] < 0, PAPER, img[:h, :w])]
     im = Image.fromarray(rgb)
     if scale > 1:
         im = im.resize((w * scale, h * scale), Image.NEAREST)
