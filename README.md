@@ -45,9 +45,18 @@ Zug has better raw material than New York or London. It has survey-grade roof so
 | Analyse | SWISSIMAGE colour per roof plane | roof material: red tile, brown tile, slate, solar, green, … |
 | Render | one camera, one sun, one palette | 304 chunks of 2048 px: depth, normal and material per pixel, then cel shading, dither and outlines |
 | Publish | level-0 tiles | 9-level WebP pyramid, building outlines for picking |
-| View | React and one `<canvas>` | continuous zoom, nearest-neighbour pixels when magnified, an ink-fog surround that follows light and dark mode |
+| Light | finished level-0 tiles, building register | `public/lights`: window thresholds by building class, street lamps on road edges in built-up areas |
+| View | React, a tile canvas and one WebGL grade | continuous zoom, nearest-neighbour pixels when magnified, an ink-fog surround, and the light of any hour in Zug |
 
 The projection is 2:1 dimetric. The camera looks north-east from 30° elevation. The sun stands at 250° azimuth and 38° elevation. All textures, stripes and dither patterns are tied to world coordinates, so the chunks join without seams.
+
+### Day and night
+
+The clock in the corner starts at the current date and time in Zug and follows it until you move a slider. Time of day and day of year feed a solar-position model for 47.17° N, 8.52° E (Europe/Zurich, daylight saving included), so midsummer noon stands at 66° and midwinter noon at 19°. The sun's height sets the colour of sunlit pixels (white at noon, amber near the horizon), the colour of the shade (blue sky, then violet dusk), and how much colour the eye keeps. The fog around the canton and the page itself follow.
+
+After dusk, windows and street lamps come on. Both come from the existing tiles, not from new geometry: `pipeline/lightmap.py` finds every window pixel by its exact palette colour, gives each window a random threshold, and assigns it to a home or a workplace through the building register. At the viewer, a window is lit when its threshold is below the share of lit windows at that hour: homes peak around 19:00, offices follow the working day, farm sheds and garages stay dark. Lamps sit on road edges inside built-up areas, at most two per 45 m cell. Far zoom levels hold window coverage instead of thresholds, so the canton glows in proportion to its building density.
+
+**Limit:** the tiles were drawn under one sun, and the renderer's depth and normal buffers are not published. The grade changes light colour, shade colour and lamps. Shadow direction and length stay as baked, at 250° and 38°.
 
 ![Farmland at the edge of Zug with orchard trees and striped meadows](docs/farm.png)
 
@@ -94,6 +103,7 @@ uv run python trees.py             # trees from the canopy height model
 uv run python prep.py              # roof colours, crops, land polygons, structures
 uv run python render.py all 3      # about 15 min on 4 cores
 uv run python pyramid.py           # zoom pyramid and viewer data
+uv run python lightmap.py          # night-light tiles from the finished tiles, about 2 min
 uv run python validate.py          # the checks above
 ```
 
@@ -106,10 +116,11 @@ uv run python render.py preview 2681616 1224461 430 1600 1000 zytturm 2
 ### Repository
 
 ```
-pipeline/   acquisition, analysis, renderer, pyramid, validation (Python)
-src/        viewer: tile engine, building picker, interface (React)
-public/     tiles/{level}/{x}_{y}.webp and data/*.json; atlas.json carries a content hash `v`
-            that the viewer adds to every tile URL, so regenerated tiles bypass browser caches
+pipeline/   acquisition, analysis, renderer, pyramid, night lights, validation (Python)
+src/        viewer: tile engine, WebGL light grade, sun model, clock, building picker, interface (React)
+public/     tiles/{level}/{x}_{y}.webp, lights/{level}/{x}_{y}.webp and data/*.json; atlas.json
+            carries a content hash `v` that the viewer adds to every tile URL, so regenerated
+            tiles bypass browser caches
 docs/       images for this page
 ```
 
@@ -149,9 +160,10 @@ Z Zug händ mer besseri Rohdate: vermässni Dächer, d amtlichi Vermässig mit j
 | Uswerte | SWISSIMAGE-Farb pro Dachflächi | Dachmaterial: rots Ziegel, bruuns Ziegel, Schiefer, Solar, grüen … |
 | Zeichne | ei Kamera, ei Sunne, ei Farbpalette | 304 Stück à 2048 Pixel: Tüüfi, Normale und Material pro Pixel, denn Schattierig, Raster und Umriss |
 | Publiziere | Kachle uf Stuefe 0 | WebP-Pyramide mit 9 Stuefe, Hüüserumriss zum Aaklicke |
-| Aaluege | React und ei `<canvas>` | stuefeloses Zoome, scharfi Pixel bim Vergrössere, Tinte-Näbel rundume, hell oder dunkel je nach Iistellig |
+| Lüchte | fertigi Kachle uf Stuefe 0, Gebäuderegister | `public/lights`: Fänschter nach Gebäudeklass, Strassälaterne a de Strasserändere im Siedligsgebiet |
+| Aaluege | React, ei Kachle-Canvas und ei WebGL-Abtönig | stuefeloses Zoome, scharfi Pixel bim Vergrössere, Tinte-Näbel rundume, s Liecht vo jeder Stund i Zug |
 
-D Kamera luegt vo Südweste här uf 30° Höchi. D Sunne staht im Westsüdweste uf 38°. Alli Muster sind a de Wältkoordinate feschtgmacht, drum gseht mer d Gränze zwüsche de Stück nöd.
+D Kamera luegt vo Südweste här uf 30° Höchi. D Sunne staht im Westsüdweste uf 38°. Die Uhr i de Eggen zeigt zersch d aktuell Zyt z Zug; mit de Schiebere gsiet mer s Liecht vo jeder Stund und jedem Tag im Jahr. Nach em Dunkel gönd d Fänschter und d Strassälaterne aa, d Schatte blibed aber, wie si zeichnet sind. Alli Muster sind a de Wältkoordinate feschtgmacht, drum gseht mer d Gränze zwüsche de Stück nöd.
 
 ### Was gmässe und was erfunde isch
 

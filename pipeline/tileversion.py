@@ -1,4 +1,4 @@
-"""Content version of the published tiles and building data.
+"""Content version of the published tiles, night-light tiles and building data.
 
 The viewer appends this hash to every tile and data URL (`?v=...`). Tiles are
 served as immutable, so without it a browser keeps showing the tiles of an
@@ -17,10 +17,11 @@ PUBLIC = Path(__file__).resolve().parent.parent / "public"
 
 def content_version():
     h = hashlib.sha256()
-    tiles = PUBLIC / "tiles"
-    for f in sorted(tiles.rglob("*.webp"), key=lambda p: p.relative_to(tiles).as_posix()):
-        h.update(f.relative_to(tiles).as_posix().encode())
-        h.update(f.read_bytes())
+    for sub in ("tiles", "lights"):
+        tiles = PUBLIC / sub
+        for f in sorted(tiles.rglob("*.webp"), key=lambda p: p.relative_to(tiles).as_posix()):
+            h.update(f.relative_to(tiles).as_posix().encode())
+            h.update(f.read_bytes())
     h.update((PUBLIC / "data" / "buildings.json").read_bytes())
     return h.hexdigest()[:10]
 

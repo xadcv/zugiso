@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, useCallback } from 'react'
 import { Engine, Picker, THEMES, tileUrl, dataUrl } from './engine.js'
-import { Fog } from './fog.js'
+import { Fog, FOG } from './fog.js'
+import Clock from './Clock.jsx'
+import { zugNow, skyAt, look } from './sun.js'
 import { klass } from './gwr.js'
 
 const M_PER_PX = Math.SQRT1_2 / 2 // metres per level-0 pixel along the screen horizontal
@@ -12,7 +14,10 @@ function readHash() {
 
 export default function App() {
   const canvas = useRef(null)
+  const overlay = useRef(null)
   const fogCanvas = useRef(null)
+  const sky = useRef(null)
+  const darkMq = useRef(null)
   const fog = useRef(null)
   const eng = useRef(null)
   const picker = useRef(null)
@@ -22,6 +27,28 @@ export default function App() {
   const [about, setAbout] = useState(false)
   const [panel, setPanel] = useState(() => window.innerWidth > 760 && window.innerHeight > 560)
   const [ready, setReady] = useState(false)
+  const [graded, setGraded] = useState(false)
+
+  // The hour decides the light on the map, the fog around it and the colour of the page.
+  // Dark mode in the OS keeps the page and the fog dark at any hour.
+  const applySky = useCallback(s => {
+    if (s) sky.current = s
+    s = sky.current
+    const e = eng.current, f = fog.current
+    if (!s || !e || !f) return
+    const os = !!darkMq.current && darkMq.current.matches
+    const ui = os || s.look.night ? 'dark' : 'light'
+    const fogRgb = os ? FOG.dark.base : s.look.fog
+    e.setMood({ sun: s.look.sun, amb: s.look.amb, sat: s.look.sat, moon: s.look.dark, lights: s.look.lights, home: s.home, work: s.work })
+    f.setMood(fogRgb, os ? 1 : s.look.dark)
+    if (e.theme !== THEMES[ui]) { e.theme = THEMES[ui]; e.drawOverlay() }
+    const root = document.documentElement
+    root.dataset.theme = ui
+    const mid = s.look.sun.map((v, i) => Math.min(255, Math.max(90, Math.round(255 * (v + s.look.amb[i]) / 2))))
+    root.style.setProperty('--fog', `rgb(${fogRgb.map(Math.round)})`)
+    root.style.setProperty('--tint', `rgb(${mid})`)
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', `rgb(${fogRgb.map(Math.round)})`)
+  }, [])
 
   useEffect(() => {
     // atlas.json holds the version of every other file, so it is always revalidated
@@ -41,7 +68,7 @@ export default function App() {
         last = now
         history.replaceState(null, '', `#/${Math.round(en.cx)}/${Math.round(en.cy)}/${+en.s.toFixed(3)}`)
       }
-    })
+    }, overlay.current)
     e.labels = atlas.places.filter(p => p.kind === 'municipality')
     const h = readHash()
     const zyt = atlas.places.find(p => p.name === 'Zytturm')
@@ -51,12 +78,12 @@ export default function App() {
     eng.current = e
     window.__engine = e
     const dark = window.matchMedia('(prefers-color-scheme: dark)')
-    const theme = () => {
-      const name = dark.matches ? 'dark' : 'light'
-      e.theme = THEMES[name]; e.dirty = true
-      f.setTheme(name)
-    }
-    theme()
+    darkMq.current = dark
+    const theme = () => applySky()
+    const now = zugNow()
+    // without WebGL the map cannot be graded, so the page keeps to daylight
+    applySky(sky.current || (e.light ? skyAt(now.year, now.doy, now.min) : { look: look(38), home: 0, work: 0 }))
+    setGraded(!!e.light)
     dark.addEventListener('change', theme)
     const fit = () => { e.resize(); f.resize(e.W, e.H) }
     fit()
@@ -72,7 +99,7 @@ export default function App() {
     watchDpr()
     fetch(dataUrl(atlas, 'buildings.json')).then(r => r.json()).then(rows => { picker.current = new Picker(rows); setReady(true) })
     return () => { ro.disconnect(); dark.removeEventListener('change', theme); dprQuery.removeEventListener('change', onDpr); e.destroy(); f.destroy() }
-  }, [atlas])
+  }, [atlas, applySky])
 
   // pointer interaction: drag, inertia, pinch, wheel, click-to-pick
   useEffect(() => {
@@ -243,6 +270,7 @@ export default function App() {
     <div className="app">
       <canvas ref={fogCanvas} className="fog" aria-hidden="true" />
       <canvas ref={canvas} className="map" tabIndex={0} aria-label="Isometric pixel map of the Canton of Zug" />
+      <canvas ref={overlay} className="over" aria-hidden="true" />
 
       <header className="mast">
         <button className="mast-title" onClick={() => setPanel(v => !v)} aria-expanded={panel}>
@@ -302,6 +330,7 @@ export default function App() {
           <img src={tileUrl(atlas, `${top}/0_0`)} alt="" style={{ width: 512 * ok, height: 512 * ok }} draggable={false} />
           <span className="vp" style={vr} />
         </div>
+        {graded && <Clock width={Math.max(OW, 208)} onSky={applySky} startOpen={window.innerWidth > 760 && window.innerHeight > 700} />}
         <div className="ctrl">
           <div className="scale"><span style={{ width: barW }} /><em>{metres >= 1000 ? `${metres / 1000} km` : `${metres} m`}</em></div>
           <div className="north" title="North"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 L13 12 L10 10.5 L7 12 Z" transform="rotate(-63.4 10 10)" /></svg>N</div>
@@ -324,6 +353,7 @@ export default function App() {
             <p>No photograph is pasted on this map, and no model invented it. Every pixel is computed from Swiss federal and cantonal survey data, then drawn with a fixed 341-colour palette under one sun, from one camera.</p>
             <p>Buildings are the 25,561 swissBUILDINGS3D 3.0 solids in the canton, with real roof planes. Roof colours are read from SWISSIMAGE per roof plane, then snapped to the palette. Façade colour and window rhythm are stylised from each building’s GWR class and construction year. The 743,507 trees are individual crowns found in the swissSURFACE3D LiDAR canopy height model; species group and crown size come from the same scan. Land cover, roads, rail, walls and jetties come from the cantonal cadastral survey (AV).</p>
             <p>Projection: 2:1 dimetric, camera from the south-west at 30° elevation, 0.354 m per pixel. The sun stands in the west-south-west at 38°. Shadows come from a shadow map cast by every roof and tree crown.</p>
+            <p>The clock follows the sun over Zug (47.17° N, 8.52° E, local time). It starts at the current time and date and changes the colour of sunlit and shaded pixels, the fog and the page. After dusk, windows and street lamps come on, more homes in the evening, more offices by day. The tiles were drawn under one fixed sun, so shadows keep their baked direction at every hour.</p>
             <h2>Sources</h2>
             <ul>
               <li>swisstopo: swissBUILDINGS3D 3.0, swissALTI3D, swissSURFACE3D, SWISSIMAGE 10 cm (OGD)</li>

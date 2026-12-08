@@ -119,10 +119,14 @@ def export_meta(levels):
                      round(float(D[vi].min()), 1), [c for p in hull for c in p]])
     (REPO / "public" / "data").mkdir(parents=True, exist_ok=True)
     (REPO / "public" / "data" / "buildings.json").write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")))
+    old = REPO / "public" / "data" / "atlas.json"
+    lights = json.loads(old.read_text()).get("lights") if old.exists() else None  # written by lightmap.py
     meta = dict(tile=TILE, width=CANVAS_W, height=CANVAS_H, levels=len(levels),
                 tiles=[[f"{x}_{y}" for x, y in lv] for lv in levels], places=places,
                 projection=dict(E0=E0, N0=N0, S=S, KH=KH, XO=XO, YO=YO),
                 v=content_version())  # the viewer adds it to tile URLs, so new tiles bypass browser caches
+    if lights:
+        meta["lights"] = lights
     (REPO / "public" / "data" / "atlas.json").write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")))
     print("meta written", len(rows), "buildings")
 

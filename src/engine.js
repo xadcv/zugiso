@@ -1,8 +1,15 @@
-// Pixel-art tile engine: one canvas, continuous zoom, nearest-neighbour when
-// magnifying, box-filtered pyramid when minifying. Outside the canton the tiles
-// are transparent, so the fog layer underneath shows through.
+// Pixel-art tile engine: continuous zoom, nearest-neighbour when magnifying,
+// box-filtered pyramid when minifying. Outside the canton the tiles are transparent,
+// so the fog layer underneath shows through.
+//
+// Tiles are painted on an off-screen canvas. A WebGL pass (light.js) then grades them
+// for the hour and lights windows and street lamps from a second, sparse tile set.
+// Labels and the selection outline go on their own canvas, so the grade never touches them.
+
+import { Light } from './light.js'
 
 const LRU_MAX = 700
+const LRU_LIGHTS = 300
 
 // Tiles and data are cached for a year, so their URLs carry the content hash that
 // pyramid.py writes into atlas.json. A regenerated set then never mixes with tiles
@@ -11,6 +18,9 @@ const LRU_MAX = 700
 const stamp = a => (a.v ? `?v=${a.v}` : '')
 export const tileUrl = (a, key) => `/tiles/${key}.webp${stamp(a)}`
 export const dataUrl = (a, name) => `/data/${name}${stamp(a)}`
+const lightUrl = (a, key) => `/lights/${key}.webp${stamp(a)}`
+
+const DAY = { sun: [1, 1, 1], amb: [1, 1, 1], sat: 1, moon: 0, lights: 0, home: 0, work: 0 }
 
 export const THEMES = {
   light: { label: '#ffffff', labelInk: '#006fb5', select: '#006fb5' },
@@ -18,16 +28,30 @@ export const THEMES = {
 }
 
 export class Engine {
-  constructor(canvas, atlas, onChange) {
+  constructor(canvas, atlas, onChange, overlay) {
     this.c = canvas
-    this.ctx = canvas.getContext('2d')
+    this.oc = overlay
+    this.octx = overlay.getContext('2d')
+    this.tc = document.createElement('canvas') // tiles, before the grade
+    this.ctx = this.tc.getContext('2d')
+    this.lc = document.createElement('canvas') // light tiles (windows, lamps)
+    this.lctx = this.lc.getContext('2d')
+    this.light = Light.create(canvas)
+    this.vctx = this.light ? null : canvas.getContext('2d')
+    if (this.light) this.light.onRestore = () => { this.baseUp = this.lightUp = true; this.lookDirty = true }
+    this.mood = DAY
+    this.lp = this.lightUp = this.lookDirty = false
+    this.baseUp = true
+    this.thr = 1
     this.theme = THEMES.light
     this.wz = null
     this.a = atlas
     this.T = atlas.tile
     this.LV = atlas.levels
     this.have = atlas.tiles.map(l => new Set(l))
+    this.haveL = atlas.lights ? atlas.lights.map(l => new Set(l)) : null
     this.cache = new Map()
+    this.cacheL = new Map()
     this.onChange = onChange
     this.cx = atlas.width / 2
     this.cy = atlas.height / 2
@@ -51,8 +75,8 @@ export class Engine {
     this.dpr = Math.min(window.devicePixelRatio || 1, 3)
     this.W = r.width
     this.H = r.height
-    this.c.width = Math.round(r.width * this.dpr)
-    this.c.height = Math.round(r.height * this.dpr)
+    const w = Math.round(r.width * this.dpr), h = Math.round(r.height * this.dpr)
+    for (const c of [this.c, this.tc, this.lc, this.oc]) { c.width = w; c.height = h }
     this.minS = Math.min(this.W / this.a.width, this.H / this.a.height) * 0.9
     this.s = Math.max(this.s, this.minS)
     this.dirty = true
@@ -136,24 +160,27 @@ export class Engine {
     if (t >= 1) this.anim = null
   }
 
-  tile(L, x, y) {
+  // layer 0: map tiles, 1: light tiles
+  tile(L, x, y, layer = 0) {
+    const cache = layer ? this.cacheL : this.cache
     const k = `${L}/${x}_${y}`
-    let e = this.cache.get(k)
+    let e = cache.get(k)
     if (e) {
-      this.cache.delete(k)
-      this.cache.set(k, e)
+      cache.delete(k)
+      cache.set(k, e)
       return e.ok ? e.img : null
     }
-    if (!this.have[L] || !this.have[L].has(`${x}_${y}`)) return null
+    const have = layer ? this.haveL : this.have
+    if (!have || !have[L] || !have[L].has(`${x}_${y}`)) return null
     const img = new Image()
     img.decoding = 'async'
     e = { img, ok: false }
-    img.onload = () => { e.ok = true; this.dirty = true }
-    img.src = tileUrl(this.a, k)
-    this.cache.set(k, e)
-    if (this.cache.size > LRU_MAX) {
-      const first = this.cache.keys().next().value
-      this.cache.delete(first)
+    img.onload = () => { e.ok = true; if (layer) this.lp = true; else this.dirty = true }
+    img.src = layer ? lightUrl(this.a, k) : tileUrl(this.a, k)
+    cache.set(k, e)
+    if (cache.size > (layer ? LRU_LIGHTS : LRU_MAX)) {
+      const first = cache.keys().next().value
+      cache.delete(first)
     }
     return null
   }
@@ -163,14 +190,15 @@ export class Engine {
     return Math.max(0, Math.min(this.LV - 1, Math.floor(Math.log2(1 / d) + 0.25)))
   }
 
-  draw() {
-    const { ctx, dpr, T } = this
+  // Paint one tile layer at level L. Without `smooth` the pixels stay crisp when magnified.
+  paint(ctx, layer, L, smooth, fallback) {
+    const { dpr, T } = this
+    const have = layer ? this.haveL : this.have
     ctx.setTransform(1, 0, 0, 1, 0, 0)
-    ctx.clearRect(0, 0, this.c.width, this.c.height)
-    const L = this.level()
+    ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height)
     const span = T * 2 ** L
     const d = this.s * dpr
-    ctx.imageSmoothingEnabled = d * 2 ** L < 0.999
+    ctx.imageSmoothingEnabled = smooth
     ctx.imageSmoothingQuality = 'high'
     const [x0, y0] = this.toWorld(0, 0)
     const [x1, y1] = this.toWorld(this.W, this.H)
@@ -182,15 +210,16 @@ export class Engine {
       for (let tx = tx0; tx <= tx1; tx++) {
         const X0 = Math.round(ox + tx * span * d), X1 = Math.round(ox + (tx + 1) * span * d)
         const Y0 = Math.round(oy + ty * span * d), Y1 = Math.round(oy + (ty + 1) * span * d)
-        const img = this.tile(L, tx, ty)
+        const img = this.tile(L, tx, ty, layer)
         if (img) { ctx.drawImage(img, X0, Y0, X1 - X0, Y1 - Y0); continue }
-        if (!this.have[L].has(`${tx}_${ty}`)) continue
+        if (!have || !have[L].has(`${tx}_${ty}`) || !fallback) continue
         // fallback: nearest loaded ancestor, cropped
+        const cache = layer ? this.cacheL : this.cache
         for (let up = 1; L + up < this.LV; up++) {
           const f = 2 ** up
           const ax = Math.floor(tx / f), ay = Math.floor(ty / f)
           const k = `${L + up}/${ax}_${ay}`
-          const e = this.cache.get(k)
+          const e = cache.get(k)
           if (e && e.ok) {
             const sub = T / f
             const was = ctx.imageSmoothingEnabled
@@ -199,11 +228,69 @@ export class Engine {
             ctx.imageSmoothingEnabled = was
             break
           }
-          if (up === 1) this.tile(L + 1, ax, ay)
+          if (up === 1) this.tile(L + 1, ax, ay, layer)
         }
       }
     }
-    this.drawSelection(ctx, ox, oy, d)
+    return [ox, oy, d]
+  }
+
+  draw() {
+    const L = this.level()
+    const d = this.s * this.dpr
+    this.paint(this.ctx, 0, L, d * 2 ** L < 0.999, true)
+    this.baseUp = true
+    this.lp = true
+    this.present()
+    this.drawOverlay()
+  }
+
+  // Light tiles: at 1:1 and closer the level-0 tiles hold a threshold per window, read without
+  // smoothing. Further out, coverage levels (never level 0), smoothed into soft glow.
+  paintLights() {
+    const d = this.s * this.dpr
+    const L = d >= 1 ? 0 : Math.max(1, this.level())
+    this.paint(this.lctx, 1, L, L > 0, L > 0)
+    this.thr = L === 0 ? 1 : 0
+    this.gain = L === 0 ? 1 : 1.3 + 0.35 * Math.min(L - 1, 5)
+    this.lightUp = true
+  }
+
+  setMood(m) {
+    this.mood = m || DAY
+    if (this.mood.lights > 0.002) this.lp = true
+    this.lookDirty = true
+  }
+
+  // hand the finished frame to the screen, graded for the hour
+  present() {
+    this.lookDirty = false
+    const night = !!this.light && !!this.haveL && this.mood.lights > 0.002
+    if (night && this.lp) this.paintLights()
+    this.lp = false
+    const w = this.tc.width, h = this.tc.height
+    if (!this.light) {
+      const v = this.vctx
+      v.setTransform(1, 0, 0, 1, 0, 0)
+      v.clearRect(0, 0, w, h)
+      v.drawImage(this.tc, 0, 0)
+      return
+    }
+    if (this.baseUp) { this.light.upload(0, this.tc); this.baseUp = false }
+    if (night && this.lightUp) { this.light.upload(1, this.lc); this.lightUp = false }
+    const m = this.mood
+    this.light.render({
+      sun: m.sun, amb: m.amb, sat: m.sat, moon: m.moon, lights: night ? m.lights : 0, home: m.home, work: m.work,
+      thr: this.thr, gain: this.gain || 1, step: this.s * this.dpr,
+    }, w, h)
+  }
+
+  drawOverlay() {
+    const { octx: ctx, dpr } = this
+    ctx.setTransform(1, 0, 0, 1, 0, 0)
+    ctx.clearRect(0, 0, this.oc.width, this.oc.height)
+    const d = this.s * dpr
+    this.drawSelection(ctx, this.W / 2 * dpr - this.cx * d, this.H / 2 * dpr - this.cy * d, d)
     this.drawLabels(ctx, d)
   }
 
@@ -249,6 +336,8 @@ export class Engine {
       this.dirty = false
       this.draw()
       this.onChange && this.onChange(this)
+    } else if (this.lookDirty || this.lp) {
+      this.present()
     }
     this.raf = requestAnimationFrame(this.loop)
   }
