@@ -52,7 +52,7 @@ export default function Clock({ width, onSky, startOpen }) {
 
   const sun = useMemo(() => sunAtZug(t.year, t.doy, t.min), [t.year, t.doy, t.min])
   const rs = useMemo(() => riseSet(t.year, t.doy), [t.year, t.doy])
-  const sky = useMemo(() => ({ look: look(sun.el), ...occupancy(t.min) }), [sun.el, t.min])
+  const sky = useMemo(() => ({ look: look(sun.el), ...occupancy(t.min), min: t.min }), [sun.el, t.min])
   useEffect(() => { onSky(sky) }, [sky, onSky])
 
   // the time track shows the day: where it is night, where the sun is low

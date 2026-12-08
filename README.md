@@ -46,7 +46,8 @@ Zug has better raw material than New York or London. It has survey-grade roof so
 | Render | one camera, one sun, one palette | 304 chunks of 2048 px: depth, normal and material per pixel, then cel shading, dither and outlines |
 | Publish | level-0 tiles | 9-level WebP pyramid, building outlines for picking |
 | Light | finished level-0 tiles, building register | `public/lights`: window thresholds by building class, street lamps on road edges in built-up areas |
-| View | React, a tile canvas and one WebGL grade | continuous zoom, nearest-neighbour pixels when magnified, an ink-fog surround, and the light of any hour in Zug |
+| Route | cadastral survey track lines, swissALTI3D | `public/data/rails.json`: 6 through-routes with heights, tunnel stretches and platform stops |
+| View | React, a tile canvas and one WebGL grade | continuous zoom, nearest-neighbour pixels when magnified, an ink-fog surround, the light of any hour in Zug, and trains on the tracks |
 
 The projection is 2:1 dimetric. The camera looks north-east from 30° elevation. The sun stands at 250° azimuth and 38° elevation. All textures, stripes and dither patterns are tied to world coordinates, so the chunks join without seams.
 
@@ -61,6 +62,16 @@ After dusk, windows and street lamps come on. Both come from the existing tiles,
 ![Farmland at the edge of Zug with orchard trees and striped meadows](docs/farm.png)
 
 <sub>Farmland at the edge of Zug, at 2×. Fields are striped along each parcel's long axis. Single LiDAR trees on farmland become orchard trees.</sub>
+
+### Trains
+
+Trains run on the tracks that the tiles show. They do not follow the timetable yet; the layer only provides motion. No train runs between 00:00 and 05:00 on the clock. At 05:00 the first ones are already on the line, and they thin out again after 23:00.
+
+`pipeline/rails.py` reads the cadastral survey's track lines (the same geometry the renderer draws), joins them at shared end points into a graph, and walks leaf-to-leaf through-routes by straightest continuation at every switch. Tunnels carry no track in the survey. Hermite connectors bridge those gaps (up to 700 m) and the train is hidden along them. Heights come from swissALTI3D, interpolated across bridges and tunnel portals, where the terrain model has no deck. Platform areas give the stops. Swiss double track is right-hand traffic, so each route stores which direction keeps right.
+
+At the viewer, `src/trainart.js` ray-casts box models of SBB rolling stock at 64 headings into a sprite atlas at start-up: the double-deck RABe 511 and the FLIRT S-Bahn units, IC2000-style double-deck sets with a control car behind a Re 460, and freight behind a locomotive (container, tank and box wagons). `src/trains.js` runs the simulation at real speeds (S-Bahn 30.5–33.3 m/s, IC 38.9, freight 22.2) with acceleration, platform stops, dwell and following-distance braking. Spawn is a Poisson process, thinned by an hour-of-day density table: peak 1 train per 55 s at 07:00–08:00 and 17:00–18:00. A second WebGL pass draws the sprites with the same grade as the tiles: sunlit and shaded colour, lit saloon windows after dusk, white headlights and red tail lights.
+
+**Limit:** trains are drawn above all buildings, because the pre-rendered tiles hold no depth buffer. A train that passes behind a building is not hidden by it. Without WebGL, no grade is applied, the clock is hidden and no trains are drawn.
 
 ### Observed and stylised
 
@@ -104,6 +115,7 @@ uv run python prep.py              # roof colours, crops, land polygons, structu
 uv run python render.py all 3      # about 15 min on 4 cores
 uv run python pyramid.py           # zoom pyramid and viewer data
 uv run python lightmap.py          # night-light tiles from the finished tiles, about 2 min
+uv run python rails.py             # train routes from the survey tracks and swissALTI3D; fetches swissALTI3D sheets
 uv run python validate.py          # the checks above
 ```
 
@@ -116,8 +128,8 @@ uv run python render.py preview 2681616 1224461 430 1600 1000 zytturm 2
 ### Repository
 
 ```
-pipeline/   acquisition, analysis, renderer, pyramid, night lights, validation (Python)
-src/        viewer: tile engine, WebGL light grade, sun model, clock, building picker, interface (React)
+pipeline/   acquisition, analysis, renderer, pyramid, night lights, train routes, validation (Python)
+src/        viewer: tile engine, WebGL light grade, sun model, clock, trains, building picker, interface (React)
 public/     tiles/{level}/{x}_{y}.webp, lights/{level}/{x}_{y}.webp and data/*.json; atlas.json
             carries a content hash `v` that the viewer adds to every tile URL, so regenerated
             tiles bypass browser caches
@@ -161,9 +173,14 @@ Z Zug händ mer besseri Rohdate: vermässni Dächer, d amtlichi Vermässig mit j
 | Zeichne | ei Kamera, ei Sunne, ei Farbpalette | 304 Stück à 2048 Pixel: Tüüfi, Normale und Material pro Pixel, denn Schattierig, Raster und Umriss |
 | Publiziere | Kachle uf Stuefe 0 | WebP-Pyramide mit 9 Stuefe, Hüüserumriss zum Aaklicke |
 | Lüchte | fertigi Kachle uf Stuefe 0, Gebäuderegister | `public/lights`: Fänschter nach Gebäudeklass, Strassälaterne a de Strasserändere im Siedligsgebiet |
-| Aaluege | React, ei Kachle-Canvas und ei WebGL-Abtönig | stuefeloses Zoome, scharfi Pixel bim Vergrössere, Tinte-Näbel rundume, s Liecht vo jeder Stund i Zug |
+| Gleis | Gleislinie us de amtliche Vermässig, swissALTI3D | `public/data/rails.json`: 6 Durchgangsroute mit Höchi, Tunnelstrecke und Perronhalt |
+| Aaluege | React, ei Kachle-Canvas und ei WebGL-Abtönig | stuefeloses Zoome, scharfi Pixel bim Vergrössere, Tinte-Näbel rundume, s Liecht vo jeder Stund i Zug, Züüg uf de Gleis |
 
 D Kamera luegt vo Südweste här uf 30° Höchi. D Sunne staht im Westsüdweste uf 38°. Die Uhr i de Eggen zeigt zersch d aktuell Zyt z Zug; mit de Schiebere gsiet mer s Liecht vo jeder Stund und jedem Tag im Jahr. Nach em Dunkel gönd d Fänschter und d Strassälaterne aa, d Schatte blibed aber, wie si zeichnet sind. Alli Muster sind a de Wältkoordinate feschtgmacht, drum gseht mer d Gränze zwüsche de Stück nöd.
+
+### Züüg
+
+Uf de Gleis, wo d Kachle zeiged, fahred Züüg. Si folged em Fahrplan na nöd; es isch nume Bewegig. Zwüsche 00:00 und 05:00 uf de Uhr fahrt keine. Gleis, Höchi, Tunnel und Perron chömed us de amtliche Vermässig und swissALTI3D (`pipeline/rails.py`), d Wagemodell wärded im Viewer pixelwiis grächnet (`src/trainart.js`). **Grenzi:** d Züüg sind über allne Hüüser zeichnet, will d Kachle kei Tüüfebuffer händ.
 
 ### Was gmässe und was erfunde isch
 

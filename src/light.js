@@ -89,6 +89,49 @@ void main() {
   gl_FragColor = vec4(clamp(g, 0.0, 1.0) * b.a, b.a);
 }`
 
+// Sprites (trains): quads cut from an atlas, graded like the map around them. The colour atlas is
+// premultiplied; the meta atlas marks window glass (R), lamps (G) and the sunlit side (B).
+const SVS = `
+attribute vec2 pos;
+attribute vec2 uv;
+attribute vec2 aux;
+uniform vec2 uView;
+uniform vec2 uAtlas;
+varying vec2 vUv;
+varying vec2 vAux;
+void main() {
+  vUv = uv / uAtlas;
+  vAux = aux;
+  gl_Position = vec4(pos.x / uView.x * 2.0 - 1.0, 1.0 - pos.y / uView.y * 2.0, 0.0, 1.0);
+}`
+
+const SFS = `
+precision highp float;
+varying vec2 vUv;
+varying vec2 vAux;
+uniform sampler2D uCol;
+uniform sampler2D uMeta;
+uniform vec3 uSun;
+uniform vec3 uAmb;
+uniform float uSat;
+uniform float uMoon;
+uniform float uLights;
+void main() {
+  vec4 c = texture2D(uCol, vUv);
+  if (c.a < 0.02) discard;
+  vec4 m = texture2D(uMeta, vUv);
+  vec3 g = c.rgb / c.a * mix(uAmb, uSun, m.b);
+  g = mix(vec3(dot(g, vec3(0.299, 0.587, 0.114))), g, uSat);
+  g += (1.0 - g) * vec3(0.016, 0.024, 0.048) * uMoon;
+  g = mix(g, vec3(1.0, 0.88, 0.62), clamp(m.r * 1.2, 0.0, 1.0) * uLights * 0.94);     // lit saloons
+  if (m.g > 0.75) {
+    if (vAux.x > 0.5 && vAux.x < 1.5) g = vec3(1.0, 0.97, 0.86);                       // headlights, always on
+    else if (vAux.x > 1.5) g = mix(vec3(0.78, 0.06, 0.05), vec3(1.0, 0.12, 0.08), uLights);
+  }
+  float a = c.a * vAux.y;
+  gl_FragColor = vec4(clamp(g, 0.0, 1.0) * a, a);
+}`
+
 function compile(gl, type, src) {
   const s = gl.createShader(type)
   gl.shaderSource(s, src)
@@ -119,23 +162,15 @@ export class Light {
 
   setup() {
     const { gl } = this
-    const prog = gl.createProgram()
-    gl.attachShader(prog, compile(gl, gl.VERTEX_SHADER, VS))
-    gl.attachShader(prog, compile(gl, gl.FRAGMENT_SHADER, FS))
-    gl.linkProgram(prog)
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog))
-    gl.useProgram(prog)
-    this.prog = prog
-    const buf = gl.createBuffer()
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf)
+    this.prog = this.link(VS, FS)
+    gl.useProgram(this.prog)
+    this.tri = gl.createBuffer()
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.tri)
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
-    const loc = gl.getAttribLocation(prog, 'p')
-    gl.enableVertexAttribArray(loc)
-    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
     this.u = {}
     for (const n of ['uBase', 'uLight', 'uPx', 'uSun', 'uAmb', 'uSat', 'uMoon', 'uLights', 'uHome', 'uWork', 'uThr', 'uGain', 'uStep'])
-      this.u[n] = gl.getUniformLocation(prog, n)
-    this.tex = [0, 1].map(i => {
+      this.u[n] = gl.getUniformLocation(this.prog, n)
+    this.tex = [0, 1, 2, 3].map(i => {
       const t = gl.createTexture()
       gl.activeTexture(gl.TEXTURE0 + i)
       gl.bindTexture(gl.TEXTURE_2D, t)
@@ -149,6 +184,41 @@ export class Light {
     gl.uniform1i(this.u.uLight, 1)
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true)
     gl.disable(gl.BLEND)
+    this.sprog = null
+    if (this.atlas) this.uploadAtlas(this.atlas)
+  }
+
+  link(vs, fs) {
+    const { gl } = this
+    const prog = gl.createProgram()
+    gl.attachShader(prog, compile(gl, gl.VERTEX_SHADER, vs))
+    gl.attachShader(prog, compile(gl, gl.FRAGMENT_SHADER, fs))
+    gl.linkProgram(prog)
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog))
+    return prog
+  }
+
+  // Train sprites: { width, height (powers of two), col, meta } as bytes, colour premultiplied.
+  uploadAtlas(a) {
+    const { gl } = this
+    this.atlas = a
+    if (!this.sprog) {
+      const p = this.sprog = this.link(SVS, SFS)
+      this.su = {}
+      for (const n of ['uView', 'uAtlas', 'uCol', 'uMeta', 'uSun', 'uAmb', 'uSat', 'uMoon', 'uLights']) this.su[n] = gl.getUniformLocation(p, n)
+      this.sbuf = gl.createBuffer()
+      this.sloc = ['pos', 'uv', 'aux'].map(n => gl.getAttribLocation(p, n))
+    }
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false)
+    for (const [unit, data] of [[2, a.col], [3, a.meta]]) {
+      gl.activeTexture(gl.TEXTURE0 + unit)
+      gl.bindTexture(gl.TEXTURE_2D, this.tex[unit])
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, a.width, a.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, data)
+      gl.generateMipmap(gl.TEXTURE_2D)
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR)
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST)
+    }
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true)
   }
 
   upload(unit, canvas) {
@@ -158,12 +228,18 @@ export class Light {
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, canvas)
   }
 
-  // p: { sun, amb, sat, moon, lights, home, work, thr, gain, step }
-  render(p, w, h) {
+  // p: { sun, amb, sat, moon, lights, home, work, thr, gain, step }; sprites: { data, count } or null
+  render(p, w, h, sprites) {
     if (this.lost) return
     const { gl, u } = this
     if (this.c.width !== w || this.c.height !== h) { this.c.width = w; this.c.height = h }
     gl.viewport(0, 0, w, h)
+    gl.useProgram(this.prog)
+    gl.disable(gl.BLEND)
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.tri)
+    const loc = gl.getAttribLocation(this.prog, 'p')
+    gl.enableVertexAttribArray(loc)
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
     gl.uniform2f(u.uPx, 1 / w, 1 / h)
     gl.uniform3fv(u.uSun, p.sun)
     gl.uniform3fv(u.uAmb, p.amb)
@@ -176,5 +252,32 @@ export class Light {
     gl.uniform1f(u.uGain, p.gain)
     gl.uniform1f(u.uStep, p.step)
     gl.drawArrays(gl.TRIANGLES, 0, 3)
+    gl.disableVertexAttribArray(loc)
+    if (sprites && sprites.count && this.sprog) this.drawSprites(sprites, p, w, h)
+  }
+
+  drawSprites({ data, count }, p, w, h) {
+    const { gl, su } = this
+    gl.useProgram(this.sprog)
+    gl.enable(gl.BLEND)
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.sbuf)
+    gl.bufferData(gl.ARRAY_BUFFER, data.subarray(0, count * 6), gl.DYNAMIC_DRAW)
+    const [lp, lu, la] = this.sloc
+    gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 24, 0)
+    gl.enableVertexAttribArray(lu); gl.vertexAttribPointer(lu, 2, gl.FLOAT, false, 24, 8)
+    gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la, 2, gl.FLOAT, false, 24, 16)
+    gl.uniform2f(su.uView, w, h)
+    gl.uniform2f(su.uAtlas, this.atlas.width, this.atlas.height)
+    gl.uniform1i(su.uCol, 2)
+    gl.uniform1i(su.uMeta, 3)
+    gl.uniform3fv(su.uSun, p.sun)
+    gl.uniform3fv(su.uAmb, p.amb)
+    gl.uniform1f(su.uSat, p.sat)
+    gl.uniform1f(su.uMoon, p.moon)
+    gl.uniform1f(su.uLights, p.lights)
+    gl.drawArrays(gl.TRIANGLES, 0, count)
+    gl.disableVertexAttribArray(lp); gl.disableVertexAttribArray(lu); gl.disableVertexAttribArray(la)
+    gl.disable(gl.BLEND)
   }
 }

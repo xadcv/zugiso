@@ -7,6 +7,8 @@
 // Labels and the selection outline go on their own canvas, so the grade never touches them.
 
 import { Light } from './light.js'
+import { Trains, decodeRails } from './trains.js'
+import { buildAtlas } from './trainart.js'
 
 const LRU_MAX = 700
 const LRU_LIGHTS = 300
@@ -20,7 +22,7 @@ export const tileUrl = (a, key) => `/tiles/${key}.webp${stamp(a)}`
 export const dataUrl = (a, name) => `/data/${name}${stamp(a)}`
 const lightUrl = (a, key) => `/lights/${key}.webp${stamp(a)}`
 
-const DAY = { sun: [1, 1, 1], amb: [1, 1, 1], sat: 1, moon: 0, lights: 0, home: 0, work: 0 }
+const DAY = { sun: [1, 1, 1], amb: [1, 1, 1], sat: 1, moon: 0, lights: 0, home: 0, work: 0, min: 720 }
 
 export const THEMES = {
   light: { label: '#ffffff', labelInk: '#006fb5', select: '#006fb5' },
@@ -38,8 +40,14 @@ export class Engine {
     this.lctx = this.lc.getContext('2d')
     this.light = Light.create(canvas)
     this.vctx = this.light ? null : canvas.getContext('2d')
-    if (this.light) this.light.onRestore = () => { this.baseUp = this.lightUp = true; this.lookDirty = true }
+    if (this.light) this.light.onRestore = () => { this.baseUp = this.lightUp = true; this.lookDirty = true; if (this.satlas) this.light.uploadAtlas(this.satlas) }
     this.mood = DAY
+    this.trains = null           // trains on the tracks (needs the WebGL pass)
+    this.satlas = null
+    this.qbuf = new Float32Array(900 * 36)
+    this.qn = this.qprev = 0
+    this.tacc = 0
+    this.tnow = 0
     this.lp = this.lightUp = this.lookDirty = false
     this.baseUp = true
     this.thr = 1
@@ -259,11 +267,29 @@ export class Engine {
   setMood(m) {
     this.mood = m || DAY
     if (this.mood.lights > 0.002) this.lp = true
+    if (this.trains && this.mood.min != null) this.trains.setMinute(this.mood.min)
     this.lookDirty = true
   }
 
+  // Trains: rails.json from the pipeline, sprites rasterised here (a second or so, in slices).
+  setRails(data) {
+    if (!this.light || this.trains) return
+    this.trains = new Trains(decodeRails(data), this.a.projection)
+    buildAtlas().then(atlas => {
+      if (!this.light) return
+      this.light.uploadAtlas(atlas)
+      this.satlas = atlas
+      this.trains.setMinute(this.mood.min ?? 720)
+      this.lookDirty = true
+    })
+  }
+
+  trainView() {
+    return { cx: this.cx, cy: this.cy, s: this.s, dpr: this.dpr, W: this.W, H: this.H }
+  }
+
   // hand the finished frame to the screen, graded for the hour
-  present() {
+  present(reuse = false) {
     this.lookDirty = false
     const night = !!this.light && !!this.haveL && this.mood.lights > 0.002
     if (night && this.lp) this.paintLights()
@@ -279,10 +305,12 @@ export class Engine {
     if (this.baseUp) { this.light.upload(0, this.tc); this.baseUp = false }
     if (night && this.lightUp) { this.light.upload(1, this.lc); this.lightUp = false }
     const m = this.mood
+    if (!reuse) this.qn = this.trains && this.satlas ? this.trains.quads(this.trainView(), this.satlas, this.qbuf) : 0
+    this.qprev = this.qn
     this.light.render({
       sun: m.sun, amb: m.amb, sat: m.sat, moon: m.moon, lights: night ? m.lights : 0, home: m.home, work: m.work,
       thr: this.thr, gain: this.gain || 1, step: this.s * this.dpr,
-    }, w, h)
+    }, w, h, this.qn ? { data: this.qbuf, count: this.qn } : null)
   }
 
   drawOverlay() {
@@ -331,13 +359,26 @@ export class Engine {
   }
 
   loop(now) {
+    const dt = Math.min(0.25, this.tnow ? (now - this.tnow) / 1000 : 0)
+    this.tnow = now
     this.step(now)
+    const T = this.trains && this.satlas ? this.trains : null
+    const top = T ? T.update(dt) : 0
     if (this.dirty) {
       this.dirty = false
       this.draw()
       this.onChange && this.onChange(this)
     } else if (this.lookDirty || this.lp) {
       this.present()
+    } else if (T && (T.active || this.qprev)) {
+      // trains move: redraw when something shows and has moved by about half a pixel
+      this.qn = T.active ? T.quads(this.trainView(), this.satlas, this.qbuf) : 0
+      this.tacc += top * 2 * this.s * this.dpr * dt
+      const fading = T.fade > 0 && T.fade < 1
+      if ((this.qn || this.qprev) && (this.tacc >= 0.45 || fading || !this.qn)) {
+        this.tacc = 0
+        this.present(true)
+      }
     }
     this.raf = requestAnimationFrame(this.loop)
   }

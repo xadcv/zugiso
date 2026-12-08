@@ -39,7 +39,7 @@ export default function App() {
     const os = !!darkMq.current && darkMq.current.matches
     const ui = os || s.look.night ? 'dark' : 'light'
     const fogRgb = os ? FOG.dark.base : s.look.fog
-    e.setMood({ sun: s.look.sun, amb: s.look.amb, sat: s.look.sat, moon: s.look.dark, lights: s.look.lights, home: s.home, work: s.work })
+    e.setMood({ sun: s.look.sun, amb: s.look.amb, sat: s.look.sat, moon: s.look.dark, lights: s.look.lights, home: s.home, work: s.work, min: s.min })
     f.setMood(fogRgb, os ? 1 : s.look.dark)
     if (e.theme !== THEMES[ui]) { e.theme = THEMES[ui]; e.drawOverlay() }
     const root = document.documentElement
@@ -97,6 +97,7 @@ export default function App() {
     }
     const onDpr = () => { fit(); watchDpr() }
     watchDpr()
+    fetch(dataUrl(atlas, 'rails.json')).then(r => (r.ok ? r.json() : null)).then(d => { if (d && eng.current === e) e.setRails(d) }).catch(() => {})
     fetch(dataUrl(atlas, 'buildings.json')).then(r => r.json()).then(rows => { picker.current = new Picker(rows); setReady(true) })
     return () => { ro.disconnect(); dark.removeEventListener('change', theme); dprQuery.removeEventListener('change', onDpr); e.destroy(); f.destroy() }
   }, [atlas, applySky])
@@ -351,12 +352,13 @@ export default function App() {
             <button className="x" onClick={() => setAbout(false)} aria-label="Close">×</button>
             <h2>Method</h2>
             <p>No photograph is pasted on this map, and no model invented it. Every pixel is computed from Swiss federal and cantonal survey data, then drawn with a fixed 341-colour palette under one sun, from one camera.</p>
-            <p>Buildings are the 25,561 swissBUILDINGS3D 3.0 solids in the canton, with real roof planes. Roof colours are read from SWISSIMAGE per roof plane, then snapped to the palette. Façade colour and window rhythm are stylised from each building’s GWR class and construction year. The 743,507 trees are individual crowns found in the swissSURFACE3D LiDAR canopy height model; species group and crown size come from the same scan. Land cover, roads, rail, walls and jetties come from the cantonal cadastral survey (AV).</p>
+            <p>Buildings are the 25,561 swissBUILDINGS3D 3.0 solids in the canton, with real roof planes. Roof colours are read from SWISSIMAGE per roof plane, then snapped to the palette. Façade colour and window rhythm are stylised from each building’s GWR class and construction year. The 743,507 trees are individual crowns found in the swissSURFACE3D LiDAR canopy height model; species group and crown size come from the same scan. Land cover, roads, rail, walls and jetties come from the cantonal cadastral survey (AV); the same track lines route the trains.</p>
             <p>Projection: 2:1 dimetric, camera from the south-west at 30° elevation, 0.354 m per pixel. The sun stands in the west-south-west at 38°. Shadows come from a shadow map cast by every roof and tree crown.</p>
             <p>The clock follows the sun over Zug (47.17° N, 8.52° E, local time). It starts at the current time and date and changes the colour of sunlit and shaded pixels, the fog and the page. After dusk, windows and street lamps come on, more homes in the evening, more offices by day. The tiles were drawn under one fixed sun, so shadows keep their baked direction at every hour.</p>
+            <p>Trains run on the survey’s track lines, lifted onto the terrain model, with tunnel stretches hidden and stops at platforms. They follow no timetable yet. None runs between 00:00 and 05:00. Their models are ray-cast at start-up from boxes, and take the same light as the tiles.</p>
             <h2>Sources</h2>
             <ul>
-              <li>swisstopo: swissBUILDINGS3D 3.0, swissALTI3D, swissSURFACE3D, SWISSIMAGE 10 cm (OGD)</li>
+              <li>swisstopo: swissBUILDINGS3D 3.0, swissALTI3D (also for track heights), swissSURFACE3D, SWISSIMAGE 10 cm (OGD)</li>
               <li>Kanton Zug via geodienste.ch: Amtliche Vermessung DM.01-AV-CH (OGD)</li>
               <li>BFS: Eidg. Gebäude- und Wohnungsregister (GWR)</li>
             </ul>
