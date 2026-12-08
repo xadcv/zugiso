@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react'
-import { Engine, Picker, THEMES } from './engine.js'
+import { Engine, Picker, THEMES, tileUrl, dataUrl } from './engine.js'
 import { Fog } from './fog.js'
 import { klass } from './gwr.js'
 
@@ -24,7 +24,8 @@ export default function App() {
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
-    fetch('/data/atlas.json').then(r => r.json()).then(setAtlas)
+    // atlas.json holds the version of every other file, so it is always revalidated
+    fetch('/data/atlas.json', { cache: 'no-cache' }).then(r => r.json()).then(setAtlas)
   }, [])
 
   useEffect(() => {
@@ -69,7 +70,7 @@ export default function App() {
     }
     const onDpr = () => { fit(); watchDpr() }
     watchDpr()
-    fetch('/data/buildings.json').then(r => r.json()).then(rows => { picker.current = new Picker(rows); setReady(true) })
+    fetch(dataUrl(atlas, 'buildings.json')).then(r => r.json()).then(rows => { picker.current = new Picker(rows); setReady(true) })
     return () => { ro.disconnect(); dark.removeEventListener('change', theme); dprQuery.removeEventListener('change', onDpr); e.destroy(); f.destroy() }
   }, [atlas])
 
@@ -298,7 +299,7 @@ export default function App() {
             const e = eng.current
             e.flyTo((ev.clientX - r.left) / OW * atlas.width, (ev.clientY - r.top) / OH * atlas.height, e.s)
           }}>
-          <img src={`/tiles/${top}/0_0.webp`} alt="" style={{ width: 512 * ok, height: 512 * ok }} draggable={false} />
+          <img src={tileUrl(atlas, `${top}/0_0`)} alt="" style={{ width: 512 * ok, height: 512 * ok }} draggable={false} />
           <span className="vp" style={vr} />
         </div>
         <div className="ctrl">

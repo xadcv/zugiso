@@ -2,7 +2,7 @@
 
 Level 0 is the native pixel-art canvas (lossless WebP). Each higher level halves
 the resolution with a box filter (lossy WebP). Writes into public/tiles and
-public/data/atlas.json.
+public/data/atlas.json, which carries a content hash `v` for cache busting.
 """
 import json
 import math
@@ -16,6 +16,7 @@ from PIL import Image
 from common import E0, KH, N0, REPO, S, TILE, WORK
 from fetch_rasters import GX0, GY0, open_mm
 from render import CANVAS_H, CANVAS_W, OUT, XO, YO
+from tileversion import content_version
 
 DEST = REPO / "public" / "tiles"
 CLEAR = (0, 0, 0, 0)
@@ -120,7 +121,8 @@ def export_meta(levels):
     (REPO / "public" / "data" / "buildings.json").write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")))
     meta = dict(tile=TILE, width=CANVAS_W, height=CANVAS_H, levels=len(levels),
                 tiles=[[f"{x}_{y}" for x, y in lv] for lv in levels], places=places,
-                projection=dict(E0=E0, N0=N0, S=S, KH=KH, XO=XO, YO=YO))
+                projection=dict(E0=E0, N0=N0, S=S, KH=KH, XO=XO, YO=YO),
+                v=content_version())  # the viewer adds it to tile URLs, so new tiles bypass browser caches
     (REPO / "public" / "data" / "atlas.json").write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")))
     print("meta written", len(rows), "buildings")
 

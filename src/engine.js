@@ -4,6 +4,14 @@
 
 const LRU_MAX = 700
 
+// Tiles and data are cached for a year, so their URLs carry the content hash that
+// pyramid.py writes into atlas.json. A regenerated set then never mixes with tiles
+// a browser fetched earlier (old opaque tiles showed as white blocks next to new
+// transparent ones).
+const stamp = a => (a.v ? `?v=${a.v}` : '')
+export const tileUrl = (a, key) => `/tiles/${key}.webp${stamp(a)}`
+export const dataUrl = (a, name) => `/data/${name}${stamp(a)}`
+
 export const THEMES = {
   light: { label: '#ffffff', labelInk: '#006fb5', select: '#006fb5' },
   dark: { label: '#10151b', labelInk: '#6db6ee', select: '#6db6ee' },
@@ -141,7 +149,7 @@ export class Engine {
     img.decoding = 'async'
     e = { img, ok: false }
     img.onload = () => { e.ok = true; this.dirty = true }
-    img.src = `/tiles/${k}.webp`
+    img.src = tileUrl(this.a, k)
     this.cache.set(k, e)
     if (this.cache.size > LRU_MAX) {
       const first = this.cache.keys().next().value

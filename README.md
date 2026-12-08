@@ -108,7 +108,8 @@ uv run python render.py preview 2681616 1224461 430 1600 1000 zytturm 2
 ```
 pipeline/   acquisition, analysis, renderer, pyramid, validation (Python)
 src/        viewer: tile engine, building picker, interface (React)
-public/     tiles/{level}/{x}_{y}.webp and data/*.json
+public/     tiles/{level}/{x}_{y}.webp and data/*.json; atlas.json carries a content hash `v`
+            that the viewer adds to every tile URL, so regenerated tiles bypass browser caches
 docs/       images for this page
 ```
 
