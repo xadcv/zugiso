@@ -379,6 +379,19 @@ def directions(parts, npos):
                 r["dir"] = sign
             elif kinds == {CLS["Einfahrt"]}:
                 r["dir"] = -sign
+    # a slip road the hop count left open (both ends equally far from the motorway) runs on from
+    # the one slip road of its own kind that it continues
+    for _ in range(4):
+        for r in ramps:
+            if r["dir"]:
+                continue
+            for n, s in ((r["n0"], 1), (r["n1"], -1)):
+                nb = [x for _, x in radj[n] if x is not r and x["cls"] == r["cls"] and x["dir"]]
+                if len(nb) == 1:
+                    x = nb[0]
+                    into = (x["n1"] == n) == (x["dir"] > 0)
+                    r["dir"] = s if into else -s
+                    break
     # divided roads: the twin carriageway is on the left
     div = [r for r in parts if r["wahr"] and not r["kreisel"] and r["cls"] not in (CLS["Einfahrt"], CLS["Ausfahrt"])]
     samp, owner, tang = [], [], []
@@ -406,7 +419,7 @@ def directions(parts, npos):
                     continue
                 d = samp[j] - p
                 lat = t[0] * d[1] - t[1] * d[0]
-                if abs(lat) < 3.0 or abs(np.dot(d, t)) > 25.0:
+                if abs(lat) < 0.8 or abs(np.dot(d, t)) > 25.0:      # (motorway lines lie close to the median)
                     continue
                 if np.dot(t, tang[j]) > 0:            # a parallel lane the same way: not a twin
                     continue
