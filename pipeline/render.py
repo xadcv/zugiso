@@ -70,9 +70,12 @@ CROP_RAMPS = np.array([RAMP_ID[n] for n in ("lush", "meadow", "hay", "wheat", "p
 
 # ------------------------------------------------------------------ kernels
 @nb.njit(cache=True, fastmath=True)
-def raster(sx, sy, sz, tris, off, zbuf, ibuf, keep_min):
+def raster(sx, sy, sz, tris, hole, hx, hy, off, zbuf, ibuf, keep_min):
+    """Depth-buffer the triangles. A triangle with hole[t] set is wire mesh: only the pixels of a diagonal
+    lattice (period 4 px, in canvas coordinates hx + px, hy + py) are drawn, so what is behind shows through."""
     H, W = zbuf.shape
     for t in range(tris.shape[0]):
+        mesh = hole[t] != 0
         i0, i1, i2 = tris[t, 0], tris[t, 1], tris[t, 2]
         x0, y0, z0 = sx[i0], sy[i0], sz[i0]
         x1, y1, z1 = sx[i1], sy[i1], sz[i1]
@@ -90,6 +93,8 @@ def raster(sx, sy, sz, tris, off, zbuf, ibuf, keep_min):
         for py in range(miny, maxy + 1):
             cy = py + 0.5
             for px in range(minx, maxx + 1):
+                if mesh and ((hx + px + hy + py) & 3) != 0 and ((hx + px - hy - py) & 3) != 0:
+                    continue
                 cx = px + 0.5
                 w0 = ((x1 - cx) * (y2 - cy) - (x2 - cx) * (y1 - cy)) * inv
                 if w0 < -1e-6:
@@ -335,8 +340,8 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                 nz = b_n[k, 2]
                 if kind == 0:
                     ramp = surf_ramp[b_surf[k]]
-                    if ramp != RID_SOLAR:
-                        # photovoltaic arrays found pixel by pixel in SWISSIMAGE
+                    if ramp != RID_SOLAR and ramp != RID_PLAZA:
+                        # photovoltaic arrays found pixel by pixel in SWISSIMAGE (not on paved terraces)
                         pc = int(math.floor(a + pv_c0))
                         pr = int(math.floor(pv_r0 - b))
                         if 0 <= pr < pv.shape[0] and 0 <= pc < pv.shape[1] * 8:
@@ -424,6 +429,12 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                             bayw = 1.25
                         elif style == 22:
                             bayw = 3.1
+                        elif style == 24:
+                            bayw = 3.2
+                        elif style == 25:
+                            bayw = 3.3
+                        elif style == 26:
+                            bayw = 4.6
                         else:
                             bayw = 99.0
                         nbay = max(1, int(fl / bayw + 0.5))
@@ -459,6 +470,190 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                             elif kpx > 0.6 and ztop > 0.9 and 0.65 <= zf < 0.9 and abs(cx) < 0.75:
                                 ramp = RID_STONE if style == 15 else RID_WHITE_W
                                 t += 1
+                        elif style == 24:
+                            # Regierungsgebäude: sandstone. Rusticated plinth and ground floor with round-arched
+                            # windows, a string course, the piano nobile with framed and hooded windows, a frieze
+                            # of oculi under the main cornice. The risalits (taller wall top) carry an arcade of
+                            # tall arched windows, an arched top storey and a balustraded attic; the east one
+                            # the entrance door.
+                            zr = h - REG_G
+                            ris = ztop + h > 432.0
+                            if (fu < 0.55 or fu > fl - 0.55) and zr > 2.3 and ztop > 0.75:
+                                # rusticated quoins
+                                if (pz // 2) % 2 == 0:
+                                    t += 1
+                                else:
+                                    t -= 1
+                            elif zr < 2.3:
+                                ramp = RID_STONE
+                                t -= 1
+                                if kpx > 0.6 and abs(cx) < 0.45 and 0.9 < zr < 1.7 and not (ris and onx > 0.6 and ib == 1):
+                                    win = True
+                            elif zr < 7.3:
+                                ar = 0.75 if (ris and onx > 0.6 and ib == 1) else 0.6
+                                top = (5.4 if ar > 0.7 else 5.9) + ar * math.sqrt(max(0.0, 1.0 - (cx / ar) ** 2))
+                                if kpx > 0.6 and abs(cx) < ar and (2.4 if ar > 0.7 else 3.4) < zr < top:
+                                    if ar > 0.7:
+                                        ramp = RID_WOOD
+                                        t = 1 if lam < 0.3 else 2
+                                    else:
+                                        win = True
+                                        if zr > 5.0 and h32(ib * 5 + 1, bi % 9973, 23) < 0.2:
+                                            lit = True
+                                elif kpx > 0.6 and abs(cx) < ar + 0.25 and zr < top + 0.3 and zr > top - 1.0:
+                                    t += 1
+                                elif (pz % 3) == 0:
+                                    t -= 1
+                            elif zr < 7.9:
+                                t += 1
+                            elif not ris:
+                                if ztop < 0.3:
+                                    t += 1
+                                elif ztop < 0.75:
+                                    t += 0
+                                elif kpx > 0.6 and 12.6 < zr < 13.4 and cx * cx + (zr - 13.0) ** 2 < 0.09:
+                                    win = True
+                                elif kpx > 0.6 and abs(cx) < 0.55 and 8.2 < zr < 10.9:
+                                    win = True
+                                    if zr > 9.8 and h32(ib * 5 + 2, bi % 9973, 23) < 0.25:
+                                        lit = True
+                                elif kpx > 0.6 and ((abs(cx) < 0.75 and 8.0 < zr < 11.0) or (abs(cx) < 0.9 and 11.15 < zr < 11.6)):
+                                    t += 1
+                            else:
+                                if ztop < 0.25:
+                                    t += 1
+                                elif ztop < 1.0:
+                                    # balustrade
+                                    if pu % 2 == 0:
+                                        t -= 1
+                                elif ztop < 1.6:
+                                    t += 1
+                                elif kpx > 0.6 and abs(cx) < 0.7 and 8.0 < zr < 10.2 + 0.7 * math.sqrt(max(0.0, 1.0 - (cx / 0.7) ** 2)):
+                                    win = True
+                                    if zr > 9.5 and h32(ib * 5 + 3, bi % 9973, 23) < 0.3:
+                                        lit = True
+                                elif kpx > 0.6 and abs(cx) < 0.5 and 12.4 < zr < 14.0 + 0.5 * math.sqrt(max(0.0, 1.0 - (cx / 0.5) ** 2)):
+                                    win = True
+                                elif 11.6 < zr < 12.0 or (kpx > 0.6 and abs(cx) > 0.5 * bw - 0.35):
+                                    t += 1
+                        elif style == 25:
+                            # Hauptpost (1902): rusticated granite ground floor with round-arched openings,
+                            # sandstone upper floors between giant pilasters, hooded windows, an entablature;
+                            # above the cornice the mansard of red-brown tiles with dormers. The bowed centre of the
+                            # west front: columns, the POST UND TELEGRAPH frieze, a balustraded attic with the
+                            # arms of Zug.
+                            zr = h - POST_G
+                            bow = a < POST_BOW[0] and abs(b - POST_BOW[1]) < POST_BOW[2]
+                            if bow:
+                                fb = b - POST_BOW[1] + 1.5 * POST_BOW[3]
+                                ib = int(math.floor(fb / POST_BOW[3]))
+                                cx = fb - (ib + 0.5) * POST_BOW[3]
+                                bw = POST_BOW[3]
+                            if zr < 0.6:
+                                ramp = RID_STONE
+                                t -= 2
+                            elif zr < 5.6:
+                                ramp = RID_STONE
+                                ar = 0.8
+                                top = 3.9 + ar * math.sqrt(max(0.0, 1.0 - (cx / ar) ** 2))
+                                if kpx > 0.5 and abs(cx) < ar and 0.9 < zr < top:
+                                    win = True
+                                    if zr > 2.0 and h32(ib * 3 + 1, bi % 9973, 29) < 0.45:
+                                        lit = True
+                                elif (pz % 3) == 0:
+                                    t -= 1
+                            elif zr < 6.1:
+                                ramp = RID_STONE
+                                t += 1
+                            elif zr < 16.6:
+                                if zr > 15.8:
+                                    t += 1
+                                elif zr > 15.0:
+                                    if bow and 15.15 < zr < 15.65 and pu % 3 != 0 and pz % 2 == 0:
+                                        t -= 2
+                                elif kpx > 0.5 and abs(cx) > 0.5 * bw - 0.4:
+                                    t += 1
+                                elif kpx > 0.5 and abs(cx) < 0.55 and 6.8 < zr < 10.3:
+                                    win = True
+                                    if zr > 9.0 and h32(ib * 3 + 2, bi % 9973, 29) < 0.3:
+                                        lit = True
+                                elif kpx > 0.5 and abs(cx) < 0.8 and 10.4 < zr < 10.9 + 0.25 * math.sqrt(max(0.0, 1.0 - (cx / 0.8) ** 2)):
+                                    t += 1
+                                elif kpx > 0.5 and abs(cx) < 0.5 and 11.5 < zr < 14.0:
+                                    win = True
+                                    if zr > 13.0 and h32(ib * 3 + 3, bi % 9973, 29) < 0.25:
+                                        lit = True
+                            elif bow:
+                                if zr > 18.6:
+                                    t += 1
+                                elif abs(b - POST_BOW[1]) < 0.7 and 17.0 < zr < 18.6:
+                                    if 17.55 < zr < 18.05:
+                                        ramp = RID_BLUE
+                                        t = 3
+                                    else:
+                                        ramp = RID_WHITE
+                                        t = 4
+                                elif zr > 17.0 and pu % 2 == 0:
+                                    t -= 1
+                            else:
+                                ramp = RID_RBROWN
+                                t = quant(2.2 + 2.6 * lam - (1.6 if shadow else 0.0), gx, gy, bayer)
+                                if kpx > 0.5 and abs(cx) < 0.45 and 17.4 < zr < 19.5:
+                                    win = True
+                                elif kpx > 0.5 and abs(cx) < 0.7 and 17.2 < zr < 19.9:
+                                    ramp = RID_WHITE_W
+                                    t = 4 if lam > 0.2 else 3
+                                elif pz % 3 == 0:
+                                    t -= 1
+                        elif style == 26:
+                            # St. Jakob, Cham: white render, grey stone plinth, pilasters and cornice; tall
+                            # round-arched windows with an oculus above in each bay. The tower: grey quoins, a gold
+                            # clock dial on each face of the top stage, a slate-clad octagonal belfry with arched
+                            # louvres.
+                            zr = h - SJ_G
+                            tower = a > SJ_TOWER[0] and b < SJ_TOWER[1] and ztop + h > 450.0
+                            if tower:
+                                cx = fu - 0.5 * fl
+                            if zr < 0.8:
+                                ramp = RID_STONE
+                                t -= 1
+                            elif tower and h > SJ_TZ[2]:
+                                ramp = RID_RSLATE
+                                ar = 0.45
+                                if kpx > 0.5 and abs(cx) < ar and SJ_TZ[2] + 4.0 < h < SJ_TZ[2] + 7.4 + ar * math.sqrt(max(0.0, 1.0 - (cx / ar) ** 2)):
+                                    win = True
+                                elif pz % 3 == 0:
+                                    t -= 1
+                            elif tower and (fu < 0.55 or fu > fl - 0.55):
+                                ramp = RID_STONE
+                                if (pz // 2) % 2 == 0:
+                                    t += 1
+                            elif tower and h > SJ_TZ[2] - 1.1:
+                                ramp = RID_STONE
+                                t += 1
+                            elif tower and h > SJ_TZ[0] - 1.8:
+                                dz = h - SJ_TZ[1]
+                                rr = math.sqrt(cx * cx + dz * dz)
+                                if kpx > 0.5 and rr < 1.45:
+                                    if rr > 1.22 or (abs(cx) < 0.13 and 0.0 < dz < 1.1) or (abs(dz) < 0.13 and 0.0 < cx < 0.75):
+                                        ramp = RID_WINDOW
+                                        t = 0
+                                    else:
+                                        ramp = RID_OCHRE
+                                        t = 5 if lam > 0.2 and not shadow else 4
+                            elif tower:
+                                if kpx > 0.5 and abs(cx) < 0.35 and 449.0 < h < 451.5 + 0.35 * math.sqrt(max(0.0, 1.0 - (cx / 0.35) ** 2)):
+                                    win = True
+                            elif ztop < 0.6:
+                                ramp = RID_STONE
+                                t += 1
+                            elif kpx > 0.5 and abs(cx) > 0.5 * bw - 0.45:
+                                ramp = RID_STONE
+                                t += 1
+                            elif kpx > 0.5 and abs(cx) < 0.65 and 3.0 < zr < 8.6 + 0.65 * math.sqrt(max(0.0, 1.0 - (cx / 0.65) ** 2)):
+                                win = True
+                            elif kpx > 0.5 and cx * cx + (zr - 11.3) ** 2 < 0.42:
+                                win = True
                         elif style == 14:
                             # chapel: stone plinth, pilasters between bays, an oculus in each bay
                             zc = 0.55 * wall_h
@@ -567,6 +762,9 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                                     lit = True
                             else:
                                 ramp = RID_WHITE_W
+                    elif style == 23:
+                        # aviary steel and wire mesh: no openings
+                        t += 0
                     elif style == 12:
                         # arena: light grey roof edge, dark glass band, bronze expanded metal,
                         # glazed ground floor on the south front under the canopy
@@ -939,6 +1137,10 @@ RID_WINDOW = RAMP_ID["window"]
 RID_SHUTTER = RAMP_ID["shutter"]
 RID_ROCK = RAMP_ID["rock"]
 RID_WOOD = RAMP_ID["wood"]
+RID_PLAZA = RAMP_ID["plaza"]
+RID_RBROWN = RAMP_ID["r_brown"]
+RID_RSLATE = RAMP_ID["r_slate"]
+RID_OCHRE = RAMP_ID["w_ochre"]
 RID_PAVE = RAMP_ID["pave"]
 RID_SOIL = RAMP_ID["soil"]
 RID_CLAY = RAMP_ID["clay"]
@@ -1010,6 +1212,102 @@ COOP_TEXT = np.array([[c == "X" for c in r] for r in (
     "XXX.", "....",                            # i
     "X...", "XXX.", "X.X.", "....",            # t
     "XX..", ".XXX", "XX..")], np.bool_)        # y
+
+# Ornithologischer Verein Zug on the Landsgemeindeplatz, after the cadastral survey (the Fasanerie's curb ring with
+# 520.7 m² inside; the Neue Voliere's outline), swissBUILDINGS3D heights and photographs on the society's website.
+# Fasanerie (1925): wire mesh on a green steel frame round the Fasanenhaus, 2.6 m to the eaves, the eaves bent in
+# to a low mesh roof with radial bars; the house of red-painted boards under a red tiled hipped roof, with a spire
+# and a weathervane. Neue Voliere (1987): a flat-roofed service block with a row of cages of black steel and mesh
+# along each long side, and at each end of a row a pavilion with a pyramid roof.
+FAS_EGID = 192000410
+NV_EGID = 9033798
+FAS_RING = [(11535.96, 14562.61), (11540.71, 14569.78), (11544.75, 14570.78), (11565.37, 14557.33),
+            (11560.41, 14545.27), (11557.1, 14543.18), (11550.33, 14543.98), (11538.63, 14551.38),
+            (11535.57, 14558.67)]
+FAS = dict(curb=0.35, eave=2.6, bend=3.25, inset=1.0, apex=3.9, post=2.8)
+NV = dict(o=(11578.92, 14612.75), u=(11596.34, 14611.3), L=17.48, D=12.2, core=(3.3, 8.9), core_h=4.2,
+          cage_h=3.4, pav=3.4, pav_h=5.2, post=2.3)
+LANDMARK[FAS_EGID] = (6, "w_brick")
+# Regierungsgebäude (1869-73), Seestrasse 2: storey lines measured on photographs of the east front (Wikimedia
+# Commons), as heights above the Postplatz (REG_G); swissBUILDINGS3D gives the massing, the risalits and the pediment
+REG_EGID = 9033799
+REG_G = 416.7
+LANDMARK[REG_EGID] = (24, "w_stone")
+# Hauptpost (Post und Telegraph, 1902), Postplatz: storey lines from photographs of the west front (Wikimedia
+# Commons), above the pavement (POST_G); swissBUILDINGS3D gives the block, the mansard (as a set-back wall), the bow
+# and the dome. POST_BOW: the bow lies west of a and within d of b0, in bays of width w.
+POST_EGID = 11528165
+POST_G = 418.93
+POST_BOW = (11703.6, 14666.4, 4.8, 2.63)
+POST_DOME = dict(c=(11705.3, 14666.4), z0=440.84)
+LANDMARK[POST_EGID] = (25, "w_cream")
+# Pfarrkirche St. Jakob, Cham (1783-96, Jakob Singer), after photographs (Wikimedia Commons) and the SWISSIMAGE
+# orthophoto; swissBUILDINGS3D gives nave, tower (square shaft to 466.1 m, octagonal belfry, needle spire to 503 m).
+# SJ_TOWER: the tower lies east of a and south of b; SJ_TZ: clock-stage foot, clock centre, belfry foot.
+SJ_EGID = 502217663
+SJ_G = 428.2
+SJ_TOWER = (7390.0, 15868.2)
+SJ_TZ = (459.5, 462.3, 466.1)
+LANDMARK[SJ_EGID] = (26, "w_white")
+# Kloster Frauenthal (Cistercian nuns; east and south wings 1696-98, church remodelled 1731-33), after photographs
+# (Wikimedia Commons) and the SWISSIMAGE orthophoto: the white church under near-black brown tiles, a square red ridge
+# turret where the east wing meets the church and a small lantern turret near its west gable; the convent wings white
+# with green shutters under brown tiles, the dormers with red cheeks.
+FR_CHURCH = 502217120
+FR_CONVENT = 312994
+# main ridge turret, scaled from photographs against the survey's square (3.0 m, turned -9.7 deg) and the
+# swissSURFACE3D tip at 426.2: red flared skirt on the east wing's roof, red shaft with an arched belfry, a clock
+# gable on each face, a red needle spire and a gilt cross
+FR_TURRET = dict(c=(4650.35, 19642.33), th=math.atan2(-0.25, 1.47), skirt0=404.7, skirt1=407.4, belfry=410.9,
+                 cornice=413.4, gable=415.1, needle=415.5, tip=426.2)
+# west ridge turret on the church ridge (411.47): red base, white lantern, red bell cap and needle to 418.1
+FR_WEST = dict(c=(4626.5, 19654.2), z0=411.0, lantern=412.3, cap=413.6, needle=414.7, tip=418.1)
+LANDMARK[FR_CHURCH] = (7, "w_white")
+LANDMARK[FR_CONVENT] = (1, "w_white")
+LANDMARK[502217125] = (1, "w_white")
+# roof colours set by hand: (ramp, lowest roof height); Zytturm's glazed tiles, the Fasanenhaus, the
+# Regierungsgebäude's slate (not its terrace)
+ROOF_RAMP = [(191781411, "blue", -1e9, 1e9), (FAS_EGID, "r_red", -1e9, 1e9), (REG_EGID, "r_slate", 425.0, 1e9),
+             (REG_EGID, "plaza", -1e9, 425.0), (POST_EGID, "r_brown", 435.0, 1e9),
+             (SJ_EGID, "r_slate", 465.0, 477.9), (SJ_EGID, "r_copper", 477.9, 1e9),
+             (FR_CHURCH, "r_maroon", -1e9, 1e9), (FR_CONVENT, "r_brown", -1e9, 1e9), (502217125, "r_brown", -1e9, 1e9)]
+
+
+def _offset(R, d):
+    """Mitred offset of a closed ring, outwards by d (inwards for d < 0); keeps the vertex count."""
+    P = np.asarray(R, np.float64)
+    n = len(P)
+    area = 0.5 * sum(P[i, 0] * P[(i + 1) % n, 1] - P[(i + 1) % n, 0] * P[i, 1] for i in range(n))
+    sgn = 1.0 if area > 0 else -1.0       # counter-clockwise: the outward normal is (dy, -dx)
+    out = []
+    for i in range(n):
+        e0 = P[i] - P[i - 1]
+        e1 = P[(i + 1) % n] - P[i]
+        n0 = sgn * np.array([e0[1], -e0[0]]) / np.linalg.norm(e0)
+        n1 = sgn * np.array([e1[1], -e1[0]]) / np.linalg.norm(e1)
+        out.append(tuple(P[i] + d * (n0 + n1) / (1.0 + n0 @ n1)))
+    return out
+
+
+def _bar(p, q, w):
+    """A flat strip of width w from p to q (3D points), for frame members on a roof or eave."""
+    p, q = np.asarray(p, np.float64), np.asarray(q, np.float64)
+    d = q[:2] - p[:2]
+    ln = np.linalg.norm(d)
+    if ln < 1e-6:
+        return []
+    s = np.array([-d[1], d[0]]) / ln * (w / 2)
+    return [(0, [(p[0] - s[0], p[1] - s[1], p[2]), (p[0] + s[0], p[1] + s[1], p[2]),
+                 (q[0] + s[0], q[1] + s[1], q[2]), (q[0] - s[0], q[1] - s[1], q[2])])]
+
+
+def _post(c, e, w, z0, z1):
+    """A square post of side w centred at c, sides along the unit plan direction e."""
+    e = np.asarray(e, np.float64)
+    f = np.array([-e[1], e[0]])
+    h = w / 2
+    sq = [tuple(np.asarray(c) + h * (su * e + sv * f)) for su, sv in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    return _walls(sq, z0, z1) + [(0, [(*p, z1) for p in sq])]
 
 
 def _ring(c, r, n, a0):
@@ -1242,13 +1540,17 @@ class World:
                    else np.zeros((1, 1), np.uint8))
         # landmarks: Zytturm's blue-and-white glazed tile roof (EGID 191781411)
         egids = np.array([b["egid"] for b in info])
-        for egid in (191781411,):
+        for egid, ramp, zmin, zmax in ROOF_RAMP:
             for bi in np.nonzero(egids == egid)[0]:
-                self.surf_ramp[plane[(self.b_bld == bi) & (self.b_kind == 0)]] = RAMP_ID["blue"]
+                rt = np.nonzero((self.b_bld == bi) & (self.b_kind == 0))[0]
+                zt = self.bv[self.bt[rt]][:, :, 2].mean(1)
+                rt = rt[(zt > zmin) & (zt <= zmax)]
+                self.surf_ramp[plane[rt]] = RAMP_ID[ramp]
         # the arena's roof overhangs its walls; its light grey edge band hangs from the roof outline
         for egid, depth in FASCIA.items():
             for bi in np.nonzero(egids == egid)[0]:
                 self.add_fascia(bi, depth)
+        self.mesh_bld, self.noink_bld = [], []
         self.add_landmark_parts()
         # drop ground surfaces (never visible from above)
         keep = self.b_kind != 2
@@ -1340,10 +1642,15 @@ class World:
         r = int((GY0 - (b + N0)) / 2)
         return float(self.dtm[r, c])
 
-    def add_part(self, faces, style, wall, roof):
+    def add_part(self, faces, style, wall, roof, mesh=False, noink=False):
         """Append a hand-modelled part as its own pseudo-building: faces are (kind, planar polygon in local
-        a, b and absolute z); kind 0 roof (lit from above), 1 wall. Returns the new building index."""
+        a, b and absolute z); kind 0 roof (lit from above), 1 wall. A mesh part is drawn as a see-through
+        lattice and casts no shadow; mesh and noink parts get no outline. Returns the new building index."""
         bi = len(self.bld_style)
+        if mesh:
+            self.mesh_bld.append(bi)
+        if mesh or noink:
+            self.noink_bld.append(bi)
         allp = np.concatenate([np.asarray(p, np.float64) for _, p in faces])
         cen = allp.mean(0)
         self.bld_style = np.append(self.bld_style, style).astype(np.int32)
@@ -1419,6 +1726,259 @@ class World:
                 faces += _gable(a0 + k * w, b0, a0 + (k + 1) * w, b1, zl, zg + 2.3, zg + 3.4)
             self.add_part(faces, 17, "w_white", "r_white")
         self.add_coop()
+        self.add_aviaries()
+        self.add_post_dome()
+        self.add_frauenthal()
+
+    def add_dormers(self, bi, spacing=3.6, w=1.3, wall="w_white", roof="r_brown"):
+        """Small gabled dormers along the eaves of every long, steep roof plane of building bi: front wall 1.2 m
+        tall set 1.2 m up the slope, glazed, under a little gable roof."""
+        rt = np.nonzero((self.b_bld == bi) & (self.b_kind == 0))[0]
+        body, panes = [], []
+        for sid in np.unique(self.b_surf[rt]):
+            m = rt[self.b_surf[rt] == sid]
+            n = self.b_n[m].mean(0)
+            hn = math.hypot(n[0], n[1])
+            if not (0.5 < n[2] < 0.9):
+                continue
+            dd = np.array([n[0], n[1]]) / hn                  # downslope, outwards
+            e = np.array([-dd[1], dd[0]])
+            tan = hn / n[2]
+            P = self.bv[self.bt[m]].reshape(-1, 3)
+            zmin = P[:, 2].min()
+            if P[:, 2].max() - zmin < 3.0:
+                continue
+            ev = P[P[:, 2] < zmin + 0.2]
+            te = float((ev[:, :2] @ dd).mean())
+            poly = shapely.union_all([shapely.Polygon(t[:, :2]) for t in self.bv[self.bt[m]]]).buffer(-0.7)
+            se = P[:, :2] @ e
+            s0, s1 = se.min(), se.max()
+            if s1 - s0 < 6.0:
+                continue
+            k = int((s1 - s0 - 3.0) / spacing)
+            for j in range(k + 1):
+                sc = 0.5 * (s0 + s1) + (j - 0.5 * k) * spacing
+
+                def Q(u, sv, z):        # u: metres up the slope from the eave line, sv: along the eave
+                    xy = (te - u) * dd + sv * e
+                    return (float(xy[0]), float(xy[1]), float(z))
+
+                uf = 1.2
+                zf0 = zmin + uf * tan
+                zf1 = zf0 + 1.2
+                zr = zf1 + 0.6
+                us = (zf1 - zmin) / tan
+                ur = (zr - zmin) / tan
+                foot = shapely.Polygon([Q(uf, sc - w / 2, 0)[:2], Q(uf, sc + w / 2, 0)[:2],
+                                        Q(ur, sc + w / 2, 0)[:2], Q(ur, sc - w / 2, 0)[:2]])
+                if not poly.contains(foot):
+                    continue
+                a, b_ = sc - w / 2, sc + w / 2
+                body += [(1, [Q(uf, a, zf0), Q(uf, b_, zf0), Q(uf, b_, zf1), Q(uf, sc, zr), Q(uf, a, zf1)]),
+                         (1, [Q(uf, a, zf0), Q(uf, a, zf1), Q(us, a, zf1)]),
+                         (1, [Q(uf, b_, zf0), Q(us, b_, zf1), Q(uf, b_, zf1)]),
+                         (0, [Q(uf - 0.15, a - 0.15, zf1 - 0.1), Q(uf - 0.15, sc, zr), Q(ur, sc, zr), Q(us, a - 0.15, zf1 - 0.1)]),
+                         (0, [Q(uf - 0.15, b_ + 0.15, zf1 - 0.1), Q(uf - 0.15, sc, zr), Q(ur, sc, zr), Q(us, b_ + 0.15, zf1 - 0.1)])]
+                panes.append((1, [Q(uf - 0.03, a + 0.3, zf0 + 0.25), Q(uf - 0.03, b_ - 0.3, zf0 + 0.25),
+                                  Q(uf - 0.03, b_ - 0.3, zf1 - 0.1), Q(uf - 0.03, a + 0.3, zf1 - 0.1)]))
+        if body:
+            self.add_part(body, 23, wall, roof)
+            self.add_part(panes, 23, "r_glass", "r_glass", noink=True)
+        return len(panes)
+
+    def add_frauenthal(self):
+        """Kloster Frauenthal: the two ridge turrets of the church and the convent's dormers (FR_TURRET,
+        FR_WEST)."""
+        T = FR_TURRET
+        c = T["c"]
+        egids = np.array([b["egid"] for b in self.info])
+        for bi in np.nonzero(egids == FR_CHURCH)[0]:
+            tt = np.nonzero(self.b_bld == bi)[0]
+            cen = self.bv[self.bt[tt]].mean(1)
+            near = (cen[:, 2] > T["skirt0"]) & (np.hypot(cen[:, 0] - c[0], cen[:, 1] - c[1]) < 2.6)
+            self.b_kind[tt[near]] = 2
+        q = math.pi / 4
+
+        def sq(h):                                  # square of half-side h, sides along the church axis
+            return _ring(c, h * math.sqrt(2.0), 4, T["th"] + q)
+
+        e = (math.cos(T["th"]), math.sin(T["th"]))
+        red = "w_crimson"
+        self.add_part(_band(sq(2.0), T["skirt0"], sq(1.5), T["skirt1"]), 23, red, red)
+        self.add_part(_walls(sq(1.5), T["skirt1"], T["belfry"]), 23, red, red)
+        self.add_part(_walls(sq(1.5), T["belfry"], T["cornice"]), 16, red, red)
+        self.add_part(_band(sq(1.62), T["cornice"], sq(1.62), T["cornice"] + 0.25), 23, "w_white", "w_white")
+        zc, zg = T["cornice"] + 0.25, T["gable"]
+        gab, helm, disc = [], [], []
+        C = sq(1.5)
+        zn = T["needle"]
+        B = [(c[0] + 0.45 * (p[0] - c[0]), c[1] + 0.45 * (p[1] - c[1]), zn) for p in C]
+        helm.append((0, B))
+        for k in range(4):
+            p0, p1 = C[k], C[(k + 1) % 4]
+            m = (0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1]))
+            gab.append((1, [(*p0, zc), (*p1, zc), (*m, zg)]))
+            # gable helm: the eaves of two gables meet at each corner and rise to the needle's foot
+            helm += [(0, [(*p0, zc), (*m, zg), B[k]]), (0, [(*m, zg), (*p1, zc), B[(k + 1) % 4]]),
+                     (0, [(*m, zg), B[(k + 1) % 4], B[k]])]
+            # gilt clock dial on the gable
+            n = (m[0] - c[0], m[1] - c[1])
+            ln = math.hypot(*n)
+            n = (n[0] / ln, n[1] / ln)
+            t = (-n[1], n[0])
+            o = (m[0] + 0.03 * n[0], m[1] + 0.03 * n[1])
+            zd = zc + 0.55
+            disc.append((1, [(o[0] - 0.32 * t[0], o[1] - 0.32 * t[1], zd - 0.32),
+                             (o[0] + 0.32 * t[0], o[1] + 0.32 * t[1], zd - 0.32),
+                             (o[0] + 0.32 * t[0], o[1] + 0.32 * t[1], zd + 0.32),
+                             (o[0] - 0.32 * t[0], o[1] - 0.32 * t[1], zd + 0.32)]))
+            # corner pinnacle
+            helm += _post(p0, e, 0.18, zc, zc + 1.3)
+        self.add_part(gab, 23, red, red)
+        self.add_part(helm, 23, red, red)
+        self.add_part(disc, 23, "w_ochre", "w_ochre", noink=True)
+        # the needles are one or two map pixels wide: drawn without ink so that they read red, not black
+        R8 = _ring(c, 0.7, 8, T["th"] + math.pi / 8)
+        self.add_part(_cone(R8, T["needle"], c, T["tip"]), 23, red, red, noink=True)
+        self.add_part(_post(c, e, 0.12, T["tip"] - 0.1, T["tip"] + 1.4)
+                      + _walls([(c[0] - 0.4 * e[0], c[1] - 0.4 * e[1]), (c[0] + 0.4 * e[0], c[1] + 0.4 * e[1])],
+                               T["tip"] + 0.85, T["tip"] + 1.0), 23, "w_ochre", "w_ochre", noink=True)
+        # west ridge turret
+        W = FR_WEST
+        c = W["c"]
+        self.add_part(_post(c, e, 1.3, W["z0"], W["lantern"]), 23, red, red)
+        a8 = T["th"] + math.pi / 8
+        self.add_part(_walls(_ring(c, 0.6, 8, a8), W["lantern"], W["cap"]), 16, "w_white", "w_white")
+        self.add_part(_bell(c, [(0.8, W["cap"]), (0.7, W["cap"] + 0.4), (0.4, W["cap"] + 0.8), (0.2, W["needle"])], a8),
+                      23, red, red)
+        self.add_part(_cone(_ring(c, 0.2, 8, a8), W["needle"], c, W["tip"]), 23, red, red, noink=True)
+        self.add_part(_post(c, e, 0.1, W["tip"] - 0.1, W["tip"] + 0.9), 23, "w_ochre", "w_ochre", noink=True)
+        for bi in np.nonzero(egids == FR_CONVENT)[0]:
+            self.add_dormers(bi, wall=red)
+
+    def add_post_dome(self):
+        """The Hauptpost's dome: the survey's cone is replaced by a bell of red-brown tiles with eight dormers
+        and a lantern."""
+        T = POST_DOME
+        c, z = T["c"], T["z0"]
+        egids = np.array([b["egid"] for b in self.info])
+        for bi in np.nonzero(egids == POST_EGID)[0]:
+            rt = np.nonzero((self.b_bld == bi) & (self.b_kind == 0))[0]
+            cen = self.bv[self.bt[rt]].mean(1)
+            near = (cen[:, 2] > z - 0.1) & (np.hypot(cen[:, 0] - c[0], cen[:, 1] - c[1]) < 4.5)
+            self.b_kind[rt[near]] = 2
+        rings = [(3.55, z), (3.45, z + 1.15), (3.0, z + 2.45), (2.1, z + 3.45), (1.0, z + 4.05), (0.35, z + 4.35)]
+        dome = []
+        for (ra, za), (rb, zb) in zip(rings[:-1], rings[1:]):
+            dome += _band(_ring(c, ra, 16, 0.0), za, _ring(c, rb, 16, 0.0), zb)
+        lan = _ring(c, 0.35, 8, 0.0)
+        self.add_part(dome + _walls(lan, z + 4.35, z + 5.0) + _cone(lan, z + 5.0, c, z + 5.9), 23, "r_brown", "r_brown")
+        dorm = []
+        for k in range(8):
+            th = 2 * math.pi * k / 8
+            e = (math.cos(th), math.sin(th))
+            p = (c[0] + 3.15 * e[0], c[1] + 3.15 * e[1])
+            dorm += _post(p, (-e[1], e[0]), 0.8, z + 0.9, z + 1.9)
+        self.add_part(dorm, 23, "w_white", "r_brown")
+
+    def add_aviaries(self):
+        """The Fasanerie and the Neue Voliere of the Ornithologischer Verein (see FAS, NV)."""
+        T = FAS
+        R = [tuple(p) for p in FAS_RING]
+        g = float(np.median([self.ground_z(*p) for p in R]))
+        zc, ze, zb, za = g + T["curb"], g + T["eave"], g + T["bend"], g + T["apex"]
+        c = tuple(np.mean(np.asarray(R), 0))
+        # curb: concrete, 0.3 m wide, round the foot of the mesh
+        Ro = _offset(R, 0.3)
+        self.add_part(_walls(Ro, g - 0.3, zc) + _walls(R, g - 0.3, zc) + _band(Ro, zc, R, zc), 23, "w_conc", "w_conc")
+        # mesh: walls, the bent eave in two facets, the low pyramid roof
+        R1 = _offset(R, -0.4)
+        R2 = _offset(R, -T["inset"])
+        self.add_part(_walls(R, zc, ze) + _band(R, ze, R1, ze + 0.45) + _band(R1, ze + 0.45, R2, zb)
+                      + _cone(R2, zb, c, za), 23, "w_mesh", "w_mesh", mesh=True)
+        # green steel: posts every <= 2.8 m, a top rail, ribs over the eave at every post, radial bars to the apex
+        frame = []
+        Rr = _offset(R, 0.06)
+        frame += _walls(Rr, ze - 0.4, ze)
+        n = len(R)
+        for i in range(n):
+            p, q = np.asarray(R[i]), np.asarray(R[(i + 1) % n])
+            e = (q - p) / np.linalg.norm(q - p)
+            k = int(math.ceil(np.linalg.norm(q - p) / T["post"]))
+            for j in range(k):
+                f = j / k
+                po = p + f * (q - p)
+                out_ = np.array(_offset(R, 0.12)[i]) + f * (np.array(_offset(R, 0.12)[(i + 1) % n])
+                                                            - np.array(_offset(R, 0.12)[i]))
+                frame += _post(out_, e, 0.28, zc, ze)
+                p1 = np.asarray(R1[i]) + f * (np.asarray(R1[(i + 1) % n]) - np.asarray(R1[i]))
+                p2 = np.asarray(R2[i]) + f * (np.asarray(R2[(i + 1) % n]) - np.asarray(R2[i]))
+                frame += _bar((*po, ze + 0.05), (*p1, ze + 0.5), 0.28) + _bar((*p1, ze + 0.5), (*p2, zb + 0.05), 0.28)
+                if j == 0:
+                    frame += _bar((*p2, zb + 0.05), (*c, za + 0.05), 0.3)
+        self.add_part(frame, 23, "r_copper", "r_copper", noink=True)
+        # Fasanenhaus spire and weathervane over the ridge
+        egids = np.array([b["egid"] for b in self.info])
+        for bi in np.nonzero(egids == FAS_EGID)[0]:
+            rv = self.bv[self.bt[(self.b_bld == bi) & (self.b_kind == 0)].ravel()]
+            zt = float(rv[:, 2].max())
+            top = rv[rv[:, 2] > zt - 0.08, :2].mean(0)
+            sq = _ring(top, 0.42, 4, math.pi / 4)
+            self.add_part(_walls(sq, zt - 0.3, zt + 0.2) + _cone(sq, zt + 0.2, tuple(top), zt + 1.5), 23, "r_slate", "r_slate")
+            vane = _post(top, (1.0, 0.0), 0.22, zt + 1.5, zt + 2.7) + [
+                (1, [(top[0] - 0.05, top[1] + 0.1, zt + 2.2), (top[0] + 0.05, top[1] + 0.9, zt + 2.2),
+                     (top[0] + 0.05, top[1] + 0.9, zt + 2.6), (top[0] - 0.05, top[1] + 0.1, zt + 2.6)])]
+            self.add_part(vane, 23, "w_white", "r_white", noink=True)
+        # Neue Voliere: the survey's single solid is replaced by the block and its cages
+        T = NV
+        o = np.asarray(T["o"])
+        U = np.asarray(T["u"]) - o
+        U /= np.linalg.norm(U)
+        V = np.array([-U[1], U[0]])
+        L, D = T["L"], T["D"]
+
+        def P(u, v):
+            return tuple(o + u * U + v * V)
+
+        def rect(u0, u1, v0, v1):
+            return [P(u0, v0), P(u1, v0), P(u1, v1), P(u0, v1)]
+
+        for bi in np.nonzero(egids == NV_EGID)[0]:
+            self.b_kind[self.b_bld == bi] = 2
+        g = float(np.median([self.ground_z(*P(u, v)) for u in (0, L / 2, L) for v in (0, D / 2, D)]))
+        v0c, v1c = T["core"]
+        core = rect(0.3, L - 0.3, v0c, v1c)
+        self.add_part(_walls(core, g - 0.3, g + T["core_h"]) + [(0, [(*p, g + T["core_h"]) for p in core])],
+                      23, "w_grey", "r_slate")
+        lights = []
+        for vv in (5.0, 7.2):
+            for k in range(6):
+                uu = 3.4 + 1.95 * k
+                sq = rect(uu - 0.45, uu + 0.45, vv - 0.45, vv + 0.45)
+                lights += _walls(sq, g + T["core_h"], g + T["core_h"] + 0.35) + [(0, [(*p, g + T["core_h"] + 0.35) for p in sq])]
+        self.add_part(lights, 23, "w_white", "r_glass")
+        zt, pw, zp = g + T["cage_h"], T["pav"], g + T["pav_h"]
+        mesh, frame = [], []
+        for va, vb, vo in ((0.0, v0c, 0.0), (v1c, D, D)):     # vo: the row's outer side
+            box = rect(0.0, L, va, vb)
+            mesh += _walls(box, g, zt) + [(0, [(*p, zt) for p in rect(pw, L - pw, va, vb)])]
+            for ua in (0.0, L - pw):
+                sq = rect(ua, ua + pw, va, vb)
+                cc = P(ua + pw / 2, (va + vb) / 2)
+                mesh += _cone(sq, zt, cc, zp)
+                for p in sq:
+                    frame += _bar((*p, zt + 0.05), (*cc, zp + 0.05), 0.26)
+            # posts along the outer side and at the ends, a top rail round the row
+            us = [0.0, pw] + list(np.linspace(pw, L - pw, int(math.ceil((L - 2 * pw) / T["post"])) + 1)[1:-1]) + [L - pw, L]
+            sv = -1.0 if vo == 0.0 else 1.0
+            for uu in us:
+                frame += _post(P(uu, vo + 0.1 * sv), U, 0.26, g, zt)
+            for uu in (0.0, L):
+                frame += _post(P(uu + (0.1 if uu == 0 else -0.1), (va + vb) / 2), U, 0.26, g, zt)
+            rail = _offset(box, 0.05)
+            frame += _walls(rail, zt - 0.35, zt)
+        self.add_part(mesh, 23, "w_mesh", "w_mesh", mesh=True)
+        self.add_part(frame, 23, "rail", "rail", noink=True)
 
     def add_coop(self):
         """Coop City Zug from its parts (see COOP); the survey's solid of the building is dropped."""
@@ -1603,7 +2163,11 @@ class World:
         sxv = S * (V[:, 0] - V[:, 1]) - gx0
         syv = -S / 2 * (V[:, 0] + V[:, 1]) - KH * V[:, 2] - gy0
         sdv = VIEW[0] * V[:, 0] + VIEW[1] * V[:, 1] + VIEW[2] * V[:, 2]
-        raster(sxv, syv, sdv, tris_all, 0, zbuf, ibuf, True)
+        # wire-mesh parts: stippled in the view, no shadow
+        hole_all = np.zeros(len(tris_all), np.int8)
+        if self.mesh_bld:
+            hole_all[nT:nT + nB] = np.isin(self.b_bld[bsel], self.mesh_bld)
+        raster(sxv, syv, sdv, tris_all, hole_all, int(round(gx0)), int(round(gy0)), 0, zbuf, ibuf, True)
         if (ibuf >= 0).sum() == 0:
             return None
         # ------------------------------------------------ shadow map
@@ -1613,7 +2177,9 @@ class World:
         sh = int((L_[:, 1].max() + 5 - ly0) / SR) + 1
         smap = np.full((sh, sw), -np.inf, np.float64)
         dummy = np.zeros((1, 1), np.int32)
-        raster((L_[:, 0] - lx0) / SR, (L_[:, 1] - ly0) / SR, L_[:, 2], tris_all, 0, smap, dummy, False)
+        tris_sh = tris_all[hole_all == 0]
+        raster((L_[:, 0] - lx0) / SR, (L_[:, 1] - ly0) / SR, L_[:, 2], tris_sh, np.zeros(len(tris_sh), np.int8),
+               0, 0, 0, smap, dummy, False)
         # trees in region
         tsel = np.nonzero((self.t_v >= va2 - 20) & (self.t_v <= vb2 + 20) & (self.t_u >= ua2 - 20) & (self.t_u <= ub2 + 20))[0]
         th = self.th[tsel].astype(np.float64)
@@ -1679,7 +2245,15 @@ class World:
               nL, slab_n if nL else np.zeros((1, 3)), slab_top if nL else np.zeros(1), slab_w if nL else np.zeros(1),
               smap, LBASIS, lx0, ly0, SR, SUN,
               RAMP_BASE, RAMP_LEN, BAYER, out, grp, surf)
+        shaded = out
         out = outlines(out, grp, surf, zbuf, ibuf, nT, b_kind_c, nB, RAMP_BASE, RAMP_LEN, self.ink, self.b_n[bsel])
+        if self.noink_bld:
+            # mesh and slender frames keep their own colour: an ink line round every stipple dot or post
+            # would turn them black
+            g1 = grp - 1
+            ex = (g1 >= 0) & (g1 < len(self.bld_style))
+            ex[ex] = np.isin(g1[ex], self.noink_bld)
+            out[ex] = shaded[ex]
         # ------------------------------------------------ trees
         if len(tsel):
             sxt = S * (self.t_v[tsel]) - gx0

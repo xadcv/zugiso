@@ -81,6 +81,9 @@ RAMPS = {
     "w_frost":  ["#4c565c", "#69757a", "#8a979a", "#abb8b9", "#c9d4d2", "#e0e9e6", "#f1f7f4"],
     "w_mesh":   ["#33373d", "#454a51", "#5a6067", "#70777e", "#878e94", "#9fa6aa", "#b7bdbe"],
     "sign":     ["#6e2010", "#9c3218", "#c84620", "#e4602a", "#f38448"],
+    # Kloster Frauenthal: the church's near-black brown tiles, the red-painted turrets and dormer cheeks
+    "r_maroon": ["#1a1214", "#26191b", "#332123", "#40292a", "#4e3332", "#5e3e3b", "#704a45"],
+    "w_crimson": ["#3a1418", "#521a1e", "#6c2124", "#862829", "#9e2f2c", "#b43e36", "#c85446"],
 }
 
 PALETTE = []
