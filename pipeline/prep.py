@@ -12,6 +12,7 @@ import math
 import pickle
 
 import mapbox_earcut as earcut
+import numba as nb
 import numpy as np
 import shapely
 from rasterio import features
@@ -90,6 +91,121 @@ def classify_flat(rgb):
     return "r_slate"
 
 
+@nb.njit(cache=True)
+def _roof_raster(P, pl, r0, c0, idm, zb):
+    """Topmost roof plane id per 1 m pixel; P holds triangle corners in pixel space (col, row, z)."""
+    H, W = idm.shape
+    for t in range(P.shape[0]):
+        x0, y0, z0 = P[t, 0, 0] - c0, P[t, 0, 1] - r0, P[t, 0, 2]
+        x1, y1, z1 = P[t, 1, 0] - c0, P[t, 1, 1] - r0, P[t, 1, 2]
+        x2, y2, z2 = P[t, 2, 0] - c0, P[t, 2, 1] - r0, P[t, 2, 2]
+        den = (y1 - y2) * (x0 - x2) + (x2 - x1) * (y0 - y2)
+        if abs(den) < 1e-9:
+            continue
+        ca = max(int(math.floor(min(x0, x1, x2))), 0)
+        cb = min(int(math.ceil(max(x0, x1, x2))), W - 1)
+        ra = max(int(math.floor(min(y0, y1, y2))), 0)
+        rb = min(int(math.ceil(max(y0, y1, y2))), H - 1)
+        for r in range(ra, rb + 1):
+            py = r + 0.5
+            for c in range(ca, cb + 1):
+                px = c + 0.5
+                w0 = ((y1 - y2) * (px - x2) + (x2 - x1) * (py - y2)) / den
+                w1 = ((y2 - y0) * (px - x2) + (x0 - x2) * (py - y2)) / den
+                w2 = 1.0 - w0 - w1
+                if w0 < -1e-6 or w1 < -1e-6 or w2 < -1e-6:
+                    continue
+                z = w0 * z0 + w1 * z1 + w2 * z2
+                if z > zb[r, c]:
+                    zb[r, c] = z
+                    idm[r, c] = pl[t]
+
+
+def prep_pv(img, p, plane, roof, npl, flat_pl):
+    """Per-pixel photovoltaic arrays on roofs from SWISSIMAGE (1 m).
+
+    A roof pixel is a panel candidate when it is dark and blue-leaning (V < 75, B >= R + 3).
+    Planes where candidates cover 80 % or more are uniformly dark roofs (slate, eternit, shade)
+    and keep their plane-level colour. A 3x3 opening drops parapet shadow lines; then each
+    array of 8 m2 or more must look like modules: mean V >= 33 (deep shade is darker),
+    mean B - R >= 6 (dark roofing is neutral) and some module texture. An array on a flat
+    roof with roof 3.5 m higher within 4 m is shade cast by that roof and is dropped.
+    Writes pv1.bits (bit-packed on the img1 grid) and returns per plane: roof pixels,
+    panel pixels, and the mean colour of the non-panel pixels.
+    """
+    P = p[roof].copy()
+    P[:, :, 0] += E0 - GX0
+    P[:, :, 1] = GY0 - (P[:, :, 1] + N0)
+    c0 = max(int(P[:, :, 0].min()) - 2, 0)
+    r0 = max(int(P[:, :, 1].min()) - 2, 0)
+    c1 = min(int(P[:, :, 0].max()) + 3, img.shape[1])
+    r1 = min(int(P[:, :, 1].max()) + 3, img.shape[0])
+    idm = np.full((r1 - r0, c1 - c0), -1, np.int32)
+    zb = np.full(idm.shape, -1e9, np.float32)
+    _roof_raster(P, plane[roof].astype(np.int32), r0, c0, idm, zb)
+    rr, cc = np.nonzero(idm >= 0)
+    rgb = img[rr + r0, cc + c0].astype(np.int16)
+    R, G, B = rgb[:, 0], rgb[:, 1], rgb[:, 2]
+    cand = ((R + G + B) < 225) & (B >= R + 3)
+    pid = idm[rr, cc]
+    npix = np.bincount(pid, minlength=npl)
+    ncand = np.bincount(pid[cand], minlength=npl)
+    uniform = ncand >= 0.8 * np.maximum(npix, 1)
+    m = np.zeros(idm.shape, bool)
+    keep = cand & ~uniform[pid]
+    m[rr[keep], cc[keep]] = True
+    m = ndi.binary_opening(m, np.ones((3, 3), bool))
+    lab, n = ndi.label(m)
+    # per-array colour statistics
+    qr, qc = np.nonzero(lab)
+    ql = lab[qr, qc]
+    q = img[qr + r0, qc + c0].astype(np.float32)
+    qv = q.mean(1)
+    tex = np.zeros(len(qr), np.float32)
+    for dr, dc in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+        nb_ = img[np.clip(qr + r0 + dr, 0, img.shape[0] - 1), np.clip(qc + c0 + dc, 0, img.shape[1] - 1)]
+        tex += np.abs(nb_.astype(np.float32).mean(1) - qv) / 4
+    cnt = np.bincount(ql, minlength=n + 1).astype(np.float64)
+    den = np.maximum(cnt, 1)
+    mv = np.bincount(ql, qv, minlength=n + 1) / den
+    mbr = np.bincount(ql, q[:, 2] - q[:, 0], minlength=n + 1) / den
+    mtex = np.bincount(ql, tex, minlength=n + 1) / den
+    ok = (cnt >= 8) & (mv >= 33) & (mbr >= 6) & (mtex >= 5)
+    ok[0] = False
+    # shade cast by a higher roof next to the array
+    shade = 0
+    for i, sl in enumerate(ndi.find_objects(lab)):
+        if sl is None or not ok[i + 1]:
+            continue
+        ra, rb = max(sl[0].start - 4, 0), min(sl[0].stop + 4, lab.shape[0])
+        ca, cb = max(sl[1].start - 4, 0), min(sl[1].stop + 4, lab.shape[1])
+        me = lab[ra:rb, ca:cb] == i + 1
+        pls = idm[ra:rb, ca:cb][me]
+        if flat_pl[pls].mean() < 0.5:
+            continue
+        ring = ndi.binary_dilation(me, iterations=4) & ~me & (idm[ra:rb, ca:cb] >= 0)
+        if ring.any():
+            z = zb[ra:rb, ca:cb]
+            if z[ring].max() > np.median(z[me]) + 3.5:
+                ok[i + 1] = False
+                shade += 1
+    m = ok[lab]
+    del lab, zb
+    pv = m[rr, cc]
+    npv = np.bincount(pid[pv], minlength=npl)
+    rest = ~pv
+    acc = np.zeros((npl, 3))
+    for k in range(3):
+        acc[:, k] = np.bincount(pid[rest], rgb[rest, k].astype(np.float64), minlength=npl)
+    nrest = np.bincount(pid[rest], minlength=npl)
+    full = np.zeros(img.shape[:2], bool)
+    full[r0:r1, c0:c1] = m
+    np.packbits(full, axis=1).tofile(WORK / "pv1.bits")
+    print("pv arrays", int(ok.sum()), "of", n, "(", shade, "in shade of a higher roof );",
+          int(m.sum()), "m2 on", int((npv > 0).sum()), "planes;", int(uniform.sum()), "uniform dark planes")
+    return npix, npv, acc / np.maximum(nrest, 1)[:, None], nrest
+
+
 def prep_roofs(img):
     d = np.load(WORK / "bldg.npz")
     verts, tris, tri_k, tri_s, tri_b, tri_n = d["verts"], d["tris"], d["tri_k"], d["tri_s"], d["tri_b"], d["tri_n"]
@@ -114,6 +230,12 @@ def prep_roofs(img):
         np.add.at(acc, plane[roof], col * area[:, None])
         np.add.at(w, plane[roof], area)
     pmean = acc / np.maximum(w, 1e-9)[:, None]
+    flat_pl = np.zeros(npl, bool)
+    flat_pl[plane[roof]] = n[roof, 2] > 0.985
+    npix, npv, rest_mean, nrest = prep_pv(img, p, plane, roof, npl, flat_pl)
+    # colour of the roofing itself: leave the panel pixels out where the raster found them
+    part = (npv > 0) & (nrest >= 10)
+    pmean[part] = rest_mean[part]
     flat_t = n[:, 2] > 0.985
     # building-level colour of pitched roofs
     nb = tri_b.max() + 1
@@ -129,10 +251,19 @@ def prep_roofs(img):
         pl = plane[t]
         if pl in pl_fam:
             continue
+        # planes mostly under panels read as panels; elsewhere the pixel raster draws them,
+        # and the plane takes the colour of what is around the panels
+        if npix[pl] >= 20 and npv[pl] >= 0.6 * npix[pl]:
+            pl_fam[pl] = "r_solar"
+            continue
+        col = pmean[pl]
         if flat_t[t]:
-            pl_fam[pl] = classify_flat(pmean[pl])
+            f = classify_flat(col)
+            pl_fam[pl] = "r_slate" if (f == "r_solar" and npv[pl] > 0) else f
         else:
-            f = classify_pitched(pmean[pl])
+            f = classify_pitched(col)
+            if f == "r_solar" and npv[pl] > 0:
+                f = "r_slate"
             pl_fam[pl] = f if f in ("r_solar", "r_green") else bfam[tri_b[t]]
     ns = tri_s.max() + 1
     surf_ramp = np.full(ns, RAMP_ID["r_slate"], np.int16)

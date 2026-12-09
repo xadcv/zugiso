@@ -17,6 +17,7 @@ import json
 import math
 import os
 import pickle
+import re
 import sys
 import time
 from pathlib import Path
@@ -160,6 +161,7 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
           crop, cr_a0, cr_b1, ground_ramp, crop_ramps,
           # buildings
           nB, b_kind, b_bld, b_surf, b_n, bld_roof, surf_ramp, bld_wall, bld_style, bld_base, bld_top,
+          pv, pv_c0, pv_r0, w_u0, w_off, w_n, w_top,
           # structures
           nS, s_kind, s_n,
           # slab
@@ -324,6 +326,13 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                 nz = b_n[k, 2]
                 if kind == 0:
                     ramp = surf_ramp[b_surf[k]]
+                    if ramp != RID_SOLAR:
+                        # photovoltaic arrays found pixel by pixel in SWISSIMAGE
+                        pc = int(math.floor(a + pv_c0))
+                        pr = int(math.floor(pv_r0 - b))
+                        if 0 <= pr < pv.shape[0] and 0 <= pc < pv.shape[1] * 8:
+                            if (pv[pr, pc >> 3] >> (7 - (pc & 7))) & 1:
+                                ramp = RID_SOLAR
                     lam = nx * sun[0] + ny * sun[1] + nz * sun[2]
                     if lam < 0:
                         lam = 0.0
@@ -352,6 +361,15 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                         t += 1
                     out[py, px] = tone_idx(ramp, t, rbase, rlen)
                 else:
+                    # facade top above this point (before the normal is flipped)
+                    ztop = bld_top[bi] - h
+                    if w_n[k] > 0:
+                        hl0 = math.sqrt(nx * nx + ny * ny) + 1e-9
+                        jb = int(math.floor(a * ny / hl0 - b * nx / hl0 - w_u0[k]))
+                        jb = min(max(jb, 0), w_n[k] - 1)
+                        zt = w_top[w_off[k] + jb]
+                        if zt > -1e8:
+                            ztop = min(bld_top[bi], zt) - h
                     # wall: orient normal towards the camera
                     if nx * VIEW_A + ny * VIEW_B > 0:
                         nx = -nx
@@ -369,7 +387,6 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                     kpx = abs(S_ * (tx - ty))
                     um = a * tx + b * ty
                     zrel = h - bld_base[bi]
-                    ztop = bld_top[bi] - h
                     pu = int(math.floor(um * max(kpx, 0.25)))
                     pz = int(math.floor(zrel * KH_))
                     win = False
@@ -379,6 +396,49 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                         # timber barn: vertical boards
                         if pu % 2 == 0:
                             t -= 1
+                    elif style == 12:
+                        # arena: light grey roof edge, dark glass band, bronze expanded metal,
+                        # glazed ground floor on the south front under the canopy
+                        if ztop < 2.2:
+                            ramp = RID_CONC
+                        elif ztop < 5.0:
+                            win = True
+                            if pu % max(4, int(round(3.0 * kpx))) == 0:
+                                win = False
+                                t -= 1
+                        elif ny < -0.6 and zrel < 4.2 and zrel > 0.4:
+                            win = True
+                            if pu % max(4, int(round(2.0 * kpx))) == 0:
+                                win = False
+                        elif (pu + pz) % 3 == 0:
+                            t -= 1
+                    elif style == 11 and kpx > 0.5 and zrel > 0.5:
+                        # Uptown: grey crown band, bronze floor bands with window ribbons
+                        if ztop < 1.6:
+                            ramp = RID_CONC
+                            t += 1
+                        else:
+                            rz = pz % 7
+                            if 2 <= rz <= 5 and pu % max(5, int(round(3.5 * kpx))) != 0:
+                                win = True
+                            elif rz == 0:
+                                t += 1
+                    elif (style == 9 or style == 10) and kpx > 0.6 and ztop > 0.6 and zrel > 0.5:
+                        # residential towers: floor slabs, punched (to 2000) or tall (from 2001) windows
+                        rz = pz % 7
+                        if style == 9:
+                            per = max(4, int(round(2.6 * kpx)))
+                            wwid = max(2, int(round(1.4 * kpx)))
+                        else:
+                            per = max(4, int(round(2.2 * kpx)))
+                            wwid = max(2, int(round(1.5 * kpx)))
+                        cu = pu % per
+                        if rz == 0:
+                            t += 1
+                        elif (2 <= rz <= 5 if style == 10 else 2 <= rz <= 4) and cu < wwid:
+                            win = True
+                            if rz == 4 and cu == 0 and h32(gx // 4, gy // 7, 5) < 0.3:
+                                lit = True
                     elif kpx > 0.9 and ztop > 0.6 and zrel > 0.5:
                         if style == 2:
                             # office ribbons
@@ -432,8 +492,10 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                         wt = 1 if not shadow else 0
                         if lit:
                             wt = 3
-                        elif style == 3 or style == 2:
+                        elif style == 3 or style == 2 or style == 11:
                             wt = 2 + (1 if lam > 0.5 else 0) - (1 if shadow else 0)
+                        elif style == 12:
+                            wt = 0
                         out[py, px] = tone_idx(RID_WINDOW, wt, rbase, rlen)
                     else:
                         out[py, px] = tone_idx(ramp, t, rbase, rlen)
@@ -626,25 +688,48 @@ RID_GARDEN = RAMP_ID["garden"]
 RID_BALLAST = RAMP_ID["ballast"]
 RID_WHITE = RAMP_ID["white"]
 RID_BLUE = RAMP_ID["blue"]
+RID_CONC = RAMP_ID["w_conc"]
 PAPER_IDX = PAPER
 VIEW_A, VIEW_B = VIEW[0], VIEW[1]
 
 
+ARENA_EGID = 190457708    # Bossard Arena: bronze expanded-metal skin, grey roof edge, glass band
+UPTOWN_EGID = 190457711   # Uptown tower: bronze skin with window ribbons
+GLASS_TOWERS = {190695249}  # Park Tower: glass curtain wall
+FASCIA = {ARENA_EGID: 2.0}  # roof-edge band depth in m where the roof overhangs the walls
+HALL_RE = re.compile(r"(eis|curling|turn|sport|reit|tennis|lager|werk|produktions)halle|hangar", re.I)
+
+
 def wall_style(info):
     """style: 0 punched, 1 old punched+shutters, 2 office ribbon, 3 glass, 4 industrial,
-    5 shop ground floor, 6 timber barn, 7 church, 8 garage."""
+    5 shop ground floor, 6 timber barn, 7 church, 8 garage, 9 residential tower to 2000,
+    10 residential tower from 2001, 11 bronze tower with ribbons, 12 arena."""
+    egid = info["egid"]
+    if egid == ARENA_EGID:
+        return 12
+    if egid == UPTOWN_EGID:
+        return 11
+    if egid in GLASS_TOWERS:
+        return 3
     k = info["gklas"]
     art = info["art"]
     era = info["gbaup"]
     if art in ("Sakrales Gebaeude", "Kapelle", "Sakraler Turm") or k == 1272:
         return 7
-    if art == "Hochhaus":
+    # swissBUILDINGS3D tags some 20 m halls "Hochhaus"; a tower here is 25 m or more
+    if art == "Hochhaus" and info["h"] >= 25:
+        if 1110 <= k <= 1130 or (k == 0 and info["gastw"] > 0):
+            return 10 if era >= 8020 else 9
+        if k in (1251, 1252, 1242):
+            return 2
         return 3 if era >= 8019 or era == 0 else 2
     if k in (1271, 1276, 1278):
         return 6
+    if k in (0, 1265, 1274, 1278) and HALL_RE.search(info["name"] or ""):
+        return 4
     if k == 1242:
         return 8
-    if k in (1251, 1252):
+    if k in (1251, 1252, 1265):
         return 4
     if k in (1220, 1263, 1264, 1211, 1241):
         return 3 if era >= 8020 else 2
@@ -652,8 +737,6 @@ def wall_style(info):
         return 5
     if era and era <= 8012:
         return 1
-    if k in (1122, 1130) and era >= 8020:
-        return 0
     return 0
 
 
@@ -662,12 +745,14 @@ WALLS_MID = ["w_white", "w_cream", "w_grey", "w_salmon", "w_ochre", "w_white", "
 WALLS_NEW = ["w_white", "w_grey", "w_conc", "w_white", "w_wood", "w_cream"]
 WALLS_OFFICE = ["w_conc", "w_grey", "w_blue", "w_white"]
 WALLS_IND = ["w_grey", "w_conc", "w_blue", "w_grey"]
+WALLS_TOWER_OLD = ["w_conc", "w_white", "w_cream", "w_grey", "w_white"]
+WALLS_TOWER_NEW = ["w_white", "w_grey", "w_conc", "w_white", "w_cream"]
 
 
 def wall_ramp(info, style, i):
     rng = (info["egid"] or i) * 2654435761 % 4294967296
-    if style == 6:
-        return RAMP_ID["w_wood"]
+    if style in (6, 11, 12):
+        return RAMP_ID["w_wood"]   # timber; also the dark bronze of the arena and Uptown
     if style == 7:
         return RAMP_ID["w_white"]
     if style == 3:
@@ -678,11 +763,83 @@ def wall_ramp(info, style, i):
         lst = WALLS_IND
     elif style == 1:
         lst = WALLS_OLD
+    elif style == 9:
+        lst = WALLS_TOWER_OLD
+    elif style == 10:
+        lst = WALLS_TOWER_NEW
     elif info["gbaup"] >= 8020:
         lst = WALLS_NEW
     else:
         lst = WALLS_MID
     return RAMP_ID[lst[rng % len(lst)]]
+
+
+@nb.njit(cache=True)
+def _wall_bins(U, Z, grp, g_u0, g_off, bintop):
+    """For each 1 m bin along a facade, the highest wall edge above it."""
+    for t in range(U.shape[0]):
+        g = grp[t]
+        if g < 0:
+            continue
+        u0 = min(U[t, 0], U[t, 1], U[t, 2])
+        u1 = max(U[t, 0], U[t, 1], U[t, 2])
+        ja = int(math.floor(u0 - g_u0[g] + 0.01))
+        jb = int(math.ceil(u1 - g_u0[g] - 0.01))
+        for j in range(ja, jb):
+            uc = min(max(g_u0[g] + j + 0.5, u0), u1)
+            zt = -1e9
+            for e in range(3):
+                i0 = e
+                i1 = (e + 1) % 3
+                ua = U[t, i0]
+                ub = U[t, i1]
+                if min(ua, ub) - 1e-6 <= uc <= max(ua, ub) + 1e-6:
+                    if abs(ub - ua) < 1e-6:
+                        z = max(Z[t, i0], Z[t, i1])
+                    else:
+                        z = Z[t, i0] + (uc - ua) / (ub - ua) * (Z[t, i1] - Z[t, i0])
+                    if z > zt:
+                        zt = z
+            k = g_off[g] + j
+            if zt > bintop[k]:
+                bintop[k] = zt
+
+
+def wall_tops(bv, bt, b_kind, b_bld, b_n):
+    """Top of the facade per 1 m along each wall: facades are groups of wall triangles of one
+    building with the same direction (5 deg) and line (1 m). Returns per triangle the group's
+    u origin, bin offset and bin count, and the bin tops; u = a * ny - b * nx on the
+    un-flipped unit normal."""
+    wall = b_kind == 1
+    n = b_n
+    hl = np.sqrt(n[:, 0] ** 2 + n[:, 1] ** 2) + 1e-9
+    tx, ty = n[:, 1] / hl, -n[:, 0] / hl
+    p = bv[bt]
+    U = p[:, :, 0] * tx[:, None] + p[:, :, 1] * ty[:, None]
+    Z = p[:, :, 2]
+    c = p.mean(1)
+    off = (c[:, 0] * n[:, 0] + c[:, 1] * n[:, 1]) / hl
+    ang = np.round(np.arctan2(n[:, 1], n[:, 0]) / (np.pi / 36)).astype(np.int64) % 72
+    key = np.stack([b_bld.astype(np.int64), ang, np.round(off).astype(np.int64)], 1)
+    grp = np.full(len(bt), -1, np.int64)
+    wi = np.nonzero(wall)[0]
+    _, inv = np.unique(key[wi], axis=0, return_inverse=True)
+    inv = inv.ravel()
+    grp[wi] = inv
+    ng = inv.max() + 1
+    umin = np.full(ng, 1e18)
+    umax = np.full(ng, -1e18)
+    np.minimum.at(umin, inv, U[wi].min(1))
+    np.maximum.at(umax, inv, U[wi].max(1))
+    g_u0 = np.floor(umin)
+    g_n = (np.floor(umax - g_u0) + 1).astype(np.int64)
+    g_off = np.concatenate([[0], np.cumsum(g_n)[:-1]]).astype(np.int64)
+    bintop = np.full(int(g_n.sum()), -1e9)
+    _wall_bins(U, Z, grp, g_u0, g_off, bintop)
+    t_u0 = np.where(grp >= 0, g_u0[np.maximum(grp, 0)], 0.0)
+    t_off = np.where(grp >= 0, g_off[np.maximum(grp, 0)], 0).astype(np.int64)
+    t_n = np.where(grp >= 0, g_n[np.maximum(grp, 0)], 0).astype(np.int64)
+    return t_u0, t_off, t_n, bintop
 
 
 class World:
@@ -712,15 +869,25 @@ class World:
         self.surf_ramp = np.full(plane.max() + 1, RAMP_ID["r_slate"], np.int32)
         self.surf_ramp[plane] = surf_ramp[self.b_surf]
         self.b_surf = plane
+        pvf = WORK / "pv1.bits"
+        H1, W1 = open_mm("img1").shape[:2]
+        self.pv = (np.fromfile(pvf, np.uint8).reshape(H1, -1) if pvf.exists()
+                   else np.zeros((1, 1), np.uint8))
         # landmarks: Zytturm's blue-and-white glazed tile roof (EGID 191781411)
         egids = np.array([b["egid"] for b in info])
         for egid in (191781411,):
             for bi in np.nonzero(egids == egid)[0]:
                 self.surf_ramp[plane[(self.b_bld == bi) & (self.b_kind == 0)]] = RAMP_ID["blue"]
+        # the arena's roof overhangs its walls; its light grey edge band hangs from the roof outline
+        for egid, depth in FASCIA.items():
+            for bi in np.nonzero(egids == egid)[0]:
+                self.add_fascia(bi, depth)
         # drop ground surfaces (never visible from above)
         keep = self.b_kind != 2
         self.bt, self.b_kind, self.b_bld, self.b_surf, self.b_n = (self.bt[keep], self.b_kind[keep], self.b_bld[keep],
                                                                    self.b_surf[keep], self.b_n[keep])
+        # facade top per metre along each wall, so roof-edge bands follow multi-level roofs
+        self.w_u0, self.w_off, self.w_n, self.w_top = wall_tops(self.bv, self.bt, self.b_kind, self.b_bld, self.b_n)
         tri_c = self.bv[self.bt].mean(1)
         self.b_u = tri_c[:, 0] + tri_c[:, 1]
         self.b_v = tri_c[:, 0] - tri_c[:, 1]
@@ -788,6 +955,48 @@ class World:
             return None
         ua, ub = cu[sel][vis].min() - 50, cu[sel][vis].max() + 50
         return va, vb, ua, ub
+
+    def add_fascia(self, bi, depth):
+        """A vertical skirt `depth` m deep along the outline of building bi's roof, 0.15 m outside it."""
+        rt = np.nonzero((self.b_bld == bi) & (self.b_kind == 0))[0]
+        P = self.bv[self.bt[rt]]
+        key = lambda q: (round(q[0], 2), round(q[1], 2), round(q[2], 2))
+        cnt = {}
+        for t in range(len(rt)):
+            for e in range(3):
+                k = tuple(sorted((key(P[t, e]), key(P[t, (e + 1) % 3]))))
+                cnt[k] = cnt.get(k, 0) + 1
+        verts, tris, nrm = [], [], []
+        nv = len(self.bv)
+        for t in range(len(rt)):
+            for e in range(3):
+                p0, p1, p2 = P[t, e], P[t, (e + 1) % 3], P[t, (e + 2) % 3]
+                if cnt[tuple(sorted((key(p0), key(p1))))] != 1:
+                    continue
+                d = p1[:2] - p0[:2]
+                L = np.hypot(*d)
+                if L < 0.2:
+                    continue
+                o = np.array([d[1], -d[0]]) / L
+                if np.dot(o, p2[:2] - p0[:2]) > 0:
+                    o = -o
+                q0 = np.array([p0[0] + 0.15 * o[0], p0[1] + 0.15 * o[1], p0[2]])
+                q1 = np.array([p1[0] + 0.15 * o[0], p1[1] + 0.15 * o[1], p1[2]])
+                b = nv + len(verts)
+                verts += [q0, q1, q1 - [0, 0, depth], q0 - [0, 0, depth]]
+                tris += [[b, b + 1, b + 2], [b, b + 2, b + 3]]
+                nrm += [[o[0], o[1], 0.0]] * 2
+        if not tris:
+            return
+        m = len(tris)
+        pid = len(self.surf_ramp)
+        self.surf_ramp = np.append(self.surf_ramp, RAMP_ID["w_conc"]).astype(np.int32)
+        self.bv = np.concatenate([self.bv, np.array(verts)])
+        self.bt = np.concatenate([self.bt, np.array(tris, self.bt.dtype)])
+        self.b_kind = np.concatenate([self.b_kind, np.ones(m, self.b_kind.dtype)])
+        self.b_bld = np.concatenate([self.b_bld, np.full(m, bi, self.b_bld.dtype)])
+        self.b_surf = np.concatenate([self.b_surf, np.full(m, pid, self.b_surf.dtype)])
+        self.b_n = np.concatenate([self.b_n, np.array(nrm)])
 
     def render_chunk(self, X0, Y0):
         w = h = CW
@@ -935,6 +1144,8 @@ class World:
               crop, cr_a0, cr_b1, GROUND_RAMP, CROP_RAMPS,
               nB, b_kind_c, self.b_bld[bsel], self.b_surf[bsel], self.b_n[bsel],
               self.surf_ramp, self.surf_ramp, self.bld_wall, self.bld_style, self.bmin[:, 2], self.bmax[:, 2],
+              self.pv, float(E0 - GX0), float(GY0 - N0),
+              self.w_u0[bsel], self.w_off[bsel], self.w_n[bsel], self.w_top,
               nS, self.s_kind[ssel], self.s_n[ssel],
               nL, slab_n if nL else np.zeros((1, 3)), slab_top if nL else np.zeros(1), slab_w if nL else np.zeros(1),
               smap, LBASIS, lx0, ly0, SR, SUN,

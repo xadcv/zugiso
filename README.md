@@ -42,7 +42,7 @@ Zug has better raw material than New York or London. It has survey-grade roof so
 |---|---|---|
 | Acquire | swissBUILDINGS3D 3.0 CityGML, cadastral survey (INTERLIS 1), GWR, swissALTI3D, swissSURFACE3D, SWISSIMAGE | triangulated buildings, land-cover polygons, height rasters |
 | Analyse | canopy height model (surface minus terrain) | 743,507 trees with height, crown radius and type |
-| Analyse | SWISSIMAGE colour per roof plane | roof material: red tile, brown tile, slate, solar, green, … |
+| Analyse | SWISSIMAGE colour per roof plane, and per square metre for solar panels | roof material: red tile, brown tile, slate, solar, green, …; 2,299 photovoltaic arrays (76,329 m²) on partly covered roofs |
 | Render | one camera, one sun, one palette | 304 chunks of 2048 px: depth, normal and material per pixel, then cel shading, dither and outlines |
 | Publish | level-0 tiles | 9-level WebP pyramid, building outlines for picking |
 | Light | finished level-0 tiles, building register | `public/lights`: window thresholds by building class, street lamps on road edges in built-up areas |
@@ -86,8 +86,10 @@ At the viewer, `src/cars.js` keeps traffic only in and around the view, as many 
 
 ### Observed and stylised
 
-**Observed:** building geometry, roof planes and roof colour, terrain, land cover, roads, rail, walls, jetties, every tree position, its height, crown size and type.
-**Stylised:** façade colour and window pattern. These are chosen from each building's register class and construction year. A 1650 town house gets shutters; a 1990 office block gets window bands.
+**Observed:** building geometry, roof planes, roof colour and solar arrays, terrain, land cover, roads, rail, walls, jetties, every tree position, its height, crown size and type.
+**Stylised:** façade colour and window pattern. These are chosen from each building's register class and construction year. A 1650 town house gets shutters; a 1990 office block gets window bands; a residential tower gets floor slabs and flat windows, and a sports or storage hall gets cladding. A few landmarks are drawn from photographs: the Bossard Arena has its bronze expanded-metal skin, a dark glass band and the light grey edge of its overhanging roof, the Uptown tower its bronze window bands, and Park Tower its glass.
+
+**Solar panels.** A roof pixel of SWISSIMAGE (1 m) is a panel candidate when it is dark and leans blue (mean below 75, blue at least 3 above red). A 3×3 opening drops the shade lines of parapets. An array must cover 8 m² and look like modules: not as dark as deep shade (mean 33 or more), clearly blue (blue 6 above red) and with the texture of module joints, which rules out smooth dark slate and eternit. An array on a flat roof with roof 3.5 m higher within 4 m is shade cast by that roof and is dropped. A plane that is 80 % candidates keeps its plane colour, and one 60 % under arrays becomes solar as a whole. **Limit:** SWISSIMAGE is not a true orthophoto, so arrays on tall buildings can sit a metre or two off, and arrays in shade or of grey modules are missed.
 
 ### Validation
 
@@ -183,7 +185,7 @@ Z Zug händ mer besseri Rohdate: vermässni Dächer, d amtlichi Vermässig mit j
 |---|---|---|
 | Hole | swissBUILDINGS3D 3.0, amtlichi Vermässig (INTERLIS 1), GWR, swissALTI3D, swissSURFACE3D, SWISSIMAGE | Hüüser als Drüecksnetz, Bodebedeckig, Höchimodell |
 | Uswerte | Vegetationshöchi (Oberflächi minus Terrain) | 743 507 Bäum mit Höchi, Chronebreiti und Art |
-| Uswerte | SWISSIMAGE-Farb pro Dachflächi | Dachmaterial: rots Ziegel, bruuns Ziegel, Schiefer, Solar, grüen … |
+| Uswerte | SWISSIMAGE-Farb pro Dachflächi, und pro Quadratmeter für Solarpanel | Dachmaterial: rots Ziegel, bruuns Ziegel, Schiefer, Solar, grüen …; 2299 Solaraalage (76 329 m²) uf teilwiis belegte Dächer |
 | Zeichne | ei Kamera, ei Sunne, ei Farbpalette | 304 Stück à 2048 Pixel: Tüüfi, Normale und Material pro Pixel, denn Schattierig, Raster und Umriss |
 | Publiziere | Kachle uf Stuefe 0 | WebP-Pyramide mit 9 Stuefe, Hüüserumriss zum Aaklicke |
 | Lüchte | fertigi Kachle uf Stuefe 0, Gebäuderegister | `public/lights`: Fänschter nach Gebäudeklass, Strassälaterne a de Strasserändere im Siedligsgebiet |
@@ -203,8 +205,8 @@ Uf de Strasse fahred Auto, Lieferwäge, Laschtwäge, Büs und Taxi. S Strassenet
 
 ### Was gmässe und was erfunde isch
 
-**Gmässe:** d Form vo jedem Huus, d Dachflächene und ihri Farb, s Terrain, d Bodebedeckig, Strasse, Bahn, Muure, Steg, und vo jedem Baum de Standort, d Höchi, d Chrone und d Art.
-**Stilisiert:** d Fassadefarb und d Fänschter. Die wärded us de Gebäudeklass und em Baujahr im Register abgleitet. Es Altstadthuus vo 1650 überchunnt Fänschterläde, es Büro vo 1990 Fänschterbänder.
+**Gmässe:** d Form vo jedem Huus, d Dachflächene, ihri Farb und d Solaraalage druf, s Terrain, d Bodebedeckig, Strasse, Bahn, Muure, Steg, und vo jedem Baum de Standort, d Höchi, d Chrone und d Art.
+**Stilisiert:** d Fassadefarb und d Fänschter. Die wärded us de Gebäudeklass und em Baujahr im Register abgleitet. Es Altstadthuus vo 1650 überchunnt Fänschterläde, es Büro vo 1990 Fänschterbänder, es Wohnhochhuus Gschossplatte. Es paar Wahrzeiche sind na Fotene gmaalt: d Bossard Arena mit ihrer Bronzehaut und em hellgraue Rand vom uskragende Dach, s Uptown mit Bronze-Fänschterbänder, de Park Tower us Glas.
 
 ### Prüefig
 
