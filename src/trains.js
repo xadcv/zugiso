@@ -1,28 +1,28 @@
 // Trains on the tracks. Routes come from public/data/rails.json (pipeline/rails.py): border to
-// border lines drawn from the survey, with heights, tunnel stretches and platform stops.
+// border lines drawn from the survey, with heights, tunnel stretches and platform stops named
+// after the SBB stations they serve.
 //
-// The simulation is simple and runs in real time: trains enter at a canton border, run at
-// line speed, stop at platforms, keep their distance, and leave at the other border. They
-// follow the clock on the page rather than any timetable: none from 00:00 until 05:00,
-// the density of a working day afterwards.
+// Trains follow a timetable. src/timetable.js holds one entry for every train that passes Zug on a
+// typical weekday (SBB departure boards, see pipeline/timetable.py). Each entry becomes a trip that
+// enters the canton at a border early enough to reach Zug at the minute on the board, calls at the
+// stations of its line, and leaves at the far border. S1, S2, S5, S24 and S26 turn at their end
+// station and run back. Freight runs on top of it at random. The page clock sets the time of day;
+// when the clock jumps (the slider, "Now") the trains in flight at the new time are rebuilt, and
+// while it plays through a whole day the trips repeat at a faster rate instead. No train runs from
+// 00:00 until 05:00.
 //
 // Rendering lives in light.js (a sprite pass that shares the grade of the map); this file
 // only decides where every car is and which sprite shows it.
 
 import { MODELS, HEADINGS } from './trainart.js'
+import { TRIPS } from './timetable.js'
 
 const QUIET_END = 300           // 05:00: no trains in the minutes before
-const LAMBDA = 1 / 55           // peak entries per second over the whole canton
-const TRIP = 650                // typical seconds in the canton, to size the first crowd
 const GAP = 0.35                // between cars (m)
+const FLIGHT = 2700             // longest a trip stays in the canton (s): the S1 loop takes about half an hour
+const STEP = 0.5                // seconds per step when a trip is wound forward
+const FAST = 10                 // trips per hour of the timetable, times this, while the clock runs through the day
 
-// Share of the peak by hour of the day; trains do not run at all before QUIET_END.
-const DENSITY = [0, 0, 0, 0, 0, 0.35, 0.8, 1, 1, 0.8, 0.65, 0.65, 0.65, 0.65, 0.65, 0.7, 0.9, 1, 1, 0.8, 0.6, 0.5, 0.4, 0.3]
-export function density(min) {
-  if (min < QUIET_END) return 0
-  const h = (min / 60) % 24, i = Math.floor(h), f = h - i
-  return DENSITY[i] * (1 - f) + DENSITY[(i + 1) % 24] * f
-}
 export const quiet = min => min < QUIET_END
 
 const car = (m, flip = false) => ({ m, len: MODELS[m].L, cx: MODELS[m].cx, flip })
@@ -30,14 +30,14 @@ const rep = (m, n) => Array.from({ length: n }, () => car(m))
 
 // SBB rolling stock seen around Zug: RABe 511 double-deck and FLIRT S-Bahn units, IC2000-style
 // double-deck sets behind a Re 460, and freight behind an Re 6/6.
-const FLEET = [
-  { id: 'RABe 511 (4)', w: 3, v: 33.3, acc: 0.9, dec: 1.0, stop: 100, dwell: [22, 34], cars: () => [car('kEnd'), car('kMid'), car('kMid'), car('kEnd', true)] },
-  { id: 'RABe 511 (6)', w: 1, v: 33.3, acc: 0.85, dec: 1.0, stop: 100, dwell: [26, 38], cars: () => [car('kEnd'), ...rep('kMid', 4), car('kEnd', true)] },
-  { id: 'FLIRT', w: 3, v: 30.5, acc: 1.0, dec: 1.1, stop: 100, dwell: [20, 30], cars: () => [car('fEnd'), car('fMid'), car('fMid'), car('fEnd', true)] },
-  { id: 'IC', w: 3, v: 38.9, acc: 0.7, dec: 0.9, stop: 300, dwell: [38, 55], cars: () => [car('loco'), ...rep('dd', 5), car('ddCab', true)] },
-  { id: 'IC (8)', w: 1, v: 38.9, acc: 0.65, dec: 0.9, stop: 300, dwell: [40, 58], cars: () => [car('loco'), ...rep('dd', 7), car('ddCab', true)] },
-  {
-    id: 'Cargo', w: 2, v: 22.2, acc: 0.35, dec: 0.5, stop: Infinity, dwell: [0, 0],
+const FLEET = {
+  'RABe 511 (4)': { v: 33.3, acc: 0.9, dec: 1.0, dwell: [22, 34], cars: () => [car('kEnd'), car('kMid'), car('kMid'), car('kEnd', true)] },
+  'RABe 511 (6)': { v: 33.3, acc: 0.85, dec: 1.0, dwell: [26, 38], cars: () => [car('kEnd'), ...rep('kMid', 4), car('kEnd', true)] },
+  FLIRT: { v: 30.5, acc: 1.0, dec: 1.1, dwell: [20, 30], cars: () => [car('fEnd'), car('fMid'), car('fMid'), car('fEnd', true)] },
+  IC: { v: 38.9, acc: 0.7, dec: 0.9, dwell: [38, 55], cars: () => [car('loco'), ...rep('dd', 5), car('ddCab', true)] },
+  'IC (8)': { v: 38.9, acc: 0.65, dec: 0.9, dwell: [40, 58], cars: () => [car('loco'), ...rep('dd', 7), car('ddCab', true)] },
+  Cargo: {
+    v: 22.2, acc: 0.35, dec: 0.5, dwell: [0, 0],
     cars: () => {
       const n = 11 + Math.floor(Math.random() * 6)
       const kinds = ['wCont', 'wTank', 'wBox']
@@ -45,12 +45,47 @@ const FLEET = [
       return [car('loco'), ...Array.from({ length: n }, () => car(Math.random() < 0.75 ? k : kinds[Math.floor(Math.random() * 3)]))]
     },
   },
-]
-const FLEET_W = FLEET.reduce((a, f) => a + f.w, 0)
+}
+for (const [id, f] of Object.entries(FLEET)) f.id = id
+
+// How each kind of train in the timetable runs. `role` names a track of the network (see
+// Trains.roles), `d` the way along it, `calls` the stations it stops at (null: all of them), `ref`
+// the station the board time belongs to. A train with `turn` stops at that station, waits `hold`
+// seconds and runs back the way it came.
+const STOCK = { s: [['FLIRT', 1]], rabe: [['RABe 511 (4)', 3], ['RABe 511 (6)', 1]], ir: [['RABe 511 (6)', 3], ['IC', 1]], ic: [['IC', 3], ['IC (8)', 1]], ec: [['IC (8)', 1]] }
+const SERVICES = {
+  'S1/N': { role: 'east', d: 1, calls: null, ref: 'Zug', stock: STOCK.s, turn: { at: 'Baar', hold: [100, 150] } },
+  'S2/N': { role: 'south', d: 1, calls: null, ref: 'Zug', stock: STOCK.s, turn: { at: 'Baar Lindenpark', hold: [90, 140] } },
+  'S5/NW': { role: 'nw', d: 1, calls: ['Steinhausen', 'Steinhausen Rigiblick', 'Zug'], ref: 'Zug', stock: STOCK.rabe, turn: { at: 'Zug', hold: [60, 90] } },
+  'S24/N': { role: 'west', d: 1, calls: ['Baar', 'Zug'], ref: 'Zug', stock: STOCK.rabe, turn: { at: 'Zug', hold: [60, 90] } },
+  'S26/R': { role: 's26in', d: 1, calls: ['Rotkreuz'], ref: 'Rotkreuz', stock: STOCK.s, turn: { at: 'Rotkreuz', hold: [90, 140] } },
+  'IR75/N': { role: 'east', d: 1, calls: ['Rotkreuz', 'Zug', 'Baar'], ref: 'Zug', stock: STOCK.ir },
+  'IR75/W': { role: 'west', d: 1, calls: ['Baar', 'Zug', 'Rotkreuz'], ref: 'Zug', stock: STOCK.ir },
+  'IR70/N': { role: 'east', d: 1, calls: ['Zug'], ref: 'Zug', stock: STOCK.ic },
+  'IR70/W': { role: 'west', d: 1, calls: ['Zug'], ref: 'Zug', stock: STOCK.ic },
+  'IRx/N': { role: 'east', d: 1, calls: ['Rotkreuz', 'Cham', 'Zug', 'Baar'], ref: 'Zug', stock: STOCK.ir },
+  'IRx/W': { role: 'west', d: 1, calls: ['Baar', 'Zug', 'Rotkreuz'], ref: 'Zug', stock: STOCK.ir },
+  'IC2/N': { role: 'south', d: 1, calls: ['Zug'], ref: 'Zug', stock: STOCK.ic },
+  'IC2/S': { role: 'south', d: -1, calls: ['Zug'], ref: 'Zug', stock: STOCK.ic },
+  'IR46/N': { role: 'south', d: 1, calls: ['Zug'], ref: 'Zug', stock: STOCK.ic },
+  'IR46/S': { role: 'south', d: -1, calls: ['Zug'], ref: 'Zug', stock: STOCK.ic },
+  'EC/N': { role: 'south', d: 1, calls: ['Zug'], ref: 'Zug', stock: STOCK.ec },
+  'EC/S': { role: 'south', d: -1, calls: ['Zug'], ref: 'Zug', stock: STOCK.ec },
+}
+
+// Freight, trains per hour for the whole canton by hour of the day, and where it runs.
+const CARGO = [0, 0, 0, 0, 0, 2, 2.5, 3, 3, 3.5, 3.5, 3.5, 3, 3, 3.5, 3.5, 3.5, 3, 3, 2.5, 2, 2, 1.5, 1]
+const CARGO_ROUTES = [['east', 0.2], ['west', 0.2], ['south', 0.2], ['s26in', 0.2], ['s26out', 0.2]]
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v))
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t) }
 const rnd = (a, b) => a + Math.random() * (b - a)
+const mean = ([a, b]) => (a + b) / 2
+const pick = list => {
+  let x = Math.random() * list.reduce((a, e) => a + e[1], 0)
+  for (const e of list) { x -= e[1]; if (x <= 0) return e[0] }
+  return list[0][0]
+}
 
 export function decodeRails(data) {
   const k = data.step || 0.1
@@ -106,55 +141,121 @@ export class Trains {
     this.proj = proj
     this.cov = coverRaster(routes)
     this.list = []
-    this.min = 720
+    this.min = null                      // minute of the day, with seconds as fractions
     this.open = false
     this.fade = 0
-    this.next = 0
+    this.fast = false                    // the clock is running through the day
+    this.jumped = 0
+    this.pending = []                    // trips that found the border occupied
+    this.cursor = 0
+    this.cargoNext = 0
     this.sorted = []
     this.tmp = { a: 0, b: 0, h: 0 }
     this.t2 = { a: 0, b: 0, h: 0 }
     this.since = 0
-    this.weights = routes.map(r => r.len)
-    this.wsum = this.weights.reduce((a, b) => a + b, 0)
+    this.roles = this.findRoles()
+    this.twin = routes.map((r, i) => r.dir ? routes.findIndex((o, j) => j !== i && o.dir && Math.abs(o.len - r.len) < 10 && Math.hypot(o.a[0] - r.a[r.n - 1], o.b[0] - r.b[r.n - 1]) < 30) : -1)
+    this.sched = this.schedule()
   }
 
-  setMinute(min) {
-    this.min = min
-    const open = !quiet(min)
-    if (open && !this.open) {            // the working day starts: some trains are already out
-      this.open = true
-      this.list = []
-      this.fade = 1
-      this.prefill()
-    } else if (!open && this.open) {
-      this.open = false
+  // Which route plays which part. The two trunk routes between Rotkreuz and Baar are one track
+  // each way (same line, opposite order): `east` runs Rotkreuz to Baar, `west` back.
+  findRoles() {
+    const R = this.routes, at = (r, n) => r.stops.find(s => s[2] === n)
+    const role = {}
+    R.forEach((r, i) => {
+      const rk = at(r, 'Rotkreuz'), br = at(r, 'Baar'), cham = at(r, 'Cham')
+      if (r.dir) { (role.s26 = role.s26 || []).push([i, rk[0]]); return }
+      if (at(r, 'Walchwil')) role.south = i
+      else if (at(r, 'Steinhausen')) role.nw = i
+      else if (rk && br && cham) role[rk[0] < br[0] ? 'east' : 'west'] = i
+    })
+    if (role.s26) {
+      role.s26.sort((a, b) => a[1] - b[1])
+      role.s26in = role.s26[0][0]; role.s26out = role.s26[role.s26.length - 1][0]
     }
+    return role
+  }
+
+  // Seconds a train needs from the border to the platform of the station its board time belongs to.
+  lead(ri, sv, f) {
+    const r = this.routes[ri], ref = r.stops.find(s => s[2] === sv.ref)
+    if (!ref) return null
+    const hold = sv.turn && sv.turn.at === sv.ref ? mean(sv.turn.hold) : mean(f.dwell)
+    let t = Math.abs(ref[0] - (sv.d > 0 ? 0 : r.len)) / f.v + f.v / (1.6 * f.dec)
+    for (const s of r.stops) {
+      if ((sv.calls && !sv.calls.includes(s[2])) || sv.d * (s[0] - ref[0]) >= 0) continue
+      t += f.v / (2 * f.acc) + f.v / (1.6 * f.dec) + mean(f.dwell)
+    }
+    return { lead: t, hold }
+  }
+
+  // The timetable as trips: when each one enters the canton, sorted.
+  schedule() {
+    const out = []
+    for (const [m, kind, dir] of TRIPS) {
+      const sv = SERVICES[`${kind}/${dir}`]
+      const ri = sv && this.roles[sv.role]
+      if (ri == null) continue
+      const f = FLEET[pick(sv.stock)], l = this.lead(ri, sv, f)
+      if (!l) continue
+      const t = m * 60 - l.hold - l.lead
+      if (t >= QUIET_END * 60) out.push({ t, sv, ri, f })
+    }
+    return out.sort((a, b) => a.t - b.t)
   }
 
   get active() { return this.list.length > 0 }
 
-  pickRoute() {
-    let x = Math.random() * this.wsum
-    for (let i = 0; i < this.routes.length; i++) { x -= this.weights[i]; if (x <= 0) return i }
-    return 0
+  // The clock of the page says what time it is. Small steps follow it; a jump rebuilds the trains
+  // that would be out at the new time; jumps in a row (the slider, the play button) switch to fast mode.
+  setMinute(min) {
+    const first = this.min == null
+    const jump = first ? 0 : ((min - this.min + 1080) % 1440) - 720
+    this.min = min
+    const open = !quiet(min)
+    if (!open) { this.open = false; this.fast = false; return }
+    const now = performance.now()
+    if (!this.open) {                      // the working day starts: some trains are already out
+      this.open = true
+      this.fade = 1
+      this.fast = false
+      this.resync()
+    } else if (jump > 1.5 || jump < -0.6) {
+      if (now - this.jumped < 500) this.fast = true
+      this.jumped = now
+      if (!this.fast) this.resync()
+    }
   }
 
-  pickFleet() {
-    let x = Math.random() * FLEET_W
-    for (const f of FLEET) { x -= f.w; if (x <= 0) return f }
-    return FLEET[0]
-  }
-
-  make(ri, d, head, v) {
-    const r = this.routes[ri]
-    const f = this.pickFleet()
+  make(ri, d, head, v, f, calls, turn) {
     const cars = f.cars()
     const len = cars.reduce((a, c) => a + c.len, 0) + GAP * (cars.length - 1)
-    const stops = r.stops.filter(st => st[1] >= f.stop).map(st => st[0]).sort((a, b) => d * (a - b))
-    const t = { ri, d, head, v, f, cars, len, stops, next: 0, state: 'run', dwell: 0, block: Infinity, alpha: 1, life: 0 }
-    t.next = stops.findIndex(s => d * (s - head) > len)    // the first platform still ahead of the train
-    if (t.next < 0) t.next = stops.length
+    const t = { ri, d, head, v, f, cars, len, calls, turn: turn || null, stops: [], names: [], next: 0, state: 'run', dwell: 0, block: Infinity, alpha: 1, life: 0 }
+    this.setStops(t)
     return t
+  }
+
+  // The platforms ahead, in the order the train meets them.
+  setStops(t) {
+    const list = this.routes[t.ri].stops.filter(st => !t.calls || t.calls.includes(st[2])).sort((a, b) => t.d * (a[0] - b[0]))
+    t.stops = list.map(s => s[0])
+    t.names = list.map(s => s[2])
+    t.next = t.stops.findIndex(s => t.d * (s - t.head) > t.len)    // the first platform still ahead of the train
+    if (t.next < 0) t.next = t.stops.length
+  }
+
+  // Turn round at the end station: the tail becomes the head. Routes with a fixed direction run back
+  // on their twin (the same track the other way); the others simply run the other way.
+  reverse(t) {
+    const r = this.routes[t.ri], tail = t.head - t.d * t.len, tw = this.twin[t.ri]
+    if (tw >= 0) { t.ri = tw; t.head = this.routes[tw].len - tail } else { t.head = tail; t.d = -t.d }
+    t.cars.reverse()
+    for (const c of t.cars) c.flip = !c.flip
+    t.turn = null
+    t.state = 'run'
+    t.v = 0
+    this.setStops(t)
   }
 
   clear(ri, d, head, len) {
@@ -162,31 +263,68 @@ export class Trains {
     return true
   }
 
-  spawn() {
-    const ri = this.pickRoute(), r = this.routes[ri]
+  // A scheduled trip, just outside its border. Null when the track at the border is still occupied.
+  enter(tr) {
+    const r = this.routes[tr.ri], d = tr.sv.d
+    const t = this.make(tr.ri, d, d > 0 ? -2 : r.len + 2, tr.f.v * 0.92, tr.f, tr.sv.calls, tr.sv.turn)
+    return this.clear(t.ri, t.d, t.head, t.len) ? t : null
+  }
+
+  launch(tr) {
+    const t = this.enter(tr)
+    if (t) this.list.push(t)
+    else this.pending.push({ tr, wait: 0 })
+  }
+
+  // Freight: a route by weight, a direction where the track has none.
+  cargo(onTrack) {
+    const ri = this.roles[pick(CARGO_ROUTES)], r = this.routes[ri]
+    if (ri == null) return false
     const d = r.dir || (Math.random() < 0.5 ? 1 : -1)
-    const t = this.make(ri, d, d > 0 ? 0 : r.len, 0)
-    t.head += d * -2                                   // just outside the border
-    t.v = t.f.v * 0.92
+    const t = this.make(ri, d, d > 0 ? -2 : r.len + 2, 0, FLEET.Cargo, [], null)
+    if (onTrack) {
+      t.head = d > 0 ? rnd(t.len + 100, r.len - 200) : rnd(200, r.len - t.len - 100)
+      t.v = t.f.v * rnd(0.6, 1)
+      this.setStops(t)
+    } else t.v = t.f.v * 0.92
     if (!this.clear(ri, d, t.head, t.len)) return false
     this.list.push(t)
     return true
   }
 
-  prefill() {
-    const n = Math.round(density(this.min) * (TRIP * LAMBDA) * (0.7 + Math.random() * 0.6))
-    for (let k = 0, tries = 0; k < n && tries < n * 12; tries++) {
-      const ri = this.pickRoute(), r = this.routes[ri]
-      const d = r.dir || (Math.random() < 0.5 ? 1 : -1)
-      const t = this.make(ri, d, rnd(300, r.len - 300), 0)
-      t.head = d > 0 ? rnd(t.len + 100, r.len - 200) : rnd(200, r.len - t.len - 100)
-      t.v = t.f.v * rnd(0.6, 1)
-      t.next = t.stops.findIndex(s => d * (s - t.head) > t.len / 2 + 40)
-      if (t.next < 0) t.next = t.stops.length
-      if (!this.clear(ri, d, t.head, t.len)) continue
-      this.list.push(t)
-      k++
+  cargoRate() {
+    const h = (this.min / 60) % 24, i = Math.floor(h), f = h - i
+    return (CARGO[i] * (1 - f) + CARGO[(i + 1) % 24] * f) / 3600
+  }
+
+  // Rebuild the scene at the current minute: every trip that entered up to FLIGHT seconds ago is wound
+  // forward to where it would be, then some freight.
+  resync() {
+    this.list = []
+    this.pending = []
+    const now = this.min * 60
+    let i = 0
+    for (; i < this.sched.length && this.sched[i].t <= now; i++) {
+      const tr = this.sched[i], ago = now - tr.t
+      if (ago > FLIGHT) continue
+      const t = this.enter(tr)
+      if (!t) continue
+      for (let k = 0; k < ago && !t.done; k += STEP) this.advance(t, Math.min(STEP, ago - k))
+      if (!t.done && this.clear(t.ri, t.d, t.head, t.len)) this.list.push(t)
     }
+    this.cursor = i
+    const n = Math.round(this.cargoRate() * 700 * (0.7 + Math.random() * 0.6))
+    for (let k = 0, tries = 0; k < n && tries < n * 12; tries++) if (this.cargo(true)) k++
+    this.cargoNext = this.cargoRate() > 0 ? -Math.log(1 - Math.random()) / this.cargoRate() : 5
+  }
+
+  // While the clock runs through the day: a random trip of the hour now and then.
+  hurry(dt) {
+    this.fastNext = (this.fastNext ?? 0) - dt
+    if (this.fastNext > 0) return
+    const near = this.sched.filter(tr => Math.abs(tr.t - this.min * 60) < 1800)    // about an hour of trips
+    this.fastNext = near.length ? 3600 / (near.length * FAST) * rnd(0.5, 1.5) : 5
+    if (near.length) this.launch(near[Math.floor(Math.random() * near.length)])
   }
 
   // Advance by dt seconds. Returns the fastest train's speed in m/s.
@@ -196,42 +334,65 @@ export class Trains {
       if (this.fade === 0) this.list = []
     } else {
       this.fade = Math.min(1, this.fade + dt / 0.7)
-      this.next -= dt
-      if (this.next <= 0) {
-        const lam = LAMBDA * density(this.min)
-        this.next = lam > 0 ? -Math.log(1 - Math.random()) / lam : 5
-        if (!this.spawn()) this.next = Math.min(this.next, 6)
+      if (this.fast && performance.now() - this.jumped > 500) { this.fast = false; this.resync() }
+      if (this.fast) this.hurry(dt)
+      else {
+        this.min += dt / 60
+        if (this.min >= 1440) { this.min -= 1440; this.open = false }
+        const now = this.min * 60
+        while (this.cursor < this.sched.length && this.sched[this.cursor].t <= now) this.launch(this.sched[this.cursor++])
+      }
+      for (let i = this.pending.length - 1; i >= 0; i--) {     // trips that waited for a free border
+        const p = this.pending[i]
+        p.wait += dt
+        const t = this.enter(p.tr)
+        if (t) { this.list.push(t); this.pending.splice(i, 1) } else if (p.wait > 240) this.pending.splice(i, 1)
+      }
+      this.cargoNext -= dt
+      if (this.cargoNext <= 0) {
+        const lam = this.cargoRate()
+        this.cargoNext = lam > 0 ? -Math.log(1 - Math.random()) / lam : 5
+        if (lam > 0 && !this.cargo(false)) this.cargoNext = Math.min(this.cargoNext, 6)
       }
     }
     if (!this.list.length) return 0
     this.since += dt
     if (this.since > 0.25) { this.since = 0; this.lookAhead() }
     let top = 0
-    for (const t of this.list) {
-      const r = this.routes[t.ri]
-      const f = t.f
-      let vd = f.v
-      if (t.state === 'dwell') {
-        t.dwell -= dt
-        vd = 0
-        if (t.dwell <= 0) { t.state = 'run'; t.next++ }
-      } else if (t.next < t.stops.length) {
-        const target = t.stops[t.next] + t.d * t.len / 2
-        const D = t.d * (target - t.head) - 0.4
-        vd = Math.min(vd, Math.sqrt(2 * f.dec * 0.8 * Math.max(D, 0)))
-        if (D < 0.6 && t.v < 0.5) { t.state = 'dwell'; t.dwell = rnd(f.dwell[0], f.dwell[1]); t.v = 0; vd = 0 }
-      }
-      if (t.block < Infinity) vd = Math.min(vd, Math.sqrt(2 * f.dec * 0.7 * Math.max(t.block - 30, 0)))
-      t.v += clamp(vd - t.v, -f.dec * 1.4 * dt, f.acc * dt)
-      if (t.v < 0.02 && vd === 0) t.v = 0
-      t.head += t.d * t.v * dt
-      t.life += dt
-      top = Math.max(top, t.v)
-      const tail = t.head - t.d * t.len
-      t.done = t.d > 0 ? tail > r.len + 5 : tail < -5
-    }
+    for (const t of this.list) { this.advance(t, dt); top = Math.max(top, t.v) }
     this.list = this.list.filter(t => !t.done)
     return top
+  }
+
+  // One train, one step: run, brake for the next platform, wait there (or turn round), keep clear.
+  advance(t, dt) {
+    const f = t.f
+    let vd = f.v
+    if (t.state === 'dwell') {
+      t.dwell -= dt
+      vd = 0
+      if (t.dwell <= 0) {
+        if (t.turn && t.names[t.next] === t.turn.at) this.reverse(t)
+        else { t.state = 'run'; t.next++ }
+      }
+    } else if (t.next < t.stops.length) {
+      const target = t.stops[t.next] + t.d * t.len / 2
+      const D = t.d * (target - t.head) - 0.4
+      vd = Math.min(vd, Math.sqrt(2 * f.dec * 0.8 * Math.max(D, 0)))
+      if (D < 0.6 && t.v < 0.5) {
+        t.state = 'dwell'
+        t.dwell = t.turn && t.names[t.next] === t.turn.at ? rnd(...t.turn.hold) : rnd(f.dwell[0], f.dwell[1])
+        t.v = 0
+        vd = 0
+      }
+    }
+    if (t.block < Infinity) vd = Math.min(vd, Math.sqrt(2 * f.dec * 0.7 * Math.max(t.block - 30, 0)))
+    t.v += clamp(vd - t.v, -f.dec * 1.4 * dt, f.acc * dt)
+    if (t.v < 0.02 && vd === 0) t.v = 0
+    t.head += t.d * t.v * dt
+    t.life += dt
+    const r = this.routes[t.ri], tail = t.head - t.d * t.len
+    t.done = t.d > 0 ? tail > r.len + 5 : tail < -5
   }
 
   // distance to the nearest train ahead on the same track, from where every car stands

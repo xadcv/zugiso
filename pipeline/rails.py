@@ -405,6 +405,44 @@ def stop_list(xy, s, platforms, min_len=70.0):
     return merged
 
 
+# SBB stations in the canton on the routes (WGS84, from the SBB location search). A platform run within
+# STATION_R of one is a stop of that station; platforms elsewhere are bus or works platforms and are dropped.
+STATIONS = {
+    "Rotkreuz": (47.141762, 8.430491), "Hünenberg See": (47.173605, 8.450093), "Cham": (47.178246, 8.457504),
+    "Cham Alpenblick": (47.182282, 8.471463), "Zug Chollermüli": (47.180236, 8.486645),
+    "Zug Schutzengel": (47.173727, 8.507243), "Zug": (47.173709, 8.51505), "Baar Lindenpark": (47.183136, 8.517062),
+    "Baar Neufeld": (47.188491, 8.517781), "Baar": (47.195364, 8.523269), "Walchwil": (47.098686, 8.516936),
+    "Zug Oberwil": (47.147682, 8.509938), "Zug Fridbach": (47.156583, 8.512292),
+    "Steinhausen": (47.194583, 8.478434), "Steinhausen Rigiblick": (47.187862, 8.479701),
+}
+STATION_R = 160.0      # a platform run this close to a station's reference point belongs to it
+SYNTH_R = 90.0         # a track passing this close without a platform run gets a stop of its own
+
+
+def name_stops(xy, s, hide, stops):
+    """Name each platform stop after the station it serves and drop the rest. A station the route
+    passes without any platform run in the survey (Rotkreuz on the Luzern line) gets a stop at the
+    point of closest approach."""
+    from pyproj import Transformer
+    tr = Transformer.from_crs(4326, 2056, always_xy=True)
+    st = {n: np.array(tr.transform(lon, lat)) for n, (lat, lon) in STATIONS.items()}
+    out = []
+    for pos, L in stops:
+        p = xy[min(len(xy) - 1, int(np.searchsorted(s, pos)))]
+        n, d = min(((n, float(np.hypot(*(q - p)))) for n, q in st.items()), key=lambda t: t[1])
+        if d <= STATION_R and all(n != o[2] for o in out):
+            out.append([pos, L, n])
+    for n, q in st.items():
+        if any(n == o[2] for o in out):
+            continue
+        d = np.hypot(*(xy - q).T)
+        i = int(d.argmin())
+        if d[i] <= SYNTH_R and not any(a - 30 < s[i] < b + 30 for a, b in hide):
+            out.append([round(float(s[i]), 1), 160.0, n])
+            print(f"    synthetic stop {n} at s={s[i]:.0f} ({d[i]:.0f} m)")
+    return sorted(out)
+
+
 def travel_side(routes):
     """+1: forward keeps right of the neighbouring track, -1: backward does, 0: either."""
     pts, own, head = [], [], []
@@ -540,8 +578,9 @@ def main():
             print(f"skip {s[-1]:.0f} m route (funicular, z {z.min():.0f})")
             continue
         edge = r["edge"]
+        hide = merge(tunnel_ranges(xy, s, tunnels) + [[round(a, 1), round(b, 1)] for a, b in r["virt"]])
         out.append({"len": round(float(s[-1]), 1), "dir": side, "edge": edge,
-                    "hide": merge(tunnel_ranges(xy, s, tunnels) + [[round(a, 1), round(b, 1)] for a, b in r["virt"]]), "stops": stop_list(xy, s, platforms),
+                    "hide": hide, "stops": name_stops(xy, s, hide, stop_list(xy, s, platforms)),
                     "pts": encode(xy, z)})
         lifted.append((xy, s, z))
         print(f"route {len(out):2d}: {s[-1]:8.0f} m  dir {side:+d}  edge {edge}  hide {len(out[-1]['hide'])}  "
