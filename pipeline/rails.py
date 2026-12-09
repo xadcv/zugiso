@@ -6,8 +6,9 @@ trains run on exactly the lines the tiles show. This script:
   1. reads the track lines, tunnel / bridge / platform areas from the AV ITF files,
   2. joins track segments at shared end points (0.3 m) into a graph,
   3. walks leaf-to-leaf through-routes by straightest continuation at every switch,
-  4. resamples each route every 4 m and lifts it onto swissALTI3D (2 m); across bridges the
-     height is interpolated between the abutments, since the terrain model has no decks,
+  4. resamples each route every 4 m and lifts it onto swissALTI3D (0.5 m); on the bridge decks of
+     prep.py the deck top, and near them the swissTLM3D rail height the decks and the graded terrain
+     follow,
   5. finds tunnel stretches (the train is hidden inside), platform stops, and which direction of
      travel keeps to the right (Swiss double track is right-hand traffic),
   6. writes the routes as delta-coded integers (0.1 m) in the (a, b, h) frame of common.py.
@@ -315,6 +316,61 @@ class Terrain:
         return out
 
 
+def deck_heights():
+    """(decks(xy), tlm(xy)): the deck top under each point (prep.py's bridges.pkl, NaN off the decks) and
+    the swissTLM3D rail height of the nearest rail line within 3 m, for points within 40 m of a deck or
+    within 10 m of a track on a structure the survey does not outline (tlm.elevated: the slab of Zug
+    station, where the terrain model shows the hall and the underpass below) (NaN elsewhere)."""
+    import tlm as tlm_mod
+    from fetch_rasters import GX0, GY0, open_mm
+    from prep import deck_z, dtm_at
+    br = [(shapely.from_wkb(w), c) for w, c in pickle.load(open(WORK / "bridges.pkl", "rb"))]
+    dtree = shapely.STRtree([g for g, _ in br])
+    rl = [L for L in tlm_mod.load() if L.kind == "rail" and not L.under]
+    rtree = shapely.STRtree([L.g for L in rl])
+    D0 = np.fromfile(WORK / "dtm2.orig.f32", np.float32).reshape(open_mm("dtm2").shape)
+    chm = open_mm("chm1")
+    mask = np.fromfile(WORK / "mask2.u8", np.uint8).reshape(D0.shape)
+
+    def dsm_at(E, N):
+        cc = np.clip((E - GX0).astype(int), 0, chm.shape[1] - 1)
+        rr = np.clip((GY0 - N).astype(int), 0, chm.shape[0] - 1)
+        return dtm_at(D0, E, N) + chm[rr, cc].astype(np.float64) / 10
+
+    el = [p.buffer(10.0) for L in rl for p in tlm_mod.elevated(L, D0, dsm_at, mask)]
+    elev = shapely.union_all(el) if el else shapely.Polygon()
+    shapely.prepare(elev)
+
+    def decks(xy):
+        out = np.full(len(xy), np.nan)
+        pts = shapely.points(xy)
+        pi, di = dtree.query(pts, predicate="within")
+        for p, d in zip(pi, di):
+            g, c = br[d]
+            zd = float(deck_z(c, xy[p, 0], xy[p, 1]))
+            out[p] = zd if np.isnan(out[p]) else max(out[p], zd)
+        return out
+
+    def tlm(xy):
+        out = np.full(len(xy), np.nan)
+        pts = shapely.points(xy)
+        near = np.zeros(len(xy), bool)
+        near[np.unique(dtree.query(pts, predicate="dwithin", distance=40.0)[0])] = True
+        near |= shapely.contains_xy(elev, xy[:, 0], xy[:, 1])
+        pi, li = rtree.query(pts, predicate="dwithin", distance=3.0)
+        best = np.full(len(xy), np.inf)
+        for p, l in zip(pi, li):
+            if not near[p]:
+                continue
+            d = rl[l].g.distance(pts[p])
+            if d < best[p]:
+                best[p] = d
+                out[p] = float(rl[l].z_at(xy[p:p + 1, 0], xy[p:p + 1, 1])[0])
+        return out
+
+    return decks, tlm
+
+
 def runs(mask):
     """[(i0, i1)] inclusive index ranges of True."""
     out, i, n = [], 0, len(mask)
@@ -330,11 +386,20 @@ def runs(mask):
     return out
 
 
-def lift(xy, s, terrain, bridges, tunnels):
+def lift(xy, s, terrain, bridges, tunnels, decks=None, tlm=None):
     """Track height: terrain model, except where the line crosses a bridge (the model has no decks)
     or runs in a tunnel (the model is the hill above): there it is the straight grade between the
-    two ends."""
+    two ends. With decks and tlm (prep.py's bridge decks, swissTLM3D rail lines): on a deck the deck,
+    and within 40 m of one the TLM rail height, so the train meets the deck the tiles show."""
     z = terrain.at(xy[:, 0], xy[:, 1])
+    if decks is not None:
+        zt = tlm(xy)
+        zd = decks(xy)
+        near = np.isfinite(zt)
+        z[near] = zt[near]
+        on = np.isfinite(zd)
+        z[on] = zd[on]
+        bridges = shapely.Polygon()            # the decks replace the straight grade over bridges
     for geom, min_len in ((bridges, 0.0), (tunnels, 0.0)):
         if geom.is_empty:
             continue
@@ -564,9 +629,10 @@ def main():
     bridges, tunnels, platforms = union(av["bridge"]), union(av["tunnel"]), union(av["platform"])
     sides = travel_side(routes)
     out, lifted = [], []
+    decks, tlm_z = deck_heights()
     for r, side in zip(routes, sides):
         xy, s = r["xy"], r["s"]
-        z = lift(xy, s, terrain, bridges, tunnels)
+        z = lift(xy, s, terrain, bridges, tunnels, decks, tlm_z)
         grade = np.abs(np.diff(z) / np.diff(s))
         if np.abs(z[-1] - z[0]) / s[-1] > MAX_GRADE:
             print(f"skip {s[-1]:.0f} m route (funicular): z {z.min():.0f}..{z.max():.0f}")

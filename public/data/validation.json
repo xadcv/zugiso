@@ -1,25 +1,25 @@
 {
  "registration": {
   "buildings_tested": 23656,
-  "gwr_point_inside_silhouette": 0.9861,
-  "click_returns_same_egid": 0.9393
+  "gwr_point_inside_silhouette": 0.9862,
+  "click_returns_same_egid": 0.9394
  },
  "palette": {
-  "pixels_checked": 99780509,
+  "pixels_checked": 98281982,
   "off_palette": 0
  },
  "seams": {
   "chunk_borders": 301,
   "tile_borders": 301,
-  "step_across_chunk_border": 34.39,
-  "step_across_tile_border": 32.04,
-  "step_within_tile": 32.7
+  "step_across_chunk_border": 31.11,
+  "step_across_tile_border": 30.62,
+  "step_within_tile": 31.03
  },
  "coverage": {
   "buildings_3d": 25561,
   "buildings_with_gwr": 23657,
   "av_building_polygons": 26233,
-  "trees": 742264,
-  "tiles_level0": 4055
+  "trees": 733342,
+  "tiles_level0": 4074
  }
 }

@@ -4,7 +4,7 @@
 
 isometric.nyc and tiny.london render Google photogrammetry tiles with an orthographic camera. A fine-tuned image-edit model then repaints each tile as pixel art. That pipeline needs seam repair and hallucination review. It also inherits the colours of a textured mesh. Zug has better raw material than either city: survey-grade roof solids, a cadastral survey with every wall and jetty, and LiDAR. With that data, the pixel art can be computed directly. The result is deterministic, with no seams, and every pixel traces back to a survey record.
 
-## Sources (open government data, and three OpenStreetMap ways)
+## Sources (open government data, and OpenStreetMap)
 
 | Layer | Source | Use |
 |---|---|---|
@@ -15,6 +15,9 @@ isometric.nyc and tiny.london render Google photogrammetry tiles with an orthogr
 | Canopy | swissSURFACE3D minus swissALTI3D, 1 m | canopy height model → 743,507 individual trees |
 | Colour evidence | SWISSIMAGE 10 cm, resampled to 1 m | roof material per plane, conifer/broadleaf, crop state |
 | Christmas market | OpenStreetMap (deer park way 199085365, tree row on the quay way 376935069, Salesianum tennis court way 429964617), ODbL; site plan and hours from zugerweihnachtsmarkt.ch | where the huts, the carousel, the chalet and the deer fence stand |
+| Zug station platforms | OpenStreetMap (platform outlines 1/2, 3/4, 5/6 and 7), ODbL | platform paving and the white safety line, the terrain under the platforms over the hall |
+| Motorways | OpenStreetMap (lanes, junctions, destinations, sign gantries along the A4 and the A14), ODbL; swissTLM3D carriageway axes | lane markings to SSV / VSS 40 851, direction signs |
+| Lake bed | swisstopo swissBATHY3D | water colour by depth; the section where the canton border cuts a lake |
 
 ## Method
 

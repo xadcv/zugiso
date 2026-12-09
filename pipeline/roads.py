@@ -258,9 +258,12 @@ def heights(parts):
         bridge = r["art"] in BRIDGE_ART or r["stufe"] > 0
         on = dz > -1e8
         snap = on & (bridge | (dz - z < 2.5))
-        if bridge and not on.any():
-            z = r["zt"] + np.median(z - r["zt"])           # no deck mapped: the line's own heights
-        z = np.where(snap, np.maximum(dz, z), z)
+        if bridge:
+            # the decks follow the TLM heights (prep.py), so a bridge line keeps its own heights, also
+            # where it grazes the edge of a deck outline
+            z = np.where(on, np.maximum(dz, r["zt"]), r["zt"])
+        else:
+            z = np.where(snap, np.maximum(dz, z), z)
         nb += int(snap.any())
         if r["art"] in HIDE_ART or r["stufe"] < 0:
             s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(xy, axis=0).T))])

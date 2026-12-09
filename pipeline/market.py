@@ -1,4 +1,4 @@
-"""The Christmas market and the deer park on the Alpenquai -> public/data/market.json.
+"""The Christmas market and the deer park on the Alpenquai, and the cows (cows.py) -> public/data/market.json.
 
 Zuger Weihnachtsmarkt am Alpenquai (19 November to 23 December, zugerweihnachtsmarkt.ch): green
 wooden huts along the lakeside promenade between the Bahnhofsteg and the round plaza 170 m west,
@@ -296,11 +296,13 @@ def main():
     docc = cov(dp)
     print(f"deer park {park.area:.0f} m2, {ok.sum() * GRID * GRID:.0f} m2 free, {docc[ok].mean() * 100:.1f}% of it hidden")
 
+    import cows
     OUT.write_text(json.dumps({
         "kinds": kinds, "span": [span[k] for k in kinds], "res": RES,
         "objects": rows,
         "deer": {"n": DEER, "grid": [round(a0, 2), round(b0, 2), nx, ny, GRID],
                  "plane": [round(float(v), 4) for v in plane], "free": runs(ok), "cover": runs(docc)},
+        "cows": cows.pens(),
     }, separators=(",", ":")))
     print("wrote", OUT, round(OUT.stat().st_size / 1024, 1), "KB")
     return objs, park, free

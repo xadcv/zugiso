@@ -11,6 +11,12 @@
 // Deer: one buck and five does. Fallow deer are most active at dawn and dusk; they lie down around midday
 // and in the middle of the night, graze, stand, and walk a few metres at a time within the free ground of
 // the enclosure (clear of the shelter and the trunks), keeping a little apart.
+//
+// Cows (pipeline/cows.py): small herds of Braunvieh or Fleckvieh in pens by farm buildings across the canton.
+// From mid-April to mid-November they are out day and night: grazing from dawn, chewing the cud lying down
+// around midday and through the night. In winter they are let out from 9:30 to 16:00 only (the outdoor
+// exercise of the animal welfare ordinance). Deer and cows share the herd logic below: each pen has its grid of
+// free cells, its cover and its ground (a plane for the deer park, heights on a 4 m grid for a pasture).
 import { HEADINGS } from './trainart.js'
 
 const GROUP = { hut: 1, hutL: 1, pavilion: 1, carousel: 1, chalet: 2, elf: 1, orb: 3, lighttree: 3, fence: 0 }
@@ -23,14 +29,15 @@ const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a
 
 // share of the herd lying down, by hour
 const REST = [[0, 0.75], [4, 0.6], [6, 0.12], [9, 0.3], [11, 0.7], [14.5, 0.62], [16, 0.15], [19, 0.18], [21.5, 0.45], [24, 0.75]]
-function restShare(h) {
-  for (let i = 1; i < REST.length; i++) {
-    if (h <= REST[i][0]) {
-      const [h0, a] = REST[i - 1], [h1, b] = REST[i]
+const REST_COW = [[0, 0.85], [5, 0.7], [7, 0.12], [10, 0.3], [12, 0.62], [14, 0.45], [16, 0.12], [19, 0.2], [22, 0.7], [24, 0.85]]
+function restShare(T, h) {
+  for (let i = 1; i < T.length; i++) {
+    if (h <= T[i][0]) {
+      const [h0, a] = T[i - 1], [h1, b] = T[i]
       return a + (b - a) * smooth(h0, h1, h)
     }
   }
-  return REST[REST.length - 1][1]
+  return T[T.length - 1][1]
 }
 
 // minutes of the day a group is open on a date; null when closed all day
@@ -53,12 +60,9 @@ export class Market {
       const kind = d.kinds[ki]
       return { kind, a, b, h, k, season: !!season, cover, span: d.span[ki], group: GROUP[kind] ?? 1, pool: POOL[kind] }
     })
-    const g = d.deer
-    this.D = { a0: g.grid[0], b0: g.grid[1], nx: g.grid[2], ny: g.grid[3], g: g.grid[4], plane: g.plane }
-    this.free = new Uint8Array(this.D.nx * this.D.ny)
-    for (let i = 0; i < g.free.length; i += 2) this.free.fill(1, g.free[i], g.free[i + 1])
+    this.pens = [this.pen(d.deer, 'deer'), ...(d.cows || []).map(c => this.pen(c, 'cow'))]
     this.row0 = 0
-    this.cov = this.coverRaster(g.cover)
+    this.cov = this.coverRaster()
     this.open = [true, false, false, false]
     this.season = false
     this.turning = false
@@ -67,24 +71,39 @@ export class Market {
     this.rot = 0
     this.rt = 0
     this.kick = false
-    this.herd = this.spawn(g.n)
+    this.cowsOut = true
+    for (const p of this.pens) this.spawn(p)
   }
+
+  // a pen: grid, free cells, ground, and the herd in it
+  pen(g, kind) {
+    const p = { kind, n: g.n, breed: g.breed || 0, a0: g.grid[0], b0: g.grid[1], nx: g.grid[2], ny: g.grid[3], g: g.grid[4],
+      plane: g.plane || null, cover: g.cover, herd: [], sep: kind === 'cow' ? 2.6 : 1.6, near: kind === 'cow' ? 10 : 6 }
+    if (g.h) p.h = { s: g.h[0], hx: g.h[1], hy: g.h[2], z0: g.h[3], v: Float32Array.from(g.h[4], c => c / 100) }
+    p.free = new Uint8Array(p.nx * p.ny)
+    for (let i = 0; i < g.free.length; i += 2) p.free.fill(1, g.free[i], g.free[i + 1])
+    return p
+  }
+
+  active(p) { return p.kind !== 'cow' || this.cowsOut }
 
   // Cover of every object (samples every res metres across the screen) and of the deer grid, end to end
   // with gaps, in rows of 4096 texels; the shader reads texel (offset + s) of the block that starts at row0.
-  coverRaster(deerCover) {
+  coverRaster() {
     const W = 4096
     let off = 8
     for (const o of this.objs) {
       o.off = off
       off += Math.round((2 * o.span) / this.res) + 1 + 8
     }
-    this.doff = off
-    off += this.D.nx * this.D.ny + 8
+    for (const p of this.pens) {
+      p.off = off
+      off += p.nx * p.ny + 8
+    }
     const height = Math.ceil(off / W) + 1
     const data = new Uint8Array(W * height)
     for (const o of this.objs) for (let i = 0; i < o.cover.length; i += 2) data.fill(255, o.off + o.cover[i], o.off + o.cover[i + 1])
-    for (let i = 0; i < deerCover.length; i += 2) data.fill(255, this.doff + deerCover[i], this.doff + deerCover[i + 1])
+    for (const p of this.pens) for (let i = 0; i < p.cover.length; i += 2) data.fill(255, p.off + p.cover[i], p.off + p.cover[i + 1])
     return { width: W, height, data }
   }
 
@@ -101,61 +120,67 @@ export class Market {
     this.season = !!hours(1, month, day, dow)
     this.open = [true, at(1), at(2), at(1)]
     this.turning = this.season && dow === 3 && m.min >= 810 && m.min < 1050
-    if (!this.placed) {                      // the herd starts out as the hour has it: lying down or up
+    const grazing = (month > 4 || (month === 4 && day >= 15)) && (month < 11 || (month === 11 && day <= 15))
+    const out = grazing || (m.min >= 570 && m.min < 960)
+    if (out !== this.cowsOut) { this.cowsOut = out; this.kick = true }
+    if (!this.placed) {                      // the herds start out as the hour has it: lying down or up
       this.placed = true
-      for (const o of this.herd) { this.decide(o); o.t *= Math.random() }
+      for (const p of this.pens) for (const o of p.herd) { this.decide(p, o); o.t *= Math.random() }
     }
   }
 
-  // ------------------------------------------------------------ deer
-  cell(a, b) {
-    const { a0, b0, nx, ny, g } = this.D
-    const ix = Math.floor((a - a0) / g), iy = Math.floor((b - b0) / g)
-    return ix < 0 || iy < 0 || ix >= nx || iy >= ny ? -1 : iy * nx + ix
+  // ------------------------------------------------------------ deer and cows
+  cell(p, a, b) {
+    const ix = Math.floor((a - p.a0) / p.g), iy = Math.floor((b - p.b0) / p.g)
+    return ix < 0 || iy < 0 || ix >= p.nx || iy >= p.ny ? -1 : iy * p.nx + ix
   }
 
-  isFree(a, b) { const c = this.cell(a, b); return c >= 0 && this.free[c] === 1 }
+  isFree(p, a, b) { const c = this.cell(p, a, b); return c >= 0 && p.free[c] === 1 }
 
-  ground(a, b) { const { a0, b0, plane } = this.D; return plane[0] + plane[1] * (a - a0) + plane[2] * (b - b0) }
+  ground(p, a, b) {
+    if (p.plane) return p.plane[0] + p.plane[1] * (a - p.a0) + p.plane[2] * (b - p.b0)
+    const H = p.h
+    const fx = Math.min(H.hx - 1.001, Math.max(0, (a - p.a0) / H.s)), fy = Math.min(H.hy - 1.001, Math.max(0, (b - p.b0) / H.s))
+    const i = Math.floor(fx), j = Math.floor(fy), u = fx - i, w = fy - j, k = j * H.hx + i
+    return H.z0 + H.v[k] * (1 - u) * (1 - w) + H.v[k + 1] * u * (1 - w) + H.v[k + H.hx] * (1 - u) * w + H.v[k + H.hx + 1] * u * w
+  }
 
-  randomFree(near, r) {
-    const { a0, b0, nx, ny, g } = this.D
+  randomFree(p, near, r) {
     for (let n = 0; n < 60; n++) {
-      const a = near ? near[0] + (Math.random() * 2 - 1) * r : a0 + Math.random() * nx * g
-      const b = near ? near[1] + (Math.random() * 2 - 1) * r : b0 + Math.random() * ny * g
-      if (this.isFree(a, b) && this.apart(a, b, null, 1.6)) return [a, b]
+      const a = near ? near[0] + (Math.random() * 2 - 1) * r : p.a0 + Math.random() * p.nx * p.g
+      const b = near ? near[1] + (Math.random() * 2 - 1) * r : p.b0 + Math.random() * p.ny * p.g
+      if (this.isFree(p, a, b) && this.apart(p, a, b, null, p.sep)) return [a, b]
     }
     return null
   }
 
-  apart(a, b, self, d) {
-    for (const o of this.herd || []) {
+  apart(p, a, b, self, d) {
+    for (const o of p.herd) {
       if (o === self) continue
       if (Math.hypot(o.a - a, o.b - b) < d || (o.st === 'walk' && Math.hypot(o.ta - a, o.tb - b) < d)) return false
     }
     return true
   }
 
-  spawn(n) {
-    this.herd = []
-    for (let i = 0; i < n; i++) {
-      const p = this.randomFree(i ? [this.herd[0].a, this.herd[0].b] : null, 9) || this.randomFree(null)
-      if (!p) break
-      this.herd.push({ buck: i === 0, a: p[0], b: p[1], th: Math.random() * Math.PI * 2, st: 'graze', t: Math.random() * 20, ta: 0, tb: 0, v: 0 })
+  spawn(p) {
+    p.herd = []
+    for (let i = 0; i < p.n; i++) {
+      const q = this.randomFree(p, i ? [p.herd[0].a, p.herd[0].b] : null, 1.5 * p.near) || this.randomFree(p, null)
+      if (!q) break
+      p.herd.push({ buck: p.kind === 'deer' && i === 0, a: q[0], b: q[1], th: Math.random() * Math.PI * 2, st: 'graze', t: Math.random() * 20, ta: 0, tb: 0, v: 0 })
     }
-    return this.herd
   }
 
-  decide(o) {
+  decide(p, o) {
     const h = (this.min / 60) % 24
     const r = Math.random()
-    if (r < restShare(h) * (o.st === 'rest' ? 1.25 : 0.8)) { o.st = 'rest'; o.t = 60 + Math.random() * 200; return }
-    if (o.st !== 'rest' && Math.random() < 0.45) {
+    if (r < restShare(p.kind === 'cow' ? REST_COW : REST, h) * (o.st === 'rest' ? 1.25 : 0.8)) { o.st = 'rest'; o.t = 60 + Math.random() * 200; return }
+    if (o.st !== 'rest' && Math.random() < (p.kind === 'cow' ? 0.3 : 0.45)) {
       // a few metres on, drawn toward the others
       let ca = 0, cb = 0
-      for (const p of this.herd) { ca += p.a; cb += p.b }
-      ca /= this.herd.length; cb /= this.herd.length
-      const t = this.randomFree([o.a + 0.35 * (ca - o.a), o.b + 0.35 * (cb - o.b)], 6)
+      for (const q of p.herd) { ca += q.a; cb += q.b }
+      ca /= p.herd.length; cb /= p.herd.length
+      const t = this.randomFree(p, [o.a + 0.35 * (ca - o.a), o.b + 0.35 * (cb - o.b)], p.near)
       if (t) { o.st = 'walk'; o.ta = t[0]; o.tb = t[1]; o.t = 40; return }
     }
     if (Math.random() < 0.72) { o.st = 'graze'; o.t = 8 + Math.random() * 30 } else { o.st = 'stand'; o.t = 3 + Math.random() * 9 }
@@ -172,28 +197,31 @@ export class Market {
         this.kick = true
       }
     }
-    for (const o of this.herd) {
-      const was = o.st, k0 = o.k
-      o.t -= dt
-      if (o.st === 'walk') {
-        const da = o.ta - o.a, db = o.tb - o.b, d = Math.hypot(da, db)
-        if (d < 0.15 || o.t <= 0) { this.decide(o) } else {
-          const want = Math.atan2(db, da)
-          let dth = ((want - o.th + 3 * Math.PI) % (2 * Math.PI)) - Math.PI
-          o.th += Math.max(-2.5 * dt, Math.min(2.5 * dt, dth))
-          const v = WALK * smooth(0, 0.8, d) * (Math.abs(dth) > 1.2 ? 0.25 : 1)
-          const na = o.a + Math.cos(o.th) * v * dt, nb = o.b + Math.sin(o.th) * v * dt
-          if (this.isFree(na, nb) && this.apart(na, nb, o, 1.1)) { o.a = na; o.b = nb; o.v = v; top = Math.max(top, v) } else { this.decide(o) }
-        }
-      } else if (o.t <= 0) this.decide(o)
-      if (o.st !== 'walk') o.v = 0
-      o.k = ((Math.round((o.th / (Math.PI * 2)) * HEADINGS) % HEADINGS) + HEADINGS) % HEADINGS
-      if (o.st !== was || o.k !== k0) this.kick = true
+    for (const p of this.pens) {
+      if (!this.active(p)) continue
+      for (const o of p.herd) {
+        const was = o.st, k0 = o.k
+        o.t -= dt
+        if (o.st === 'walk') {
+          const da = o.ta - o.a, db = o.tb - o.b, d = Math.hypot(da, db)
+          if (d < 0.15 || o.t <= 0) { this.decide(p, o) } else {
+            const want = Math.atan2(db, da)
+            let dth = ((want - o.th + 3 * Math.PI) % (2 * Math.PI)) - Math.PI
+            o.th += Math.max(-2.5 * dt, Math.min(2.5 * dt, dth))
+            const v = WALK * smooth(0, 0.8, d) * (Math.abs(dth) > 1.2 ? 0.25 : 1)
+            const na = o.a + Math.cos(o.th) * v * dt, nb = o.b + Math.sin(o.th) * v * dt
+            if (this.isFree(p, na, nb) && this.apart(p, na, nb, o, 0.7 * p.sep)) { o.a = na; o.b = nb; o.v = v; top = Math.max(top, v) } else { this.decide(p, o) }
+          }
+        } else if (o.t <= 0) this.decide(p, o)
+        if (o.st !== 'walk') o.v = 0
+        o.k = ((Math.round((o.th / (Math.PI * 2)) * HEADINGS) % HEADINGS) + HEADINGS) % HEADINGS
+        if (o.st !== was || o.k !== k0) this.kick = true
+      }
     }
     return top
   }
 
-  get live() { return this.turning || this.herd.some(o => o.st === 'walk') || this.kick }
+  get live() { return this.turning || this.kick || this.pens.some(p => this.active(p) && p.herd.some(o => o.st === 'walk')) }
 
   // ------------------------------------------------------------ sprites
   // Appends what the view shows to `items` (see trains.js).
@@ -220,14 +248,18 @@ export class Market {
         items.push({ m: o.pool, k: 0, x: X, y: Y, z: z - 1e6, al: 1, mode: MARKET + POOLF + LIGHTS, row: this.row0, sA: 0, sB: 0 })
       }
     }
-    for (const o of this.herd) {
-      const h = this.ground(o.a, o.b)
-      const X = S * (o.a - o.b) - XO, Y = -S / 2 * (o.a + o.b) - KH * h - YO
-      if (X < x0 || X > x1 || Y < y0 || Y > y1) continue
-      const m = (o.buck ? 'buck' : 'doe') + (o.st === 'rest' ? 2 : o.st === 'graze' ? 1 : 0)
-      const c = this.cell(o.a, o.b)
-      items.push({ m, k: o.k ?? 0, x: X, y: Y, z: 0.5 * h - 0.6124 * (o.a + o.b), al: 1, mode: MARKET, row: this.row0,
-        sA: this.doff + Math.max(0, c), sB: 0 })
+    for (const p of this.pens) {
+      if (!this.active(p)) continue
+      for (const o of p.herd) {
+        const h = this.ground(p, o.a, o.b)
+        const X = S * (o.a - o.b) - XO, Y = -S / 2 * (o.a + o.b) - KH * h - YO
+        if (X < x0 || X > x1 || Y < y0 || Y > y1) continue
+        const pose = o.st === 'rest' ? 2 : o.st === 'graze' ? 1 : 0
+        const m = (p.kind === 'cow' ? (p.breed ? 'fv' : 'bv') : o.buck ? 'buck' : 'doe') + pose
+        const c = this.cell(p, o.a, o.b)
+        items.push({ m, k: o.k ?? 0, x: X, y: Y, z: 0.5 * h - 0.6124 * (o.a + o.b), al: 1, mode: MARKET, row: this.row0,
+          sA: p.off + Math.max(0, c), sB: 0 })
+      }
     }
   }
 }

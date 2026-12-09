@@ -44,6 +44,10 @@ def round_tree(h, r, kind, var):
     crown_h_m = min(h * (0.74 if kind == 0 else 0.72), 2.7 * r)
     if kind == 4:
         crown_h_m = max(crown_h_m, h * 0.78)
+    elif kind == 0:
+        # a tall tree with a narrow crown is a poplar or a lime avenue tree, not a ball on a pole: the
+        # crown takes at least 68 % of the height and stretches into a column
+        crown_h_m = max(crown_h_m, h * 0.68)
     ry = max(1.6, crown_h_m * 0.5 * KH * 1.04)   # crown half height in px
     trunk_px = max(1, int(round((h - crown_h_m) * KH)))
     W = int(math.ceil(2 * rx)) + 5

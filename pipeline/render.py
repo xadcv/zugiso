@@ -30,6 +30,7 @@ from PIL import Image
 from rasterio import features
 from rasterio.transform import from_origin
 
+import sites
 import sprites
 from common import E0, KH, N0, S, SUN, TILE, VIEW, WORK
 from fetch_rasters import GX0, GY0, open_mm
@@ -62,7 +63,9 @@ GROUND_RAMP = np.full(256, RAMP_ID["meadow"], np.int32)
 _gr = {0: "plaza", 1: "asphalt", 2: "pave", 3: "garden", 4: "ballast", 5: "asphalt", 6: "pool", 7: "plaza",
        8: "meadow", 9: "orchard", 10: "orchard", 11: "garden", 12: "moor", 13: "meadow", 14: "water", 15: "water",
        16: "reed", 17: "forest", 18: "forest", 19: "meadow", 20: "garden", 21: "rock", 22: "rock", 23: "rock",
-       24: "sand", 25: "rock", 100: "wood", 101: "rail", 102: "court", 103: "white"}
+       24: "sand", 25: "rock", 100: "wood", 101: "rail", 102: "court", 103: "white",
+       104: "lush", 105: "turf", 106: "tartan", 107: "tartan", 108: "yline", 109: "gravel",
+       110: "pave"}
 for k, v in _gr.items():
     GROUND_RAMP[k] = RAMP_ID[v]
 CROP_RAMPS = np.array([RAMP_ID[n] for n in ("lush", "meadow", "hay", "wheat", "plough")], np.int32)
@@ -152,6 +155,28 @@ def quant(tf, gx, gy, bayer):
 
 
 @nb.njit(cache=True)
+def lake_depth(lk, a, b, a0, b1):
+    """swissBATHY3D water depth (m) at (a, b) from the 4 m grid, bilinear between surveyed cells; 0 off the survey."""
+    fx = (a - a0) / 4.0 - 0.5
+    fy = (b1 - b) / 4.0 - 0.5
+    j = int(math.floor(fx))
+    i = int(math.floor(fy))
+    if i < 0 or j < 0 or i + 1 >= lk.shape[0] or j + 1 >= lk.shape[1]:
+        return 0.0
+    d00 = lk[i, j]
+    d01 = lk[i, j + 1]
+    d10 = lk[i + 1, j]
+    d11 = lk[i + 1, j + 1]
+    if d00 == 0 or d01 == 0 or d10 == 0 or d11 == 0:
+        ii = i + (1 if fy - i > 0.5 else 0)
+        jj = j + (1 if fx - j > 0.5 else 0)
+        return lk[ii, jj] / 10.0
+    tx = fx - j
+    ty = fy - i
+    return ((d00 * (1 - tx) + d01 * tx) * (1 - ty) + (d10 * (1 - tx) + d11 * tx) * ty) / 10.0
+
+
+@nb.njit(cache=True)
 def tone_idx(ramp, t, rbase, rlen):
     n = rlen[ramp]
     if t < 0:
@@ -165,8 +190,8 @@ def tone_idx(ramp, t, rbase, rlen):
 def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
           # terrain
           nT, tnorm_grid, tg_a0, tg_b1, tg_res,
-          ground, gr_a0, gr_b1, gr_res, pcls, pang, gdist,
-          crop, cr_a0, cr_b1, ground_ramp, crop_ramps,
+          ground, gr_a0, gr_b1, gr_res, pcls, pang, gdist, gtop,
+          crop, cr_a0, cr_b1, ground_ramp, crop_ramps, lk, lk_a0, lk_b1,
           # buildings
           nB, b_kind, b_bld, b_surf, b_n, bld_roof, surf_ramp, bld_wall, bld_style, bld_base, bld_top,
           pv, pv_c0, pv_r0, w_u0, w_off, w_n, w_top, w_ua, w_ub,
@@ -243,7 +268,17 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                         ramp = 22  # foam placeholder replaced below
                         col = tone_idx(RID_FOAM, 3 if not shadow else 1, rbase, rlen)
                     else:
-                        if dist < 7:
+                        # lakes: colour by the surveyed depth (the shore bench, the steep Seehalde, the deep
+                        # basin); rivers and unsurveyed water by distance to the shore
+                        dep = lake_depth(lk, a, b, lk_a0, lk_b1) if cls == 14 else 0.0
+                        if dep > 0.0:
+                            if dep < 1.5:
+                                ramp = RID_SHALLOW
+                                tf = 4.2 - dep * 1.2
+                            else:
+                                ramp = RID_WATER
+                                tf = 4.6 - 4.2 * math.sqrt(min(dep, 80.0) / 80.0)
+                        elif dist < 7:
                             ramp = RID_SHALLOW
                             tf = 4.2 - dist * 0.25
                         else:
@@ -306,7 +341,21 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                         tf -= 0.7
                 elif cls == 103:
                     tf += 1.0
-                elif cls == 2 or cls == 7 or cls == 0:
+                elif cls == 104 or cls == 105:
+                    # pitches: grass mown in 5.25 m bands across the pitch; artificial turf evenly
+                    s = (-a * math.sin(ang) + b * math.cos(ang)) / 5.25
+                    if (int(math.floor(s)) & 1) == 0:
+                        tf += 0.45 if cls == 104 else 0.2
+                    else:
+                        tf -= 0.35 if cls == 104 else 0.15
+                elif cls == 106:
+                    if h32(gx, gy, 13) < 0.1:
+                        tf -= 0.6
+                elif cls == 107:
+                    tf += 2.0
+                elif cls == 108:
+                    tf += 0.6
+                elif cls == 2 or cls == 7 or cls == 0 or cls == 110:
                     # paving joints
                     if (int(math.floor(a / 1.1)) + int(math.floor(b / 1.1))) % 7 == 0 and h32(gx, gy, 11) < 0.3:
                         tf -= 1.0
@@ -340,8 +389,9 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                 nz = b_n[k, 2]
                 if kind == 0:
                     ramp = surf_ramp[b_surf[k]]
-                    if ramp != RID_SOLAR and ramp != RID_PLAZA:
-                        # photovoltaic arrays found pixel by pixel in SWISSIMAGE (not on paved terraces)
+                    if ramp != RID_SOLAR and ramp != RID_PLAZA and ramp != RID_RGLASS:
+                        # photovoltaic arrays found pixel by pixel in SWISSIMAGE (not on paved terraces nor on
+                        # glass roofs, whose dark ribs read alike)
                         pc = int(math.floor(a + pv_c0))
                         pr = int(math.floor(pv_r0 - b))
                         if 0 <= pr < pv.shape[0] and 0 <= pc < pv.shape[1] * 8:
@@ -357,6 +407,11 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                         if ramp == RID_SOLAR:
                             if (gx % 4 == 0) or (gy % 3 == 0):
                                 tf = 5.0
+                        elif ramp == RID_RGLASS:
+                            # glazing bars of a flat glass roof
+                            tf = 3.0
+                            if gx % 3 == 0:
+                                tf = 5.2
                     else:
                         tf = 2.2 + 4.0 * lam
                         if ramp == RID_SOLAR:
@@ -680,6 +735,25 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                             if zrel > 0.3 and ztop > 0.12 and abs(cx) < 0.5:
                                 ramp = RID_WGLASS
                                 t = 6 if lam > 0.2 and not shadow else 5
+                        elif style == 28:
+                            # Katastrophenbucht gallery: a painted colour field; every other one has a real
+                            # round-headed niche, orange inside, on a yellow sill
+                            if bi % 2 == 0 and kpx > 0.5 and abs(cx) < 0.45 * min(fl, 4.0) * 0.5:
+                                if 0.55 < zrel < 1.75 + 0.3 * (1.0 - (cx / (0.225 * min(fl, 4.0))) ** 2):
+                                    ramp = RID_PORANGE
+                                    t = 1 if shadow else 2
+                                elif 0.4 < zrel <= 0.55:
+                                    ramp = RID_PYELLOW
+                                    t = 4
+                        elif style == 27:
+                            # Ägeribad: weathered grey timber slats over a glazed ground floor (mullions 2.5 m)
+                            if zrel < 4.2 and ztop > 0.6:
+                                if zrel > 0.25 and (fu % 2.5) > 0.2 and kpx > 0.5:
+                                    win = True
+                                    if zrel > 3.0 and h32(int(fu / 2.5), bi % 9973, 23) < 0.3:
+                                        lit = True
+                            elif pu % 2 == 0:
+                                t -= 1
                         elif style == 18:
                             # plain render; on the tower's west face the arms of Zug (white, a blue fess)
                             if onx < -0.6 and abs(cx) < 0.5 and 1.2 < zrel < 2.6 and kpx > 0.5:
@@ -905,8 +979,8 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                     grr = int((gr_b1 - b) / gr_res)
                     cls = -1
                     ang = 0.0
-                    if 0 <= gc < ground.shape[1] and 0 <= grr < ground.shape[0]:
-                        pid = ground[grr, gc]
+                    if 0 <= gc < gtop.shape[1] and 0 <= grr < gtop.shape[0]:
+                        pid = gtop[grr, gc]
                         if pid >= 0:
                             cls = pcls[pid]
                             ang = pang[pid]
@@ -929,7 +1003,10 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                     elif kind == 2:
                         ramp = ground_ramp[1]
                         tf -= 0.2
-                        if cls == 2 or cls == 7 or cls == 0:
+                        if cls == 103:
+                            ramp = ground_ramp[103]     # lane markings
+                            tf += 1.2
+                        elif cls == 2 or cls == 7 or cls == 0 or cls == 110:
                             ramp = ground_ramp[cls]
                             if (int(math.floor(a / 1.1)) + int(math.floor(b / 1.1))) % 7 == 0 and h32(gx, gy, 11) < 0.3:
                                 tf -= 1.0
@@ -953,11 +1030,39 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                 # depth below the terrain top at this point
                 top = dtm_top[k]
                 below = top - h
-                water = slab_water[k]
+                water = slab_water[k, 0] + slab_water[k, 1] * a + slab_water[k, 2] * b
                 if water > 0 and below < water:
-                    ramp = RID_WATER
-                    tf = 3.0 - min(below, 54.0) / 18.0 + 1.6 * lam
+                    # lake water: the lit epilimnion fades into the dark hypolimnion below 60 m, with faint
+                    # horizontal light bands in the top 12 m
+                    lam_w = 1.6 * lam
+                    if below < 60.0:
+                        ramp = RID_WATER
+                        tf = 3.2 - 3.6 * (below / 60.0) ** 0.7 + lam_w
+                        if below < 12.0 and (int(math.floor(h * 0.9)) + int(math.floor((a + b) * 0.04))) % 5 == 0:
+                            tf += 0.6
+                    else:
+                        ramp = RID_LAKEDEEP
+                        tf = 4.2 - 4.0 * min((below - 60.0) / 140.0, 1.0) + 0.5 * lam_w
                     t = quant(tf, gx, gy, bayer)
+                elif water > 1.0 and below < water + 0.4:
+                    # the lake bed: a thin dark film of organic mud
+                    ramp = RID_SOIL
+                    t = quant(tf - 1.6, gx, gy, bayer)
+                elif water > 1.0 and below < water + 16.0 + 4.0 * math.sin(a * 0.003 + b * 0.002):
+                    # laminated lake silt (varves): fine grey bands following the bed
+                    ramp = RID_SILT
+                    bb = below - water
+                    lam_v = int(math.floor(bb * 2.2 + 0.4 * math.sin(a * 0.02 + b * 0.015)))
+                    t = quant(tf - 0.4 - 0.7 * (lam_v % 2) - bb / 30.0, gx, gy, bayer)
+                elif water > 1.0:
+                    # glacial till under the lake sediments
+                    ramp = RID_CLAY
+                    t = quant(tf - 1.2, gx, gy, bayer)
+                    r = h32(int(math.floor((a + b) * 1.4)), int(math.floor(h * 1.4)), 12)
+                    if r < 0.07:
+                        t += 2
+                    elif r < 0.13:
+                        t -= 1
                 elif below < 0.7:
                     ramp = RID_GARDEN
                     t = 1
@@ -1133,6 +1238,7 @@ RID_WATER = RAMP_ID["water"]
 RID_SHALLOW = RAMP_ID["shallow"]
 RID_FOAM = RAMP_ID["foam"]
 RID_SOLAR = RAMP_ID["r_solar"]
+RID_RGLASS = RAMP_ID["r_glass"]
 RID_WINDOW = RAMP_ID["window"]
 RID_SHUTTER = RAMP_ID["shutter"]
 RID_ROCK = RAMP_ID["rock"]
@@ -1144,6 +1250,8 @@ RID_OCHRE = RAMP_ID["w_ochre"]
 RID_PAVE = RAMP_ID["pave"]
 RID_SOIL = RAMP_ID["soil"]
 RID_CLAY = RAMP_ID["clay"]
+RID_LAKEDEEP = RAMP_ID["lakedeep"]
+RID_SILT = RAMP_ID["silt"]
 RID_GARDEN = RAMP_ID["garden"]
 RID_BALLAST = RAMP_ID["ballast"]
 RID_WHITE = RAMP_ID["white"]
@@ -1152,6 +1260,8 @@ RID_CONC = RAMP_ID["w_conc"]
 RID_STONE = RAMP_ID["w_stone"]
 RID_SHUTW = RAMP_ID["w_shutw"]
 RID_SHUTG = RAMP_ID["w_shutg"]
+RID_PORANGE = RAMP_ID["p_orange"]
+RID_PYELLOW = RAMP_ID["p_yellow"]
 RID_WGLASS = RAMP_ID["w_glass"]
 RID_WHITE_W = RAMP_ID["w_white"]
 RID_FROST = RAMP_ID["w_frost"]
@@ -1166,7 +1276,8 @@ VIEW_A, VIEW_B = VIEW[0], VIEW[1]
 ARENA_EGID = 190457708    # Bossard Arena: bronze expanded-metal skin, grey roof edge, glass band
 UPTOWN_EGID = 190457711   # Uptown tower: bronze skin with window ribbons
 GLASS_TOWERS = {190695249}  # Park Tower: glass curtain wall
-FASCIA = {ARENA_EGID: 2.0}  # roof-edge band depth in m where the roof overhangs the walls
+FASCIA = {ARENA_EGID: (2.0, "w_conc")}  # roof-edge band (depth in m, ramp) where the roof overhangs the walls
+FASCIA.update(sites.FASCIA)
 # historic houses drawn from photographs: (style, wall ramp)
 LANDMARK = {
     319798: (13, "w_cream"),   # Salesianum / St. Karlshof, Artherstrasse 53 + 55: baroque manor, white shutters
@@ -1265,12 +1376,14 @@ FR_WEST = dict(c=(4626.5, 19654.2), z0=411.0, lantern=412.3, cap=413.6, needle=4
 LANDMARK[FR_CHURCH] = (7, "w_white")
 LANDMARK[FR_CONVENT] = (1, "w_white")
 LANDMARK[502217125] = (1, "w_white")
+LANDMARK.update(sites.LANDMARK)
 # roof colours set by hand: (ramp, lowest roof height); Zytturm's glazed tiles, the Fasanenhaus, the
 # Regierungsgebäude's slate (not its terrace)
 ROOF_RAMP = [(191781411, "blue", -1e9, 1e9), (FAS_EGID, "r_red", -1e9, 1e9), (REG_EGID, "r_slate", 425.0, 1e9),
              (REG_EGID, "plaza", -1e9, 425.0), (POST_EGID, "r_brown", 435.0, 1e9),
              (SJ_EGID, "r_slate", 465.0, 477.9), (SJ_EGID, "r_copper", 477.9, 1e9),
              (FR_CHURCH, "r_maroon", -1e9, 1e9), (FR_CONVENT, "r_brown", -1e9, 1e9), (502217125, "r_brown", -1e9, 1e9)]
+ROOF_RAMP += sites.ROOF_RAMP
 
 
 def _offset(R, d):
@@ -1359,7 +1472,9 @@ def wall_style(info):
     10 residential tower from 2001, 11 bronze tower with ribbons, 12 arena, 13 baroque manor,
     14 chapel with pilasters and oculi, 15 classicist villa; parts modelled here: 16 belfry,
     17 glasshouse, 18 plain render, 19 Coop City core (frosted glass, shop front, lettering),
-    20 Coop City mesh box, 21 Coop City glass box, 22 Coop City top floor."""
+    20 Coop City mesh box, 21 Coop City glass box, 22 Coop City top floor, 23 plain (aviaries and the
+    parts of sites.py), 24 Regierungsgebäude, 25 Hauptpost, 26 St. Jakob Cham, 27 Ägeribad (timber slats over
+    glazing), 28 painted colour fields with a niche (Katastrophenbucht)."""
     egid = info["egid"]
     if egid in LANDMARK:
         return LANDMARK[egid][0]
@@ -1414,6 +1529,8 @@ def wall_ramp(info, style, i):
     rng = (info["egid"] or i) * 2654435761 % 4294967296
     if info["egid"] in LANDMARK:
         return RAMP_ID[LANDMARK[info["egid"]][1]]
+    if info["egid"] in sites.WALL_RAMP:
+        return RAMP_ID[sites.WALL_RAMP[info["egid"]]]
     if style in (6, 11, 12):
         return RAMP_ID["w_wood"]   # timber; also the dark bronze of the arena and Uptown
     if style == 7:
@@ -1514,6 +1631,12 @@ class World:
         self.mask = np.fromfile(WORK / "mask2.u8", np.uint8).reshape(self.dtm.shape)
         H2, W2 = self.dtm.shape
         self.crop = np.fromfile(WORK / "crop2.u8", np.uint8).reshape(H2, W2)
+        # surveyed lake depth, 4 m grid (decimetres)
+        self.lk = np.zeros((1, 1), np.uint16)
+        self.lk_r0 = self.lk_c0 = 0
+        if (WORK / "lakedepth4.npz").exists():
+            L = np.load(WORK / "lakedepth4.npz")
+            self.lk, self.lk_r0, self.lk_c0 = L["d"], int(L["r0"]), int(L["c0"])
         # buildings
         d = np.load(WORK / "bldg.npz")
         self.bv = d["verts"].astype(np.float64)
@@ -1547,13 +1670,31 @@ class World:
                 rt = rt[(zt > zmin) & (zt <= zmax)]
                 self.surf_ramp[plane[rt]] = RAMP_ID[ramp]
         # the arena's roof overhangs its walls; its light grey edge band hangs from the roof outline
-        for egid, depth in FASCIA.items():
+        bands = []
+        for egid, (depth, ramp) in FASCIA.items():
             for bi in np.nonzero(egids == egid)[0]:
-                self.add_fascia(bi, depth)
+                if egid in sites.FASCIA:
+                    bands.append((self.add_fascia(bi, depth, ramp, as_part=True), ramp))
+                else:
+                    self.add_fascia(bi, depth, ramp)
         self.mesh_bld, self.noink_bld = [], []
+        for faces, ramp in bands:          # timber top storeys (style 6: vertical boards)
+            if faces:
+                self.add_part(faces, 6, ramp, "r_brown")
         self.add_landmark_parts()
+        # motorway sign gantries, announcement boards and exit signs (motorway.py)
+        f = WORK / "signs.pkl"
+        if f.exists():
+            for faces, wall, roof, mesh in pickle.load(open(f, "rb")):
+                self.add_part(faces, 18, wall, roof, mesh=mesh, noink=True)
+        # survey parts that sites.py rebuilds: the platform canopies of Bahnhof Zug (roof, fascia, columns)
+        nb0 = len(info)
+        drop, roofs = sites.replaced(self.bv, self.bt, self.b_kind, self.b_bld, info, self.bmin[:nb0], self.bmax[:nb0])
+        for faces, style, wall, roof, mesh, noink in sites.canopies(roofs, self.ground_z):
+            self.add_part(faces, style, wall, roof, mesh=mesh, noink=noink)
+        drop = np.concatenate([drop, np.zeros(len(self.bt) - len(drop), bool)])
         # drop ground surfaces (never visible from above)
-        keep = self.b_kind != 2
+        keep = (self.b_kind != 2) & ~drop
         self.bt, self.b_kind, self.b_bld, self.b_surf, self.b_n = (self.bt[keep], self.b_kind[keep], self.b_bld[keep],
                                                                    self.b_surf[keep], self.b_n[keep])
         # facade top per metre along each wall, so roof-edge bands follow multi-level roofs
@@ -1588,6 +1729,31 @@ class World:
         self.lang = L["ang"].astype(np.float64)
         self.add_landmark_ground()
         self.ltree = shapely.STRtree(self.lpoly)
+        # deck tops and the terrain under raised decks (prep.deck_surfaces): own rasters, same class table
+        self.xtree = {}
+        for name in ("decktop", "under"):
+            f = WORK / f"{name}.pkl"
+            if not f.exists():
+                continue
+            X = pickle.load(open(f, "rb"))
+            base = len(self.lpoly)
+            self.lpoly += [shapely.from_wkb(w) for w in X["wkb"]]
+            self.lcls = np.append(self.lcls, X["cls"]).astype(np.int32)
+            self.lang = np.append(self.lang, X["ang"]).astype(np.float64)
+            self.xtree[name] = (shapely.STRtree(self.lpoly[base:]), base)
+        # motorway lane markings (motorway.py): white lines on the asphalt of the ground and of decks
+        f = WORK / "marks.pkl"
+        if f.exists():
+            M = pickle.load(open(f, "rb"))
+            for name, key in (("markg", "ground"), ("markd", "deck")):
+                G = [shapely.from_wkb(w) for w in M[key]]
+                if not G:
+                    continue
+                base = len(self.lpoly)
+                self.lpoly += G
+                self.lcls = np.append(self.lcls, np.full(len(G), 103)).astype(np.int32)
+                self.lang = np.append(self.lang, np.zeros(len(G))).astype(np.float64)
+                self.xtree[name] = (shapely.STRtree(G), base)
         # coarse height for visibility culling (32 m)
         c = 16
         Hc, Wc = H2 // c, W2 // c
@@ -1601,6 +1767,17 @@ class World:
         edge = (cmask > 0) & (mb.min((1, 3)) == 0)
         edge = ndi.binary_dilation(edge, np.ones((3, 3), bool)) & (cmask > 0)
         self.cmin = np.where(edge, np.minimum(self.cmin, DATUM - 5.0), self.cmin)
+        # where the border cuts a lake the section reaches the swissBATHY3D bed, up to 198 m down
+        self.bed_key = np.zeros(0, np.int64)
+        self.bed_z = np.zeros(0, np.float32)
+        if (WORK / "lakebed.npz").exists():
+            L = np.load(WORK / "lakebed.npz")
+            self.bed_key, self.bed_z = L["key"], L["z"]
+            br, bc = self.bed_key // W2 // c, self.bed_key % W2 // c
+            okc = (br < Hc) & (bc < Wc)
+            deep = np.full((Hc, Wc), 9999.0)
+            np.minimum.at(deep, (br[okc], bc[okc]), self.bed_z[okc] - 30.0)
+            self.cmin = np.minimum(self.cmin, deep)
         cy, cx = np.mgrid[0:Hc, 0:Wc]
         cE = GX0 + (cx + 0.5) * c * 2
         cN = GY0 - (cy + 0.5) * c * 2
@@ -1729,6 +1906,8 @@ class World:
         self.add_aviaries()
         self.add_post_dome()
         self.add_frauenthal()
+        for faces, style, wall, roof, mesh, noink in sites.parts(self.ground_z):
+            self.add_part(faces, style, wall, roof, mesh=mesh, noink=noink)
 
     def add_dormers(self, bi, spacing=3.6, w=1.3, wall="w_white", roof="r_brown"):
         """Small gabled dormers along the eaves of every long, steep roof plane of building bi: front wall 1.2 m
@@ -2043,9 +2222,17 @@ class World:
             self.lpoly.append(g)
             self.lcls = np.append(self.lcls, k).astype(np.int32)
             self.lang = np.append(self.lang, ang)
+        # sports grounds and courts of sites.py (Herti, Institut Montana, Ägeribad)
+        for g, k, an in sites.ground(self.lpoly):
+            if g.is_empty:
+                continue
+            self.lpoly.append(g)
+            self.lcls = np.append(self.lcls, k).astype(np.int32)
+            self.lang = np.append(self.lang, an)
 
-    def add_fascia(self, bi, depth):
-        """A vertical skirt `depth` m deep along the outline of building bi's roof, 0.15 m outside it."""
+    def add_fascia(self, bi, depth, ramp="w_conc", as_part=False):
+        """A vertical skirt `depth` m deep along the outline of building bi's roof, 0.15 m outside it; with
+        as_part, its faces for add_part instead."""
         rt = np.nonzero((self.b_bld == bi) & (self.b_kind == 0))[0]
         P = self.bv[self.bt[rt]]
         key = lambda q: (round(q[0], 2), round(q[1], 2), round(q[2], 2))
@@ -2076,9 +2263,14 @@ class World:
                 nrm += [[o[0], o[1], 0.0]] * 2
         if not tris:
             return
+        if as_part:
+            # a band of its own (own wall colour) instead of a skirt of the building
+            V = np.array(verts)
+            return [(1, [tuple(V[tris[i][0] - nv]), tuple(V[tris[i][1] - nv]), tuple(V[tris[i][2] - nv]),
+                         tuple(V[tris[i + 1][2] - nv])]) for i in range(0, len(tris), 2)]
         m = len(tris)
         pid = len(self.surf_ramp)
-        self.surf_ramp = np.append(self.surf_ramp, RAMP_ID["w_conc"]).astype(np.int32)
+        self.surf_ramp = np.append(self.surf_ramp, RAMP_ID[ramp]).astype(np.int32)
         self.bv = np.concatenate([self.bv, np.array(verts)])
         self.bt = np.concatenate([self.bt, np.array(tris, self.bt.dtype)])
         self.b_kind = np.concatenate([self.b_kind, np.ones(m, self.b_kind.dtype)])
@@ -2185,7 +2377,9 @@ class World:
         th = self.th[tsel].astype(np.float64)
         tr = self.tr[tsel].astype(np.float64)
         tk = self.tk[tsel]
-        crown_c = self.tz[tsel] + np.where(tk == 4, th * 0.55, 0) * 0 + np.where(tk == 1, th * 0.45, th - np.minimum(th * 0.37, 1.35 * tr))
+        half = np.minimum(th * 0.37, 1.35 * tr)
+        half = np.where(tk == 0, np.maximum(half, 0.34 * th), half)        # columnar crowns (sprites.round_tree)
+        crown_c = self.tz[tsel] + np.where(tk == 1, th * 0.45, th - half)
         P = np.column_stack([self.ta[tsel], self.tb[tsel], crown_c]) @ LBASIS.T
         rad = np.where(tk == 1, np.minimum(tr, 0.2 * th + 1.0) * 0.75, tr * 0.85) / SR
         shadow_discs((P[:, 0] - lx0) / SR, (P[:, 1] - ly0) / SR, P[:, 2], rad, smap)
@@ -2194,15 +2388,41 @@ class World:
         gh = int((b_hi - b_lo) / GR) + 2
         ga0, gb1 = a_lo, b_hi
         win = shapely.box(a_lo + E0, b_lo + N0, a_hi + E0, b_hi + N0)
-        ids = self.ltree.query(win)
+        ids = np.sort(self.ltree.query(win))       # survey order: each track's rails over its sleepers
         trf = from_origin(ga0 + E0, gb1 + N0, GR, GR)
-        pri = (self.lcls[ids] >= 100).astype(np.int32) + (self.lcls[ids] == 103)
+        pri = (self.lcls[ids] >= 100).astype(np.int32) + np.isin(self.lcls[ids], (103, 107, 108))
         order = ids[np.argsort(pri, kind="stable")]
         if len(order):
             ground = features.rasterize(((self.lpoly[i], int(i)) for i in order), out_shape=(gh, gw),
                                         transform=trf, fill=-1, dtype=np.int32, all_touched=False)
         else:
             ground = np.full((gh, gw), -1, np.int32)
+        # the survey stops at the canton border, but the 2 m terrain cells of the staircase edge reach past it:
+        # give those the nearest surveyed class (lake water at a cut through the lake, not a meadow fringe)
+        if (ground < 0).any() and (ground >= 0).any():
+            from scipy import ndimage as ndi
+            ii_ = ndi.distance_transform_edt(ground < 0, return_distances=False, return_indices=True)
+            ground = ground[ii_[0], ii_[1]]
+        # the survey's land cover is the top level: decks carry their own classes, the terrain under a
+        # raised deck the classes found around it and the roads and tracks that pass below
+        layer = {}
+        for name, (tree, base) in self.xtree.items():
+            xi = np.sort(tree.query(win)) + base
+            if len(xi):
+                layer[name] = features.rasterize(((self.lpoly[i], int(i)) for i in xi), out_shape=(gh, gw),
+                                                 transform=trf, fill=-1, dtype=np.int32, all_touched=False)
+        gtop = np.where(layer["decktop"] >= 0, layer["decktop"], ground) if "decktop" in layer else ground
+        if "under" in layer:
+            ground = np.where(layer["under"] >= 0, layer["under"], ground)
+        # lane markings only on carriageway asphalt, never on a verge or a field
+        if "markg" in layer:
+            on = (layer["markg"] >= 0) & (ground >= 0)
+            on &= self.lcls[np.maximum(ground, 0)] == 1
+            ground = np.where(on, layer["markg"], ground)
+        if "markd" in layer and "decktop" in layer:
+            on = (layer["markd"] >= 0) & (layer["decktop"] >= 0)
+            on &= self.lcls[np.maximum(layer["decktop"], 0)] == 1
+            gtop = np.where(on, layer["markd"], gtop)
         # distance to non-water / non-pool for shore foam and depth
         gcls = np.where(ground >= 0, self.lcls[np.maximum(ground, 0)], 255)
         from scipy import ndimage as ndi
@@ -2222,6 +2442,17 @@ class World:
         crop = np.ascontiguousarray(self.crop[cr0:cr1, cc0:cc1])
         cr_a0 = GX0 + cc0 * 2 - E0
         cr_b1 = GY0 - cr0 * 2 - N0
+        # lake depth window
+        lc0 = max(0, int((a_lo + E0 - GX0) / 4) - self.lk_c0 - 1)
+        lr0 = max(0, int((GY0 - (b_hi + N0)) / 4) - self.lk_r0 - 1)
+        lc1 = min(self.lk.shape[1], int((a_hi + E0 - GX0) / 4) - self.lk_c0 + 2)
+        lr1 = min(self.lk.shape[0], int((GY0 - (b_lo + N0)) / 4) - self.lk_r0 + 2)
+        if lc1 - lc0 >= 2 and lr1 - lr0 >= 2:
+            lk = np.ascontiguousarray(self.lk[lr0:lr1, lc0:lc1])
+        else:
+            lk, lr0, lc0 = np.zeros((2, 2), np.uint16), 0, 0
+        lk_a0 = float(GX0 + (self.lk_c0 + lc0) * 4 - E0)
+        lk_b1 = float(GY0 - (self.lk_r0 + lr0) * 4 - N0)
         # terrain normals on dtm nodes (smoothed)
         Ds = ndi.gaussian_filter(np.where(D > 0, D, np.nan_to_num(D)), 1.0)
         gy_, gx_ = np.gradient(Ds, 2.0)
@@ -2235,14 +2466,14 @@ class World:
         b_kind_c = self.b_kind[bsel]
         shade(zbuf, ibuf, gx0, gy0, S, KH, C_VIEW, UDEN,
               nT, nrm, tg_a0, tg_b1, 2.0,
-              ground, ga0, gb1, GR, self.lcls, self.lang, dist,
-              crop, cr_a0, cr_b1, GROUND_RAMP, CROP_RAMPS,
+              ground, ga0, gb1, GR, self.lcls, self.lang, dist, gtop,
+              crop, cr_a0, cr_b1, GROUND_RAMP, CROP_RAMPS, lk, lk_a0, lk_b1,
               nB, b_kind_c, self.b_bld[bsel], self.b_surf[bsel], self.b_n[bsel],
               self.surf_ramp, self.surf_ramp, self.bld_wall, self.bld_style, self.bmin[:, 2], self.bmax[:, 2],
               self.pv, float(E0 - GX0), float(GY0 - N0),
               self.w_u0[bsel], self.w_off[bsel], self.w_n[bsel], self.w_top, self.w_ua[bsel], self.w_ub[bsel],
               nS, self.s_kind[ssel], self.s_n[ssel],
-              nL, slab_n if nL else np.zeros((1, 3)), slab_top if nL else np.zeros(1), slab_w if nL else np.zeros(1),
+              nL, slab_n if nL else np.zeros((1, 3)), slab_top if nL else np.zeros(1), slab_w if nL else np.zeros((1, 3)),
               smap, LBASIS, lx0, ly0, SR, SUN,
               RAMP_BASE, RAMP_LEN, BAYER, out, grp, surf)
         shaded = out
@@ -2346,12 +2577,14 @@ class World:
             gb = np.where(ok_, gb / np.maximum(gl, 1e-9), fb)
             z0 = D[p0]
             z1 = D[p1]
+            bed0 = self.bed_at(A[p0], Bm[p0])
+            bed1 = self.bed_at(A[p1], Bm[p1])
             top = np.column_stack([A[p0], Bm[p0], z0])
             top1 = np.column_stack([A[p1], Bm[p1], z1])
             bot = top.copy()
-            bot[:, 2] = np.minimum(z0 - 20.0, DATUM)
+            bot[:, 2] = np.fmin(np.minimum(z0 - 20.0, DATUM), bed0 - 25.0)
             bot1 = top1.copy()
-            bot1[:, 2] = np.minimum(z1 - 20.0, DATUM)
+            bot1[:, 2] = np.fmin(np.minimum(z1 - 20.0, DATUM), bed1 - 25.0)
             base = nv + np.arange(k) * 4
             V.append(np.stack([top, top1, bot1, bot], 1).reshape(-1, 3))
             T.append(np.stack([base, base + 1, base + 2], 1))
@@ -2360,19 +2593,42 @@ class World:
             Nn.append(np.concatenate([nn, nn]))
             tz = np.maximum(z0, z1)
             TOP.append(np.concatenate([tz, tz]))
-            # water: flat edges at lake level; the Zugersee (198 m deep) fills the section to its floor,
-            # the Aegerisee's shallow south end 24 m, a river 4 m
+            # water: flat edges at lake level fill to the swissBATHY3D lake bed (the Zugersee is 198 m deep
+            # where the Schwyz border crosses it), lake-level reed strips the survey leaves out 2 m, a river 4 m.
+            # The depth runs linearly along the edge: w(a, b) = w0 + wa * a + wb * b.
             flat = np.abs(z0 - z1) < 0.05
-            zug = flat & (np.abs(z0 - LAKE_Z) < 0.9)
-            aeg = flat & (z0 > 723.0) & (z0 < 725.0)
+            lake = flat & (((np.abs(z0 - LAKE_Z) < 0.9) | ((z0 > 723.0) & (z0 < 725.0))))
             riv = flat & (z0 < 412.7)
-            wd = np.where(zug, z0 - DATUM, np.where(aeg, 24.0, np.where(riv, 4.0, 0.0)))
-            WAT.append(np.concatenate([wd, wd]))
+            d0 = np.where(np.isnan(bed0), 2.0, np.maximum(z0 - bed0, 0.3))
+            d1 = np.where(np.isnan(bed1), 2.0, np.maximum(z1 - bed1, 0.3))
+            d0 = np.where(lake, d0, np.where(riv, 4.0, 0.0))
+            d1 = np.where(lake, d1, np.where(riv, 4.0, 0.0))
+            if which == "s":
+                wa = (d1 - d0) / (A[p1] - A[p0])
+                wb = np.zeros(k)
+                w0 = d0 - wa * A[p0]
+            else:
+                wb = (d1 - d0) / (Bm[p1] - Bm[p0])
+                wa = np.zeros(k)
+                w0 = d0 - wb * Bm[p0]
+            WAT.append(np.concatenate([np.column_stack([w0, wa, wb])] * 2))
             nv += 4 * k
         if not V:
             return None, np.zeros((0, 3), np.int32), None, None, None
         return (np.concatenate(V), np.concatenate(T).astype(np.int32), np.concatenate(Nn),
                 np.concatenate(TOP), np.concatenate(WAT))
+
+    def bed_at(self, a, b):
+        """swissBATHY3D lake-bed height at terrain nodes (a, b), NaN off the lakes or away from the border."""
+        c = np.rint((a + E0 - GX0) / 2 - 0.5).astype(np.int64)
+        r = np.rint((GY0 - (b + N0)) / 2 - 0.5).astype(np.int64)
+        key = r * self.dtm.shape[1] + c
+        out = np.full(len(key), np.nan)
+        if len(self.bed_key):
+            i = np.clip(np.searchsorted(self.bed_key, key), 0, len(self.bed_key) - 1)
+            hit = self.bed_key[i] == key
+            out[hit] = self.bed_z[i[hit]]
+        return out
 
 
 def chunk_list(world):

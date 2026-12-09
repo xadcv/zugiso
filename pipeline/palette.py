@@ -84,6 +84,26 @@ RAMPS = {
     # Kloster Frauenthal: the church's near-black brown tiles, the red-painted turrets and dormer cheeks
     "r_maroon": ["#1a1214", "#26191b", "#332123", "#40292a", "#4e3332", "#5e3e3b", "#704a45"],
     "w_crimson": ["#3a1418", "#521a1e", "#6c2124", "#862829", "#9e2f2c", "#b43e36", "#c85446"],
+    # Zugersee cross-section: the dark hypolimnion below 60 m, and the grey laminated lake silt under the bed
+    "lakedeep": ["#060d1a", "#0a1424", "#0e1b30", "#13233d", "#172b49"],
+    "silt":     ["#2c2e2c", "#3b3d39", "#4b4d47", "#5c5e56", "#6e7066", "#818377"],
+    "w_sign":   ["#0a2418", "#0e3320", "#11432a", "#145435", "#196640", "#21794d", "#2d8d5c"],
+    "w_signb":  ["#0a1a33", "#0e2444", "#123056", "#173d69", "#1d4a7c", "#265a8f", "#336ca2"],
+    # sports grounds: artificial turf, blue tartan (Herti athletics track), yellow pitch lines
+    "turf":     ["#123a24", "#18502c", "#1f6634", "#287c3c", "#349246", "#46a854"],
+    "tartan":   ["#14284e", "#1a3866", "#224a82", "#2e5e9e", "#3e74b8", "#5a8cce", "#7aa6de"],
+    "yline":    ["#6a5a14", "#8a7618", "#ac941e", "#c8ae2a", "#dcc440", "#ecd860"],
+    # extensive green roofs (sedum, olive-brown) and weathered grey timber slats
+    "r_sedum":  ["#2a2a1c", "#383724", "#47452c", "#575334", "#68623e", "#7a724a", "#8c8458"],
+    "w_slat":   ["#36332f", "#4a4640", "#5e5952", "#746e64", "#8a8274", "#a09686", "#b6ac9c"],
+    # the trompe-l'oeil colour fields of the Katastrophenbucht gallery (Cogliatti, 1998)
+    "p_yellow": ["#5a4410", "#866818", "#b08c1c", "#d0a91a", "#e2c236", "#efd860"],
+    "p_orange": ["#5a2410", "#86381a", "#b24e24", "#d6632f", "#ea8450", "#f2a674"],
+    "p_magenta": ["#4a2032", "#6c2e48", "#94435e", "#b45a78", "#c46c87", "#d890a6"],
+    "p_violet": ["#140f3e", "#1c1758", "#232070", "#27288f", "#413da1", "#6662bc"],
+    "p_blue":   ["#082040", "#0a3466", "#0a4888", "#055caa", "#0767b8", "#3a8ad0"],
+    "p_lblue":  ["#24405c", "#36597c", "#4c739c", "#6290bc", "#78a7d1", "#9cc2e2"],
+    "p_teal":   ["#0c3a3a", "#12544f", "#1a6e66", "#24897e", "#36a496", "#56bcac"],
 }
 
 PALETTE = []

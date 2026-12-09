@@ -4,8 +4,11 @@
 - roofs          per roof surface colour family sampled from SWISSIMAGE -> bldg_render.npz
 - land.pkl       land-cover polygons with class and stripe direction, plus rail tracks
 - crop2.u8       2 m farmland colour family raster from SWISSIMAGE
-- struct.npz     walls, bridges and jetties as extruded triangle meshes
+- struct.npz     walls, bridges and jetties as extruded triangle meshes; bridges.pkl the deck heights
+- decktop.pkl    ground classes on the bridge decks; under.pkl those of the terrain under raised decks
 - mask2.u8       canton mask on the 2 m terrain grid
+- lakebed.npz    swissBATHY3D lake-bed heights at the terrain nodes along the canton edge
+- dtm2.f32       graded in place to the swissTLM3D carriageways near bridges (original: dtm2.orig.f32)
 """
 import json
 import math
@@ -58,7 +61,17 @@ def prep_trees(dtm):
     # the terrain model has no bridges, so the canopy model reads a deck as vegetation: drop crowns
     # inside a bridge outline (1 m around it) that do not rise 3 m clear of the deck
     bp = WORK / "bridges.pkl"
-    keep = ~((lc == 4) & (h < 12))           # on railway ballast: catenary portals and signal gantries
+    # lc is the survey land class + 1 (trees.py). On railway land (5): catenary portals, signal gantries
+    # and platform roofs read as crowns; on platforms and under shelters nothing grows either
+    keep = ~((lc == 5) & (h < 12))
+    av = pickle.load(open(WORK / "av.pkl", "rb"))
+    for a, typ, w in av["eo"]:
+        if a in (7, 11) and typ == "area":
+            g = shapely.from_wkb(w).buffer(0.5)
+            x0, y0, x1, y1 = g.bounds
+            near = np.nonzero((E >= x0) & (E <= x1) & (N >= y0) & (N <= y1))[0]
+            if len(near):
+                keep[near[shapely.contains_xy(g, E[near], N[near]) & (h[near] < 15)]] = False
     if bp.exists():
         for w, c in pickle.load(open(bp, "rb")):
             g = shapely.from_wkb(w).buffer(1.0)
@@ -67,9 +80,50 @@ def prep_trees(dtm):
             if not len(near):
                 continue
             inn = near[shapely.contains_xy(g, E[near], N[near])]
-            deck = c[0] + c[1] * (E[inn] - c[3]) + c[2] * (N[inn] - c[4])
+            deck = deck_z(c, E[inn], N[inn])
             keep[inn[z[inn] + h[inn] < deck + 3.0]] = False
-    print("trees on bridge decks and track gantries dropped", int((~keep).sum()))
+    # sign gantries and lane-signal portals read as crowns over the motorway: nothing grows on its lanes
+    tp = WORK / "tlm_roads.pkl"
+    if tp.exists():
+        _, cols, geom = pickle.load(open(tp, "rb"))
+        bands = []
+        for i, w in enumerate(geom):
+            art = cols["OBJEKTART"][i]
+            if art not in ("Autobahn", "Ausfahrt", "Einfahrt"):
+                continue
+            g = shapely.force_2d(shapely.from_wkb(w))
+            for part in getattr(g, "geoms", [g]):
+                if art == "Autobahn":       # the TLM axis runs along the left edge of the lanes
+                    bands.append(part.buffer(1.2, single_sided=True).union(part.buffer(-13.0, single_sided=True)))
+                else:
+                    bands.append(part.buffer(3.5, cap_style="flat"))
+        if bands:
+            mw = shapely.union_all(bands)
+            shapely.prepare(mw)
+            on = shapely.contains_xy(mw, E, N) & (h < 16)
+            print("crowns on motorway lanes dropped", int((on & keep).sum()))
+            keep &= ~on
+    # roofs on pillars (platform and bus canopies, carports, open sheds), halls missing from the survey and
+    # buildings under construction are not in the survey's building class, so trees.py does not mask them and
+    # the canopy model reads their eaves, columns and flat roofs as crowns: drop crowns within 1.5 m of a raised
+    # swissBUILDINGS3D roof that do not rise 2.5 m above the roof there (its plane, clipped to the triangle)
+    B = np.load(WORK / "bldg.npz")
+    rt = np.nonzero(B["tri_k"] == 0)[0]
+    Q3 = B["verts"][B["tris"][rt]].astype(np.float64)
+    Q2 = Q3[:, :, :2]
+    ta, tb_ = E - E0, N - N0
+    pi, ti = shapely.STRtree(shapely.polygons(np.concatenate([Q2, Q2[:, :1]], 1))).query(
+        shapely.points(ta, tb_), predicate="dwithin", distance=1.5)
+    Q = Q3[ti]
+    nrm = np.cross(Q[:, 1] - Q[:, 0], Q[:, 2] - Q[:, 0])
+    flat = np.abs(nrm[:, 2]) > 1e-6
+    zr = Q[:, 0, 2] - (nrm[:, 0] * (ta[pi] - Q[:, 0, 0]) + nrm[:, 1] * (tb_[pi] - Q[:, 0, 1])) / np.where(flat, nrm[:, 2], 1.0)
+    zr = np.clip(np.where(flat, zr, Q[:, :, 2].max(1)), Q[:, :, 2].min(1), Q[:, :, 2].max(1))
+    low = np.unique(pi[(z[pi] + h[pi] < zr + 2.5) & (zr > z[pi] + 1.5)])
+    pillars = int(keep[low].sum())
+    keep[low] = False
+    print("crowns at roofs on pillars and eaves dropped", pillars)
+    print("trees on bridge decks, railway land, platforms, shelters and lanes dropped", int((~keep).sum()))
     E, N, h, r, kind, z = E[keep], N[keep], h[keep], r[keep], kind[keep], z[keep]
     np.savez_compressed(WORK / "trees.npz", a=(E - E0).astype(np.float32), b=(N - N0).astype(np.float32),
                         z=z.astype(np.float32), h=h.astype(np.float32), r=r.astype(np.float32), kind=kind)
@@ -361,8 +415,9 @@ def prep_land(dtm):
     print("land polygons", len(polys))
 
 
-def extrude(poly, z0, z1):
-    """Prism triangles for polygon from z0 to z1 (top + sides)."""
+def extrude(poly, z0, z1, dense=False):
+    """Prism triangles for polygon from z0 to z1 (top + sides). dense: triangulate with every vertex kept
+    (constrained Delaunay), so a top that is later bent follows the densified outline."""
     V, T = [], []
     polys = [poly] if poly.geom_type == "Polygon" else list(poly.geoms)
     for p in polys:
@@ -373,8 +428,18 @@ def extrude(poly, z0, z1):
         if not rings:
             continue
         pts = np.concatenate(rings)
-        ends = np.cumsum([len(r) for r in rings]).astype(np.uint32)
-        idx = earcut.triangulate_float64(pts, ends).reshape(-1, 3)
+        if dense:
+            look = {(float(x), float(y)): i for i, (x, y) in enumerate(pts)}
+            tri = shapely.get_coordinates(shapely.get_parts(shapely.constrained_delaunay_triangles(p)))
+            tri = tri.reshape(-1, 4, 2)[:, :3]
+            idx = np.array([[look.get((float(x), float(y)), -1) for x, y in t] for t in tri], np.int64).reshape(-1, 3)
+            idx = idx[(idx >= 0).all(1)]
+            a_, b_, c_ = pts[idx[:, 0]], pts[idx[:, 1]], pts[idx[:, 2]]
+            flip = (b_[:, 0] - a_[:, 0]) * (c_[:, 1] - a_[:, 1]) - (b_[:, 1] - a_[:, 1]) * (c_[:, 0] - a_[:, 0]) < 0
+            idx[flip] = idx[flip][:, ::-1]                  # counter-clockwise: the top faces up
+        else:
+            ends = np.cumsum([len(r) for r in rings]).astype(np.uint32)
+            idx = earcut.triangulate_float64(pts, ends).reshape(-1, 3)
         base = sum(len(v) for v in V)
         V.append(np.column_stack([pts, np.full(len(pts), z1)]))
         T.append(idx + base)
@@ -430,7 +495,23 @@ def deck_plane(g, dtm, chm):
 
 
 def deck_z(c, x, y):
-    return c[0] + c[1] * (x - c[3]) + c[2] * (y - c[4])
+    """Deck height: the plane of c, plus the residual profile of the nearest of the deck's TLM lines where
+    it has them (vertical curves on long decks, ramps beside a road)."""
+    z = c[0] + c[1] * (np.asarray(x, np.float64) - c[3]) + c[2] * (np.asarray(y, np.float64) - c[4])
+    if len(c) > 5 and c[5] is not None:
+        pts = shapely.points(np.asarray(x, np.float64), np.asarray(y, np.float64))
+        best = np.full(np.shape(z), np.inf)
+        add = np.zeros(np.shape(z))
+        for q, res in c[5]:
+            ln = shapely.LineString(q)
+            sq = np.concatenate([[0.0], np.cumsum(np.hypot(*np.diff(q, axis=0).T))])
+            d = shapely.distance(ln, pts)
+            r = np.interp(shapely.line_locate_point(ln, pts), sq, res)
+            m = d < best - 1e-6
+            best = np.where(m, d, best)
+            add = np.where(m, r, add)
+        z = z + add
+    return z
 
 
 def quads_along(P, z0, z1):
@@ -454,8 +535,11 @@ def bridge_mesh(g, c, dtm, sub, decks=None):
         if p.area < 1.0:
             continue
         p = p.simplify(0.15)
-        # deck: top and sides, the top following the plane
-        v, t = extrude(p, 0.0, 1.0)
+        bent = len(c) > 5 and c[5] is not None
+        if bent:
+            p = p.segmentize(4.0)
+        # deck: top and sides, the top following the plane (and the profile of its line)
+        v, t = extrude(p, 0.0, 1.0, dense=bent)
         if v is None:
             continue
         zt = deck_z(c, v[:, 0], v[:, 1])
@@ -566,39 +650,342 @@ def on_deck(g, c, tracks, dtm):
     return hits > 0
 
 
+def grid_at(grid, E, N):
+    """Nearest 2 m grid cell (mask, crops) at E, N; outside the grid 0."""
+    c = np.floor((np.asarray(E) - GX0) / 2.0).astype(int)
+    r = np.floor((GY0 - np.asarray(N)) / 2.0).astype(int)
+    ok = (c >= 0) & (c < grid.shape[1]) & (r >= 0) & (r < grid.shape[0])
+    out = np.zeros(c.shape, grid.dtype)
+    out[ok] = grid[r[ok], c[ok]]
+    return out
+
+
+def long_axis(g):
+    """Unit long-axis vector, length, width and the two end midpoints of g's minimum rotated rectangle."""
+    q = np.asarray(g.minimum_rotated_rectangle.exterior.coords)[:4]
+    e0, e1 = q[1] - q[0], q[2] - q[1]
+    if np.hypot(*e0) < np.hypot(*e1):
+        q = np.roll(q, -1, axis=0)
+        e0, e1 = q[1] - q[0], q[2] - q[1]
+    L = float(np.hypot(*e0))
+    u = e0 / (L + 1e-9)
+    return u, L, float(np.hypot(*e1)), (q[0] + q[3]) / 2, (q[1] + q[2]) / 2
+
+
+def prep_grade():
+    """Terrain graded to the swissTLM3D carriageways near bridges (tlm.grade). The survey original is kept
+    in dtm2.orig.f32 and every run starts from it."""
+    import shutil
+    import tlm
+    src, orig = WORK / "dtm2.f32", WORK / "dtm2.orig.f32"
+    if not orig.exists():
+        shutil.copyfile(src, orig)
+    D = open_mm("dtm2", "r+")
+    D0 = np.fromfile(orig, np.float32).reshape(D.shape)
+    chm = open_mm("chm1")
+    mask = np.fromfile(WORK / "mask2.u8", np.uint8).reshape(D.shape)
+    lines = tlm.load()
+    av = pickle.load(open(WORK / "av.pkl", "rb"))
+    zone = tlm.bridge_zone(lines, [shapely.from_wkb(w) for a, kind, w in av["eo"] if a == 6 and kind == "area"],
+                           lambda E, N: dtm_at(D0, E, N), canton_lv95())
+
+    def dsm_at(E, N):
+        cc = np.clip((E - GX0).astype(int), 0, chm.shape[1] - 1)
+        rr = np.clip((GY0 - N).astype(int), 0, chm.shape[0] - 1)
+        return dtm_at(D0, E, N) + chm[rr, cc].astype(np.float64) / 10
+
+    G, n = tlm.grade(D0, dsm_at, lines, zone, mask)
+    # Zug station's platforms over the street-level hall and the road underpass: the terrain model shows
+    # the floor below, so between the raised tracks a platform would sink to it. Nodes inside a platform
+    # outline more than 1 m under its upper decile are lifted to that level.
+    import sites
+    for g in sites.platforms():
+        x0, y0, x1, y1 = g.bounds
+        cc, rr = np.meshgrid(np.arange(int((x0 - GX0) / 2), int((x1 - GX0) / 2) + 1),
+                             np.arange(int((GY0 - y1) / 2), int((GY0 - y0) / 2) + 1))
+        cc, rr = cc.ravel(), rr.ravel()
+        inn = shapely.contains_xy(g, GX0 + (cc + 0.5) * 2.0, GY0 - (rr + 0.5) * 2.0)
+        cc, rr = cc[inn], rr[inn]
+        if not len(cc):
+            continue
+        top = float(np.percentile(G[rr, cc], 90))
+        low = G[rr, cc] < top - 1.0
+        G[rr[low], cc[low]] = top
+        n += int(low.sum())
+    D[:] = G
+    D.flush()
+    print(len(lines), "TLM lines,", len(zone), "bridge zones,", n, "terrain nodes graded by more than 0.3 m")
+
+
+def track_polys(ln, angle=None):
+    """Sleepers (100) and two rails (101) along a track centreline."""
+    xy = np.asarray(ln.coords)
+    if angle is None:
+        e = xy[-1] - xy[0]
+        angle = math.atan2(e[1], e[0])
+    out = [(ln.buffer(1.3, cap_style="flat"), 100, angle)]
+    for off in (-0.72, 0.72):
+        try:
+            out.append((ln.offset_curve(off).buffer(0.2, cap_style="flat"), 101, angle))
+        except Exception:
+            pass
+    return out
+
+
+def runs_on(ln, g, c, dtm, decks):
+    """Whether line ln (2D, inside or across deck g) runs on the deck: where it leaves the outline it meets
+    the ground or a neighbouring deck at deck level. A part wholly inside the outline counts as on it."""
+    P = np.asarray(ln.coords)
+    hits, tests = 0, 0
+    for e, f in ((P[0], P[1]), (P[-1], P[-2])):
+        d = e - f
+        d /= np.hypot(*d) + 1e-9
+        q = e + 3.0 * d
+        if g.buffer(0.5).contains(shapely.Point(*q)):
+            continue
+        tests += 1
+        zg = float(dtm_at(dtm, np.array([q[0]]), np.array([q[1]]))[0])
+        tree, items = decks
+        for i in tree.query(shapely.Point(*q)):
+            g2, c2 = items[i]
+            if g2 is not g and g2.contains(shapely.Point(*q)):
+                zg = max(zg, float(deck_z(c2, q[0], q[1])))
+        if abs(zg - float(deck_z(c, e[0], e[1]))) < 2.5:
+            hits += 1
+    return hits > 0 or tests == 0
+
+
+def deck_surfaces(dtm, decklist, decks, lines, av):
+    """Ground classes for the deck tops (decktop.pkl) and for the terrain under raised decks (under.pkl).
+    The survey's land cover shows the top level, so without these the deck and the road or stream under
+    it would share one surface: rails painted on the road below, road on the river. Deck tops: the land
+    cover inside the outline without tracks, ballast and the tracks that run on it for rail decks.
+    Under a deck 2 m or more above the terrain: the land cover found just outside the outline (except
+    the deck's own), spread inward (Voronoi), then the roads and tracks that pass below."""
+    land = [(a, shapely.from_wkb(w)) for a, w in av["land"]]
+    ltree = shapely.STRtree([g for _, g in land])
+    lcls = np.array([a for a, _ in land])
+    avtracks = [shapely.from_wkb(w) for a, kind, w in av["eo"] if a == 29 and kind == "line"]
+    avtracks = [t for t in avtracks if t.length >= 1]
+    ttree = shapely.STRtree(avtracks)
+    rlines = [L for L in lines if not L.under]
+    rtree = shapely.STRtree([L.g for L in rlines])
+    top, under = [], []
+    nunder = 0
+    for g, c, sub, tl in decklist:
+        gi = g.buffer(0)
+        if gi.is_empty:
+            continue
+        # ---- top
+        ids = ltree.query(gi, predicate="intersects")
+        area = {}
+        for i in ids:
+            x = land[i][1].intersection(gi)
+            if x.is_empty or x.area < 0.05:
+                continue
+            area[lcls[i]] = area.get(lcls[i], 0.0) + x.area
+            if sub != 1:
+                top.append((x, int(lcls[i]), 0.0))
+        own = {k for k, v in area.items() if v > 0.3 * gi.area}
+        if sub == 0:
+            # some surveys record the ground under a viaduct, not its carriageway: lay the asphalt of the
+            # TLM roads that run on the deck over it (a motorway axis lies at the left edge of its lanes)
+            for L in tl:
+                if L.kind != "road" or L.hw <= 1.0:
+                    continue
+                for part in _lparts(L.g.intersection(gi.buffer(0.3))):
+                    if part.length < 2.0:
+                        continue
+                    if L.art == "Autobahn":
+                        band = part.buffer(1.5, single_sided=True).union(part.buffer(-14.5, single_sided=True))
+                    else:
+                        band = part.buffer(L.hw + 0.5, cap_style="flat")
+                    x = band.intersection(gi)
+                    if not x.is_empty:
+                        top.append((x, 1, 0.0))
+        if sub == 1:
+            top.append((gi, 4, 0.0))
+            own.add(4)
+            on = []
+            for i in sorted(ttree.query(gi, predicate="intersects")):
+                # the whole survey track, as prep_land draws it on the ground: the same sleepers and rails
+                if any(part.length >= 2.0 and runs_on(part, g, c, dtm, decks)
+                       for part in _lparts(avtracks[i].intersection(gi.buffer(0.3)))):
+                    on.append(avtracks[i])
+            if not on:
+                for L in tl:
+                    if L.kind != "rail":
+                        continue
+                    for part in _lparts(L.g.intersection(gi.buffer(0.3))):
+                        offs = (-2.25, 2.25) if L.hw > 3 else (0.0,)
+                        for o in offs:
+                            try:
+                                on.append(part if o == 0 else part.offset_curve(o))
+                            except Exception:
+                                pass
+            for part in on:
+                for poly, k, ang in track_polys(part):
+                    x = poly.intersection(gi)
+                    if not x.is_empty:
+                        top.append((x, k, ang))
+        # ---- under
+        P = np.asarray(gi.representative_point().coords)
+        xs, ys = np.meshgrid(np.arange(gi.bounds[0], gi.bounds[2], 2.0), np.arange(gi.bounds[1], gi.bounds[3], 2.0))
+        inn = shapely.contains_xy(gi, xs.ravel(), ys.ravel())
+        sx, sy = (xs.ravel()[inn], ys.ravel()[inn]) if inn.any() else (P[:, 0], P[:, 1])
+        if np.median(deck_z(c, sx, sy) - dtm_at(dtm, sx, sy)) < 2.0:
+            continue
+        nunder += 1
+        ring = gi.buffer(1.5)
+        bd = shapely.get_coordinates(shapely.line_interpolate_point(
+            ring.exterior, np.arange(0, ring.exterior.length, 1.0)))
+        pts = shapely.points(bd)
+        pi, li = ltree.query(pts, predicate="within")
+        cls = np.full(len(bd), -1)
+        for a_, b_ in zip(pi, li):
+            if lcls[b_] not in own:
+                cls[a_] = lcls[b_]
+        keep = cls >= 0
+        if keep.any():
+            cells = shapely.get_parts(shapely.voronoi_polygons(shapely.MultiPoint(bd[keep]), extend_to=gi.buffer(5),
+                                                               ordered=True))
+            kc = cls[keep]
+            for k in np.unique(kc):
+                x = shapely.union_all(cells[kc == k]).intersection(gi)
+                if not x.is_empty:
+                    under.append((x, int(k), 0.0))
+        else:
+            under.append((gi, 13, 0.0))
+        zc = lambda x, y: deck_z(c, x, y)
+        below = []
+        for i in rtree.query(gi, predicate="intersects"):
+            L = rlines[i]
+            for part in _lparts(L.g.intersection(gi.buffer(2.0))):
+                if part.length < 1.0:
+                    continue
+                q = shapely.get_coordinates(part.interpolate(0.5, normalized=True))
+                if L.z_at(q[:, 0], q[:, 1])[0] < zc(q[:, 0], q[:, 1])[0] - 2.0:
+                    below.append((L, part))
+        for L, part in sorted(below, key=lambda x: x[0].kind == "rail"):
+            x = part.buffer(L.hw, cap_style="flat").intersection(gi)
+            if not x.is_empty:
+                under.append((x, 4 if L.kind == "rail" else 1, 0.0))
+        for i in ttree.query(gi, predicate="intersects"):
+            for part in _lparts(avtracks[i].intersection(gi.buffer(2.0))):
+                if part.length >= 1.0 and not (sub == 1 and runs_on(part, g, c, dtm, decks)):
+                    for poly, k, ang in track_polys(part):
+                        x = poly.intersection(gi)
+                        if not x.is_empty:
+                            under.append((x, k, ang))
+    for name, items in (("decktop.pkl", top), ("under.pkl", under)):
+        # kept in the order made: per deck its surface first, then each track's sleepers and rails, as
+        # the land cover draws them on the ground, so a track looks the same on and off the deck
+        items = [(g, k, a) for g, k, a in items if g.area > 0.05]
+        pickle.dump({"wkb": [shapely.to_wkb(g) for g, _, _ in items], "cls": np.array([k for _, k, _ in items], np.int16),
+                     "ang": np.array([a for _, _, a in items], np.float32)}, open(WORK / name, "wb"))
+    print(len(top), "deck-top polygons;", nunder, "raised decks with", len(under), "polygons under them")
+
+
+def _lparts(g):
+    if g.is_empty:
+        return []
+    if g.geom_type == "LineString":
+        return [g]
+    return [q for q in getattr(g, "geoms", []) if q.geom_type == "LineString" and not q.is_empty]
+
+
 def prep_struct(dtm, chm):
+    import tlm
     av = pickle.load(open(WORK / "av.pkl", "rb"))
     canton = canton_lv95()
     ra = pickle.load(open(WORK / "rails_av.pkl", "rb"))
     tracks = shapely.MultiLineString([shapely.LineString(t) for t in ra["tracks"] if len(t) > 1])
+    lines = tlm.load()
+    blines = [L for L in lines if L.bridge]
+    btree = shapely.STRtree([L.g for L in blines])
     V, T, K, SUB = [], [], [], []
     bridges = []
     nv = 0
     kinds = {0: 0, 22: 1, 6: 2}   # Mauer, Landungssteg, Bruecke
-    # deck planes first, so parapets can see neighbouring decks
+    # deck heights first, so parapets can see neighbouring decks: from the TLM lines on the deck, else a
+    # fit to the surface model
     items, planes = [], {}
     slivers = set()
+    nsrc = {"tlm": 0, "dsm": 0, "ends": 0}
     for a, kind, w in av["eo"]:
         if a == 6 and kind == "area":
             g = shapely.from_wkb(w)
             if not g.is_empty and canton.intersects(g):
-                q = np.asarray(g.minimum_rotated_rectangle.exterior.coords)
-                d0, d1 = q[1] - q[0], q[2] - q[1]
-                if np.hypot(*d0) < np.hypot(*d1):
-                    d0, d1 = d1, d0
-                wid = float(np.hypot(*d1))
+                u, Lx, wid, _, _ = long_axis(g)
                 if wid < 1.0:                 # kerbs and edge members surveyed on their own
                     slivers.add(w)
                     continue
-                c = deck_plane(g, dtm, chm)
-                if c is not None:
-                    if wid < 6.0:             # narrow deck: its grade runs along it
-                        u = d0 / (np.hypot(*d0) + 1e-9)
+                tl = [blines[i] for i in btree.query(g.buffer(0.8), predicate="intersects")]
+                c, kt = tlm.deck_fit(g, tl)
+                if c is None:
+                    c = deck_plane(g, dtm, chm)
+                    if c is not None and wid < 6.0:   # narrow deck: its grade runs along it
                         gu = c[1] * u[0] + c[2] * u[1]
                         c = (c[0], gu * u[0], gu * u[1], c[3], c[4])
-                    planes[w] = (g, c)
+                    src = "dsm"
+                else:
+                    src = "tlm"
+                if c is not None:
+                    planes[w] = [g, c, src, kt, tl]
                     items.append((g, c))
     decks = (shapely.STRtree([g for g, _ in items]), items)
+
+    def end_height(q, g):
+        z = float(dtm_at(dtm, np.array([q[0]]), np.array([q[1]]))[0])
+        on = None
+        for i in decks[0].query(shapely.Point(*q)):
+            g2, c2 = decks[1][i]
+            if g2 is not g and g2.contains(shapely.Point(*q)):
+                on = float(deck_z(c2, q[0], q[1]))
+        return on if on is not None else z
+
+    # a surface-model fit standing well above the ground at both ends caught a canopy or a roof: the deck
+    # runs straight between the two approaches instead
+    for w, rec in planes.items():
+        g, c, src = rec[0], rec[1], rec[2]
+        if src != "dsm":
+            continue
+        u, Lx, wid, m0, m1 = long_axis(g)
+        q0, q1 = m0 - 3.0 * u, m1 + 3.0 * u
+        h0, h1 = end_height(q0, g), end_height(q1, g)
+        z0, z1 = float(deck_z(c, *m0)), float(deck_z(c, *m1))
+        if z0 - h0 > 2.5 and z1 - h1 > 2.5:
+            gu = (h1 - h0) / (Lx + 6.0)
+            mid = (m0 + m1) / 2
+            rec[1] = ((h0 + h1) / 2, gu * u[0], gu * u[1], float(mid[0]), float(mid[1]))
+            rec[2] = "ends"
+    for rec in planes.values():
+        nsrc[rec[2]] += 1
+    items[:] = [(rec[0], rec[1]) for rec in planes.values()]
+    decks = (shapely.STRtree([g for g, _ in items]), items)
+    # decks where the TLM marks a bridge that the survey has no outline for
+    extra = []
+    for poly, L in tlm.extra_decks(lines, list(items), lambda E, N: dtm_at(dtm, E, N), canton, deck_z):
+        c, _ = tlm.deck_fit(poly, [L])
+        if c is not None:
+            extra.append((poly, c, L))
+            items.append((poly, c))
+    decks = (shapely.STRtree([g for g, _ in items]), items)
+    print("deck heights:", nsrc, "+", len(extra), "decks from TLM bridges without a survey outline")
+    decklist = []
+
+    def emit(g, c, sub):
+        nonlocal nv
+        for v, t, kk in bridge_mesh(g, c, dtm, sub, decks):
+            v = v.copy()
+            v[:, 0] -= E0
+            v[:, 1] -= N0
+            V.append(v)
+            T.append(t + nv)
+            K.append(np.full(len(t), kk, np.uint8))
+            SUB.append(np.full(len(t), sub, np.uint8))
+            nv += len(v)
+
     for a, kind, w in av["eo"]:
         if a not in kinds or kind != "area":
             continue
@@ -610,27 +997,18 @@ def prep_struct(dtm, chm):
             continue
         if k == 2 and w in slivers:
             continue
-        if k == 2:
-            g, c = planes.get(w, (g, None))
-            if c is not None:
-                gmin = float(dtm_at(dtm, *np.asarray(g.representative_point().coords).T)[0])
-                if deck_z(c, *np.asarray(g.centroid.coords)[0]) - gmin >= 1.0 or g.area > 30:
-                    rail = on_deck(g, c, tracks, dtm)
-                    mrr = g.minimum_rotated_rectangle
-                    qq = np.asarray(mrr.exterior.coords)
-                    short = min(np.hypot(*(qq[1] - qq[0])), np.hypot(*(qq[2] - qq[1])))
-                    sub = 1 if rail else (2 if short < 4.5 else 0)
-                    for v, t, kk in bridge_mesh(g, c, dtm, sub, decks):
-                        v = v.copy()
-                        v[:, 0] -= E0
-                        v[:, 1] -= N0
-                        V.append(v)
-                        T.append(t + nv)
-                        K.append(np.full(len(t), kk, np.uint8))
-                        SUB.append(np.full(len(t), sub, np.uint8))
-                        nv += len(v)
-                    bridges.append((w, c))
-                    continue
+        if k == 2 and w in planes:
+            g, c, src, kt, tl = planes[w]
+            gmin = float(dtm_at(dtm, *np.asarray(g.representative_point().coords).T)[0])
+            if deck_z(c, *np.asarray(g.centroid.coords)[0]) - gmin >= 1.0 or g.area > 30:
+                rail = kt == "rail" or (kt is None and on_deck(g, c, tracks, dtm))
+                _, _, short, _, _ = long_axis(g)
+                foot = (kt is None and short < 4.5) or (kt == "road" and all(L.hw <= 1.0 for L in tl))
+                sub = 1 if rail else (2 if foot else 0)
+                emit(g, c, sub)
+                bridges.append((w, c))
+                decklist.append((g, c, sub, tl))
+                continue
         rp = g.representative_point()
         xs, ys = np.asarray(g.exterior.coords).T if g.geom_type == "Polygon" else (np.array([rp.x]), np.array([rp.y]))
         ground = dtm_at(dtm, np.append(xs, rp.x), np.append(ys, rp.y))
@@ -659,6 +1037,11 @@ def prep_struct(dtm, chm):
         K.append(np.full(len(t), k, np.uint8))
         SUB.append(np.zeros(len(t), np.uint8))
         nv += len(v)
+    for poly, c, L in extra:
+        sub = 1 if L.kind == "rail" else (2 if L.hw <= 1.0 else 0)
+        emit(poly, c, sub)
+        bridges.append((shapely.to_wkb(poly), c))
+        decklist.append((poly, c, sub, [L]))
     verts = np.concatenate(V).astype(np.float32)
     tris = np.concatenate(T).astype(np.int32)
     kind = np.concatenate(K)
@@ -673,6 +1056,95 @@ def prep_struct(dtm, chm):
     pickle.dump(bridges, open(WORK / "bridges.pkl", "wb"))
     print("structures", np.bincount(kind[good]), "tris;", len(bridges), "bridges,",
           np.bincount(sub[good & (kind == 2)]), "deck tris road/rail/foot")
+    deck_surfaces(dtm, decklist, decks, lines, av)
+
+
+def _asc_tiles(folder):
+    """(xll, yll, ncols, nrows, path) for each swissBATHY3D ESRI ASCII tile in folder."""
+    out = []
+    for f in sorted(folder.glob("*.asc")):
+        hd = {}
+        with open(f) as fh:
+            for _ in range(6):
+                k, v = fh.readline().split()
+                hd[k.lower()] = float(v)
+        assert hd["cellsize"] == 1.0
+        out.append((hd["xllcorner"], hd["yllcorner"], int(hd["ncols"]), int(hd["nrows"]), f))
+    return out
+
+
+def prep_bathy():
+    """Lake-bed heights (swissBATHY3D, LN02) at the terrain nodes along the canton edge, so the
+    cross-section shows the Zugersee and the Aegerisee to their true depth where the border cuts them."""
+    from common import RAW
+    M = np.fromfile(WORK / "mask2.u8", np.uint8)
+    H, W = open_mm("dtm2").shape
+    M = M.reshape(H, W) > 0
+    pad = np.pad(M, 1, mode="edge")
+    nb4 = pad[:-2, 1:-1] | pad[2:, 1:-1] | pad[1:-1, :-2] | pad[1:-1, 2:]
+    nb4a = pad[:-2, 1:-1] & pad[2:, 1:-1] & pad[1:-1, :-2] & pad[1:-1, 2:]
+    edge = (M & ~nb4a) | (~M & nb4)
+    edge = ndi.binary_dilation(edge, np.ones((5, 5), bool))
+    rr, cc = np.nonzero(edge)
+    E = GX0 + 1.0 + 2.0 * cc
+    N = GY0 - 1.0 - 2.0 * rr
+    z = np.full(len(rr), np.nan, np.float32)
+    for lake in ("zug", "aeg"):
+        for xll, yll, nc_, nr_, f in _asc_tiles(RAW / "bathy" / lake):
+            sel = np.nonzero((E >= xll) & (E < xll + nc_) & (N > yll) & (N <= yll + nr_))[0]
+            if not len(sel):
+                continue
+            g = np.array(f.read_text().split()[12:], np.float32).reshape(nr_, nc_)
+            g[g < -9000] = np.nan
+            # cell centres at xll + 0.5 + j, yll + nr - 0.5 - i: bilinear, falling back to the nearest valid cell
+            fx = np.clip(E[sel] - xll - 0.5, 0, nc_ - 1.001)
+            fy = np.clip(yll + nr_ - 0.5 - N[sel], 0, nr_ - 1.001)
+            j0, i0 = fx.astype(int), fy.astype(int)
+            tx, ty = fx - j0, fy - i0
+            q = [g[i0, j0], g[i0, j0 + 1], g[i0 + 1, j0], g[i0 + 1, j0 + 1]]
+            w = [(1 - tx) * (1 - ty), tx * (1 - ty), (1 - tx) * ty, tx * ty]
+            num = sum(np.where(np.isnan(a), 0, a) * b for a, b in zip(q, w))
+            den = sum(np.where(np.isnan(a), 0, b) for a, b in zip(q, w))
+            v = np.where(den > 0.2, num / np.maximum(den, 1e-6), np.nan)
+            z[sel] = np.where(np.isnan(z[sel]), v, z[sel])
+    # lake-level nodes in the reed and shallow-shore strip that the survey leaves out: the nearest sounding
+    # within 150 m, never above 0.5 m below the surface
+    from scipy.spatial import cKDTree
+    zt = np.asarray(open_mm("dtm2"))[rr, cc]
+    ok = ~np.isnan(z)
+    for lo, hi, lake_z in ((412.7, 414.5, 413.72), (723.0, 725.0, 724.12)):
+        gap = ~ok & (zt > lo) & (zt < hi)
+        src = ok & (z > lake_z - 300) & (z < lake_z)
+        if gap.any() and src.any():
+            dd, ii = cKDTree(np.column_stack([E[src], N[src]])).query(np.column_stack([E[gap], N[gap]]))
+            zf = np.where(dd < 150.0, np.minimum(z[src][ii], lake_z - 0.5), np.nan)
+            z[np.nonzero(gap)[0]] = zf
+    ok = ~np.isnan(z)
+    key = (rr[ok].astype(np.int64) * W + cc[ok]).astype(np.int64)
+    o = np.argsort(key)
+    np.savez_compressed(WORK / "lakebed.npz", key=key[o], z=z[ok][o])
+    zz = z[ok]
+    print(f"lake bed at {ok.sum()} canton-edge nodes, {zz.min():.1f}..{zz.max():.1f} m")
+    # water depth on a 4 m grid (decimetres, 0 = no survey) for the lake surface colour
+    tiles = [(lake, lz, t) for lake, lz in (("zug", 413.72), ("aeg", 724.12)) for t in _asc_tiles(RAW / "bathy" / lake)]
+    r0 = int(min((GY0 - (t[1] + t[3])) // 4 for _, _, t in tiles))
+    r1 = int(max((GY0 - t[1]) // 4 for _, _, t in tiles)) + 1
+    c0 = int(min((t[0] - GX0) // 4 for _, _, t in tiles))
+    c1 = int(max((t[0] + t[2] - GX0) // 4 for _, _, t in tiles)) + 1
+    sm = np.zeros((r1 - r0) * (c1 - c0))
+    cnt = np.zeros_like(sm)
+    for lake, lake_z, (xll, yll, nc_, nr_, f) in tiles:
+        g = np.array(f.read_text().split()[12:], np.float32).reshape(nr_, nc_)
+        i, j = np.nonzero(g > -9000)
+        C = np.floor((xll + j + 0.5 - GX0) / 4).astype(np.int64) - c0
+        R = np.floor((GY0 - (yll + nr_ - 0.5 - i)) / 4).astype(np.int64) - r0
+        k4 = R * (c1 - c0) + C
+        sm += np.bincount(k4, np.maximum(lake_z - g[i, j], 0.0), minlength=len(sm))
+        cnt += np.bincount(k4, minlength=len(sm))
+    dep = np.where(cnt > 0, np.clip(np.rint(sm / np.maximum(cnt, 1) * 10), 1, 65000), 0)
+    dep = dep.astype(np.uint16).reshape(r1 - r0, c1 - c0)
+    np.savez_compressed(WORK / "lakedepth4.npz", d=dep, r0=r0, c0=c0)
+    print(f"lake depth grid {dep.shape}, max {dep.max() / 10:.1f} m")
 
 
 def prep_mask():
@@ -689,9 +1161,13 @@ if __name__ == "__main__":
     dtm = open_mm("dtm2")
     img = open_mm("img1")
     chm = open_mm("chm1")
-    steps = sys.argv[1:] or ["mask", "trees", "roofs", "crop", "land", "struct"]
+    steps = sys.argv[1:] or ["mask", "bathy", "grade", "struct", "trees", "roofs", "crop", "land"]
     if "mask" in steps:
         prep_mask()
+    if "bathy" in steps:
+        prep_bathy()
+    if "grade" in steps:
+        prep_grade()
     if "struct" in steps:
         prep_struct(dtm, chm)
     if "trees" in steps:

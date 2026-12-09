@@ -7,7 +7,7 @@
 //   meta    R window glass (lit at night)   G lamp: 255 front end, 128 rear end   B sunlit (0..255)
 //           A position along the car, 1..255 over the model's length (0 = empty): the shader cuts
 //           pixels where a roof hides the track at that spot. Models with `screen` set (the
-//           Christmas market, the deer) number the sprite's columns instead, left to right.
+//           Christmas market, the deer, the cows) number the sprite's columns instead, left to right.
 // The shader then grades colour for the hour and lights what meta marks.
 
 export const HEADINGS = 64
@@ -470,6 +470,66 @@ function deer(buck, pose) {
   return { L: 1.6 * f, cx: 0, H: 1.6 * f, screen: true, boxes: b }
 }
 
+// Cows on the pastures: Braunvieh (grey-brown, a pale ring round the dark muzzle, a pale line along the back) and
+// Fleckvieh (red patches on white, a red ring round the eyes, pink muzzle), each with a bell. Front at +x;
+// pose: 0 standing, 1 grazing, 2 lying. Drawn a fifth larger than life.
+const BV = { coat: [124, 104, 88], low: [150, 134, 118], back: [152, 136, 118], leg: [100, 84, 72], pale: [220, 210, 192], nose: [44, 38, 36] }
+const FV = { coat: [236, 230, 220], low: [232, 226, 216], back: [236, 230, 220], leg: [226, 220, 210], red: [160, 78, 44], nose: [214, 168, 152] }
+const HOOF = [50, 44, 40], UDDER = [226, 172, 160], BELL = [206, 168, 72]
+function cow(breed, pose) {
+  const f = 1.2
+  const fv = breed === 1, C = fv ? FV : BV
+  const col = c => [c[0], c[1], c[2], 0]
+  const B = (x, y, z, m) => ({ x: [x[0] * f, x[1] * f], y: [y[0] * f, y[1] * f], z: [z[0] * f, z[1] * f], m })
+  const low = pose === 2 ? 0.22 : 0.86
+  const coat = (x, y, z, ax, sg) => {
+    x /= f; y /= f; z /= f
+    if (fv) {
+      const p = Math.sin(x * 3.7 + 0.8) + Math.sin(z * 6.1 + Math.abs(y) * 2.0 + 1.1) + 0.7 * Math.sin((x - z) * 8.3)
+      return col(p > 0.3 && z > low ? C.red : C.coat)
+    }
+    if (ax === 2 && sg > 0 && Math.abs(y) < 0.08) return col(C.back)
+    return col(z < low ? C.low : C.coat)
+  }
+  // a head from x0 to x1 and z0 to z1, the muzzle at the front end, or at the bottom when grazing
+  const head = (x0, x1, z0, z1, down) => (x, y, z) => {
+    x /= f; y /= f; z /= f
+    const mz = down ? z - z0 : x1 - x
+    if (mz < 0.07) return col(C.nose)
+    if (mz < 0.14 && !fv) return col(C.pale)
+    if (fv && Math.abs(y) > 0.09 && mz > 0.2 && mz < 0.3) return col(C.red)
+    return col(C.coat)
+  }
+  const ears = (x, y) => (Math.abs(y / f) < 0.17 ? null : col(fv ? C.red : C.coat))
+  const leg = (x, y, z) => col(z / f < 0.08 ? HOOF : C.leg)
+  const b = []
+  if (pose === 2) {
+    b.push(B([-0.92, 0.8], [-0.44, 0.44], [0, 0.78], coat))
+    b.push(B([0.68, 0.98], [-0.18, 0.18], [0.45, 0.95], coat))
+    b.push(B([0.92, 1.3], [-0.16, 0.16], [0.56, 0.9], head(0.92, 1.3, 0.56, 0.9, false)))
+    b.push(B([0.97, 1.05], [-0.3, 0.3], [0.82, 0.9], ears))
+    b.push(B([0.86, 0.96], [-0.07, 0.07], [0.36, 0.48], flat(BELL)))
+  } else {
+    b.push(B([0.5, 0.72], [-0.34, 0.34], [0, 0.78], leg))
+    b.push(B([-0.82, -0.6], [-0.34, 0.34], [0, 0.78], leg))
+    b.push(B([-0.92, 0.8], [-0.41, 0.41], [0.72, 1.42], coat))
+    b.push(B([-0.62, -0.3], [-0.16, 0.16], [0.56, 0.74], flat(UDDER)))
+    b.push(B([-0.99, -0.92], [-0.04, 0.04], [0.5, 1.4], (x, y, z) => col(z / f < 0.66 ? (fv ? C.coat : C.nose) : C.coat)))
+    if (pose === 0) {
+      b.push(B([0.7, 1.0], [-0.2, 0.2], [0.95, 1.42], coat))
+      b.push(B([0.95, 1.38], [-0.16, 0.16], [1.0, 1.38], head(0.95, 1.38, 1.0, 1.38, false)))
+      b.push(B([1.0, 1.08], [-0.3, 0.3], [1.3, 1.38], ears))
+      b.push(B([0.92, 1.02], [-0.07, 0.07], [0.82, 0.95], flat(BELL)))
+    } else {
+      b.push(B([0.72, 1.05], [-0.18, 0.18], [0.55, 1.3], coat))
+      b.push(B([0.98, 1.36], [-0.16, 0.16], [0.05, 0.45], head(0.98, 1.36, 0.05, 0.45, true)))
+      b.push(B([1.04, 1.12], [-0.3, 0.3], [0.36, 0.44], ears))
+      b.push(B([0.95, 1.05], [-0.07, 0.07], [0.48, 0.6], flat(BELL)))
+    }
+  }
+  return { L: 2.5 * f, cx: 0, H: 1.5 * f, screen: true, boxes: b }
+}
+
 // ---------------------------------------------------------------- boats on the Zugersee
 // Front (bow) at +x. Boats float on the lake surface: h = 0 is the waterline. `nocover`: nothing on the map
 // hides them, so the meta alpha stays 0 and the shader skips the cover cut.
@@ -655,6 +715,7 @@ export const MARKET = {
   fence: fence(),
   buck0: deer(true, 0), buck1: deer(true, 1), buck2: deer(true, 2),
   doe0: deer(false, 0), doe1: deer(false, 1), doe2: deer(false, 2),
+  bv0: cow(0, 0), bv1: cow(0, 1), bv2: cow(0, 2), fv0: cow(1, 0), fv1: cow(1, 1), fv2: cow(1, 2),
   ...Object.fromEntries(Object.entries(POOL).map(([id, R]) => [id, lightPool(R)])),
 }
 

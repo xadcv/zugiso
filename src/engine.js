@@ -10,6 +10,7 @@ import { Light } from './light.js'
 import { Trains, decodeRails, emit } from './trains.js'
 import { Cars, decodeRoads, PALETTE } from './cars.js'
 import { Market } from './market.js'
+import { Signs } from './signs.js'
 import { Boats } from './boats.js'
 import { buildAtlas } from './trainart.js'
 
@@ -49,6 +50,7 @@ export class Engine {
     this.cars = null             // road traffic around the view (likewise)
     this.market = null           // the Christmas market and the deer park (likewise)
     this.boats = null            // ships and rowing shells on the lake (likewise)
+    this.signs = null            // lettering of the motorway signs (overlay)
     this.satlas = null
     this.atlasP = null
     this.qbuf = new Float32Array(3200 * 54)
@@ -308,6 +310,7 @@ export class Engine {
     if (this.cars && this.mood.min != null) this.cars.setMinute(this.mood.min)
     if (this.market) this.market.setClock(this.mood)
     if (this.boats) this.boats.setClock(this.mood)
+    if (this.signs) this.drawOverlay()
     this.lookDirty = true
   }
 
@@ -334,6 +337,13 @@ export class Engine {
     this.market = new Market(data, this.a.projection)
     this.market.setClock(this.mood)
     this.sprites()
+  }
+
+  // Motorway sign lettering: signs.json from the pipeline, drawn on the overlay at close zoom.
+  setSigns(data) {
+    if (this.signs) return
+    this.signs = new Signs(data, this.a.projection)
+    this.drawOverlay()
   }
 
   // Boats on the Zugersee: boats.json from the pipeline.
@@ -414,7 +424,9 @@ export class Engine {
     ctx.setTransform(1, 0, 0, 1, 0, 0)
     ctx.clearRect(0, 0, this.oc.width, this.oc.height)
     const d = this.s * dpr
-    this.drawSelection(ctx, this.W / 2 * dpr - this.cx * d, this.H / 2 * dpr - this.cy * d, d)
+    const ox = this.W / 2 * dpr - this.cx * d, oy = this.H / 2 * dpr - this.cy * d
+    if (this.signs) this.signs.draw(ctx, ox, oy, d, this.oc.width, this.oc.height, this.mood)
+    this.drawSelection(ctx, ox, oy, d)
     this.drawLabels(ctx, d)
   }
 
