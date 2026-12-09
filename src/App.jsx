@@ -25,6 +25,8 @@ export default function App() {
   const [view, setView] = useState({ s: 1, cx: 0, cy: 0, W: 1, H: 1 })
   const [sel, setSel] = useState(null)
   const [about, setAbout] = useState(false)
+  const [note, setNote] = useState('')
+  const noteTimer = useRef(0)
   const [panel, setPanel] = useState(() => window.innerWidth > 760 && window.innerHeight > 560)
   const [ready, setReady] = useState(false)
   const [graded, setGraded] = useState(false)
@@ -229,6 +231,15 @@ export default function App() {
     return () => window.removeEventListener('keydown', key)
   })
 
+  // Trains are few and the default view holds no track: this flies to the nearest one and rides along.
+  const findTrain = () => {
+    const why = eng.current && eng.current.rideTrain()
+    const msg = { loading: 'Trains are still loading', closed: 'No trains run between 00:00 and 05:00', none: 'No train in clear view just now' }[why] || ''
+    clearTimeout(noteTimer.current)
+    setNote(msg)
+    if (msg) noteTimer.current = setTimeout(() => setNote(''), 3200)
+  }
+
   const zoom = useCallback(f => {
     const e = eng.current
     if (!e) return
@@ -332,9 +343,15 @@ export default function App() {
           <span className="vp" style={vr} />
         </div>
         {graded && <Clock width={Math.max(OW, 208)} onSky={applySky} startOpen={window.innerWidth > 760 && window.innerHeight > 700} />}
+        {note && <div className="note" role="status">{note}</div>}
         <div className="ctrl">
           <div className="scale"><span style={{ width: barW }} /><em>{metres >= 1000 ? `${metres / 1000} km` : `${metres} m`}</em></div>
           <div className="north" title="North"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 L13 12 L10 10.5 L7 12 Z" transform="rotate(-63.4 10 10)" /></svg>N</div>
+          {graded && (
+            <button className={eng.current && eng.current.ride ? 'on' : ''} onClick={findTrain} aria-label="Find a train" title="Find a train and ride along">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="2.5" width="11" height="11.5" rx="2.2" /><path d="M4.5 8h11M7.5 17.5l1.4-3.5M12.5 17.5l-1.4-3.5" /><circle cx="7.3" cy="11.2" r=".6" /><circle cx="12.7" cy="11.2" r=".6" /></svg>
+            </button>
+          )}
           <button onClick={() => zoom(0.5)} aria-label="Zoom out">−</button>
           <button onClick={() => zoom(2)} aria-label="Zoom in">+</button>
         </div>
@@ -355,7 +372,7 @@ export default function App() {
             <p>Buildings are the 25,561 swissBUILDINGS3D 3.0 solids in the canton, with real roof planes. Roof colours are read from SWISSIMAGE per roof plane, then snapped to the palette. Façade colour and window rhythm are stylised from each building’s GWR class and construction year. The 743,507 trees are individual crowns found in the swissSURFACE3D LiDAR canopy height model; species group and crown size come from the same scan. Land cover, roads, rail, walls and jetties come from the cantonal cadastral survey (AV); the same track lines route the trains.</p>
             <p>Projection: 2:1 dimetric, camera from the south-west at 30° elevation, 0.354 m per pixel. The sun stands in the west-south-west at 38°. Shadows come from a shadow map cast by every roof and tree crown.</p>
             <p>The clock follows the sun over Zug (47.17° N, 8.52° E, local time). It starts at the current time and date and changes the colour of sunlit and shaded pixels, the fog and the page. After dusk, windows and street lamps come on, more homes in the evening, more offices by day. The tiles were drawn under one fixed sun, so shadows keep their baked direction at every hour.</p>
-            <p>Trains run on the survey’s track lines, lifted onto the terrain model, with tunnel stretches hidden and stops at platforms. They follow no timetable yet. None runs between 00:00 and 05:00. Their models are ray-cast at start-up from boxes, and take the same light as the tiles.</p>
+            <p>Trains run on the survey’s track lines, lifted onto the terrain model, with tunnel stretches hidden and stops at platforms. They follow no timetable yet. None runs between 00:00 and 05:00. The train button beside the zoom keys flies to the nearest one and follows it until you drag the map. Their models are ray-cast at start-up from boxes, and take the same light as the tiles.</p>
             <h2>Sources</h2>
             <ul>
               <li>swisstopo: swissBUILDINGS3D 3.0, swissALTI3D (also for track heights), swissSURFACE3D, SWISSIMAGE 10 cm (OGD)</li>

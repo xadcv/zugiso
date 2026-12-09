@@ -107,6 +107,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-
 .ctrl > * + * { border-left: 1px solid var(--rule); }
 .ctrl button { width: 34px; font-size: 18px; }
 .ctrl button:hover { background: var(--flag); color: #fff; }
+.ctrl button svg { display: block; margin: 0 auto; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.ctrl button svg circle { fill: currentColor; stroke: none; }
+.ctrl button.on { background: var(--blue); color: #fff; }
+.note { background: var(--paper); border: 1px solid var(--rule); padding: 6px 10px; font-size: 11px; }
 .scale { display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 0 10px; min-width: 96px; }
 .scale span { display: block; height: 4px; border: 1px solid var(--ink); border-top: 0; }
 .scale em { font-style: normal; font-size: 10px; font-variant-numeric: tabular-nums; }

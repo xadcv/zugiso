@@ -259,6 +259,34 @@ export class Trains {
     })
   }
 
+  // Map-pixel position of the middle of a train.
+  centre(t, out) {
+    const { S, KH, XO, YO } = this.proj
+    const r = this.routes[t.ri], p = this.tmp
+    at(r, clamp(t.head - t.d * t.len / 2, 0, r.len), p)
+    out.x = S * (p.a - p.b) - XO
+    out.y = -S / 2 * (p.a + p.b) - KH * p.h - YO
+    return out
+  }
+
+  // The train nearest to a map point that shows in full (on the line, outside tunnels), for the
+  // camera to ride along. `skip` is the train the camera already follows.
+  nearest(x, y, skip) {
+    if (this.fade < 1) return null
+    const c = { x: 0, y: 0 }
+    let best = null, bd = Infinity
+    for (const t of this.list) {
+      if (t === skip || t.alpha < 0.99) continue
+      const r = this.routes[t.ri], tail = t.head - t.d * t.len
+      if (Math.min(t.head, tail) < 20 || Math.max(t.head, tail) > r.len - 20) continue
+      if (hiddenAlpha(r, t.head) < 1 || hiddenAlpha(r, tail) < 1 || hiddenAlpha(r, (t.head + tail) / 2) < 1) continue
+      this.centre(t, c)
+      const d = (c.x - x) ** 2 + (c.y - y) ** 2
+      if (d < bd) { bd = d; best = t }
+    }
+    return best
+  }
+
   // Sprite quads for what the view shows. `v` is { cx, cy, s, dpr, W, H } in map pixels (level 0).
   // Fills `out` with 6 vertices of [x, y, u, v, mode, alpha] per car; returns the vertex count.
   quads(v, atlas, out) {

@@ -67,6 +67,8 @@ export class Engine {
     this.minS = 0.02
     this.maxS = 8
     this.anim = null
+    this.ride = null          // the train the camera follows
+    this.rp = { x: 0, y: 0 }
     this.dirty = true
     this.sel = null
     this.labels = []
@@ -106,6 +108,7 @@ export class Engine {
 
   pan(dx, dy) {
     this.anim = null
+    this.ride = null
     if (this.wz) { this.wz.px += dx; this.wz.py += dy }
     this.cx -= dx / this.s
     this.cy -= dy / this.s
@@ -137,11 +140,37 @@ export class Engine {
 
   animate(cx, cy, s, ms = 1100, arc = true) {
     this.wz = null
+    if (cx !== this.cx || cy !== this.cy) this.ride = null      // a zoom about the centre keeps the ride
     const from = { cx: this.cx, cy: this.cy, s: this.s }
     const dist = Math.hypot(cx - from.cx, cy - from.cy)
     const viewW = this.W / Math.min(from.s, s)
     const dip = arc ? Math.max(1, dist / viewW) : 1
     this.anim = { from, to: { cx, cy, s }, t0: performance.now(), ms, dip }
+    this.dirty = true
+  }
+
+  // Ride along: fly to the train nearest to the view centre. The camera then keeps it centred
+  // until the view is moved by hand (pan, flyTo, keys); zoom keeps working. Returns why not, if so.
+  rideTrain() {
+    const T = this.trains
+    if (!T || !this.satlas) return 'loading'
+    if (!T.open) return 'closed'
+    const t = T.nearest(this.cx, this.cy, this.ride)
+    if (!t) return 'none'
+    const d = this.s * this.dpr
+    const s = d < 0.8 || d > 3 ? 1.5 / this.dpr : this.s
+    const p = T.centre(t, { x: 0, y: 0 })
+    this.animate(p.x, p.y, Math.min(this.maxS, Math.max(this.minS, s)), 1100)
+    this.ride = t
+    return 'ok'
+  }
+
+  keepRide() {
+    const R = this.ride, T = this.trains
+    if (!R) return
+    if (!T || !T.list.includes(R)) { this.ride = null; this.dirty = true; return }
+    const p = T.centre(R, this.rp)
+    if (this.anim) { this.anim.to.cx = p.x; this.anim.to.cy = p.y } else { this.cx = p.x; this.cy = p.y; this.clamp() }
     this.dirty = true
   }
 
@@ -364,6 +393,7 @@ export class Engine {
     this.step(now)
     const T = this.trains && this.satlas ? this.trains : null
     const top = T ? T.update(dt) : 0
+    if (this.ride) this.keepRide()
     if (this.dirty) {
       this.dirty = false
       this.draw()

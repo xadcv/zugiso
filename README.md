@@ -67,6 +67,8 @@ After dusk, windows and street lamps come on. Both come from the existing tiles,
 
 Trains run on the tracks that the tiles show. They do not follow the timetable yet; the layer only provides motion. No train runs between 00:00 and 05:00 on the clock. At 05:00 the first ones are already on the line, and they thin out again after 23:00.
 
+Only 10–20 trains run at once over about 85 km of route, and the start view holds no track. The train button beside the zoom keys flies to the nearest train in clear view and keeps it centred until you drag the map; zoom keeps working, and a second press hops to the next train. Between 00:00 and 05:00 it says why nothing runs.
+
 `pipeline/rails.py` reads the cadastral survey's track lines (the same geometry the renderer draws), joins them at shared end points into a graph, and walks leaf-to-leaf through-routes by straightest continuation at every switch. Tunnels carry no track in the survey. Hermite connectors bridge those gaps (up to 700 m) and the train is hidden along them. Heights come from swissALTI3D, interpolated across bridges and tunnel portals, where the terrain model has no deck. Platform areas give the stops. Swiss double track is right-hand traffic, so each route stores which direction keeps right.
 
 At the viewer, `src/trainart.js` ray-casts box models of SBB rolling stock at 64 headings into a sprite atlas at start-up: the double-deck RABe 511 and the FLIRT S-Bahn units, IC2000-style double-deck sets with a control car behind a Re 460, and freight behind a locomotive (container, tank and box wagons). `src/trains.js` runs the simulation at real speeds (S-Bahn 30.5–33.3 m/s, IC 38.9, freight 22.2) with acceleration, platform stops, dwell and following-distance braking. Spawn is a Poisson process, thinned by an hour-of-day density table: peak 1 train per 55 s at 07:00–08:00 and 17:00–18:00. A second WebGL pass draws the sprites with the same grade as the tiles: sunlit and shaded colour, lit saloon windows after dusk, white headlights and red tail lights.
@@ -180,7 +182,7 @@ D Kamera luegt vo Südweste här uf 30° Höchi. D Sunne staht im Westsüdweste 
 
 ### Züüg
 
-Uf de Gleis, wo d Kachle zeiged, fahred Züüg. Si folged em Fahrplan na nöd; es isch nume Bewegig. Zwüsche 00:00 und 05:00 uf de Uhr fahrt keine. Gleis, Höchi, Tunnel und Perron chömed us de amtliche Vermässig und swissALTI3D (`pipeline/rails.py`), d Wagemodell wärded im Viewer pixelwiis grächnet (`src/trainart.js`). **Grenzi:** d Züüg sind über allne Hüüser zeichnet, will d Kachle kei Tüüfebuffer händ.
+Uf de Gleis, wo d Kachle zeiged, fahred Züüg. Si folged em Fahrplan na nöd; es isch nume Bewegig. Zwüsche 00:00 und 05:00 uf de Uhr fahrt keine. Gleis, Höchi, Tunnel und Perron chömed us de amtliche Vermässig und swissALTI3D (`pipeline/rails.py`), d Wagemodell wärded im Viewer pixelwiis grächnet (`src/trainart.js`). D Züüg-Taschte näbed de Zoom-Taschte flügt zum nächschte Zug und blibt dra, bis mer d Charte zieht. **Grenzi:** d Züüg sind über allne Hüüser zeichnet, will d Kachle kei Tüüfebuffer händ.
 
 ### Was gmässe und was erfunde isch
 
