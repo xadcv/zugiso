@@ -49,7 +49,7 @@ HEAD_UP = 13         # lamp head above the ground point (px)
 
 # ---------------------------------------------------------------- palette classes
 NONE = 0xFFFF
-C_WINDOW, C_ROAD, C_BUILDING = 1, 2, 4
+C_WINDOW, C_ROAD, C_BUILDING, C_SIGN = 1, 2, 4, 8
 _lut = np.full(1 << 24, NONE, np.uint16)
 for i, (r, g, b) in enumerate(PALETTE):
     _lut[(r << 16) | (g << 8) | b] = i
@@ -62,6 +62,10 @@ for name in RAMPS:
     if name.startswith(("r_", "w_")) or name in ("shutter",):
         for i in range(BASE[name], BASE[name] + LEN[name]):
             CLASS[i] = C_BUILDING
+# illuminated lettering: always on after dark, in the orange window colour (byte 8: low threshold, hue 0.94)
+for i in range(BASE["sign"], BASE["sign"] + LEN["sign"]):
+    CLASS[i] = C_SIGN
+SIGN_BYTE = 8
 # the lit part of a window ramp is the same colour as nothing else, but keep ink and white out
 CLASS[NONE] = 0
 
@@ -173,6 +177,7 @@ def windows(ctx_idx, tx, ty, kind_of_row, rows, hulls, bbox, depth_order):
     W = CLASS[sl] == C_WINDOW
     R = np.zeros((T, T), np.uint8)
     G = np.zeros((T, T), np.uint8)
+    G[CLASS[sl[m:m + T, m:m + T]] == C_SIGN] = SIGN_BYTE
     if not W.any():
         return R, G
     lab, n = ndi.label(W, structure=np.ones((3, 3)))

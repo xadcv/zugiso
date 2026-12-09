@@ -77,6 +77,10 @@ RAMPS = {
     "w_shutw":  ["#626266", "#8a8a88", "#b6b6b2", "#d8d8d2"],
     "w_shutg":  ["#3a3634", "#524c48", "#6c645e", "#857c74"],
     "court":    ["#5c2c24", "#7c3a2c", "#9c4a34", "#b85c40", "#cc7050", "#dc8868"],
+    # Coop City Zug: frosted white glass, stainless steel mesh, the orange-red lettering
+    "w_frost":  ["#4c565c", "#69757a", "#8a979a", "#abb8b9", "#c9d4d2", "#e0e9e6", "#f1f7f4"],
+    "w_mesh":   ["#33373d", "#454a51", "#5a6067", "#70777e", "#878e94", "#9fa6aa", "#b7bdbe"],
+    "sign":     ["#6e2010", "#9c3218", "#c84620", "#e4602a", "#f38448"],
 }
 
 PALETTE = []

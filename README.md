@@ -23,7 +23,7 @@ One continuous drawing of the whole canton, served as map tiles. Pan, zoom, and 
 | Canvas | 86,016 × 47,104 px at 0.354 m per pixel |
 | Buildings | 25,561 surveyed 3D solids; 22,581 joined to the federal register |
 | Trees | 743,507, each one found individually in airborne LiDAR |
-| Palette | 362 colours, fixed |
+| Palette | 381 colours, fixed |
 | Tiles | 5,374 WebP files in 9 zoom levels, 212 MB, transparent outside the canton |
 
 ![Zug town centre, the railway and the lakefront](docs/zug.webp)
@@ -93,7 +93,7 @@ Behind the market, six fallow deer (one buck, five does) live all year in their 
 ### Observed and stylised
 
 **Observed:** building geometry, roof planes, roof colour and solar arrays, terrain, land cover, roads, rail, walls, jetties, every tree position, its height, crown size and type.
-**Stylised:** façade colour and window pattern. These are chosen from each building's register class and construction year. A 1650 town house gets shutters; a 1990 office block gets window bands; a residential tower gets floor slabs and flat windows, and a sports or storage hall gets cladding. Barns and stables are timber, and schools and institutes built before 1919 keep punched windows. A few landmarks are drawn from photographs: the Bossard Arena has its bronze expanded-metal skin, a dark glass band and the light grey edge of its overhanging roof, the Uptown tower its bronze window bands, and Park Tower its glass. The Salesianum (St. Karlshof) has its cream baroque manor with white shutters and pilasters, the chapel tower with the Zug arms, a copper skirt, a slate belfry and a copper spire, the lantern on the ridge, two glasshouses and the red tennis court; Villa Unterer Frauenstein on Artherstrasse is white with grey shutters and an attic frieze.
+**Stylised:** façade colour and window pattern. These are chosen from each building's register class and construction year. A 1650 town house gets shutters; a 1990 office block gets window bands; a residential tower gets floor slabs and flat windows, and a sports or storage hall gets cladding. Barns and stables are timber, and schools and institutes built before 1919 keep punched windows. A few landmarks are drawn from photographs: the Bossard Arena has its bronze expanded-metal skin, a dark glass band and the light grey edge of its overhanging roof, the Uptown tower its bronze window bands, and Park Tower its glass. The Salesianum (St. Karlshof) has its cream baroque manor with white shutters and pilasters, the chapel tower with the Zug arms, a copper skirt, a slate belfry and a copper spire, the lantern on the ridge, two glasshouses and the red tennis court; Villa Unterer Frauenstein on Artherstrasse is white with grey shutters and an attic frieze. Coop City on Bundesplatz is rebuilt from its parts, as the cadastral survey (ground floor and the outline of the floors above), the swissSURFACE3D roof heights and photographs show it: a core of frosted white glass that reaches the pavement only at its four corners, with "coop city" in orange-red, read upwards, on the two southern ones (lit after dark); on each side a box of two sales floors that cantilevers 6.3 m or 3.1 m over a glazed shop front, three of them hung with stainless steel mesh and the one over the main entrance in clear glass; and on the roof terrace, behind a mesh parapet, a top floor of flats glazed between white piers round a planted courtyard.
 
 **Solar panels.** A roof pixel of SWISSIMAGE (1 m) is a panel candidate when it is dark and leans blue (mean below 75, blue at least 3 above red). A 3×3 opening drops the shade lines of parapets. An array must cover 8 m² and look like modules: not as dark as deep shade (mean 33 or more), clearly blue (blue 6 above red) and with the texture of module joints, which rules out smooth dark slate and eternit. An array on a flat roof with roof 3.5 m higher within 4 m is shade cast by that roof and is dropped. A plane that is 80 % candidates keeps its plane colour, and one 60 % under arrays becomes solar as a whole. **Limit:** SWISSIMAGE is not a true orthophoto, so arrays on tall buildings can sit a metre or two off, and arrays in shade or of grey modules are missed.
 
@@ -173,7 +173,7 @@ Ei einzigi Zeichnig vom ganze Kanton, als Kachle uf em Netz. Mer chan schiebe, z
 | Bild | 86 016 × 47 104 Pixel, 0,354 m pro Pixel |
 | Hüüser | 25 561 vermässni 3D-Körper; 22 581 mit em Gebäuderegister verchnüpft |
 | Bäum | 743 507, jede einzeln us de Lidar-Laserdate usegläse |
-| Farbe | 362, fix |
+| Farbe | 381, fix |
 | Kachle | 5374 WebP-Dateie i 9 Zoomstuefe, 212 MB, dusse transparänt |
 
 ![De ganz Kanton Zug als Diorama](docs/canton.webp)
@@ -219,7 +219,7 @@ Hinder em Märt läbed s ganz Jahr sächs Damhirsche, ein Hirsch und füf Hirsch
 ### Was gmässe und was erfunde isch
 
 **Gmässe:** d Form vo jedem Huus, d Dachflächene, ihri Farb und d Solaraalage druf, s Terrain, d Bodebedeckig, Strasse, Bahn, Muure, Steg, und vo jedem Baum de Standort, d Höchi, d Chrone und d Art.
-**Stilisiert:** d Fassadefarb und d Fänschter. Die wärded us de Gebäudeklass und em Baujahr im Register abgleitet. Es Altstadthuus vo 1650 überchunnt Fänschterläde, es Büro vo 1990 Fänschterbänder, es Wohnhochhuus Gschossplatte. Schüüre und Ställ sind us Holz. Es paar Wahrzeiche sind na Fotene gmaalt: d Bossard Arena mit ihrer Bronzehaut und em hellgraue Rand vom uskragende Dach, s Uptown mit Bronze-Fänschterbänder, de Park Tower us Glas, s Salesianum (St. Karlshof) mit em Herrehuus, de Kapälle mit em Zuger Wappe am Turm, de Gwächshüüser und em rote Tennisplatz, und d Villa Unterer Frauestei a de Artherstrass.
+**Stilisiert:** d Fassadefarb und d Fänschter. Die wärded us de Gebäudeklass und em Baujahr im Register abgleitet. Es Altstadthuus vo 1650 überchunnt Fänschterläde, es Büro vo 1990 Fänschterbänder, es Wohnhochhuus Gschossplatte. Schüüre und Ställ sind us Holz. Es paar Wahrzeiche sind na Fotene gmaalt: d Bossard Arena mit ihrer Bronzehaut und em hellgraue Rand vom uskragende Dach, s Uptown mit Bronze-Fänschterbänder, de Park Tower us Glas, s Salesianum (St. Karlshof) mit em Herrehuus, de Kapälle mit em Zuger Wappe am Turm, de Gwächshüüser und em rote Tennisplatz, d Villa Unterer Frauestei a de Artherstrass, und d Coop City am Bundesplatz: en Kern us mattem wiissem Glas, wo nur a de vier Egge bis uf de Bode gaht, mit «coop city» uf de zwei südliche Egge, uf jeder Siite e Kiste mit zwei Verchaufsgschoss, wo 6,3 oder 3,1 m über d Schaufänschter uskraget, drü devo mit Edelstahlgwebe, und uf em Dach e zrugggsetzts Wohngschoss um en grüene Innehof.
 
 ### Prüefig
 

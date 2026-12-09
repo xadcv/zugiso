@@ -372,6 +372,7 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                     fu = -1.0    # metres along the facade from its start, and its length
                     fl = 0.0
                     onx = nx     # outward normal before it is turned to the camera
+                    ony = ny
                     if w_n[k] > 0:
                         hl0 = math.sqrt(nx * nx + ny * ny) + 1e-9
                         uf = a * ny / hl0 - b * nx / hl0
@@ -418,6 +419,8 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                             bayw = 3.6
                         elif style == 17:
                             bayw = 1.25
+                        elif style == 22:
+                            bayw = 3.1
                         else:
                             bayw = 99.0
                         nbay = max(1, int(fl / bayw + 0.5))
@@ -488,6 +491,79 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                                 else:
                                     ramp = RID_WHITE
                                     t = 4
+                        elif style == 19:
+                            # Coop City core: frosted glass panels 2.5 by 3 m, down to the pavement at the
+                            # corners; under the boxes a glazed shop front; mesh parapet round the roof terrace
+                            zg = zrel - COOP_DZ
+                            cz = 12.7 if fl > 50.0 else 5.3
+                            edge = min(fu, fl - fu)
+                            if zg > 14.2:
+                                ramp = RID_MESH
+                                if pz % 2 == 0:
+                                    t -= 1
+                            elif edge > cz and zg < 4.3:
+                                if zg > 3.6:
+                                    ramp = RID_FROST
+                                    t += 1
+                                elif kpx > 0.6 and (fu % 2.5) * kpx >= 1.0:
+                                    win = True
+                                    if zg > 2.9 and h32(int(fu / 2.5), bi, 23) < 0.5:
+                                        lit = True
+                                else:
+                                    ramp = RID_CONC
+                            else:
+                                ramp = RID_FROST
+                                t += 1
+                                sx = edge - 2.9
+                                # rows run along screen rows, not along the wall's level lines (which slope)
+                                sg = 1.0 if fu < 0.5 * fl else -1.0
+                                row = int(math.floor((zg - 1.8 + S_ / (2.0 * KH_) * sg * (ony - onx) * sx) * KH_))
+                                if fl > 50.0 and ony < -0.8 and 0.0 <= sx < 1.6 and 0 <= row < COOP_TEXT.shape[0]:
+                                    col = int(sx * kpx) if fu > 0.5 * fl else int((1.6 - sx) * kpx)
+                                    if col <= 3 and COOP_TEXT[row, col]:
+                                        out[py, px] = tone_idx(RID_SIGN, 3 if lam > 0.2 and not shadow else 2, rbase, rlen)
+                                        continue
+                                if kpx > 1.5 and (fu % 2.5) * kpx < 1.0:
+                                    t -= 1
+                                elif (zg % 3.0) * KH_ < 1.0:
+                                    t -= 1
+                        elif style == 20 or style == 21:
+                            # Coop City boxes: white frame round each face, end faces in white panels; the
+                            # long face in stainless mesh over the glazing (20) or clear glass (21)
+                            if fl < 8.0:
+                                ramp = RID_FROST
+                                t += 1
+                                if (zrel % 3.0) * KH_ < 1.0:
+                                    t -= 1
+                            elif ztop < 0.45 or zrel < 0.45 or fu < 0.45 or fu > fl - 0.45:
+                                ramp = RID_FROST
+                                t += 2
+                            elif style == 20:
+                                ramp = RID_MESH
+                                if pz % 2 == 0:
+                                    t -= 1
+                                if 4.6 < zrel < 5.1:
+                                    t -= 1
+                            elif 4.6 < zrel < 5.3:
+                                ramp = RID_CONC
+                                t -= 1
+                            elif kpx > 0.6 and (fu % 2.7) * kpx >= 1.0:
+                                win = True
+                                if 2.5 < zrel < 4.0 and h32(int(fu / 2.7), bi, 29) < 0.6:
+                                    lit = True
+                            else:
+                                ramp = RID_FROST
+                        elif style == 22:
+                            # Coop City top floor: room-high sliding doors between white piers
+                            if ztop < 0.45:
+                                ramp = RID_WHITE_W
+                                t += 1
+                            elif kpx > 0.6 and zrel > 0.15 and abs(cx) < 0.5 * bw - 0.3:
+                                win = True
+                                if zrel > 1.6 and h32(ib, bi, 31) < 0.3:
+                                    lit = True
+                            else:
+                                ramp = RID_WHITE_W
                     elif style == 12:
                         # arena: light grey roof edge, dark glass band, bronze expanded metal,
                         # glazed ground floor on the south front under the canopy
@@ -584,7 +660,7 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                         wt = 1 if not shadow else 0
                         if lit:
                             wt = 3
-                        elif style == 3 or style == 2 or style == 11:
+                        elif style == 3 or style == 2 or style == 11 or style == 21 or style == 22:
                             wt = 2 + (1 if lam > 0.5 else 0) - (1 if shadow else 0)
                         elif style == 12 or style == 16:
                             wt = 0
@@ -786,6 +862,9 @@ RID_SHUTW = RAMP_ID["w_shutw"]
 RID_SHUTG = RAMP_ID["w_shutg"]
 RID_WGLASS = RAMP_ID["w_glass"]
 RID_WHITE_W = RAMP_ID["w_white"]
+RID_FROST = RAMP_ID["w_frost"]
+RID_MESH = RAMP_ID["w_mesh"]
+RID_SIGN = RAMP_ID["sign"]
 PAPER_IDX = PAPER
 VIEW_A, VIEW_B = VIEW[0], VIEW[1]
 
@@ -811,6 +890,34 @@ SALES_LANTERN = dict(c=(11357.3, 13215.0), z0=434.6)
 GLASSHOUSES = [(11367.0, 13255.5, 11372.6, 13319.0, 1), (11384.5, 13295.5, 11395.0, 13323.5, 2)]
 # the Salesianum's tartan court (OSM way 429964617), lined for tennis
 COURT = [(11336.0, 13289.2), (11362.1, 13290.3), (11363.3, 13259.4), (11337.3, 13258.3)]
+# Coop City Zug, Bundesplatz 11 (EGID 321115; 1969, re-clad 2013). Drawn from the cadastral survey (ground floor
+# and the outline of the floors above), swissSURFACE3D (roof heights) and photographs (Aepli Metallbau; KartaView
+# 2021; Wikimedia Commons). In a frame along its long side (u to the ESE, v to the NNE, metres from c): a core of
+# frosted white glass, 57.8 by 38.4 m, that comes down to the pavement only at its four corners; on each side a
+# box of two sales floors, 4.3 to 14.1 m, that cantilevers 6.3 m (WNW, ESE) or 3.1 m (NNE, SSW) over a glazed
+# shop front set back on the core line. Stainless steel mesh hangs in front of the glazing of three boxes; the
+# ESE box over the main entrance is clear glass. On the core roof, behind a 1.1 m mesh parapet, a top floor of
+# flats (to 17.4 m, glazed between white piers) is set back 3.1 m and opens on a planted courtyard. Vertical
+# "coop city" lettering on the SSW face of the two southern corners.
+COOP_EGID = 321115
+COOP = dict(c=(11577.82, 15057.61), ang=-23.836, g=419.84, z0=417.5)
+COOP_DZ = COOP["g"] - COOP["z0"]         # pavement above the foot of the core walls
+COOP_CORE = (-28.9, 28.9, -19.2, 19.2)
+COOP_BOXES = [((-35.26, -28.9, -13.9, 13.87), 20), ((28.9, 35.26, -13.84, 13.91), 21),
+              ((-16.18, 16.14, 19.2, 22.31), 20), ((-16.17, 16.18, -22.31, -19.2), 20)]
+COOP_ATTIC = (-25.8, 25.6, -16.2, 16.2)
+COOP_COURT = [(-7.9, 7.5, -3.8, -0.85), (-10.6, 10.5, -0.85, 3.7)]     # T-shaped courtyard in the top floor
+COOP_UNITS = [(-16.0, 14.0), (16.0, 14.0), (-16.0, -14.0), (16.0, -14.0)]
+# "coop city" read upwards, letter tops to the left: rows bottom to top, columns left to right on screen
+COOP_TEXT = np.array([[c == "X" for c in r] for r in (
+    "XXX.", "X.X.", "....",                    # c
+    "XXX.", "X.X.", "XXX.", "....",            # o
+    "XXX.", "X.X.", "XXX.", "....",            # o
+    "XXXX", "X.X.", "XXX.", "....", "....",    # p
+    "XXX.", "X.X.", "....",                    # c
+    "XXX.", "....",                            # i
+    "X...", "XXX.", "X.X.", "....",            # t
+    "XX..", ".XXX", "XX..")], np.bool_)        # y
 
 
 def _ring(c, r, n, a0):
@@ -861,7 +968,8 @@ def wall_style(info):
     5 shop ground floor, 6 timber barn, 7 church, 8 garage, 9 residential tower to 2000,
     10 residential tower from 2001, 11 bronze tower with ribbons, 12 arena, 13 baroque manor,
     14 chapel with pilasters and oculi, 15 classicist villa; parts modelled here: 16 belfry,
-    17 glasshouse, 18 plain render."""
+    17 glasshouse, 18 plain render, 19 Coop City core (frosted glass, shop front, lettering),
+    20 Coop City mesh box, 21 Coop City glass box, 22 Coop City top floor."""
     egid = info["egid"]
     if egid in LANDMARK:
         return LANDMARK[egid][0]
@@ -1209,6 +1317,49 @@ class World:
             for k in range(spans):
                 faces += _gable(a0 + k * w, b0, a0 + (k + 1) * w, b1, zl, zg + 2.3, zg + 3.4)
             self.add_part(faces, 17, "w_white", "r_white")
+        self.add_coop()
+
+    def add_coop(self):
+        """Coop City Zug from its parts (see COOP); the survey's solid of the building is dropped."""
+        T = COOP
+        c, th = np.array(T["c"]), math.radians(T["ang"])
+        U, V = np.array([math.cos(th), math.sin(th)]), np.array([-math.sin(th), math.cos(th)])
+        G = T["g"]
+
+        def rect(r):
+            u0, u1, v0, v1 = r
+            return [tuple(c + uu * U + vv * V) for uu, vv in ((u0, v0), (u1, v0), (u1, v1), (u0, v1))]
+
+        def roof(r, z):
+            return (0, [(*p, z) for p in rect(r)])
+
+        egids = np.array([b["egid"] for b in self.info])
+        for bi in np.nonzero(egids == COOP_EGID)[0]:
+            self.b_kind[self.b_bld == bi] = 2
+        # core: walls to the parapet top, roof terrace at 14.2 m
+        self.add_part(_walls(rect(COOP_CORE), T["z0"], G + 15.1) + [roof(COOP_CORE, G + 14.2)], 19, "w_frost", "pave")
+        # boxes: the face against the core is left out
+        cu0, cu1, cv0, cv1 = COOP_CORE
+        for r, style in COOP_BOXES:
+            u0, u1, v0, v1 = r
+            P = rect(r)
+            # walls of rect run (u0,v0)-(u1,v0), (u1,v0)-(u1,v1), (u1,v1)-(u0,v1), (u0,v1)-(u0,v0)
+            sides = [abs(v0 - cv1) < 0.05, abs(u1 - cu0) < 0.05, abs(v1 - cv0) < 0.05, abs(u0 - cu1) < 0.05]
+            walls = [w for w, inner in zip(_walls(P, G + 4.3, G + 14.1), sides) if not inner]
+            self.add_part(walls + [roof(r, G + 14.1)], style, "w_frost", "r_light")
+        # top floor round the courtyard
+        a0, a1, b0, b1 = COOP_ATTIC
+        (p0, p1, q0, q1), (r0, r1, _, s1) = COOP_COURT
+        court = [(p0, q0), (p1, q0), (p1, q1), (r1, q1), (r1, s1), (r0, s1), (r0, q1), (p0, q1)]
+        court = [tuple(c + uu * U + vv * V) for uu, vv in court]
+        roofs = [(a0, a1, b0, q0), (a0, a1, s1, b1), (a0, p0, q0, q1), (p1, a1, q0, q1), (a0, r0, q1, s1), (r1, a1, q1, s1)]
+        self.add_part(_walls(rect(COOP_ATTIC), G + 14.2, G + 17.4) + _walls(court, G + 14.2, G + 17.4)
+                      + [roof(r, G + 17.4) for r in roofs], 22, "w_white", "r_light")
+        self.add_part([roof(r, G + 14.25) for r in COOP_COURT], 18, "w_white", "r_green")
+        # plant on the roof
+        for uu, vv in COOP_UNITS:
+            r = (uu - 1.2, uu + 1.2, vv - 1.2, vv + 1.2)
+            self.add_part(_walls(rect(r), G + 17.3, G + 18.7) + [roof(r, G + 18.7)], 18, "w_conc", "r_slate")
 
     def add_landmark_ground(self):
         """The Salesianum's court and its lines, as land-cover polygons drawn over the survey."""
