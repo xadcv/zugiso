@@ -89,8 +89,9 @@ void main() {
   gl_FragColor = vec4(clamp(g, 0.0, 1.0) * b.a, b.a);
 }`
 
-// Sprites (trains): quads cut from an atlas, graded like the map around them. The colour atlas is
-// premultiplied; the meta atlas marks window glass (R), lamps (G) and the sunlit side (B).
+// Sprites (trains, road vehicles): quads cut from an atlas, graded like the map around them. The colour
+// atlas is premultiplied; the meta atlas marks window glass (R 255) or body paint (R 128), lamps (G) and
+// the sunlit side (B).
 const SVS = `
 attribute vec2 pos;
 attribute vec2 uv;
@@ -98,13 +99,18 @@ attribute vec2 aux;
 attribute vec3 cov;
 uniform vec2 uView;
 uniform vec2 uAtlas;
+uniform vec3 uPal[16];
 varying vec2 vUv;
 varying vec2 vAux;
 varying vec3 vCov;
+varying vec3 vTint;
 void main() {
   vUv = uv / uAtlas;
   vAux = aux;
   vCov = cov;
+  float ti = floor(mod(aux.x, 512.0) / 4.0);
+  vTint = vec3(1.0);
+  for (int i = 0; i < 16; i++) if (float(i) == ti) vTint = uPal[i];
   gl_Position = vec4(pos.x / uView.x * 2.0 - 1.0, 1.0 - pos.y / uView.y * 2.0, 0.0, 1.0);
 }`
 
@@ -113,6 +119,7 @@ precision highp float;
 varying vec2 vUv;
 varying vec2 vAux;
 varying vec3 vCov;
+varying vec3 vTint;
 uniform sampler2D uCol;
 uniform sampler2D uMeta;
 uniform sampler2D uCov;
@@ -132,13 +139,23 @@ void main() {
     float r = floor(i / 4096.0);
     if (texture2D(uCov, vec2((i - r * 4096.0 + 0.5) / 4096.0, (vCov.x + r + 0.5) / uCovH)).r > 0.5) discard;
   }
-  vec3 g = c.rgb / c.a * mix(uAmb, uSun, m.b);
+  // aux.x = mode + 4 * colour + 512 * braking. Modes 0..2: train car (plain, head end, tail end); 3: road vehicle
+  float mode = mod(vAux.x, 4.0);
+  bool road = mode > 2.5;
+  vec3 base = c.rgb / c.a;
+  float paint = road ? clamp(1.0 - abs(m.r - 0.502) * 4.0, 0.0, 1.0) : 0.0;
+  base = mix(base, base * vTint, paint);
+  vec3 g = base * mix(uAmb, uSun, m.b);
   g = mix(vec3(dot(g, vec3(0.299, 0.587, 0.114))), g, uSat);
   g += (1.0 - g) * vec3(0.016, 0.024, 0.048) * uMoon;
-  g = mix(g, vec3(1.0, 0.88, 0.62), clamp(m.r * 1.2, 0.0, 1.0) * uLights * 0.94);     // lit saloons
-  if (m.g > 0.75) {
-    if (vAux.x > 0.5 && vAux.x < 1.5) g = vec3(1.0, 0.97, 0.86);                       // headlights, always on
-    else if (vAux.x > 1.5) g = mix(vec3(0.78, 0.06, 0.05), vec3(1.0, 0.12, 0.08), uLights);
+  float glow = road ? smoothstep(0.7, 0.95, m.r) : clamp(m.r * 1.2, 0.0, 1.0);
+  g = mix(g, vec3(1.0, 0.88, 0.62), glow * uLights * 0.94);                              // lit saloons, taxi signs
+  if (road) {
+    if (m.g > 0.75) g = mix(g, vec3(1.0, 0.97, 0.86), 0.8 + 0.2 * uLights);              // headlights
+    else if (m.g > 0.3) g = mix(vec3(0.5, 0.07, 0.06), vec3(1.0, 0.13, 0.09), max(uLights, step(512.0, vAux.x)));
+  } else if (m.g > 0.75) {
+    if (mode > 0.5 && mode < 1.5) g = vec3(1.0, 0.97, 0.86);                             // headlights, always on
+    else if (mode > 1.5) g = mix(vec3(0.78, 0.06, 0.05), vec3(1.0, 0.12, 0.08), uLights);
   }
   float a = c.a * vAux.y;
   gl_FragColor = vec4(clamp(g, 0.0, 1.0) * a, a);
@@ -211,6 +228,9 @@ export class Light {
     return prog
   }
 
+  // Body colours of road vehicles: 16 RGB triples, 0..1 (index 0 is white: trains are not tinted).
+  setPalette(rgb) { this.palette = new Float32Array(rgb) }
+
   // Train sprites: { width, height (powers of two), col, meta } as bytes, colour premultiplied.
   // Where a roof hides the track: { width, height, data } bytes, one per metre of route (see trains.js).
   uploadCover(c) {
@@ -231,7 +251,7 @@ export class Light {
     if (!this.sprog) {
       const p = this.sprog = this.link(SVS, SFS)
       this.su = {}
-      for (const n of ['uView', 'uAtlas', 'uCol', 'uMeta', 'uCov', 'uCovH', 'uSun', 'uAmb', 'uSat', 'uMoon', 'uLights']) this.su[n] = gl.getUniformLocation(p, n)
+      for (const n of ['uView', 'uAtlas', 'uCol', 'uMeta', 'uCov', 'uCovH', 'uSun', 'uAmb', 'uSat', 'uMoon', 'uLights', 'uPal']) this.su[n] = gl.getUniformLocation(p, n)
       this.sbuf = gl.createBuffer()
       this.sloc = ['pos', 'uv', 'aux', 'cov'].map(n => gl.getAttribLocation(p, n))
     }
@@ -305,6 +325,7 @@ export class Light {
     gl.uniform1f(su.uSat, p.sat)
     gl.uniform1f(su.uMoon, p.moon)
     gl.uniform1f(su.uLights, p.lights)
+    if (this.palette) gl.uniform3fv(su.uPal, this.palette)
     gl.drawArrays(gl.TRIANGLES, 0, count)
     gl.disableVertexAttribArray(lp); gl.disableVertexAttribArray(lu); gl.disableVertexAttribArray(la); gl.disableVertexAttribArray(lc)
     gl.disable(gl.BLEND)

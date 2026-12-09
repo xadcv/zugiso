@@ -25,6 +25,7 @@ All sources are Swiss open government data. Each one allows free use, including 
 | swissSURFACE3D | swisstopo | canopy height, trees | © swisstopo |
 | SWISSIMAGE 10 cm | swisstopo | colour evidence for roofs, crops, tree type (no image pixels are copied into the map) | © swisstopo |
 | swissBOUNDARIES3D | swisstopo | canton and municipal boundaries (`public/data/boundaries.json`) | © swisstopo |
+| swissTLM3D (roads) | swisstopo | street network, one-way carriageways and traffic rank for the road traffic (`public/data/roads.json`) | © swisstopo |
 | Amtliche Vermessung (DM.01-AV-CH), via geodienste.ch | Kanton Zug, Amt für Grundbuch und Geoinformation | land cover, roads, rail, walls, jetties | © Kanton Zug |
 | Eidg. Gebäude- und Wohnungsregister (GWR) | Federal Statistical Office (BFS) | building names, class, year, floors (`public/data/buildings.json`) | © BFS, GWR |
 

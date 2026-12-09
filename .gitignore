@@ -6,3 +6,4 @@ pipeline/.venv/
 pipeline/.work/
 pipeline/.raw/
 __pycache__/
+pipeline/stac_index.json

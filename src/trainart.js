@@ -26,7 +26,7 @@ const SILVER = [174, 178, 184]
 
 // ---------------------------------------------------------------- models
 // A box: { x:[x0,x1], y:[y0,y1], z:[z0,z1], m(x, y, z, axis, sign) -> [r, g, b, flags] }
-// flags: 1 window glass, 2 front lamp slot at +x (end lamps), 4 lamp slot at -x
+// flags: 1 window glass (lit after dark), 2 front lamp slot at +x (end lamps), 4 lamp slot at -x, 8 body paint
 const flat = c => () => [c[0], c[1], c[2], 0]
 
 function bogies(L, W, xs) {
@@ -132,7 +132,117 @@ function wagon(kind) {
   return parts
 }
 
+// ---------------------------------------------------------------- road vehicles
+// Same boxes and ray caster as the trains. Body paint is drawn white and flagged (meta R = 128):
+// the shader multiplies it by the vehicle's colour, so one sprite serves every colour.
+// meta R = 255 marks what glows after dark (bus saloon, taxi sign); G marks head- and tail lights.
+const PAINT = [244, 244, 244, 8]
+const VGLASS = [34, 42, 54, 0]
+const TYRE = [30, 31, 34, 0]
+
+function car({ L, W, H, cab, bonnet = 0.85, glassTop }) {
+  const hw = W / 2
+  const [c0, c1] = cab                                  // cabin from c0 (rear) to c1 (front), along x
+  const lamps = (x, y, z, ax, sg) => {
+    if (ax === 0 && z > bonnet - 0.42 && z < bonnet - 0.06 && Math.abs(y) > hw - 0.5) return sg > 0 ? [255, 250, 225, 2] : [200, 30, 24, 4]
+    return PAINT
+  }
+  const cabin = (x, y, z, ax) => {
+    if (ax === 2) return PAINT
+    if (z < glassTop) return VGLASS
+    return PAINT
+  }
+  return {
+    L, cx: 0, H, boxes: [
+      { x: [-L / 2 + 0.25, L / 2 - 0.25], y: [-hw + 0.1, hw - 0.1], z: [0.08, 0.3], m: flat(TYRE) },
+      { x: [-L / 2, L / 2], y: [-hw, hw], z: [0.3, bonnet], m: lamps },
+      { x: [c0, c1], y: [-hw + 0.1, hw - 0.1], z: [bonnet, H], m: cabin },
+    ],
+  }
+}
+
+function taxi() {
+  const m = car({ L: 4.9, W: 1.85, H: 1.47, cab: [-1.35, 1.0], glassTop: 1.36 })
+  m.boxes.push({ x: [-0.45, 0.35], y: [-0.5, 0.5], z: [1.47, 1.78], m: () => [252, 204, 40, 1] })
+  return m
+}
+
+function van() {
+  const L = 5.3, W = 2.0, H = 2.35, hw = W / 2
+  const body = (x, y, z, ax, sg) => {
+    if (ax === 0 && z > 0.5 && z < 0.85 && Math.abs(y) > hw - 0.45) return sg > 0 ? [255, 250, 225, 2] : [200, 30, 24, 4]
+    if (ax === 0 && sg > 0 && z > 1.2 && z < 1.95) return VGLASS
+    if (ax === 1 && x > L / 2 - 1.3 && z > 1.25 && z < 1.95) return VGLASS
+    return PAINT
+  }
+  return {
+    L, cx: 0, H, boxes: [
+      { x: [-L / 2 + 0.3, L / 2 - 0.3], y: [-hw + 0.1, hw - 0.1], z: [0.08, 0.35], m: flat(TYRE) },
+      { x: [-L / 2, L / 2 - 0.6], y: [-hw, hw], z: [0.35, H], m: body },
+      { x: [L / 2 - 0.6, L / 2], y: [-hw + 0.05, hw - 0.05], z: [0.35, 1.1], m: body },
+    ],
+  }
+}
+
+// ZVB city bus: white, blue skirt, a band of glass that is lit after dark.
+const ZVB = [0, 86, 160]
+function bus() {
+  const L = 12.0, W = 2.55, H = 3.05, hw = W / 2
+  const body = (x, y, z, ax, sg) => {
+    if (ax === 2) return [236, 238, 238, 0]
+    if (ax === 0) {
+      if (z > 1.05 && z < 2.75 && Math.abs(y) < hw - 0.15 && sg > 0) return [VGLASS[0], VGLASS[1], VGLASS[2], 1]
+      if (z > 0.45 && z < 0.8 && Math.abs(y) > hw - 0.55) return sg > 0 ? [255, 250, 225, 2] : [200, 30, 24, 4]
+      return sg > 0 ? [ZVB[0], ZVB[1], ZVB[2], 0] : [236, 238, 238, 0]
+    }
+    if (z < 0.95) return [ZVB[0], ZVB[1], ZVB[2], 0]
+    if (z > 1.2 && z < 2.55 && x > -L / 2 + 0.6 && x < L / 2 - 0.4) return [VGLASS[0], VGLASS[1], VGLASS[2], 1]
+    return [236, 238, 238, 0]
+  }
+  return {
+    L, cx: 0, H, boxes: [
+      { x: [-L / 2 + 0.5, L / 2 - 0.5], y: [-hw + 0.15, hw - 0.15], z: [0.1, 0.35], m: flat(TYRE) },
+      { x: [-L / 2, L / 2], y: [-hw, hw], z: [0.35, H - 0.2], m: body },
+      { x: [-L / 2 + 0.4, L / 2 - 0.4], y: [-hw + 0.1, hw - 0.1], z: [H - 0.2, H], m: flat([236, 238, 238, 0]) },
+      { x: [-2.5, 0.8], y: [-0.8, 0.8], z: [H, H + 0.28], m: flat([196, 200, 204, 0]) },
+    ],
+  }
+}
+
+function truck() {
+  const L = 10.0, W = 2.5, H = 3.7, hw = W / 2
+  const cab = (x, y, z, ax, sg) => {
+    if (ax === 0 && sg > 0 && z > 1.7 && z < 2.6 && Math.abs(y) < hw - 0.2) return VGLASS
+    if (ax === 0 && z > 0.55 && z < 0.95 && Math.abs(y) > hw - 0.5) return sg > 0 ? [255, 250, 225, 2] : PAINT
+    if (ax === 1 && x > L / 2 - 1.0 && z > 1.7 && z < 2.5) return VGLASS
+    return PAINT
+  }
+  const box = (x, y, z, ax, sg) => {
+    if (ax === 0 && sg < 0 && z > 1.0 && z < 1.3 && Math.abs(y) > hw - 0.45) return [200, 30, 24, 4]
+    return ax === 2 ? [226, 228, 230, 0] : [208, 210, 212, 0]
+  }
+  return {
+    L, cx: 0, H, boxes: [
+      { x: [-L / 2 + 0.6, L / 2 - 0.4], y: [-hw + 0.1, hw - 0.1], z: [0.1, 0.55], m: flat(TYRE) },
+      { x: [L / 2 - 2.2, L / 2], y: [-hw, hw], z: [0.55, 3.0], m: cab },
+      { x: [-L / 2, L / 2 - 2.4], y: [-hw, hw], z: [0.95, H], m: box },
+      { x: [-L / 2, L / 2 - 2.2], y: [-hw + 0.3, hw - 0.3], z: [0.55, 0.95], m: flat(DARK) },
+    ],
+  }
+}
+
+export const VEHICLES = {
+  sedan: car({ L: 4.7, W: 1.82, H: 1.45, cab: [-1.3, 0.95], glassTop: 1.34 }),
+  hatch: car({ L: 4.15, W: 1.78, H: 1.5, cab: [-1.85, 0.75], glassTop: 1.38 }),
+  suv: car({ L: 4.75, W: 1.92, H: 1.72, cab: [-2.1, 0.9], bonnet: 0.98, glassTop: 1.58 }),
+  van: van(),
+  taxi: taxi(),
+  bus: bus(),
+  truck: truck(),
+}
+
 export const MODELS = {
+  ...VEHICLES,
   kEnd: coach({ L: 25.2, H: 4.6, rows: [[1.3, 2.25], [2.95, 3.85]], doors: [-6.2, 6.2], cab: true, pan: true }),
   kMid: coach({ L: 24.6, H: 4.6, rows: [[1.3, 2.25], [2.95, 3.85]], doors: [-6.2, 6.2] }),
   fEnd: coach({ L: 17.9, H: 3.95, rows: [[1.45, 2.65]], doors: [-4.6, 4.6], cab: true, pan: true, lampLow: 0.9 }),
@@ -218,7 +328,7 @@ function rasterise(model, k, bd) {
         const lit = lam > 0.5 ? 1 : lam > 0.2 ? 0.5 : 0
         const tone = lit === 1 ? 1 : lit === 0.5 ? 0.84 : 0.66
         col[o] = Math.min(255, r0 * tone); col[o + 1] = Math.min(255, g0 * tone); col[o + 2] = Math.min(255, b0 * tone); col[o + 3] = 255
-        meta[o] = fl & 1 ? 255 : 0
+        meta[o] = fl & 1 ? 255 : fl & 8 ? 128 : 0
         meta[o + 1] = fl & 2 ? 255 : fl & 4 ? 128 : 0
         meta[o + 2] = lit * 255
         meta[o + 3] = along(hx)

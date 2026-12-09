@@ -464,14 +464,12 @@ export class Trains {
     return best
   }
 
-  // Sprite quads for what the view shows. `v` is { cx, cy, s, dpr, W, H } in map pixels (level 0).
-  // Fills `out` with 6 vertices of [x, y, u, v, mode, alpha, cover row, s at u=0, s per unit u] per car;
-  // returns the vertex count.
-  quads(v, atlas, out) {
-    if (!this.list.length || !atlas) return 0
+  // The cars the view shows, appended to `items` as { m, k, x, y, al, mode, row, sA, sB } (see emit).
+  // `v` is { cx, cy, s, dpr, W, H } in map pixels (level 0).
+  items(v, atlas, items) {
+    if (!this.list.length || !atlas) return
     const { S, KH, XO, YO } = this.proj
     const d = v.s * v.dpr
-    const items = []
     const p = this.tmp, q = this.t2
     const m0 = 120 / d
     const x0 = v.cx - v.W / 2 / v.s - m0, x1 = v.cx + v.W / 2 / v.s + m0
@@ -500,27 +498,34 @@ export class Trains {
         const k = ((Math.round(th / (Math.PI * 2) * HEADINGS) % HEADINGS) + HEADINGS) % HEADINGS
         const mode = i === 0 && !c.flip && (c.m === 'kEnd' || c.m === 'fEnd' || c.m === 'loco') ? 1 : c.flip && c.m !== 'loco' && i === n - 1 ? 2 : 0
         const cell = atlas.cells[c.m], sg = c.flip ? -t.d : t.d     // does the car's +x run with or against s?
-        items.push({ m: c.m, k, x, y, al, mode, row: r.row, sA: sc + sg * (cell.x0 - c.cx), sB: sg * (cell.x1 - cell.x0) })
+        items.push({ m: c.m, k, x, y, z: 0.5 * ch - 0.6124 * (ca + cb), al, mode, row: r.row, sA: sc + sg * (cell.x0 - c.cx), sB: sg * (cell.x1 - cell.x0) })
       }
     }
-    items.sort((A, B) => A.y - B.y)
-    let o = 0
-    const W = v.W, H = v.H
-    for (const it of items) {
-      const cell = atlas.cells[it.m]
-      const [u, w] = cell.at[it.k]
-      const X = Math.round((((it.x - v.cx) * v.s) + W / 2) * v.dpr - cell.ax * d)
-      const Y = Math.round((((it.y - v.cy) * v.s) + H / 2) * v.dpr - cell.ay * d)
-      const X1 = X + cell.w * d, Y1 = Y + cell.h * d
-      const u1 = u + cell.w, w1 = w + cell.h
-      const vs = [X, Y, u, w, X1, Y, u1, w, X, Y1, u, w1, X1, Y, u1, w, X1, Y1, u1, w1, X, Y1, u, w1]
-      for (let j = 0; j < 24; j += 4) {
-        out[o++] = vs[j]; out[o++] = vs[j + 1]; out[o++] = vs[j + 2]; out[o++] = vs[j + 3]
-        out[o++] = it.mode; out[o++] = it.al
-        out[o++] = it.row; out[o++] = it.sA; out[o++] = it.sB
-      }
-      if (o + 54 > out.length) break
-    }
-    return o / 9
   }
+}
+
+// Sprite quads, back to front (z: distance toward the camera, so a car on a bridge draws over the
+// road beneath it). Fills `out` with 6 vertices of [x, y, u, v, aux.x, alpha, cover row,
+// s at u = 0, s per unit u] per sprite; returns the vertex count.
+export function emit(items, v, atlas, out) {
+  items.sort((A, B) => A.z - B.z)
+  const d = v.s * v.dpr
+  let o = 0
+  const W = v.W, H = v.H
+  for (const it of items) {
+    if (o + 54 > out.length) break
+    const cell = atlas.cells[it.m]
+    const [u, w] = cell.at[it.k]
+    const X = Math.round((((it.x - v.cx) * v.s) + W / 2) * v.dpr - cell.ax * d)
+    const Y = Math.round((((it.y - v.cy) * v.s) + H / 2) * v.dpr - cell.ay * d)
+    const X1 = X + cell.w * d, Y1 = Y + cell.h * d
+    const u1 = u + cell.w, w1 = w + cell.h
+    const vs = [X, Y, u, w, X1, Y, u1, w, X, Y1, u, w1, X1, Y, u1, w, X1, Y1, u1, w1, X, Y1, u, w1]
+    for (let j = 0; j < 24; j += 4) {
+      out[o++] = vs[j]; out[o++] = vs[j + 1]; out[o++] = vs[j + 2]; out[o++] = vs[j + 3]
+      out[o++] = it.mode; out[o++] = it.al
+      out[o++] = it.row; out[o++] = it.sA; out[o++] = it.sB
+    }
+  }
+  return o / 9
 }

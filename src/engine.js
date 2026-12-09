@@ -7,7 +7,8 @@
 // Labels and the selection outline go on their own canvas, so the grade never touches them.
 
 import { Light } from './light.js'
-import { Trains, decodeRails } from './trains.js'
+import { Trains, decodeRails, emit } from './trains.js'
+import { Cars, decodeRoads, PALETTE } from './cars.js'
 import { buildAtlas } from './trainart.js'
 
 const LRU_MAX = 700
@@ -40,11 +41,14 @@ export class Engine {
     this.lctx = this.lc.getContext('2d')
     this.light = Light.create(canvas)
     this.vctx = this.light ? null : canvas.getContext('2d')
-    if (this.light) this.light.onRestore = () => { this.baseUp = this.lightUp = true; this.lookDirty = true; if (this.satlas) { this.light.uploadAtlas(this.satlas); this.light.uploadCover(this.trains.cov) } }
+    if (this.light) this.light.onRestore = () => { this.baseUp = this.lightUp = true; this.lookDirty = true; if (this.satlas) { this.light.uploadAtlas(this.satlas); this.coverUp() } }
     this.mood = DAY
     this.trains = null           // trains on the tracks (needs the WebGL pass)
+    this.cars = null             // road traffic around the view (likewise)
     this.satlas = null
-    this.qbuf = new Float32Array(900 * 54)
+    this.atlasP = null
+    this.qbuf = new Float32Array(2600 * 54)
+    this.items = []
     this.qn = this.qprev = 0
     this.tacc = 0
     this.tnow = 0
@@ -297,6 +301,7 @@ export class Engine {
     this.mood = m || DAY
     if (this.mood.lights > 0.002) this.lp = true
     if (this.trains && this.mood.min != null) this.trains.setMinute(this.mood.min)
+    if (this.cars && this.mood.min != null) this.cars.setMinute(this.mood.min)
     this.lookDirty = true
   }
 
@@ -304,14 +309,49 @@ export class Engine {
   setRails(data) {
     if (!this.light || this.trains) return
     this.trains = new Trains(decodeRails(data), this.a.projection)
-    buildAtlas().then(atlas => {
+    this.trains.setMinute(this.mood.min ?? 720)
+    this.sprites()
+  }
+
+  // Road traffic: roads.json from the pipeline.
+  setRoads(data) {
+    if (!this.light || this.cars) return
+    this.cars = new Cars(decodeRoads(data), this.a.projection)
+    this.cars.setMinute(this.mood.min ?? 720)
+    this.light.setPalette(PALETTE.flat())
+    this.sprites()
+  }
+
+  // The sprite atlas, built once for trains and road vehicles alike; then the shared cover texture.
+  sprites() {
+    if (!this.atlasP) this.atlasP = buildAtlas().then(atlas => {
       if (!this.light) return
       this.light.uploadAtlas(atlas)
-      this.light.uploadCover(this.trains.cov)
       this.satlas = atlas
-      this.trains.setMinute(this.mood.min ?? 720)
-      this.lookDirty = true
     })
+    this.atlasP.then(() => { if (this.light) { this.coverUp(); this.lookDirty = true } })
+  }
+
+  // Where roofs hide the tracks and the roads, one texture: the rails' rows, then the roads' block.
+  coverUp() {
+    const T = this.trains && this.trains.cov, C = this.cars && this.cars.cov
+    if (!T && !C) return
+    const W = (T || C).width
+    const hT = T ? T.height : 0, hC = C ? C.height : 0
+    const data = new Uint8Array(W * (hT + hC))
+    if (T) data.set(T.data, 0)
+    if (C) { data.set(C.data, W * hT); this.cars.row0 = hT }
+    this.light.uploadCover({ width: W, height: hT + hC, data })
+  }
+
+  // quads for every train car and road vehicle in view, into qbuf; returns the vertex count
+  quads() {
+    if (!this.satlas) return 0
+    const v = this.trainView(), it = this.items
+    it.length = 0
+    if (this.trains) this.trains.items(v, this.satlas, it)
+    if (this.cars) this.cars.items(v, this.satlas, it)
+    return it.length ? emit(it, v, this.satlas, this.qbuf) : 0
   }
 
   trainView() {
@@ -335,7 +375,7 @@ export class Engine {
     if (this.baseUp) { this.light.upload(0, this.tc); this.baseUp = false }
     if (night && this.lightUp) { this.light.upload(1, this.lc); this.lightUp = false }
     const m = this.mood
-    if (!reuse) this.qn = this.trains && this.satlas ? this.trains.quads(this.trainView(), this.satlas, this.qbuf) : 0
+    if (!reuse) this.qn = this.quads()
     this.qprev = this.qn
     this.light.render({
       sun: m.sun, amb: m.amb, sat: m.sat, moon: m.moon, lights: night ? m.lights : 0, home: m.home, work: m.work,
@@ -393,7 +433,8 @@ export class Engine {
     this.tnow = now
     this.step(now)
     const T = this.trains && this.satlas ? this.trains : null
-    const top = T ? T.update(dt) : 0
+    const C = this.cars && this.satlas ? this.cars : null
+    const top = Math.max(T ? T.update(dt) : 0, C ? C.update(dt, this.trainView()) : 0)
     if (this.ride) this.keepRide()
     if (this.dirty) {
       this.dirty = false
@@ -401,11 +442,11 @@ export class Engine {
       this.onChange && this.onChange(this)
     } else if (this.lookDirty || this.lp) {
       this.present()
-    } else if (T && (T.active || this.qprev)) {
-      // trains move: redraw when something shows and has moved by about half a pixel
-      this.qn = T.active ? T.quads(this.trainView(), this.satlas, this.qbuf) : 0
+    } else if ((T && T.active) || (C && C.list.length) || this.qprev) {
+      // trains and cars move: redraw when something shows and has moved by about half a pixel
+      this.qn = this.quads()
       this.tacc += top * 2 * this.s * this.dpr * dt
-      const fading = T.fade > 0 && T.fade < 1
+      const fading = (T && T.fade > 0 && T.fade < 1) || (C && C.fading)
       if ((this.qn || this.qprev) && (this.tacc >= 0.45 || fading || !this.qn)) {
         this.tacc = 0
         this.present(true)

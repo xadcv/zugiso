@@ -100,6 +100,7 @@ export default function App() {
     const onDpr = () => { fit(); watchDpr() }
     watchDpr()
     fetch(dataUrl(atlas, 'rails.json')).then(r => (r.ok ? r.json() : null)).then(d => { if (d && eng.current === e) e.setRails(d) }).catch(() => {})
+    fetch(dataUrl(atlas, 'roads.json')).then(r => (r.ok ? r.json() : null)).then(d => { if (d && eng.current === e) e.setRoads(d) }).catch(() => {})
     fetch(dataUrl(atlas, 'buildings.json')).then(r => r.json()).then(rows => { picker.current = new Picker(rows); setReady(true) })
     return () => { ro.disconnect(); dark.removeEventListener('change', theme); dprQuery.removeEventListener('change', onDpr); e.destroy(); f.destroy() }
   }, [atlas, applySky])
@@ -373,9 +374,10 @@ export default function App() {
             <p>Projection: 2:1 dimetric, camera from the south-west at 30° elevation, 0.354 m per pixel. The sun stands in the west-south-west at 38°. Shadows come from a shadow map cast by every roof and tree crown.</p>
             <p>The clock follows the sun over Zug (47.17° N, 8.52° E, local time). It starts at the current time and date and changes the colour of sunlit and shaded pixels, the fog and the page. After dusk, windows and street lamps come on, more homes in the evening, more offices by day. The tiles were drawn under one fixed sun, so shadows keep their baked direction at every hour.</p>
             <p>Trains run on the survey’s track lines, lifted onto the terrain model, with tunnel stretches hidden and stops at the platforms of the stations they serve. They follow the SBB departure boards of a typical weekday at Zug and Rotkreuz: S1, S2, S5, S24, S26, IR 75, IR 70, IR 46, IC 2 and EC, plus some freight. S-Bahn trains turn round at their end station. None runs between 00:00 and 05:00. The train button beside the zoom keys flies to the nearest one and follows it until you drag the map. Their models are ray-cast at start-up from boxes, and take the same light as the tiles. Roofs and walls from the building survey hide a train where they stand between it and the camera, so trains pass under platform canopies.</p>
+            <p>Road traffic drives the swissTLM3D street network: 598 km of streets with one-way carriageways, slip roads and roundabouts. How much of it there is follows the hour, with rush hours at 07:00 and 17:00 and almost nothing at 03:00, and the motorway and through roads carry the most. Cars follow the car ahead, stop at signals and give way at roundabouts; lorries keep the night ban from 22:00 to 05:00. At Zug station, taxis queue on Dammstrasse, up to seven at the peaks, and buses wait in the forecourt between the tracks. Roofs, bridges and tree crowns hide the cars beneath them.</p>
             <h2>Sources</h2>
             <ul>
-              <li>swisstopo: swissBUILDINGS3D 3.0, swissALTI3D (also for track heights), swissSURFACE3D, SWISSIMAGE 10 cm (OGD)</li>
+              <li>swisstopo: swissBUILDINGS3D 3.0, swissALTI3D (also for track and road heights), swissSURFACE3D, SWISSIMAGE 10 cm, swissTLM3D roads (OGD)</li>
               <li>Kanton Zug via geodienste.ch: Amtliche Vermessung DM.01-AV-CH (OGD)</li>
               <li>BFS: Eidg. Gebäude- und Wohnungsregister (GWR)</li>
             </ul>
