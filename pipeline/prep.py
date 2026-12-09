@@ -55,6 +55,22 @@ def prep_trees(dtm):
     kind[(h < 4.5) & (kind != 1)] = 3
     kind[(lc == 18) & (kind == 0)] = 4
     z = dtm_at(dtm, E, N)
+    # the terrain model has no bridges, so the canopy model reads a deck as vegetation: drop crowns
+    # inside a bridge outline (1 m around it) that do not rise 3 m clear of the deck
+    bp = WORK / "bridges.pkl"
+    keep = ~((lc == 4) & (h < 12))           # on railway ballast: catenary portals and signal gantries
+    if bp.exists():
+        for w, c in pickle.load(open(bp, "rb")):
+            g = shapely.from_wkb(w).buffer(1.0)
+            x0, y0, x1, y1 = g.bounds
+            near = np.nonzero((E >= x0) & (E <= x1) & (N >= y0) & (N <= y1))[0]
+            if not len(near):
+                continue
+            inn = near[shapely.contains_xy(g, E[near], N[near])]
+            deck = c[0] + c[1] * (E[inn] - c[3]) + c[2] * (N[inn] - c[4])
+            keep[inn[z[inn] + h[inn] < deck + 3.0]] = False
+    print("trees on bridge decks and track gantries dropped", int((~keep).sum()))
+    E, N, h, r, kind, z = E[keep], N[keep], h[keep], r[keep], kind[keep], z[keep]
     np.savez_compressed(WORK / "trees.npz", a=(E - E0).astype(np.float32), b=(N - N0).astype(np.float32),
                         z=z.astype(np.float32), h=h.astype(np.float32), r=r.astype(np.float32), kind=kind)
     print("trees", len(T), np.bincount(kind))
@@ -377,12 +393,212 @@ def extrude(poly, z0, z1):
     return np.concatenate(V), np.concatenate(T)
 
 
+def deck_plane(g, dtm, chm):
+    """Robust plane z = c0 + c1 (E - Em) + c2 (N - Nm) through the surface model (terrain + canopy height)
+    on a 1 m grid inside a bridge outline: the deck is the top surface there. Cars, trains, masts and
+    overhanging crowns sit above it, gaps and abutment slopes below; both drop out as outliers.
+    Returns (c0, c1, c2, Em, Nm) or None."""
+    gi = g.buffer(-0.6)
+    if gi.is_empty or gi.area < 4.0:
+        gi = g
+    x0, y0, x1, y1 = gi.bounds
+    xs, ys = np.meshgrid(np.arange(math.floor(x0) + 0.5, x1, 1.0), np.arange(math.floor(y0) + 0.5, y1, 1.0))
+    xs, ys = xs.ravel(), ys.ravel()
+    inn = shapely.contains_xy(gi, xs, ys)
+    xs, ys = xs[inn], ys[inn]
+    if len(xs) < 8:
+        return None
+    cc = np.clip((xs - GX0).astype(int), 0, chm.shape[1] - 1)
+    rr = np.clip((GY0 - ys).astype(int), 0, chm.shape[0] - 1)
+    zs = dtm_at(dtm, xs, ys) + chm[rr, cc].astype(np.float64) / 10
+    xm, ym = xs.mean(), ys.mean()
+    A = np.column_stack([np.ones(len(xs)), xs - xm, ys - ym])
+    keep = np.ones(len(xs), bool)
+    c = np.array([np.median(zs), 0.0, 0.0])
+    for _ in range(5):
+        if keep.sum() < 6:
+            break
+        c = np.linalg.lstsq(A[keep], zs[keep], rcond=None)[0]
+        res = zs - A @ c
+        mad = np.median(np.abs(res[keep] - np.median(res[keep]))) + 1e-3
+        keep = np.abs(res) < max(0.35, 2.5 * 1.4826 * mad)
+    gmax = 0.07                                       # roads and railways stay below 7 %
+    gl = math.hypot(c[1], c[2])
+    if gl > gmax:
+        c[1:] *= gmax / gl
+    return float(c[0]), float(c[1]), float(c[2]), float(xm), float(ym)
+
+
+def deck_z(c, x, y):
+    return c[0] + c[1] * (x - c[3]) + c[2] * (y - c[4])
+
+
+def quads_along(P, z0, z1):
+    """Vertical quads along an open polyline P (n x 2) between per-vertex heights z0 and z1."""
+    n = len(P)
+    top = np.column_stack([P, z1])
+    bot = np.column_stack([P, z0])
+    V = np.concatenate([top, bot])
+    i = np.arange(n - 1)
+    T = np.concatenate([np.stack([i, i + 1, n + i + 1], 1), np.stack([i, n + i + 1, n + i], 1)])
+    return V, T
+
+
+def bridge_mesh(g, c, dtm, sub, decks=None):
+    """Deck slab following plane c, parapets along edges that stand clear of the ground, piers under long
+    spans. Returns list of (verts, tris, kind)."""
+    out = []
+    thick = 0.6 if sub == 2 else 1.1
+    polys = [g] if g.geom_type == "Polygon" else list(g.geoms)
+    for p in polys:
+        if p.area < 1.0:
+            continue
+        p = p.simplify(0.15)
+        # deck: top and sides, the top following the plane
+        v, t = extrude(p, 0.0, 1.0)
+        if v is None:
+            continue
+        zt = deck_z(c, v[:, 0], v[:, 1])
+        v[:, 2] = np.where(v[:, 2] > 0.5, zt, zt - thick)
+        out.append((v, t, 2))
+        # parapets: where the ground 1.5 m outside an edge lies 1.5 m or more below the deck
+        ring = np.asarray(p.exterior.coords)
+        if not shapely.LinearRing(ring).is_ccw:
+            ring = ring[::-1]
+        dense = [ring[0]]
+        for q0, q1 in zip(ring[:-1], ring[1:]):
+            L = math.hypot(*(q1 - q0))
+            m = max(1, int(math.ceil(L / 1.5)))
+            for j in range(1, m + 1):
+                dense.append(q0 + (q1 - q0) * j / m)
+        R = np.array(dense)
+        d = np.diff(R, axis=0)
+        L = np.hypot(d[:, 0], d[:, 1]) + 1e-9
+        out_n = np.column_stack([d[:, 1], -d[:, 0]]) / L[:, None]      # ccw ring: outward is right
+        mid = (R[:-1] + R[1:]) / 2
+        zm = deck_z(c, mid[:, 0], mid[:, 1])
+        ox, oy = mid[:, 0] + 1.5 * out_n[:, 0], mid[:, 1] + 1.5 * out_n[:, 1]
+        gnd = dtm_at(dtm, ox, oy)
+        if decks is not None:                 # a neighbouring deck at about the same height is ground too
+            tree, items = decks
+            for qi in tree.query(shapely.box(ox.min(), oy.min(), ox.max(), oy.max())):
+                g2, c2 = items[qi]
+                if g2 is g:
+                    continue
+                inn = shapely.contains_xy(g2, ox, oy)
+                if inn.any():
+                    z2 = deck_z(c2, ox[inn], oy[inn])
+                    gnd[inn] = np.maximum(gnd[inn], np.where(np.abs(z2 - zm[inn]) < 1.5, z2, gnd[inn]))
+        high = (zm - gnd > 1.5) & (L > 0.05)
+        hp = 0.9 if sub == 1 else 1.0
+        wp = 0.22
+        i = 0
+        while i < len(high):
+            if not high[i]:
+                i += 1
+                continue
+            j = i
+            while j + 1 < len(high) and high[j + 1]:
+                j += 1
+            P = R[i:j + 2]
+            # inward offset per vertex (average of adjoining segment normals)
+            nn = np.zeros_like(P)
+            nn[:-1] += out_n[i:j + 1]
+            nn[1:] += out_n[i:j + 1]
+            nn /= np.maximum(np.hypot(nn[:, 0], nn[:, 1]), 1e-9)[:, None]
+            Pi = P - nn * wp
+            zp = deck_z(c, P[:, 0], P[:, 1])
+            for Q in (P, Pi):
+                v2, t2 = quads_along(Q, zp - 0.05, zp + hp)
+                out.append((v2, t2, 3))
+            # cap
+            n = len(P)
+            vc = np.concatenate([np.column_stack([P, zp + hp]), np.column_stack([Pi, zp + hp])])
+            k = np.arange(n - 1)
+            tc = np.concatenate([np.stack([k, k + 1, n + k + 1], 1), np.stack([k, n + k + 1, n + k], 1)])
+            out.append((vc, tc, 3))
+            i = j + 1
+        # piers: across the long axis of the outline, about every 28 m, where the ground is 3 m or more below
+        mrr = p.minimum_rotated_rectangle
+        q = np.asarray(mrr.exterior.coords)[:4]
+        e0, e1 = q[1] - q[0], q[2] - q[1]
+        if np.hypot(*e0) < np.hypot(*e1):
+            e0, e1 = e1, e0
+            q = np.roll(q, -1, axis=0)
+        Lx, Wy = np.hypot(*e0), np.hypot(*e1)
+        if Lx < 34.0 or Wy < 3.0 or Lx < 1.8 * Wy:
+            continue
+        ux, uy = e0 / Lx, e1 / Wy
+        ns = int(math.ceil(Lx / 28.0))
+        for s_ in range(1, ns):
+            cx = q[0] + ux * (Lx * s_ / ns) + uy * (Wy / 2)
+            if not p.contains(shapely.Point(*cx)):
+                continue
+            zc = deck_z(c, cx[0], cx[1]) - thick
+            hw = 0.3 * Wy
+            corners = np.array([cx - ux * 0.6 - uy * hw, cx + ux * 0.6 - uy * hw, cx + ux * 0.6 + uy * hw,
+                                cx - ux * 0.6 + uy * hw])
+            gz = float(dtm_at(dtm, corners[:, 0], corners[:, 1]).min())
+            if zc - gz < 3.0:
+                continue
+            v3, t3 = extrude(shapely.Polygon(corners), gz - 0.5, zc + 0.05)
+            if v3 is not None:
+                out.append((v3, t3, 4))
+    return out
+
+
+def on_deck(g, c, tracks, dtm):
+    """True if a track runs on the deck: where it leaves the outline it meets the ground at deck level
+    (a track passing under an overpass meets the ground metres below the deck)."""
+    x = g.intersection(tracks)
+    parts = [x] if x.geom_type == "LineString" else [q for q in getattr(x, "geoms", []) if q.geom_type == "LineString"]
+    hits = 0
+    for ln in parts:
+        if ln.length < 4.0:
+            continue
+        P = np.asarray(ln.coords)
+        for e, f in ((P[0], P[1]), (P[-1], P[-2])):
+            d = e - f
+            d /= np.hypot(*d) + 1e-9
+            q = e + 3.0 * d
+            if abs(float(dtm_at(dtm, np.array([q[0]]), np.array([q[1]]))[0]) - deck_z(c, e[0], e[1])) < 2.5:
+                hits += 1
+    return hits > 0
+
+
 def prep_struct(dtm, chm):
     av = pickle.load(open(WORK / "av.pkl", "rb"))
     canton = canton_lv95()
-    V, T, K = [], [], []
+    ra = pickle.load(open(WORK / "rails_av.pkl", "rb"))
+    tracks = shapely.MultiLineString([shapely.LineString(t) for t in ra["tracks"] if len(t) > 1])
+    V, T, K, SUB = [], [], [], []
+    bridges = []
     nv = 0
     kinds = {0: 0, 22: 1, 6: 2}   # Mauer, Landungssteg, Bruecke
+    # deck planes first, so parapets can see neighbouring decks
+    items, planes = [], {}
+    slivers = set()
+    for a, kind, w in av["eo"]:
+        if a == 6 and kind == "area":
+            g = shapely.from_wkb(w)
+            if not g.is_empty and canton.intersects(g):
+                q = np.asarray(g.minimum_rotated_rectangle.exterior.coords)
+                d0, d1 = q[1] - q[0], q[2] - q[1]
+                if np.hypot(*d0) < np.hypot(*d1):
+                    d0, d1 = d1, d0
+                wid = float(np.hypot(*d1))
+                if wid < 1.0:                 # kerbs and edge members surveyed on their own
+                    slivers.add(w)
+                    continue
+                c = deck_plane(g, dtm, chm)
+                if c is not None:
+                    if wid < 6.0:             # narrow deck: its grade runs along it
+                        u = d0 / (np.hypot(*d0) + 1e-9)
+                        gu = c[1] * u[0] + c[2] * u[1]
+                        c = (c[0], gu * u[0], gu * u[1], c[3], c[4])
+                    planes[w] = (g, c)
+                    items.append((g, c))
+    decks = (shapely.STRtree([g for g, _ in items]), items)
     for a, kind, w in av["eo"]:
         if a not in kinds or kind != "area":
             continue
@@ -392,6 +608,29 @@ def prep_struct(dtm, chm):
         k = kinds[a]
         if k == 0 and g.area > 400:
             continue
+        if k == 2 and w in slivers:
+            continue
+        if k == 2:
+            g, c = planes.get(w, (g, None))
+            if c is not None:
+                gmin = float(dtm_at(dtm, *np.asarray(g.representative_point().coords).T)[0])
+                if deck_z(c, *np.asarray(g.centroid.coords)[0]) - gmin >= 1.0 or g.area > 30:
+                    rail = on_deck(g, c, tracks, dtm)
+                    mrr = g.minimum_rotated_rectangle
+                    qq = np.asarray(mrr.exterior.coords)
+                    short = min(np.hypot(*(qq[1] - qq[0])), np.hypot(*(qq[2] - qq[1])))
+                    sub = 1 if rail else (2 if short < 4.5 else 0)
+                    for v, t, kk in bridge_mesh(g, c, dtm, sub, decks):
+                        v = v.copy()
+                        v[:, 0] -= E0
+                        v[:, 1] -= N0
+                        V.append(v)
+                        T.append(t + nv)
+                        K.append(np.full(len(t), kk, np.uint8))
+                        SUB.append(np.full(len(t), sub, np.uint8))
+                        nv += len(v)
+                    bridges.append((w, c))
+                    continue
         rp = g.representative_point()
         xs, ys = np.asarray(g.exterior.coords).T if g.geom_type == "Polygon" else (np.array([rp.x]), np.array([rp.y]))
         ground = dtm_at(dtm, np.append(xs, rp.x), np.append(ys, rp.y))
@@ -418,17 +657,22 @@ def prep_struct(dtm, chm):
         V.append(v)
         T.append(t + nv)
         K.append(np.full(len(t), k, np.uint8))
+        SUB.append(np.zeros(len(t), np.uint8))
         nv += len(v)
     verts = np.concatenate(V).astype(np.float32)
     tris = np.concatenate(T).astype(np.int32)
     kind = np.concatenate(K)
+    sub = np.concatenate(SUB)
     p = verts[tris].astype(np.float64)
     n = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
     ln = np.linalg.norm(n, axis=1)
     good = ln > 1e-9
     n = n[good] / ln[good, None]
-    np.savez_compressed(WORK / "struct.npz", verts=verts, tris=tris[good], kind=kind[good], n=n.astype(np.float32))
-    print("structures", np.bincount(kind[good]), "tris")
+    np.savez_compressed(WORK / "struct.npz", verts=verts, tris=tris[good], kind=kind[good], n=n.astype(np.float32),
+                        sub=sub[good])
+    pickle.dump(bridges, open(WORK / "bridges.pkl", "wb"))
+    print("structures", np.bincount(kind[good]), "tris;", len(bridges), "bridges,",
+          np.bincount(sub[good & (kind == 2)]), "deck tris road/rail/foot")
 
 
 def prep_mask():
@@ -448,6 +692,8 @@ if __name__ == "__main__":
     steps = sys.argv[1:] or ["mask", "trees", "roofs", "crop", "land", "struct"]
     if "mask" in steps:
         prep_mask()
+    if "struct" in steps:
+        prep_struct(dtm, chm)
     if "trees" in steps:
         prep_trees(dtm)
     if "roofs" in steps:
@@ -456,5 +702,3 @@ if __name__ == "__main__":
         prep_crop(img)
     if "land" in steps:
         prep_land(dtm)
-    if "struct" in steps:
-        prep_struct(dtm, chm)

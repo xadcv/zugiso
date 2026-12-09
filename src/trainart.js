@@ -470,6 +470,177 @@ function deer(buck, pose) {
   return { L: 1.6 * f, cx: 0, H: 1.6 * f, screen: true, boxes: b }
 }
 
+// ---------------------------------------------------------------- boats on the Zugersee
+// Front (bow) at +x. Boats float on the lake surface: h = 0 is the waterline. `nocover`: nothing on the map
+// hides them, so the meta alpha stays 0 and the shader skips the cover cut.
+
+// an upright prism on a rotated rectangle: centre (cx, cy), length along angle `ang`, width across
+function obox(cx, cy, len, wid, ang, z0, z1, m) {
+  const u = [Math.cos(ang), Math.sin(ang)], v = [-u[1], u[0]]
+  const du = u[0] * cx + u[1] * cy, dv = v[0] * cx + v[1] * cy
+  const P = [unit([0, 0, 1], z1), unit([0, 0, -1], -z0),
+    unit([u[0], u[1], 0], du + len / 2), unit([-u[0], -u[1], 0], -du + len / 2),
+    unit([v[0], v[1], 0], dv + wid / 2), unit([-v[0], -v[1], 0], -dv + wid / 2)]
+  const rx = Math.abs(u[0]) * len / 2 + Math.abs(v[0]) * wid / 2, ry = Math.abs(u[1]) * len / 2 + Math.abs(v[1]) * wid / 2
+  return solid(P, [cx - rx, cx + rx], [cy - ry, cy + ry], [z0, z1], m)
+}
+
+// a hull: transom at -L/2, straight sides, a bow that narrows to a point at +L/2 over its last `bow` metres
+function hull(L, W, z0, z1, bow, m, stern = 0) {
+  const hw = W / 2, xs = L / 2 - bow
+  const P = [unit([0, 0, 1], z1), unit([0, 0, -1], -z0), unit([0, 1, 0], hw), unit([0, -1, 0], hw),
+    unit([hw / bow, 1, 0], hw * (L / 2) / bow), unit([hw / bow, -1, 0], hw * (L / 2) / bow)]
+  if (stern > 0) P.push(unit([-hw / stern, 1, 0], hw * (L / 2) / stern), unit([-hw / stern, -1, 0], hw * (L / 2) / stern))
+  else P.push(unit([-1, 0, 0], L / 2))
+  return solid(P, [-L / 2, L / 2], [-hw, hw], [z0, z1], m)
+}
+
+const MGLASS = [36, 48, 64]
+const LAMPW = [255, 250, 228]
+
+// A Swiss lake motor ship: white hull with a navy sheer band, saloon decks with window bands and a blue
+// stripe under each, the wheelhouse forward on the top deck with the mast and its white masthead light,
+// the Swiss flag at the stern. c: { band, boot, roof, trim } colours.
+// upper: [from, to] of the upper saloon as fractions of the length from the stern (MS Rigi keeps an open
+// deck aft); wl: length of the wheelhouse; dress: dressing lines from the stem over the mast to the
+// stern, with bulbs that light after dark.
+function ship({ L, W, decks = 2, c, wheel = 0.62, upper = null, wl = 3.0, dress = false }) {
+  const hw = W / 2, zf = 1.35, dh = 2.35
+  const bow = Math.min(0.24 * L, 9)
+  const paint = (x, y, z, ax) => {
+    if (ax === 2) return [c.deck[0], c.deck[1], c.deck[2], 0]
+    if (z < 0.28) return [c.boot[0], c.boot[1], c.boot[2], 0]
+    if (z > zf - 0.42) return [c.band[0], c.band[1], c.band[2], 0]
+    return [WHITE[0], WHITE[1], WHITE[2], 0]
+  }
+  const b = [hull(L, W, 0, zf, bow, paint, 2.2)]
+  const rail = (x0, x1, y0, y1, z) => b.push({ x: [x0, x1], y: [y0, y1], z: [z, z + 1.0],
+    m: (x, y, zz, ax) => (ax === 2 ? null : [WHITE[0], WHITE[1], WHITE[2], 16]) })
+  // saloon decks, each a little shorter than the one below; the lower one stops short of the foredeck
+  let x0 = -L / 2 + 2.0, x1 = L / 2 - bow * 0.85
+  const spans = []
+  for (let d = 0; d < decks; d++) {
+    const za = zf + d * dh, zb = za + dh
+    const inset = 0.35 + 0.25 * d
+    let sx0 = x0, sx1 = x1
+    if (d === 1 && upper) { sx0 = -L / 2 + upper[0] * L; sx1 = Math.min(x1, -L / 2 + upper[1] * L) }
+    spans.push([sx0, sx1, inset])
+    b.push({ x: [sx0, sx1], y: [-hw + inset, hw - inset], z: [za, zb], m: (x, y, z, ax) => {
+      if (ax === 2) return [c.roof[0], c.roof[1], c.roof[2], 0]
+      if (z > za + 0.75 && z < zb - 0.45 && (ax === 1 ? ((x - sx0 + 0.4) % 1.9) < 1.5 : Math.abs(y) < hw - inset - 0.5))
+        return [MGLASS[0], MGLASS[1], MGLASS[2], 1]
+      if (z > za + 0.45 && z < za + 0.62) return [c.band[0], c.band[1], c.band[2], 0]          // blue stripe
+      if (z > zb - 0.3) return [c.trim[0], c.trim[1], c.trim[2], 0]
+      return [WHITE[0], WHITE[1], WHITE[2], 0]
+    } })
+    // the open deck around and behind a shorter saloon above
+    if (d === 1 && upper) rail(spans[0][0] + 0.2, sx0, -hw + 0.6, hw - 0.6, za)
+    // the foredeck railing
+    if (d === 0) rail(sx1, L / 2 - bow * 0.45, -hw + 0.5, hw - 0.5, zf)
+    x0 += 1.6 + 0.8 * d
+    x1 -= 2.4 + 1.6 * d
+  }
+  const zt = zf + decks * dh
+  const [rx0, rx1, rin] = spans[spans.length - 1]
+  // sun deck railing over the top saloon (open: the deck shows through the top)
+  rail(rx0 + 0.2, rx1 - 0.2, -hw + rin + 0.3, hw - rin - 0.3, zt)
+  // wheelhouse at the front of the top deck
+  const wx1 = rx1 - 0.6, wx0 = wx1 - wl
+  b.push({ x: [wx0, wx1], y: [-wheel * hw, wheel * hw], z: [zt, zt + 2.2], m: (x, y, z, ax) => {
+    if (ax === 2) return [c.roof[0], c.roof[1], c.roof[2], 0]
+    if (z > zt + 1.0 && z < zt + 1.95) return [MGLASS[0], MGLASS[1], MGLASS[2], 1]
+    return [WHITE[0], WHITE[1], WHITE[2], 0]
+  } })
+  // mast with the masthead light on the wheelhouse roof
+  const mx = wx0 + Math.min(1.2, wl * 0.3), mz = zt + 4.6
+  b.push({ x: [mx - 0.15, mx + 0.15], y: [-0.15, 0.15], z: [zt + 2.2, mz], m: flat(WHITE) })
+  b.push({ x: [mx - 0.2, mx + 0.2], y: [-0.2, 0.2], z: [mz - 0.3, mz + 0.15], m: () => [LAMPW[0], LAMPW[1], LAMPW[2], 2] })
+  // the flag at the stern
+  b.push({ x: [-L / 2 + 0.3, -L / 2 + 0.45], y: [-0.06, 0.06], z: [zf, zf + 2.6], m: flat(c.trim) })
+  b.push({ x: [-L / 2 - 0.9, -L / 2 + 0.3], y: [-0.04, 0.04], z: [zf + 1.9, zf + 2.6],
+    m: (x, y, z) => (Math.abs(x + L / 2 + 0.3) < 0.2 && Math.abs(z - zf - 2.25) < 0.22) || Math.abs(z - zf - 2.25) < 0.08 && Math.abs(x + L / 2 + 0.3) < 0.36 ? [250, 250, 250, 0] : [214, 30, 36, 0] })
+  if (dress) {
+    const FL = [[214, 40, 40], [240, 200, 40], [40, 140, 70], [30, 80, 170], [245, 245, 240]]
+    const line = (ax, az, bx, bz) => {
+      const n = Math.max(2, Math.round(Math.hypot(bx - ax, bz - az) / 0.9))
+      for (let i = 1; i < n; i++) {
+        const x = ax + (bx - ax) * i / n, z = az + (bz - az) * i / n - 0.5 * Math.sin(Math.PI * i / n)
+        const f = FL[i % FL.length]
+        b.push({ x: [x - 0.16, x + 0.16], y: [-0.06, 0.06], z: [z - 0.34, z], m: () => [f[0], f[1], f[2], 1] })
+      }
+    }
+    line(L / 2 - 0.2, zf + 1.0, mx, mz)
+    line(mx, mz, -L / 2 + 0.4, zf + 2.6)
+  }
+  return { L, cx: 0, H: zt + 4.8, nocover: true, boxes: b }
+}
+
+// MS Schwan (1920s style, 17.2 x 3.6 m): a long low saloon with a window band and a pale roof, an open
+// stern deck, a mast on the roof forward, the flag at the stern.
+function schwan(c) {
+  const L = 17.2, W = 3.6, hw = W / 2, zf = 0.95, bow = 3.6
+  const paint = (x, y, z, ax) => (ax === 2 ? [c.deck[0], c.deck[1], c.deck[2], 0] : z < 0.22 ? [c.boot[0], c.boot[1], c.boot[2], 0] : z > zf - 0.16 ? [c.trim[0], c.trim[1], c.trim[2], 0] : [WHITE[0], WHITE[1], WHITE[2], 0])
+  const b = [hull(L, W, 0, zf, bow, paint, 1.6)]
+  const x0 = -L / 2 + 2.6, x1 = L / 2 - bow * 0.9, zb = zf + 1.95
+  b.push({ x: [x0, x1], y: [-hw + 0.25, hw - 0.25], z: [zf, zb], m: (x, y, z, ax) => {
+    if (ax === 2) return [c.roof[0], c.roof[1], c.roof[2], 0]
+    if (z > zf + 0.7 && z < zb - 0.35 && (ax === 1 ? ((x - x0 + 0.3) % 1.15) < 0.9 : Math.abs(y) < hw - 0.6))
+      return [MGLASS[0], MGLASS[1], MGLASS[2], 1]
+    return [WHITE[0], WHITE[1], WHITE[2], 0]
+  } })
+  // the roof overhangs a little, pale grey
+  b.push({ x: [x0 - 0.3, x1 + 0.2], y: [-hw + 0.12, hw - 0.12], z: [zb, zb + 0.14], m: flat(c.roof) })
+  b.push({ x: [-L / 2 + 0.6, x0], y: [-hw + 0.25, hw - 0.25], z: [zf, zf + 0.85],
+    m: (x, y, z, ax) => (ax === 2 ? null : [WHITE[0], WHITE[1], WHITE[2], 16]) })
+  const mx = x1 - 2.2, mz = zb + 2.6
+  b.push({ x: [mx - 0.1, mx + 0.1], y: [-0.1, 0.1], z: [zb, mz], m: flat(WHITE) })
+  b.push({ x: [mx - 0.15, mx + 0.15], y: [-0.15, 0.15], z: [mz - 0.25, mz + 0.1], m: () => [LAMPW[0], LAMPW[1], LAMPW[2], 2] })
+  b.push({ x: [-L / 2 + 0.25, -L / 2 + 0.37], y: [-0.05, 0.05], z: [zf, zf + 1.9], m: flat(c.trim) })
+  b.push({ x: [-L / 2 - 0.55, -L / 2 + 0.25], y: [-0.04, 0.04], z: [zf + 1.4, zf + 1.9],
+    m: (x, y, z) => (Math.abs(x + L / 2 + 0.15) < 0.14 && Math.abs(z - zf - 1.65) < 0.16) || Math.abs(z - zf - 1.65) < 0.06 && Math.abs(x + L / 2 + 0.15) < 0.25 ? [250, 250, 250, 0] : [214, 30, 36, 0] })
+  return { L, cx: 0, H: mz + 0.2, nocover: true, boxes: b }
+}
+
+// A racing shell with six rowers on sweep oars, front (bow) at +x; the rowers face the stern.
+// pose 0 catch (blades toward the bow), 1 drive, 2 finish (blades toward the stern).
+// c: { hull, top, blade } colours. Shafts and blades are drawn thicker than life so they read on the map.
+function shell(pose, c) {
+  const L = 15.4, hw = 0.29
+  const b = []
+  b.push({ ...hull(L, 2 * hw, 0, 0.24, 4.2, (x, y, z, ax) => (ax === 2 && Math.abs(x) < 4.9 ? [70, 66, 60, 0] : [c.hull[0], c.hull[1], c.hull[2], 0]), 4.2) })
+  const lean = [-0.24, 0, 0.18][pose]                    // toward the stern at the catch, the bow at the finish
+  const theta = [0.72, 0.05, -0.62][pose]
+  for (let i = 0; i < 6; i++) {
+    const x = 3.75 - i * 1.5, side = i % 2 ? -1 : 1        // stroke seat nearest the stern
+    b.push({ x: [x - 0.16 + lean, x + 0.16 + lean], y: [-0.18, 0.18], z: [0.24, 0.84], m: flat(c.top) })
+    b.push(ball(x + lean * 1.3, 0, 0.98, 0.14, flat([214, 170, 138])))
+    // rigger and oar: pivot 0.85 m out, 0.45 m of handle inboard, 2.9 m of shaft out to the blade
+    const px = x - 0.25, py = side * 0.85
+    b.push(obox(px, side * 0.55, 0.12, 0.62, 0, 0.3, 0.38, flat([150, 152, 156])))
+    const u = [Math.sin(theta), side * Math.cos(theta)]
+    const sc = [px + u[0] * 1.2, py + u[1] * 1.2]
+    b.push(obox(sc[0], sc[1], 3.3, 0.16, Math.atan2(u[1], u[0]), 0.36, 0.48, flat([236, 236, 230])))
+    const bc = [px + u[0] * 3.05, py + u[1] * 3.05]
+    b.push(obox(bc[0], bc[1], 0.55, 0.3, Math.atan2(u[1], u[0]), 0.3, 0.5, flat(c.blade)))
+  }
+  // all-round white lights at bow and stern (rowing in the dark)
+  b.push({ x: [L / 2 - 0.55, L / 2 - 0.3], y: [-0.1, 0.1], z: [0.24, 0.5], m: () => [LAMPW[0], LAMPW[1], LAMPW[2], 2] })
+  b.push({ x: [-L / 2 + 0.3, -L / 2 + 0.55], y: [-0.1, 0.1], z: [0.24, 0.5], m: () => [LAMPW[0], LAMPW[1], LAMPW[2], 2] })
+  return { L, cx: 0, H: 1.2, nocover: true, boxes: b }
+}
+
+const SCZ = { hull: [236, 236, 232], top: [24, 70, 150], blade: [24, 70, 150] }
+const ZSS = { band: [22, 64, 128], boot: [30, 40, 70], roof: [214, 218, 220], trim: [60, 64, 70], deck: [150, 156, 150] }
+
+export const BOATS = {
+  shell0: shell(0, SCZ), shell1: shell(1, SCZ), shell2: shell(2, SCZ),
+  // MS Zug (2003): two full saloon decks and a long wheelhouse lounge on top
+  shipZ: ship({ L: 45.6, W: 9.2, decks: 2, c: ZSS, wl: 9.0, wheel: 0.8 }),
+  // MS Rigi (1992): lower, the upper saloon forward with an open deck aft, dressed overall
+  shipR: ship({ L: 46.5, W: 9.5, decks: 2, c: ZSS, upper: [0.42, 0.9], wl: 3.4, dress: true }),
+  shipS: schwan(ZSS),
+}
+
 const lightPool = R => ({ L: 2 * R, cx: 0, H: 0.01, pool: R, ks: [0], boxes: [{ x: [-R, R], y: [-R, R], z: [0, 0.01], m: flat([0, 0, 0]) }] })
 
 export const MARKET = {
@@ -490,6 +661,7 @@ export const MARKET = {
 export const MODELS = {
   ...VEHICLES,
   ...MARKET,
+  ...BOATS,
   kEnd: coach({ L: 25.2, H: 4.6, rows: [[1.3, 2.25], [2.95, 3.85]], doors: [-6.2, 6.2], cab: true, pan: true }),
   kMid: coach({ L: 24.6, H: 4.6, rows: [[1.3, 2.25], [2.95, 3.85]], doors: [-6.2, 6.2] }),
   fEnd: coach({ L: 17.9, H: 3.95, rows: [[1.45, 2.65]], doors: [-4.6, 4.6], cab: true, pan: true, lampLow: 0.9 }),
@@ -606,9 +778,10 @@ function pool(R, w, h, anx, any) {
 function rasterise(model, k, bd) {
   const { w, h, ax: anx, ay: any } = bd
   if (model.pool) return pool(model.pool, w, h, anx, any)
-  const along = model.screen
-    ? (x, i) => 1 + Math.round(((i + 0.5) / w) * 254)                                                 // 1..255 across the sprite
-    : x => 1 + Math.round(Math.min(1, Math.max(0, (x - bd.x0) / (bd.x1 - bd.x0))) * 254)    // 1..255 along the car; 0 = none
+  const along = model.nocover ? () => 0
+    : model.screen
+      ? (x, i) => 1 + Math.round(((i + 0.5) / w) * 254)                                               // 1..255 across the sprite
+      : x => 1 + Math.round(Math.min(1, Math.max(0, (x - bd.x0) / (bd.x1 - bd.x0))) * 254)  // 1..255 along the car; 0 = none
   const col = new Uint8Array(w * h * 4), meta = new Uint8Array(w * h * 4)
   const th = (k / HEADINGS) * Math.PI * 2, c = Math.cos(th), s = Math.sin(th)
   // view ray and sun in the car's frame (rotate by -th)

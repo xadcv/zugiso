@@ -10,6 +10,7 @@ import { Light } from './light.js'
 import { Trains, decodeRails, emit } from './trains.js'
 import { Cars, decodeRoads, PALETTE } from './cars.js'
 import { Market } from './market.js'
+import { Boats } from './boats.js'
 import { buildAtlas } from './trainart.js'
 
 const LRU_MAX = 700
@@ -47,6 +48,7 @@ export class Engine {
     this.trains = null           // trains on the tracks (needs the WebGL pass)
     this.cars = null             // road traffic around the view (likewise)
     this.market = null           // the Christmas market and the deer park (likewise)
+    this.boats = null            // ships and rowing shells on the lake (likewise)
     this.satlas = null
     this.atlasP = null
     this.qbuf = new Float32Array(3200 * 54)
@@ -305,6 +307,7 @@ export class Engine {
     if (this.trains && this.mood.min != null) this.trains.setMinute(this.mood.min)
     if (this.cars && this.mood.min != null) this.cars.setMinute(this.mood.min)
     if (this.market) this.market.setClock(this.mood)
+    if (this.boats) this.boats.setClock(this.mood)
     this.lookDirty = true
   }
 
@@ -330,6 +333,14 @@ export class Engine {
     if (!this.light || this.market) return
     this.market = new Market(data, this.a.projection)
     this.market.setClock(this.mood)
+    this.sprites()
+  }
+
+  // Boats on the Zugersee: boats.json from the pipeline.
+  setBoats(data) {
+    if (!this.light || this.boats) return
+    this.boats = new Boats(data, this.a.projection)
+    this.boats.setClock(this.mood)
     this.sprites()
   }
 
@@ -365,6 +376,7 @@ export class Engine {
     if (this.trains) this.trains.items(v, this.satlas, it)
     if (this.cars) this.cars.items(v, this.satlas, it)
     if (this.market) this.market.items(v, this.satlas, it)
+    if (this.boats) this.boats.items(v, this.satlas, it)
     return it.length ? emit(it, v, this.satlas, this.qbuf) : 0
   }
 
@@ -449,7 +461,8 @@ export class Engine {
     const T = this.trains && this.satlas ? this.trains : null
     const C = this.cars && this.satlas ? this.cars : null
     const M = this.market && this.satlas ? this.market : null
-    const top = Math.max(T ? T.update(dt) : 0, C ? C.update(dt, this.trainView()) : 0, M ? M.update(dt) : 0)
+    const B = this.boats && this.satlas ? this.boats : null
+    const top = Math.max(T ? T.update(dt) : 0, C ? C.update(dt, this.trainView()) : 0, M ? M.update(dt) : 0, B ? B.update(dt) : 0)
     if (this.ride) this.keepRide()
     if (this.dirty) {
       this.dirty = false
@@ -457,14 +470,15 @@ export class Engine {
       this.onChange && this.onChange(this)
     } else if (this.lookDirty || this.lp) {
       this.present()
-    } else if ((T && T.active) || (C && C.list.length) || (M && M.live) || this.qprev) {
+    } else if ((T && T.active) || (C && C.list.length) || (M && M.live) || (B && B.live) || this.qprev) {
       // trains, cars and deer move: redraw when something shows and has moved by about half a pixel,
       // or when a sprite changes (a deer turns or lies down, the carousel steps)
       this.qn = this.quads()
       this.tacc += top * 2 * this.s * this.dpr * dt
       const fading = (T && T.fade > 0 && T.fade < 1) || (C && C.fading)
-      const kick = M && M.kick
+      const kick = (M && M.kick) || (B && B.kick)
       if (M) M.kick = false
+      if (B) B.kick = false
       if ((this.qn || this.qprev) && (this.tacc >= 0.45 || fading || kick || !this.qn)) {
         this.tacc = 0
         this.present(true)

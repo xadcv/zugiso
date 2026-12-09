@@ -90,6 +90,14 @@ From 19 November to 23 December the Zuger Weihnachtsmarkt stands on the Alpenqua
 
 Behind the market, six fallow deer (one buck, five does) live all year in their fenced park by Chamerstrasse. `src/market.js` moves them over the free ground of the enclosure, clear of the shelter and the trunks: they graze, stand, walk a few metres at a time and keep a little apart, and they lie down around midday and in the middle of the night, as fallow deer do. They are drawn a quarter larger than life so that they read at the map's scale. The huts and the deer are ray-cast at start-up like the trains, and the cover test works across the screen for each object and on a 0.5 m grid over the enclosure, so roofs and tree crowns hide them as they hide the cars.
 
+### Boats on the lake
+
+The three motor ships of the Schifffahrtsgesellschaft für den Zugersee run on its timetable: MS Zug (2003, 45.6 × 9.2 m, two saloon decks and a long wheelhouse lounge on top), MS Rigi (1992, 46.5 × 9.5 m, the upper saloon forward with an open deck aft, dressed overall with flags that light up after dark) and MS Schwan (17.2 × 3.6 m, a long low saloon in the style of the 1920s). From 18 April to 31 October the 2027 season runs courses A to D (D on Wednesdays from mid-June to mid-August) and, on Sundays from 9 May to 19 September, S1 and S2. In winter the ships sail only for events, kept as rules that fall on the same days each year as in December 2026: the Christmas apéro of MS Schwan, the Lichterschiff on the second and third Friday, the Sunday brunch, the fondue cruise and the New Year's Eve cruise from 19:30 to 00:30. The company does not publish which ship runs which course; here MS Zug runs the daily courses and MS Rigi the Sunday ones. Out of service MS Zug lies at the Bahnhofsteg and MS Rigi and MS Schwan alongside the two Schützenmatt piers, saloons dark; they back out of the pier before they turn.
+
+`pipeline/boats.py` routes every leg between the piers (Zug Bahnhofsteg, Zug Schützenmatt, Cham, Oberwil, Buonas, Risch, Walchwil, Immensee, Arth) on a 10 m raster of the OpenStreetMap outline of the Zugersee: A* with a hard margin of 35 m from the shore and a soft one of 150 m, through the Kiemen narrows, then pulled straight where the water allows and rounded. A ship lies alongside each pier, leaves at the minute on the timetable, speeds up at 0.06 m/s², runs at the speed that makes the next stop on time (3.4–5.9 m/s) and slows at 0.05 m/s². Event cruises run laps of an 8.8 km ring round the north basin at about 2.4 m/s. Where a course leaves the canton (Immensee, Arth and the south of the lake) the map shows no ground, so the ship is not drawn there.
+
+At 06:00 and 18:00 every day two six-seat racing shells of the See-Club Zug leave the club's jetty in the harbour, row 5 km south to the Eielen islet (Eiola) off Walchwil, round it and row back at 2:00 per 500 m (4.17 m/s): 10.3 km in 41 minutes, side by side once they are clear of the harbour, at 32 strokes a minute, with white lamps at bow and stern. **Limit:** ships dock along the shore line next to each pier rather than at its exact berth, public holidays run as weekdays, and nothing hides a boat (there is little on the water to do so).
+
 ### Observed and stylised
 
 **Observed:** building geometry, roof planes, roof colour and solar arrays, terrain, land cover, roads, rail, walls, jetties, every tree position, its height, crown size and type.
@@ -138,6 +146,7 @@ uv run python rails.py             # train routes from the survey tracks, swissA
 uv run python fetch_roads.py       # swissTLM3D road layer, read out of the national archive by range requests
 uv run python roads.py             # street graph, one-way carriageways, heights and cover for the traffic
 uv run python market.py            # Christmas market layout, deer park and their cover
+uv run python boats.py             # ship courses, piers, timetable and the rowing course on the lake
 uv run python timetable.py         # src/timetable.js from timetable_src.json
 uv run python validate.py          # the checks above
 ```
@@ -152,7 +161,7 @@ uv run python render.py preview 2681616 1224461 430 1600 1000 zytturm 2
 
 ```
 pipeline/   acquisition, analysis, renderer, pyramid, night lights, train routes, street graph, validation (Python)
-src/        viewer: tile engine, WebGL light grade, sun model, clock, trains, road traffic, Christmas market and deer, building picker, interface (React)
+src/        viewer: tile engine, WebGL light grade, sun model, clock, trains, road traffic, Christmas market and deer, boats, building picker, interface (React)
 public/     tiles/{level}/{x}_{y}.webp, lights/{level}/{x}_{y}.webp and data/*.json; atlas.json
             carries a content hash `v` that the viewer adds to every tile URL, so regenerated
             tiles bypass browser caches
@@ -216,6 +225,12 @@ Vom 19. November bis zum 23. Dezämber staht de Zuger Wienachtsmärt am Alpenqua
 
 Hinder em Märt läbed s ganz Jahr sächs Damhirsche, ein Hirsch und füf Hirschchüe, im iizüünte Park a de Chamerstrass. Si grased, stönd, laufed es paar Meter und legged sich am Mittag und mitts i de Nacht anne. Si sind e Viertel grösser zeichnet, als si sind, susch gsäch mer si nöd.
 
+### Schiff uf em See
+
+Di drü Motorschiff vo de Schifffahrtsgsellschaft für de Zugersee fahred na ihrem Fahrplan: s MS Zug (2003, 45,6 × 9,2 m), s MS Rigi (1992, 46,5 × 9,5 m, mit Fahne über s ganz Schiff, wo z Nacht lüüchted) und s MS Schwan (17,2 × 3,6 m). Vom 18. April bis zum 31. Oktober fahred d Kürs A bis D vo de Saison 2027, am Sunntig vom 9. Mai bis zum 19. September dezue S1 und S2. Im Winter fahred d Schiff nume für Aaläss: Wienachtsapéro, Liechterschiff, Brunch, Fondue und Silväschterfahrt bis am 00:30. Wele Kurs mit welem Schiff fahrt, isch nöd publiziert; da fahrt s MS Zug under de Wuche und s MS Rigi am Sunntig. `pipeline/boats.py` sucht für jedi Fahrt de Wäg über de See (A* uf em OSM-Umriss vom Zugersee, wiit vom Ufer, dur d Chiemen-Änge). Wo de Kurs us em Kanton uusefahrt (Immensee, Arth), isch kei Bode zeichnet, drum gseht mer s Schiff det nöd.
+
+Am 06:00 und am 18:00 fahred jede Tag zwei Sächser-Rennboot vom See-Club Zug us em Hafe, rueded 5 km südwärts zur Insle Eiola bi Walchwil, um si ume und zrugg, im Tempo 2:00 uf 500 m: 10,3 km i 41 Minute, mit wiisse Lampe vorne und hine.
+
 ### Was gmässe und was erfunde isch
 
 **Gmässe:** d Form vo jedem Huus, d Dachflächene, ihri Farb und d Solaraalage druf, s Terrain, d Bodebedeckig, Strasse, Bahn, Muure, Steg, und vo jedem Baum de Standort, d Höchi, d Chrone und d Art.
@@ -245,7 +260,7 @@ De Viewer: `npm install` und `npm run dev`. D Pipeline: `cd pipeline`, `uv sync`
 |---|---|
 | Code: `src/`, `pipeline/`, config | [MIT](LICENSE) |
 | Map tiles and images / Kachle und Bilder: `public/tiles/`, `docs/` | [CC BY 4.0](LICENSE-DATA.md) |
-| Data files / Datedateie: `public/data/`, `pipeline/places.json` | Upstream terms (`market.json`: ODbL), see [LICENSE-DATA.md](LICENSE-DATA.md) |
+| Data files / Datedateie: `public/data/`, `pipeline/places.json` | Upstream terms (`market.json`, `boats.json`: ODbL), see [LICENSE-DATA.md](LICENSE-DATA.md) |
 
 When you reuse the map, credit it like this / Bi de Wiiterverwändig bitte so aagä:
 

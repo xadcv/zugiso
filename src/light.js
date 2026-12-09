@@ -170,6 +170,7 @@ void main() {
   g = mix(vec3(dot(g, vec3(0.299, 0.587, 0.114))), g, uSat);
   g += (1.0 - g) * vec3(0.016, 0.024, 0.048) * uMoon;
   float glow = road ? smoothstep(0.7, 0.95, m.r) : clamp(m.r * 1.2, 0.0, 1.0);
+  glow *= 1.0 - step(1024.0, vAux.x);                                                   // + 1024: lights off (a moored ship)
   g = mix(g, vec3(1.0, 0.88, 0.62), glow * uLights * 0.94);                              // lit saloons, taxi signs
   if (road) {
     if (m.g > 0.75) g = mix(g, vec3(1.0, 0.97, 0.86), 0.8 + 0.2 * uLights);              // headlights

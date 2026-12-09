@@ -23,6 +23,7 @@ import time
 from pathlib import Path
 
 import numba as nb
+from scipy import ndimage as ndi
 import numpy as np
 import shapely
 from PIL import Image
@@ -40,6 +41,8 @@ GR = 0.5                     # ground class raster resolution (m)
 SR = 0.4                     # shadow map resolution (m)
 XO, YO = -43008, -54272      # canvas origin in global screen coordinates
 CANVAS_W, CANVAS_H = 168 * TILE, 92 * TILE
+LAKE_Z = 413.6               # Zugersee surface (m a.s.l.)
+DATUM = LAKE_Z - 50.0        # floor of the earth cross-section along the canton edge
 C_VIEW = VIEW[0]             # 0.6124
 UDEN = S / 2 + 2 * KH * C_VIEW
 OUT = Path(os.environ.get("ZUG_TILES", str(WORK / "tiles")))
@@ -684,9 +687,60 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                     tf = 2.4 + 2.4 * (nx * sun[0] + ny * sun[1])
                 if shadow:
                     tf -= 1.6
-                ramp = RID_ROCK if kind == 0 else (RID_WOOD if kind == 1 else RID_PAVE)
-                if kind == 1 and abs(nz) > 0.7 and (int(math.floor((a + b) * 1.6)) % 2 == 0):
-                    tf -= 1.0
+                if kind == 0:
+                    ramp = RID_ROCK
+                elif kind == 1:
+                    ramp = RID_WOOD
+                    if abs(nz) > 0.7 and (int(math.floor((a + b) * 1.6)) % 2 == 0):
+                        tf -= 1.0
+                elif kind == 3 or kind == 4:
+                    # parapets and piers: concrete, the parapet cap a little lighter
+                    ramp = RID_CONC
+                    if abs(nz) > 0.7:
+                        tf = 4.4 - (1.6 if shadow else 0.0)
+                elif abs(nz) <= 0.7:
+                    ramp = RID_CONC                     # deck edge beam
+                    tf -= 0.3
+                else:
+                    # deck top (2 road, 5 rail, 6 foot): the surface the survey paints there
+                    gc = int((a - gr_a0) / gr_res)
+                    grr = int((gr_b1 - b) / gr_res)
+                    cls = -1
+                    ang = 0.0
+                    if 0 <= gc < ground.shape[1] and 0 <= grr < ground.shape[0]:
+                        pid = ground[grr, gc]
+                        if pid >= 0:
+                            cls = pcls[pid]
+                            ang = pang[pid]
+                    lam = nx * sun[0] + ny * sun[1] + nz * sun[2]
+                    if lam < 0:
+                        lam = 0.0
+                    tf = 3.0 + 4.2 * (lam - sun[2])
+                    if shadow:
+                        tf -= 1.7
+                    if kind == 5:
+                        ramp = RID_BALLAST
+                        if cls == 101:
+                            ramp = ground_ramp[101]
+                        elif cls == 100:
+                            ca = math.cos(ang)
+                            sa = math.sin(ang)
+                            if (int(math.floor((a * ca + b * sa) / 0.62)) & 1) == 0:
+                                ramp = ground_ramp[100]
+                                tf += 0.6
+                    elif kind == 2:
+                        ramp = ground_ramp[1]
+                        tf -= 0.2
+                        if cls == 2 or cls == 7 or cls == 0:
+                            ramp = ground_ramp[cls]
+                            if (int(math.floor(a / 1.1)) + int(math.floor(b / 1.1))) % 7 == 0 and h32(gx, gy, 11) < 0.3:
+                                tf -= 1.0
+                    else:
+                        ramp = RID_PAVE
+                        if cls == 1 or cls == 5:
+                            ramp = ground_ramp[1]
+                        elif (int(math.floor(a / 1.1)) + int(math.floor(b / 1.1))) % 7 == 0 and h32(gx, gy, 11) < 0.3:
+                            tf -= 1.0
                 t = quant(tf, gx, gy, bayer)
                 out[py, px] = tone_idx(ramp, t, rbase, rlen)
             else:
@@ -704,17 +758,53 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                 water = slab_water[k]
                 if water > 0 and below < water:
                     ramp = RID_WATER
-                    tf = 3.0 - below / 18.0 + 1.6 * lam
+                    tf = 3.0 - min(below, 54.0) / 18.0 + 1.6 * lam
                     t = quant(tf, gx, gy, bayer)
                 elif below < 0.7:
                     ramp = RID_GARDEN
                     t = 1
-                else:
-                    band = int(math.floor((h + 3.0 * math.sin(a * 0.013) ) / 5.0))
-                    ramp = RID_SOIL if band % 2 == 0 else RID_CLAY
-                    t = quant(tf - (0.0 if band % 3 else 0.6), gx, gy, bayer)
-                    if h32(int(a * 2.0 + b), int(h * 2.0), 12) < 0.05:
+                elif below < 3.2 + 0.8 * math.sin(a * 0.05 + b * 0.04):
+                    # topsoil
+                    ramp = RID_SOIL
+                    t = quant(tf - 0.3, gx, gy, bayer)
+                elif below < 12.0 + 6.0 * math.sin(a * 0.0021 + b * 0.0017) + 3.0 * math.sin(a * 0.011 - b * 0.009):
+                    # moraine: clay with pebbles
+                    ramp = RID_CLAY
+                    t = quant(tf, gx, gy, bayer)
+                    r = h32(int(math.floor((a + b) * 1.4)), int(math.floor(h * 1.4)), 12)
+                    if r < 0.07:
                         t += 2
+                    elif r < 0.13:
+                        t -= 1
+                else:
+                    # Molasse bedrock in beds 8..20 m thick: nearly flat in the north, dipping SSE under
+                    # the Rossberg and the Zugerberg (subalpine Molasse), where Nagelfluh conglomerate rules.
+                    # Deeper rock is a little darker, so the section reads as going into the ground.
+                    sub = min(max((9000.0 - b) / 6000.0, 0.0), 1.0)
+                    dip = 0.04 + 0.36 * sub
+                    q = h - dip * (b + 0.35 * a) + 2.0 * math.sin(a * 0.004 + b * 0.003)
+                    qq = q / 13.0 + 0.3 * math.sin(q * 0.043)
+                    band = int(math.floor(qq))
+                    fq = qq - band
+                    rb = h32(band, 77, 31)
+                    pc = 0.12 + 0.48 * sub          # share of conglomerate beds
+                    tf -= min(below, 900.0) / 600.0
+                    if rb < pc:
+                        ramp = RID_GRAVEL           # Nagelfluh: rounded pebbles in a sandy matrix
+                        t = quant(tf - 0.9, gx, gy, bayer)
+                        r = h32(int(math.floor((a + b) * 1.1)), int(math.floor(q * 1.1)), 13)
+                        if r < 0.12:
+                            t += 2
+                        elif r < 0.24:
+                            t -= 1
+                    elif rb < pc + (1.0 - pc) * 0.5:
+                        ramp = RID_SAND             # sandstone
+                        t = quant(tf - 1.6, gx, gy, bayer)
+                    else:
+                        ramp = RID_CLAY             # marl
+                        t = quant(tf - 0.5, gx, gy, bayer)
+                    if fq < 0.035:
+                        t -= 1                      # bedding plane
                 out[py, px] = tone_idx(ramp, t, rbase, rlen)
 
 
@@ -865,6 +955,8 @@ RID_WHITE_W = RAMP_ID["w_white"]
 RID_FROST = RAMP_ID["w_frost"]
 RID_MESH = RAMP_ID["w_mesh"]
 RID_SIGN = RAMP_ID["sign"]
+RID_GRAVEL = RAMP_ID["gravel"]
+RID_SAND = RAMP_ID["sand"]
 PAPER_IDX = PAPER
 VIEW_A, VIEW_B = VIEW[0], VIEW[1]
 
@@ -1172,7 +1264,11 @@ class World:
         s = np.load(WORK / "struct.npz")
         self.sv = s["verts"].astype(np.float64)
         self.st = s["tris"]
-        self.s_kind = s["kind"]
+        # render kinds: 0 wall, 1 jetty, 2 road deck, 3 parapet, 4 pier, 5 rail deck, 6 foot deck
+        self.s_kind = s["kind"].copy()
+        if "sub" in s:
+            self.s_kind[(self.s_kind == 2) & (s["sub"] == 1)] = 5
+            self.s_kind[(self.s_kind == 2) & (s["sub"] == 2)] = 6
         self.s_n = s["n"].astype(np.float64)
         sc = self.sv[self.st].mean(1)
         self.s_u = sc[:, 0] + sc[:, 1]
@@ -1196,8 +1292,13 @@ class World:
         blk = self.dtm[:Hc * c, :Wc * c].reshape(Hc, c, Wc, c)
         self.cmax = blk.max((1, 3)) + 60
         self.cmin = np.where(blk > 0, blk, 9999).min((1, 3))
-        cmask = self.mask[:Hc * c, :Wc * c].reshape(Hc, c, Wc, c).max((1, 3))
+        mb = self.mask[:Hc * c, :Wc * c].reshape(Hc, c, Wc, c)
+        cmask = mb.max((1, 3))
         self.cmask = cmask
+        # cells on the canton edge carry the earth cross-section down to the datum
+        edge = (cmask > 0) & (mb.min((1, 3)) == 0)
+        edge = ndi.binary_dilation(edge, np.ones((3, 3), bool)) & (cmask > 0)
+        self.cmin = np.where(edge, np.minimum(self.cmin, DATUM - 5.0), self.cmin)
         cy, cx = np.mgrid[0:Hc, 0:Wc]
         cE = GX0 + (cx + 0.5) * c * 2
         cN = GY0 - (cy + 0.5) * c * 2
@@ -1624,7 +1725,6 @@ class World:
 
     def slab(self, Mk, D, A, Bm, va, vb, ua, ub):
         """Vertical earth cross-section along the canton edge, camera-facing sides."""
-        depth = 34.0
         V, T, Nn, TOP, WAT = [], [], [], [], []
         cell = Mk[:-1, :-1] > 0
         nr, nc = cell.shape
@@ -1633,6 +1733,11 @@ class World:
         pad = np.pad(cell, 1)
         south = cell & ~pad[2:, 1:-1]
         west = cell & ~pad[1:-1, :-2]
+        # shading normal: outward gradient of the smoothed mask (6 m), so a stair-stepped raster edge
+        # shades as the smooth boundary it stands for
+        G = ndi.gaussian_filter(cell.astype(np.float32), 3.0, mode="nearest")
+        gr, gc = np.gradient(G)
+        sna, snb = -gc, gr                     # columns run east (+a), rows run south (-b)
         nv = 0
         for which, msk in (("s", south), ("w", west)):
             ii, jj = np.nonzero(msk)
@@ -1657,24 +1762,38 @@ class World:
             k = len(p0[0])
             if not k:
                 continue
+            ci = (np.minimum(p0[0], p1[0]) if which == "w" else p0[0] - 1, p0[1] if which == "w" else p0[1])
+            ci = (np.clip(ci[0], 0, nr - 1), np.clip(ci[1], 0, nc - 1))
+            ga, gb = sna[ci], snb[ci]
+            gl = np.hypot(ga, gb)
+            fa, fb = (0.0, -1.0) if which == "s" else (-1.0, 0.0)
+            ok_ = gl > 1e-4
+            ga = np.where(ok_, ga / np.maximum(gl, 1e-9), fa)
+            gb = np.where(ok_, gb / np.maximum(gl, 1e-9), fb)
             z0 = D[p0]
             z1 = D[p1]
             top = np.column_stack([A[p0], Bm[p0], z0])
             top1 = np.column_stack([A[p1], Bm[p1], z1])
             bot = top.copy()
-            bot[:, 2] -= depth
+            bot[:, 2] = np.minimum(z0 - 20.0, DATUM)
             bot1 = top1.copy()
-            bot1[:, 2] -= depth
+            bot1[:, 2] = np.minimum(z1 - 20.0, DATUM)
             base = nv + np.arange(k) * 4
             V.append(np.stack([top, top1, bot1, bot], 1).reshape(-1, 3))
             T.append(np.stack([base, base + 1, base + 2], 1))
             T.append(np.stack([base, base + 2, base + 3], 1))
-            Nn.append(np.tile(np.array(n), (2 * k, 1)))
+            nn = np.column_stack([ga, gb, np.zeros(k)])
+            Nn.append(np.concatenate([nn, nn]))
             tz = np.maximum(z0, z1)
             TOP.append(np.concatenate([tz, tz]))
-            # water: flat near-lake-level edges get a water layer (from the lake surface)
-            wl = (np.abs(z0 - z1) < 0.05) & ((z0 < 414.5) | ((z0 > 723.0) & (z0 < 725.0)))
-            WAT.append(np.concatenate([wl * 14.0, wl * 14.0]))
+            # water: flat edges at lake level; the Zugersee (198 m deep) fills the section to its floor,
+            # the Aegerisee's shallow south end 24 m, a river 4 m
+            flat = np.abs(z0 - z1) < 0.05
+            zug = flat & (np.abs(z0 - LAKE_Z) < 0.9)
+            aeg = flat & (z0 > 723.0) & (z0 < 725.0)
+            riv = flat & (z0 < 412.7)
+            wd = np.where(zug, z0 - DATUM, np.where(aeg, 24.0, np.where(riv, 4.0, 0.0)))
+            WAT.append(np.concatenate([wd, wd]))
             nv += 4 * k
         if not V:
             return None, np.zeros((0, 3), np.int32), None, None, None
