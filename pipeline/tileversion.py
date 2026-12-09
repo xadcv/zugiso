@@ -1,4 +1,4 @@
-"""Content version of the published tiles, night-light tiles, building and rail data.
+"""Content version of the published tiles, night-light tiles, building, rail, road and market data.
 
 The viewer appends this hash to every tile and data URL (`?v=...`). Tiles are
 served as immutable, so without it a browser keeps showing the tiles of an
@@ -22,7 +22,7 @@ def content_version():
         for f in sorted(tiles.rglob("*.webp"), key=lambda p: p.relative_to(tiles).as_posix()):
             h.update(f.relative_to(tiles).as_posix().encode())
             h.update(f.read_bytes())
-    for name in ("buildings.json", "rails.json", "roads.json"):
+    for name in ("buildings.json", "rails.json", "roads.json", "market.json"):
         h.update((PUBLIC / "data" / name).read_bytes())
     return h.hexdigest()[:10]
 

@@ -195,4 +195,4 @@ function profile(p, h) {
 export const occupancy = min => ({ home: profile(HOME, (min / 60) % 24), work: profile(WORK, (min / 60) % 24) })
 
 // Everything the viewer needs for one setting of the clock.
-export const skyAt = (year, doy, min) => ({ look: look(sunAtZug(year, doy, min).el), ...occupancy(min), min })
+export const skyAt = (year, doy, min) => ({ look: look(sunAtZug(year, doy, min).el), ...occupancy(min), min, year, doy })

@@ -108,7 +108,7 @@ void main() {
   vUv = uv / uAtlas;
   vAux = aux;
   vCov = cov;
-  float ti = floor(mod(aux.x, 512.0) / 4.0);
+  float ti = floor(mod(aux.x, 64.0) / 4.0);
   vTint = vec3(1.0);
   for (int i = 0; i < 16; i++) if (float(i) == ti) vTint = uPal[i];
   gl_Position = vec4(pos.x / uView.x * 2.0 - 1.0, 1.0 - pos.y / uView.y * 2.0, 0.0, 1.0);
@@ -139,7 +139,28 @@ void main() {
     float r = floor(i / 4096.0);
     if (texture2D(uCov, vec2((i - r * 4096.0 + 0.5) / 4096.0, (vCov.x + r + 0.5) / uCovH)).r > 0.5) discard;
   }
-  // aux.x = mode + 4 * colour + 512 * braking. Modes 0..2: train car (plain, head end, tail end); 3: road vehicle
+  // aux.x = mode + 4 * colour + 512 * braking. Modes 0..2: train car (plain, head end, tail end); 3: road vehicle.
+  // Christmas market and deer: 64 + 128 pool of lamp light + 256 lights on + 512 open (see market.js)
+  if (vAux.x >= 64.0 && mod(floor(vAux.x / 64.0), 2.0) > 0.5) {
+    float fl = floor(vAux.x / 128.0);
+    if (mod(fl, 2.0) > 0.5) {                         // light on the ground, added to the map
+      gl_FragColor = vec4(c.rgb * (0.42 * uLights * vAux.y), 0.0);
+      return;
+    }
+    float on = mod(floor(fl / 2.0), 2.0), open = step(512.0, vAux.x);
+    vec3 mb = c.rgb / c.a;
+    vec3 mg = mb * mix(uAmb, uSun, m.b);
+    mg = mix(vec3(dot(mg, vec3(0.299, 0.587, 0.114))), mg, uSat);
+    mg += (1.0 - mg) * vec3(0.016, 0.024, 0.048) * uMoon;
+    float counter = clamp(1.0 - abs(m.r - 0.502) * 4.0, 0.0, 1.0);
+    mg = mix(mg, mg * vec3(0.42, 0.46, 0.44), counter * (1.0 - open));                 // shutters down
+    mg = mix(mg, vec3(1.0, 0.8, 0.5) * (0.85 + 0.15 * mb.r), counter * open * uLights * 0.92);
+    float bulb = smoothstep(0.7, 0.95, m.r) * on;
+    mg = mix(mg, vec3(1.0, 0.9, 0.64), bulb * min(1.0, 0.18 + uLights));
+    float ma = c.a * vAux.y;
+    gl_FragColor = vec4(clamp(mg, 0.0, 1.0) * ma, ma);
+    return;
+  }
   float mode = mod(vAux.x, 4.0);
   bool road = mode > 2.5;
   vec3 base = c.rgb / c.a;

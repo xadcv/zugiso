@@ -23,8 +23,8 @@ One continuous drawing of the whole canton, served as map tiles. Pan, zoom, and 
 | Canvas | 86,016 × 47,104 px at 0.354 m per pixel |
 | Buildings | 25,561 surveyed 3D solids; 22,581 joined to the federal register |
 | Trees | 743,507, each one found individually in airborne LiDAR |
-| Palette | 341 colours, fixed |
-| Tiles | 5,372 WebP files in 9 zoom levels, 212 MB, transparent outside the canton |
+| Palette | 362 colours, fixed |
+| Tiles | 5,374 WebP files in 9 zoom levels, 212 MB, transparent outside the canton |
 
 ![Zug town centre, the railway and the lakefront](docs/zug.webp)
 
@@ -84,10 +84,16 @@ Cars, vans, lorries, buses and taxis drive the canton's 598 km of streets from s
 
 At the viewer, `src/cars.js` keeps traffic only in and around the view, as many vehicles as the streets there carry at that hour: a weekday profile of Swiss counting stations (peaks at 07:00–08:00 and 17:00–18:00, 4 % of the peak at 03:00) times a peak density per lane by rank (34 vehicles per km on a through road in town such as Baarerstrasse, 16 on the motorway, 1–5 on residential streets). Each car follows the one ahead with the intelligent driver model, slows for bends and turns, and picks its way at each junction, weighted toward the bigger road and the straighter turn. Edges short of their share are topped up from outside the screen, so fast roads stay as full as slow ones. 137 busy junctions in town get a 64 s two-phase signal; cars give way at roundabout entries. Lorries keep the Swiss night ban (22:00–05:00). At Zug station the taxi rank on Dammstrasse fills to 7 taxis at the peaks and empties to 1 at night, buses wait at the stands of the forecourt between the tracks, and a taxi or bus that leaves joins the streets. Depth works as for the trains, with bridge decks and tree crowns added to the occluders, tested 1 m above the road: 21 % of road metres are hidden from the camera. **Limit:** no lane changes, no parking, no pedestrians, and the signals are guessed (the canton publishes no list of them).
 
+### Christmas market and deer
+
+From 19 November to 23 December the Zuger Weihnachtsmarkt stands on the Alpenquai: 57 green huts along the lakeside promenade, the pavilion at the Bahnhofsteg, the Glühwii hut and the Cash Card Point, the Lichtergarten with its light trees and orbs, the carousel and the Elfendörfli, and the Fondue Chalet at the west end. The organiser's site plan is a sketch, so `pipeline/market.py` keeps its order and fits each piece to the ground: on the paved promenade of the cadastral survey, clear of buildings, of the water and of every LiDAR tree trunk, measured along the row of trees on the quay (OpenStreetMap). The market keeps its opening hours (Monday to Wednesday 11:30–21:00, Thursday to Saturday 11:30–22:00, Sunday 11:00–20:00, the first day from 17:00; the Fondue Chalet 17:00–23:00 on weekdays and 11:30–23:00 at weekends): counters are lit while a hut is open and shuttered when it is closed, garlands and orbs glow after dusk, and each hut throws a pool of warm light on the ground. The carousel turns on Wednesday afternoons.
+
+Behind the market, six fallow deer (one buck, five does) live all year in their fenced park by Chamerstrasse. `src/market.js` moves them over the free ground of the enclosure, clear of the shelter and the trunks: they graze, stand, walk a few metres at a time and keep a little apart, and they lie down around midday and in the middle of the night, as fallow deer do. They are drawn a quarter larger than life so that they read at the map's scale. The huts and the deer are ray-cast at start-up like the trains, and the cover test works across the screen for each object and on a 0.5 m grid over the enclosure, so roofs and tree crowns hide them as they hide the cars.
+
 ### Observed and stylised
 
 **Observed:** building geometry, roof planes, roof colour and solar arrays, terrain, land cover, roads, rail, walls, jetties, every tree position, its height, crown size and type.
-**Stylised:** façade colour and window pattern. These are chosen from each building's register class and construction year. A 1650 town house gets shutters; a 1990 office block gets window bands; a residential tower gets floor slabs and flat windows, and a sports or storage hall gets cladding. A few landmarks are drawn from photographs: the Bossard Arena has its bronze expanded-metal skin, a dark glass band and the light grey edge of its overhanging roof, the Uptown tower its bronze window bands, and Park Tower its glass.
+**Stylised:** façade colour and window pattern. These are chosen from each building's register class and construction year. A 1650 town house gets shutters; a 1990 office block gets window bands; a residential tower gets floor slabs and flat windows, and a sports or storage hall gets cladding. Barns and stables are timber, and schools and institutes built before 1919 keep punched windows. A few landmarks are drawn from photographs: the Bossard Arena has its bronze expanded-metal skin, a dark glass band and the light grey edge of its overhanging roof, the Uptown tower its bronze window bands, and Park Tower its glass. The Salesianum (St. Karlshof) has its cream baroque manor with white shutters and pilasters, the chapel tower with the Zug arms, a copper skirt, a slate belfry and a copper spire, the lantern on the ridge, two glasshouses and the red tennis court; Villa Unterer Frauenstein on Artherstrasse is white with grey shutters and an attic frieze.
 
 **Solar panels.** A roof pixel of SWISSIMAGE (1 m) is a panel candidate when it is dark and leans blue (mean below 75, blue at least 3 above red). A 3×3 opening drops the shade lines of parapets. An array must cover 8 m² and look like modules: not as dark as deep shade (mean 33 or more), clearly blue (blue 6 above red) and with the texture of module joints, which rules out smooth dark slate and eternit. An array on a flat roof with roof 3.5 m higher within 4 m is shade cast by that roof and is dropped. A plane that is 80 % candidates keeps its plane colour, and one 60 % under arrays becomes solar as a whole. **Limit:** SWISSIMAGE is not a true orthophoto, so arrays on tall buildings can sit a metre or two off, and arrays in shade or of grey modules are missed.
 
@@ -131,6 +137,7 @@ uv run python lightmap.py          # night-light tiles from the finished tiles, 
 uv run python rails.py             # train routes from the survey tracks, swissALTI3D and the building sheets of fetch_buildings.py
 uv run python fetch_roads.py       # swissTLM3D road layer, read out of the national archive by range requests
 uv run python roads.py             # street graph, one-way carriageways, heights and cover for the traffic
+uv run python market.py            # Christmas market layout, deer park and their cover
 uv run python timetable.py         # src/timetable.js from timetable_src.json
 uv run python validate.py          # the checks above
 ```
@@ -145,7 +152,7 @@ uv run python render.py preview 2681616 1224461 430 1600 1000 zytturm 2
 
 ```
 pipeline/   acquisition, analysis, renderer, pyramid, night lights, train routes, street graph, validation (Python)
-src/        viewer: tile engine, WebGL light grade, sun model, clock, trains, road traffic, building picker, interface (React)
+src/        viewer: tile engine, WebGL light grade, sun model, clock, trains, road traffic, Christmas market and deer, building picker, interface (React)
 public/     tiles/{level}/{x}_{y}.webp, lights/{level}/{x}_{y}.webp and data/*.json; atlas.json
             carries a content hash `v` that the viewer adds to every tile URL, so regenerated
             tiles bypass browser caches
@@ -166,8 +173,8 @@ Ei einzigi Zeichnig vom ganze Kanton, als Kachle uf em Netz. Mer chan schiebe, z
 | Bild | 86 016 × 47 104 Pixel, 0,354 m pro Pixel |
 | Hüüser | 25 561 vermässni 3D-Körper; 22 581 mit em Gebäuderegister verchnüpft |
 | Bäum | 743 507, jede einzeln us de Lidar-Laserdate usegläse |
-| Farbe | 341, fix |
-| Kachle | 5372 WebP-Dateie i 9 Zoomstuefe, 212 MB, dusse transparänt |
+| Farbe | 362, fix |
+| Kachle | 5374 WebP-Dateie i 9 Zoomstuefe, 212 MB, dusse transparänt |
 
 ![De ganz Kanton Zug als Diorama](docs/canton.webp)
 
@@ -203,10 +210,16 @@ Uf de Gleis, wo d Kachle zeiged, fahred Züüg. Si fahred na emene Wärchtigsfah
 
 Uf de Strasse fahred Auto, Lieferwäge, Laschtwäge, Büs und Taxi. S Strassenetz chunnt us swissTLM3D (`pipeline/roads.py`): 598 km Strasse mit Höchi, Iibahnstrasse, Autobahnuuffahrte und Kreisel. Wie vill Verchehr, hängt vo de Stund ab: am meischte am 7i am Morge und am 5i am Abig, z Nacht fascht nüt. D Auto halted a de Ample und lönd im Kreisel de Vortritt, Laschtwäge fahred zwüsche 22:00 und 05:00 nöd. Am Bahnhof Zug warted d Taxi a de Dammstrass, i de Stosszyte bis 7. **Grenzi:** kei Spurwächsel, kei Parkplätz, und wo Ample stönd, isch gschätzt.
 
+### Wienachtsmärt und Hirsche
+
+Vom 19. November bis zum 23. Dezämber staht de Zuger Wienachtsmärt am Alpenquai: 57 grüeni Hüüsli a de Seepromenade, de Pavillon bim Bahnhofsteg, s Glühwii-Hüüsli und de Cash Card Point, de Liechtergarte, s Karussell mit em Elfendörfli und am wäschtliche Änd s Fondue-Chalet. De Plan vom Veraastalter isch e Skizze; `pipeline/market.py` haltet d Reihefolg und stellt jedes Stück uf de Bode: uf d Promenade us de amtliche Vermässig, nöd uf es Huus, nöd is Wasser und nöd a en Baumstamm. D Hüüsli händ ihri Öffnigszyte (Mäntig bis Mittwuch 11:30–21:00, Donnschtig bis Samschtig 11:30–22:00, Sunntig 11:00–20:00, am erschte Tag ab 17:00; s Fondue-Chalet under de Wuche 17:00–23:00, am Wuchenänd 11:30–23:00): offe isch d Theke hell, zue isch de Lade abe, und nach em Iidunkle lüüchted d Girlande und d Kugle. Am Mittwuchnamittag draiht s Karussell.
+
+Hinder em Märt läbed s ganz Jahr sächs Damhirsche, ein Hirsch und füf Hirschchüe, im iizüünte Park a de Chamerstrass. Si grased, stönd, laufed es paar Meter und legged sich am Mittag und mitts i de Nacht anne. Si sind e Viertel grösser zeichnet, als si sind, susch gsäch mer si nöd.
+
 ### Was gmässe und was erfunde isch
 
 **Gmässe:** d Form vo jedem Huus, d Dachflächene, ihri Farb und d Solaraalage druf, s Terrain, d Bodebedeckig, Strasse, Bahn, Muure, Steg, und vo jedem Baum de Standort, d Höchi, d Chrone und d Art.
-**Stilisiert:** d Fassadefarb und d Fänschter. Die wärded us de Gebäudeklass und em Baujahr im Register abgleitet. Es Altstadthuus vo 1650 überchunnt Fänschterläde, es Büro vo 1990 Fänschterbänder, es Wohnhochhuus Gschossplatte. Es paar Wahrzeiche sind na Fotene gmaalt: d Bossard Arena mit ihrer Bronzehaut und em hellgraue Rand vom uskragende Dach, s Uptown mit Bronze-Fänschterbänder, de Park Tower us Glas.
+**Stilisiert:** d Fassadefarb und d Fänschter. Die wärded us de Gebäudeklass und em Baujahr im Register abgleitet. Es Altstadthuus vo 1650 überchunnt Fänschterläde, es Büro vo 1990 Fänschterbänder, es Wohnhochhuus Gschossplatte. Schüüre und Ställ sind us Holz. Es paar Wahrzeiche sind na Fotene gmaalt: d Bossard Arena mit ihrer Bronzehaut und em hellgraue Rand vom uskragende Dach, s Uptown mit Bronze-Fänschterbänder, de Park Tower us Glas, s Salesianum (St. Karlshof) mit em Herrehuus, de Kapälle mit em Zuger Wappe am Turm, de Gwächshüüser und em rote Tennisplatz, und d Villa Unterer Frauestei a de Artherstrass.
 
 ### Prüefig
 
@@ -232,11 +245,11 @@ De Viewer: `npm install` und `npm run dev`. D Pipeline: `cd pipeline`, `uv sync`
 |---|---|
 | Code: `src/`, `pipeline/`, config | [MIT](LICENSE) |
 | Map tiles and images / Kachle und Bilder: `public/tiles/`, `docs/` | [CC BY 4.0](LICENSE-DATA.md) |
-| Data files / Datedateie: `public/data/`, `pipeline/places.json` | Upstream terms, see [LICENSE-DATA.md](LICENSE-DATA.md) |
+| Data files / Datedateie: `public/data/`, `pipeline/places.json` | Upstream terms (`market.json`: ODbL), see [LICENSE-DATA.md](LICENSE-DATA.md) |
 
 When you reuse the map, credit it like this / Bi de Wiiterverwändig bitte so aagä:
 
-> Zug Isometrisch by xadcv, CC BY 4.0. Contains data © swisstopo, © Kanton Zug (Amtliche Vermessung), © BFS (GWR).
+> Zug Isometrisch by xadcv, CC BY 4.0. Contains data © swisstopo, © Kanton Zug (Amtliche Vermessung), © BFS (GWR), © OpenStreetMap contributors.
 
 The Zug flag is a public emblem and is covered by neither licence. This is not an official product of the Canton of Zug, swisstopo or the BFS.
 D Zuger Fahne isch es öffentlichs Hoheitszeiche und under keinere vo dene Lizänze. Das isch kei offiziells Produkt vom Kanton Zug, vo swisstopo oder vom BFS.

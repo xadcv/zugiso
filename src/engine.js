@@ -9,6 +9,7 @@
 import { Light } from './light.js'
 import { Trains, decodeRails, emit } from './trains.js'
 import { Cars, decodeRoads, PALETTE } from './cars.js'
+import { Market } from './market.js'
 import { buildAtlas } from './trainart.js'
 
 const LRU_MAX = 700
@@ -45,9 +46,10 @@ export class Engine {
     this.mood = DAY
     this.trains = null           // trains on the tracks (needs the WebGL pass)
     this.cars = null             // road traffic around the view (likewise)
+    this.market = null           // the Christmas market and the deer park (likewise)
     this.satlas = null
     this.atlasP = null
-    this.qbuf = new Float32Array(2600 * 54)
+    this.qbuf = new Float32Array(3200 * 54)
     this.items = []
     this.qn = this.qprev = 0
     this.tacc = 0
@@ -302,6 +304,7 @@ export class Engine {
     if (this.mood.lights > 0.002) this.lp = true
     if (this.trains && this.mood.min != null) this.trains.setMinute(this.mood.min)
     if (this.cars && this.mood.min != null) this.cars.setMinute(this.mood.min)
+    if (this.market) this.market.setClock(this.mood)
     this.lookDirty = true
   }
 
@@ -322,7 +325,15 @@ export class Engine {
     this.sprites()
   }
 
-  // The sprite atlas, built once for trains and road vehicles alike; then the shared cover texture.
+  // The Christmas market and the deer: market.json from the pipeline.
+  setMarket(data) {
+    if (!this.light || this.market) return
+    this.market = new Market(data, this.a.projection)
+    this.market.setClock(this.mood)
+    this.sprites()
+  }
+
+  // The sprite atlas, built once for trains, road vehicles and the market alike; then the shared cover texture.
   sprites() {
     if (!this.atlasP) this.atlasP = buildAtlas().then(atlas => {
       if (!this.light) return
@@ -332,16 +343,18 @@ export class Engine {
     this.atlasP.then(() => { if (this.light) { this.coverUp(); this.lookDirty = true } })
   }
 
-  // Where roofs hide the tracks and the roads, one texture: the rails' rows, then the roads' block.
+  // Where roofs hide the tracks, the roads and the market, one texture: the rails' rows, then the roads'
+  // block, then the market's.
   coverUp() {
-    const T = this.trains && this.trains.cov, C = this.cars && this.cars.cov
-    if (!T && !C) return
-    const W = (T || C).width
-    const hT = T ? T.height : 0, hC = C ? C.height : 0
-    const data = new Uint8Array(W * (hT + hC))
+    const T = this.trains && this.trains.cov, C = this.cars && this.cars.cov, M = this.market && this.market.cov
+    if (!T && !C && !M) return
+    const W = (T || C || M).width
+    const hT = T ? T.height : 0, hC = C ? C.height : 0, hM = M ? M.height : 0
+    const data = new Uint8Array(W * (hT + hC + hM))
     if (T) data.set(T.data, 0)
     if (C) { data.set(C.data, W * hT); this.cars.row0 = hT }
-    this.light.uploadCover({ width: W, height: hT + hC, data })
+    if (M) { data.set(M.data, W * (hT + hC)); this.market.row0 = hT + hC }
+    this.light.uploadCover({ width: W, height: hT + hC + hM, data })
   }
 
   // quads for every train car and road vehicle in view, into qbuf; returns the vertex count
@@ -351,6 +364,7 @@ export class Engine {
     it.length = 0
     if (this.trains) this.trains.items(v, this.satlas, it)
     if (this.cars) this.cars.items(v, this.satlas, it)
+    if (this.market) this.market.items(v, this.satlas, it)
     return it.length ? emit(it, v, this.satlas, this.qbuf) : 0
   }
 
@@ -434,7 +448,8 @@ export class Engine {
     this.step(now)
     const T = this.trains && this.satlas ? this.trains : null
     const C = this.cars && this.satlas ? this.cars : null
-    const top = Math.max(T ? T.update(dt) : 0, C ? C.update(dt, this.trainView()) : 0)
+    const M = this.market && this.satlas ? this.market : null
+    const top = Math.max(T ? T.update(dt) : 0, C ? C.update(dt, this.trainView()) : 0, M ? M.update(dt) : 0)
     if (this.ride) this.keepRide()
     if (this.dirty) {
       this.dirty = false
@@ -442,12 +457,15 @@ export class Engine {
       this.onChange && this.onChange(this)
     } else if (this.lookDirty || this.lp) {
       this.present()
-    } else if ((T && T.active) || (C && C.list.length) || this.qprev) {
-      // trains and cars move: redraw when something shows and has moved by about half a pixel
+    } else if ((T && T.active) || (C && C.list.length) || (M && M.live) || this.qprev) {
+      // trains, cars and deer move: redraw when something shows and has moved by about half a pixel,
+      // or when a sprite changes (a deer turns or lies down, the carousel steps)
       this.qn = this.quads()
       this.tacc += top * 2 * this.s * this.dpr * dt
       const fading = (T && T.fade > 0 && T.fade < 1) || (C && C.fading)
-      if ((this.qn || this.qprev) && (this.tacc >= 0.45 || fading || !this.qn)) {
+      const kick = M && M.kick
+      if (M) M.kick = false
+      if ((this.qn || this.qprev) && (this.tacc >= 0.45 || fading || kick || !this.qn)) {
         this.tacc = 0
         this.present(true)
       }
