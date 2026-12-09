@@ -100,7 +100,7 @@ At the viewer, `src/cars.js` keeps traffic only in and around the view, as many 
 | The register's own coordinate for 23,656 buildings, projected with the map camera | 98.6 % fall inside the drawn building |
 | Click at that point | 93.9 % return the right building; the rest are behind a taller building in front |
 | 97.5 M visible pixels from 400 random tiles | 0 off-palette pixels |
-| Colour step across 301 chunk borders, 301 tile borders, and inside a tile | 32.8, 33.0, 33.4: the chunk borders cannot be seen |
+| Colour step across 301 chunk borders, 301 tile borders, and inside a tile | 32.6, 33.0, 33.2: the chunk borders cannot be seen |
 | 3D buildings against cadastral footprints | 25,561 against 26,233 (97.4 %) |
 
 Details: [GEODATA.md](GEODATA.md).
@@ -217,7 +217,7 @@ Uf de Strasse fahred Auto, Lieferwäge, Laschtwäge, Büs und Taxi. S Strassenet
 | Registerkoordinate vo 23 656 Hüüser, mit de Kamera projiziert | 98,6 % landed im zeichnete Huus |
 | Klick uf de Punkt | 93,9 % gänd s richtige Huus; de Räst staht hinder emene höchere Huus |
 | 97,5 Mio. sichtbari Pixel us 400 Zuefallskachle | 0 Pixel usserhalb vo de Palette |
-| Farbsprung a 301 Stückgränze, 301 Kachlegränze und innerhalb vo de Kachle | 32,8, 33,0, 33,4: kei Naht |
+| Farbsprung a 301 Stückgränze, 301 Kachlegränze und innerhalb vo de Kachle | 32,6, 33,0, 33,2: kei Naht |
 | 3D-Hüüser gäge Grundriss vo de amtliche Vermässig | 25 561 gäge 26 233 (97,4 %) |
 
 ### Sälber laufe lah

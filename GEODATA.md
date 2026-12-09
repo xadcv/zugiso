@@ -42,7 +42,7 @@ isometric.nyc and tiny.london render Google photogrammetry tiles with an orthogr
 | Registration | GWR coordinate (GKODE/GKODN) of 23,656 buildings, projected with the map camera | 98.6 % fall inside the building's drawn silhouette |
 | Picking | Click at that projected point | 93.9 % return the same EGID; the rest are hidden behind a taller building in front |
 | Palette | 97.5 M visible level-0 pixels from 400 random tiles | 0 off-palette pixels |
-| Seams | Mean RGB step across 301 chunk borders (separate render processes) vs 301 in-chunk tile borders vs inside a tile | 32.8 vs 33.0 vs 33.4: chunk borders are statistically invisible |
+| Seams | Mean RGB step across 301 chunk borders (separate render processes) vs 301 in-chunk tile borders vs inside a tile | 32.6 vs 33.0 vs 33.2: chunk borders are statistically invisible |
 | Buildings | AV cadastral building polygons | 25,561 3D solids vs 26,233 AV footprints (97.4 %); 23,657 carry an EGID |
 | Trees | swissSURFACE3D canopy | 743,507 individual trees; forest area in AV 61.9 km² |
 
