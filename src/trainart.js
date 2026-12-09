@@ -5,6 +5,8 @@
 // Each sprite is two bitmaps with the same layout:
 //   colour  RGBA, premultiplied (shadows are dark, half transparent)
 //   meta    R window glass (lit at night)   G lamp: 255 front end, 128 rear end   B sunlit (0..255)
+//           A position along the car, 1..255 over the model's length (0 = empty): the shader cuts
+//           pixels where a roof hides the track at that spot
 // The shader then grades colour for the hour and lights what meta marks.
 
 export const HEADINGS = 64
@@ -162,7 +164,7 @@ function bounds(model) {
       }
     }
   }
-  return { ax: Math.ceil(-x0) + 2, ay: Math.ceil(-y0) + 2, w: Math.ceil(x1 - x0) + 4, h: Math.ceil(y1 - y0) + 4 }
+  return { ax: Math.ceil(-x0) + 2, ay: Math.ceil(-y0) + 2, w: Math.ceil(x1 - x0) + 4, h: Math.ceil(y1 - y0) + 4, x0: bx[0], x1: bx[1] }
 }
 
 function hitBox(b, ox, oy, oz, dx, dy, dz) {
@@ -187,6 +189,7 @@ function hitBox(b, ox, oy, oz, dx, dy, dz) {
 // One sprite: a heading of a model. Returns typed arrays for the cell.
 function rasterise(model, k, bd) {
   const { w, h, ax: anx, ay: any } = bd
+  const along = x => 1 + Math.round(Math.min(1, Math.max(0, (x - bd.x0) / (bd.x1 - bd.x0))) * 254)    // 1..255 along the car; 0 = none
   const col = new Uint8Array(w * h * 4), meta = new Uint8Array(w * h * 4)
   const th = (k / HEADINGS) * Math.PI * 2, c = Math.cos(th), s = Math.sin(th)
   // view ray and sun in the car's frame (rotate by -th)
@@ -218,14 +221,14 @@ function rasterise(model, k, bd) {
         meta[o] = fl & 1 ? 255 : 0
         meta[o + 1] = fl & 2 ? 255 : fl & 4 ? 128 : 0
         meta[o + 2] = lit * 255
-        meta[o + 3] = 255
+        meta[o + 3] = along(hx)
       } else {
         // the ground at h = 0: in the shadow of the car?
         for (const bx of boxes) {
           const r = hitBox(bx, ox, oy, 0, slx, sly, slz)
           if (r && r.t > 0.05) {
             col[o] = 5; col[o + 1] = 7; col[o + 2] = 11; col[o + 3] = 96      // premultiplied
-            meta[o + 3] = 255
+            meta[o + 3] = along(ox)
             break
           }
         }

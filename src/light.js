@@ -95,13 +95,16 @@ const SVS = `
 attribute vec2 pos;
 attribute vec2 uv;
 attribute vec2 aux;
+attribute vec3 cov;
 uniform vec2 uView;
 uniform vec2 uAtlas;
 varying vec2 vUv;
 varying vec2 vAux;
+varying vec3 vCov;
 void main() {
   vUv = uv / uAtlas;
   vAux = aux;
+  vCov = cov;
   gl_Position = vec4(pos.x / uView.x * 2.0 - 1.0, 1.0 - pos.y / uView.y * 2.0, 0.0, 1.0);
 }`
 
@@ -109,8 +112,11 @@ const SFS = `
 precision highp float;
 varying vec2 vUv;
 varying vec2 vAux;
+varying vec3 vCov;
 uniform sampler2D uCol;
 uniform sampler2D uMeta;
+uniform sampler2D uCov;
+uniform float uCovH;
 uniform vec3 uSun;
 uniform vec3 uAmb;
 uniform float uSat;
@@ -120,6 +126,12 @@ void main() {
   vec4 c = texture2D(uCol, vUv);
   if (c.a < 0.02) discard;
   vec4 m = texture2D(uMeta, vUv);
+  if (m.a > 0.0) {                                    // under a roof or behind a wall: the map is in front
+    float s = max(vCov.y + vCov.z * (m.a * 255.0 - 1.0) / 254.0, 0.0);
+    float i = floor(s);
+    float r = floor(i / 4096.0);
+    if (texture2D(uCov, vec2((i - r * 4096.0 + 0.5) / 4096.0, (vCov.x + r + 0.5) / uCovH)).r > 0.5) discard;
+  }
   vec3 g = c.rgb / c.a * mix(uAmb, uSun, m.b);
   g = mix(vec3(dot(g, vec3(0.299, 0.587, 0.114))), g, uSat);
   g += (1.0 - g) * vec3(0.016, 0.024, 0.048) * uMoon;
@@ -170,7 +182,7 @@ export class Light {
     this.u = {}
     for (const n of ['uBase', 'uLight', 'uPx', 'uSun', 'uAmb', 'uSat', 'uMoon', 'uLights', 'uHome', 'uWork', 'uThr', 'uGain', 'uStep'])
       this.u[n] = gl.getUniformLocation(this.prog, n)
-    this.tex = [0, 1, 2, 3].map(i => {
+    this.tex = [0, 1, 2, 3, 4].map(i => {
       const t = gl.createTexture()
       gl.activeTexture(gl.TEXTURE0 + i)
       gl.bindTexture(gl.TEXTURE_2D, t)
@@ -186,6 +198,7 @@ export class Light {
     gl.disable(gl.BLEND)
     this.sprog = null
     if (this.atlas) this.uploadAtlas(this.atlas)
+    if (this.cover) this.uploadCover(this.cover)
   }
 
   link(vs, fs) {
@@ -199,15 +212,28 @@ export class Light {
   }
 
   // Train sprites: { width, height (powers of two), col, meta } as bytes, colour premultiplied.
+  // Where a roof hides the track: { width, height, data } bytes, one per metre of route (see trains.js).
+  uploadCover(c) {
+    const { gl } = this
+    this.cover = c
+    gl.activeTexture(gl.TEXTURE0 + 4)
+    gl.bindTexture(gl.TEXTURE_2D, this.tex[4])
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false)
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1)
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, c.width, c.height, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, c.data)
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4)
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true)
+  }
+
   uploadAtlas(a) {
     const { gl } = this
     this.atlas = a
     if (!this.sprog) {
       const p = this.sprog = this.link(SVS, SFS)
       this.su = {}
-      for (const n of ['uView', 'uAtlas', 'uCol', 'uMeta', 'uSun', 'uAmb', 'uSat', 'uMoon', 'uLights']) this.su[n] = gl.getUniformLocation(p, n)
+      for (const n of ['uView', 'uAtlas', 'uCol', 'uMeta', 'uCov', 'uCovH', 'uSun', 'uAmb', 'uSat', 'uMoon', 'uLights']) this.su[n] = gl.getUniformLocation(p, n)
       this.sbuf = gl.createBuffer()
-      this.sloc = ['pos', 'uv', 'aux'].map(n => gl.getAttribLocation(p, n))
+      this.sloc = ['pos', 'uv', 'aux', 'cov'].map(n => gl.getAttribLocation(p, n))
     }
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false)
     for (const [unit, data] of [[2, a.col], [3, a.meta]]) {
@@ -262,22 +288,25 @@ export class Light {
     gl.enable(gl.BLEND)
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
     gl.bindBuffer(gl.ARRAY_BUFFER, this.sbuf)
-    gl.bufferData(gl.ARRAY_BUFFER, data.subarray(0, count * 6), gl.DYNAMIC_DRAW)
-    const [lp, lu, la] = this.sloc
-    gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 24, 0)
-    gl.enableVertexAttribArray(lu); gl.vertexAttribPointer(lu, 2, gl.FLOAT, false, 24, 8)
-    gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la, 2, gl.FLOAT, false, 24, 16)
+    gl.bufferData(gl.ARRAY_BUFFER, data.subarray(0, count * 9), gl.DYNAMIC_DRAW)
+    const [lp, lu, la, lc] = this.sloc
+    gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 36, 0)
+    gl.enableVertexAttribArray(lu); gl.vertexAttribPointer(lu, 2, gl.FLOAT, false, 36, 8)
+    gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la, 2, gl.FLOAT, false, 36, 16)
+    gl.enableVertexAttribArray(lc); gl.vertexAttribPointer(lc, 3, gl.FLOAT, false, 36, 24)
     gl.uniform2f(su.uView, w, h)
     gl.uniform2f(su.uAtlas, this.atlas.width, this.atlas.height)
     gl.uniform1i(su.uCol, 2)
     gl.uniform1i(su.uMeta, 3)
+    gl.uniform1i(su.uCov, 4)
+    gl.uniform1f(su.uCovH, this.cover ? this.cover.height : 1)
     gl.uniform3fv(su.uSun, p.sun)
     gl.uniform3fv(su.uAmb, p.amb)
     gl.uniform1f(su.uSat, p.sat)
     gl.uniform1f(su.uMoon, p.moon)
     gl.uniform1f(su.uLights, p.lights)
     gl.drawArrays(gl.TRIANGLES, 0, count)
-    gl.disableVertexAttribArray(lp); gl.disableVertexAttribArray(lu); gl.disableVertexAttribArray(la)
+    gl.disableVertexAttribArray(lp); gl.disableVertexAttribArray(lu); gl.disableVertexAttribArray(la); gl.disableVertexAttribArray(lc)
     gl.disable(gl.BLEND)
   }
 }

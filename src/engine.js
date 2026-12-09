@@ -40,11 +40,11 @@ export class Engine {
     this.lctx = this.lc.getContext('2d')
     this.light = Light.create(canvas)
     this.vctx = this.light ? null : canvas.getContext('2d')
-    if (this.light) this.light.onRestore = () => { this.baseUp = this.lightUp = true; this.lookDirty = true; if (this.satlas) this.light.uploadAtlas(this.satlas) }
+    if (this.light) this.light.onRestore = () => { this.baseUp = this.lightUp = true; this.lookDirty = true; if (this.satlas) { this.light.uploadAtlas(this.satlas); this.light.uploadCover(this.trains.cov) } }
     this.mood = DAY
     this.trains = null           // trains on the tracks (needs the WebGL pass)
     this.satlas = null
-    this.qbuf = new Float32Array(900 * 36)
+    this.qbuf = new Float32Array(900 * 54)
     this.qn = this.qprev = 0
     this.tacc = 0
     this.tnow = 0
@@ -307,6 +307,7 @@ export class Engine {
     buildAtlas().then(atlas => {
       if (!this.light) return
       this.light.uploadAtlas(atlas)
+      this.light.uploadCover(this.trains.cov)
       this.satlas = atlas
       this.trains.setMinute(this.mood.min ?? 720)
       this.lookDirty = true

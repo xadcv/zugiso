@@ -73,7 +73,7 @@ Only 10–20 trains run at once over about 85 km of route, and the start view ho
 
 At the viewer, `src/trainart.js` ray-casts box models of SBB rolling stock at 64 headings into a sprite atlas at start-up: the double-deck RABe 511 and the FLIRT S-Bahn units, IC2000-style double-deck sets with a control car behind a Re 460, and freight behind a locomotive (container, tank and box wagons). `src/trains.js` runs the simulation at real speeds (S-Bahn 30.5–33.3 m/s, IC 38.9, freight 22.2) with acceleration, platform stops, dwell and following-distance braking. Spawn is a Poisson process, thinned by an hour-of-day density table: peak 1 train per 55 s at 07:00–08:00 and 17:00–18:00. A second WebGL pass draws the sprites with the same grade as the tiles: sunlit and shaded colour, lit saloon windows after dusk, white headlights and red tail lights.
 
-**Limit:** trains are drawn above all buildings, because the pre-rendered tiles hold no depth buffer. A train that passes behind a building is not hidden by it. Without WebGL, no grade is applied, the clock is hidden and no trains are drawn.
+**Depth.** The tiles are flat pictures, so a sprite on top of them would ride over platform canopies. `pipeline/cover.py` casts a ray from every metre of track toward the camera (30° up, from the south-west) through the swissBUILDINGS3D roof and wall triangles along the routes (1.1 M of them) and keeps the stretches where something hides a train 2.2 m above the rails (`cover` in `rails.json`; runs under 3 m are dropped). Each sprite pixel carries its position along the car. The shader looks up the route's cover at that spot and drops the pixel, so a train disappears under a canopy and comes out at the other end. **Limit:** only buildings and canopies hide trains, at one test height. Bridges, cuttings and trees do not, and without WebGL no trains are drawn.
 
 ### Observed and stylised
 
@@ -117,7 +117,7 @@ uv run python prep.py              # roof colours, crops, land polygons, structu
 uv run python render.py all 3      # about 15 min on 4 cores
 uv run python pyramid.py           # zoom pyramid and viewer data
 uv run python lightmap.py          # night-light tiles from the finished tiles, about 2 min
-uv run python rails.py             # train routes from the survey tracks and swissALTI3D; fetches swissALTI3D sheets
+uv run python rails.py             # train routes from the survey tracks, swissALTI3D and the building sheets of fetch_buildings.py
 uv run python validate.py          # the checks above
 ```
 
@@ -182,7 +182,7 @@ D Kamera luegt vo Südweste här uf 30° Höchi. D Sunne staht im Westsüdweste 
 
 ### Züüg
 
-Uf de Gleis, wo d Kachle zeiged, fahred Züüg. Si folged em Fahrplan na nöd; es isch nume Bewegig. Zwüsche 00:00 und 05:00 uf de Uhr fahrt keine. Gleis, Höchi, Tunnel und Perron chömed us de amtliche Vermässig und swissALTI3D (`pipeline/rails.py`), d Wagemodell wärded im Viewer pixelwiis grächnet (`src/trainart.js`). D Züüg-Taschte näbed de Zoom-Taschte flügt zum nächschte Zug und blibt dra, bis mer d Charte zieht. **Grenzi:** d Züüg sind über allne Hüüser zeichnet, will d Kachle kei Tüüfebuffer händ.
+Uf de Gleis, wo d Kachle zeiged, fahred Züüg. Si folged em Fahrplan na nöd; es isch nume Bewegig. Zwüsche 00:00 und 05:00 uf de Uhr fahrt keine. Gleis, Höchi, Tunnel und Perron chömed us de amtliche Vermässig und swissALTI3D (`pipeline/rails.py`), d Wagemodell wärded im Viewer pixelwiis grächnet (`src/trainart.js`). D Züüg-Taschte näbed de Zoom-Taschte flügt zum nächschte Zug und blibt dra, bis mer d Charte zieht. **Tüüfi:** d Kachle sind flach, drum schnydet `pipeline/cover.py` mit Strahle dur d Dächer und Wänd vo swissBUILDINGS3D uus, wo es Dach de Zug vom Bahnsteig här verdeckt; de Zug verschwindet under em Perrondach. **Grenzi:** Brugge, Iischnitt und Bäum verdecked nüt.
 
 ### Was gmässe und was erfunde isch
 

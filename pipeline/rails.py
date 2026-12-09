@@ -525,7 +525,7 @@ def main():
     terrain = Terrain(np.concatenate([r["xy"] for r in routes]))
     bridges, tunnels, platforms = union(av["bridge"]), union(av["tunnel"]), union(av["platform"])
     sides = travel_side(routes)
-    out = []
+    out, lifted = [], []
     for r, side in zip(routes, sides):
         xy, s = r["xy"], r["s"]
         z = lift(xy, s, terrain, bridges, tunnels)
@@ -543,8 +543,13 @@ def main():
         out.append({"len": round(float(s[-1]), 1), "dir": side, "edge": edge,
                     "hide": merge(tunnel_ranges(xy, s, tunnels) + [[round(a, 1), round(b, 1)] for a, b in r["virt"]]), "stops": stop_list(xy, s, platforms),
                     "pts": encode(xy, z)})
+        lifted.append((xy, s, z))
         print(f"route {len(out):2d}: {s[-1]:8.0f} m  dir {side:+d}  edge {edge}  hide {len(out[-1]['hide'])}  "
               f"stops {len(out[-1]['stops'])}  z {z.min():.0f}..{z.max():.0f}  grade max {grade.max() * 100:.1f}%")
+    from cover import covers
+    for o, c in zip(out, covers(lifted)):
+        o["cover"] = c
+        print(f"  cover: {len(c)} stretches, {sum(b - a for a, b in c):.0f} m of {o['len']:.0f} m")
     OUT.write_text(json.dumps({"step": 0.1, "routes": out}, separators=(",", ":")))
     print("wrote", OUT, round(OUT.stat().st_size / 1024), "KB")
     atlas = OUT.with_name("atlas.json")

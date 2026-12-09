@@ -63,8 +63,23 @@ export function decodeRails(data) {
       a[i] = A * k; b[i] = B * k; h[i] = H * k
     }
     const stops = r.stops.filter(st => !r.hide.some(([x, y]) => st[0] > x - 30 && st[0] < y + 30))
-    return { len: r.len, dir: r.dir, hide: r.hide, stops, a, b, h, n, ds: r.len / (n - 1) }
+    return { len: r.len, dir: r.dir, hide: r.hide, cover: r.cover || [], stops, a, b, h, n, ds: r.len / (n - 1) }
   })
+}
+
+// Where a roof or wall stands between the camera and the track, one byte per metre of every route
+// (255 = hides a train), laid out in rows of COVW. A route starts on its own row, `row`, and keeps
+// one spare row so that a car hanging over the end reads zeros. The shader looks it up per pixel.
+const COVW = 4096
+function coverRaster(routes) {
+  let rows = 0
+  for (const r of routes) { r.row = rows; rows += Math.ceil(r.len / COVW) + 1 }
+  const height = Math.max(1, rows)
+  const data = new Uint8Array(COVW * height)
+  for (const r of routes) {
+    for (const [a, b] of r.cover) data.fill(255, r.row * COVW + Math.floor(a), r.row * COVW + Math.ceil(b))
+  }
+  return { width: COVW, height, data }
 }
 
 // position and unit tangent at arc length s
@@ -89,6 +104,7 @@ export class Trains {
   constructor(routes, proj) {
     this.routes = routes
     this.proj = proj
+    this.cov = coverRaster(routes)
     this.list = []
     this.min = 720
     this.open = false
@@ -288,7 +304,8 @@ export class Trains {
   }
 
   // Sprite quads for what the view shows. `v` is { cx, cy, s, dpr, W, H } in map pixels (level 0).
-  // Fills `out` with 6 vertices of [x, y, u, v, mode, alpha] per car; returns the vertex count.
+  // Fills `out` with 6 vertices of [x, y, u, v, mode, alpha, cover row, s at u=0, s per unit u] per car;
+  // returns the vertex count.
   quads(v, atlas, out) {
     if (!this.list.length || !atlas) return 0
     const { S, KH, XO, YO } = this.proj
@@ -321,7 +338,8 @@ export class Trains {
         if (al < 0.02) continue
         const k = ((Math.round(th / (Math.PI * 2) * HEADINGS) % HEADINGS) + HEADINGS) % HEADINGS
         const mode = i === 0 && !c.flip && (c.m === 'kEnd' || c.m === 'fEnd' || c.m === 'loco') ? 1 : c.flip && c.m !== 'loco' && i === n - 1 ? 2 : 0
-        items.push({ m: c.m, k, x, y, al, mode })
+        const cell = atlas.cells[c.m], sg = c.flip ? -t.d : t.d     // does the car's +x run with or against s?
+        items.push({ m: c.m, k, x, y, al, mode, row: r.row, sA: sc + sg * (cell.x0 - c.cx), sB: sg * (cell.x1 - cell.x0) })
       }
     }
     items.sort((A, B) => A.y - B.y)
@@ -338,9 +356,10 @@ export class Trains {
       for (let j = 0; j < 24; j += 4) {
         out[o++] = vs[j]; out[o++] = vs[j + 1]; out[o++] = vs[j + 2]; out[o++] = vs[j + 3]
         out[o++] = it.mode; out[o++] = it.al
+        out[o++] = it.row; out[o++] = it.sA; out[o++] = it.sB
       }
-      if (o + 36 > out.length) break
+      if (o + 54 > out.length) break
     }
-    return o / 6
+    return o / 9
   }
 }
