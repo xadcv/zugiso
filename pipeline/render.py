@@ -59,7 +59,7 @@ GROUND_RAMP = np.full(256, RAMP_ID["meadow"], np.int32)
 _gr = {0: "plaza", 1: "asphalt", 2: "pave", 3: "garden", 4: "ballast", 5: "asphalt", 6: "pool", 7: "plaza",
        8: "meadow", 9: "orchard", 10: "orchard", 11: "garden", 12: "moor", 13: "meadow", 14: "water", 15: "water",
        16: "reed", 17: "forest", 18: "forest", 19: "meadow", 20: "garden", 21: "rock", 22: "rock", 23: "rock",
-       24: "sand", 25: "rock", 100: "wood", 101: "rail"}
+       24: "sand", 25: "rock", 100: "wood", 101: "rail", 102: "court", 103: "white"}
 for k, v in _gr.items():
     GROUND_RAMP[k] = RAMP_ID[v]
 CROP_RAMPS = np.array([RAMP_ID[n] for n in ("lush", "meadow", "hay", "wheat", "plough")], np.int32)
@@ -161,7 +161,7 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
           crop, cr_a0, cr_b1, ground_ramp, crop_ramps,
           # buildings
           nB, b_kind, b_bld, b_surf, b_n, bld_roof, surf_ramp, bld_wall, bld_style, bld_base, bld_top,
-          pv, pv_c0, pv_r0, w_u0, w_off, w_n, w_top,
+          pv, pv_c0, pv_r0, w_u0, w_off, w_n, w_top, w_ua, w_ub,
           # structures
           nS, s_kind, s_n,
           # slab
@@ -292,6 +292,12 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                         tf += 1.0
                 elif cls == 1:
                     tf -= 0.2
+                elif cls == 102:
+                    # tartan / clay court
+                    if h32(gx, gy, 13) < 0.12:
+                        tf -= 0.7
+                elif cls == 103:
+                    tf += 1.0
                 elif cls == 2 or cls == 7 or cls == 0:
                     # paving joints
                     if (int(math.floor(a / 1.1)) + int(math.floor(b / 1.1))) % 7 == 0 and h32(gx, gy, 11) < 0.3:
@@ -363,9 +369,15 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                 else:
                     # facade top above this point (before the normal is flipped)
                     ztop = bld_top[bi] - h
+                    fu = -1.0    # metres along the facade from its start, and its length
+                    fl = 0.0
+                    onx = nx     # outward normal before it is turned to the camera
                     if w_n[k] > 0:
                         hl0 = math.sqrt(nx * nx + ny * ny) + 1e-9
-                        jb = int(math.floor(a * ny / hl0 - b * nx / hl0 - w_u0[k]))
+                        uf = a * ny / hl0 - b * nx / hl0
+                        fu = uf - w_ua[k]
+                        fl = w_ub[k] - w_ua[k]
+                        jb = int(math.floor(uf - w_u0[k]))
                         jb = min(max(jb, 0), w_n[k] - 1)
                         zt = w_top[w_off[k] + jb]
                         if zt > -1e8:
@@ -396,6 +408,86 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                         # timber barn: vertical boards
                         if pu % 2 == 0:
                             t -= 1
+                    elif style >= 13 and fl > 0.0:
+                        wall_h = zrel + ztop
+                        if style == 14:
+                            bayw = 3.8
+                        elif style == 13:
+                            bayw = 3.3
+                        elif style == 15:
+                            bayw = 3.6
+                        elif style == 17:
+                            bayw = 1.25
+                        else:
+                            bayw = 99.0
+                        nbay = max(1, int(fl / bayw + 0.5))
+                        bw = fl / nbay
+                        ib = int(fu / bw)
+                        cx = fu - ib * bw - 0.5 * bw
+                        if style == 13 or style == 15:
+                            # baroque manor (13) and classicist villa (15): stone plinth, eaves cornice,
+                            # tall windows with louvred shutters on each bay; the villa has an attic frieze
+                            plinth = 0.7 if style == 13 else 0.9
+                            fh = 3.5 if style == 13 else 3.6
+                            zf = (zrel - plinth) % fh
+                            fi = int((zrel - plinth) / fh)
+                            if zrel < plinth:
+                                ramp = RID_STONE
+                                t -= 1
+                            elif ztop < 0.35:
+                                t += 1
+                            elif style == 13 and (fu < 0.4 or fu > fl - 0.4):
+                                ramp = RID_WHITE_W
+                            elif style == 15 and ztop < 1.25:
+                                if 0.5 < ztop < 1.0 and abs(cx) < 0.3 and kpx > 0.6:
+                                    win = True
+                            elif kpx > 0.6 and ztop > 0.9 and 0.9 <= zf <= 2.6:
+                                if abs(cx) < 0.55:
+                                    win = True
+                                    if zf > 2.1 and h32(ib * 7 + fi, bi % 9973, 17) < 0.22:
+                                        lit = True
+                                elif abs(cx) < 1.05:
+                                    sh = RID_SHUTW if style == 13 else RID_SHUTG
+                                    out[py, px] = tone_idx(sh, (3 if lam > 0.3 else 2) if style == 13 else (2 if lam > 0.3 else 1), rbase, rlen)
+                                    continue
+                            elif kpx > 0.6 and ztop > 0.9 and 0.65 <= zf < 0.9 and abs(cx) < 0.75:
+                                ramp = RID_STONE if style == 15 else RID_WHITE_W
+                                t += 1
+                        elif style == 14:
+                            # chapel: stone plinth, pilasters between bays, an oculus in each bay
+                            zc = 0.55 * wall_h
+                            dz = zrel - zc
+                            dd = math.sqrt(cx * cx + dz * dz)
+                            if zrel < 0.6:
+                                ramp = RID_STONE
+                                t -= 1
+                            elif abs(cx) > 0.5 * bw - 0.35 or fu < 0.35 or fu > fl - 0.35:
+                                ramp = RID_STONE
+                            elif kpx > 0.6 and dd < 0.5:
+                                win = True
+                            elif kpx > 0.6 and dd < 0.8:
+                                ramp = RID_STONE
+                                t += 1
+                        elif style == 16:
+                            # belfry: slate with a round-arched opening on each face
+                            if kpx > 0.5 and abs(cx) < 0.3 and 0.5 < zrel < 1.9 - 2.0 * cx * cx:
+                                win = True
+                            elif pz % 2 == 0:
+                                t -= 1
+                        elif style == 17:
+                            # glasshouse: white frame, panes between glazing bars
+                            if zrel > 0.3 and ztop > 0.12 and abs(cx) < 0.5:
+                                ramp = RID_WGLASS
+                                t = 6 if lam > 0.2 and not shadow else 5
+                        elif style == 18:
+                            # plain render; on the tower's west face the arms of Zug (white, a blue fess)
+                            if onx < -0.6 and abs(cx) < 0.5 and 1.2 < zrel < 2.6 and kpx > 0.5:
+                                if 1.65 < zrel < 2.15:
+                                    ramp = RID_BLUE
+                                    t = 3
+                                else:
+                                    ramp = RID_WHITE
+                                    t = 4
                     elif style == 12:
                         # arena: light grey roof edge, dark glass band, bronze expanded metal,
                         # glazed ground floor on the south front under the canopy
@@ -494,7 +586,7 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                             wt = 3
                         elif style == 3 or style == 2 or style == 11:
                             wt = 2 + (1 if lam > 0.5 else 0) - (1 if shadow else 0)
-                        elif style == 12:
+                        elif style == 12 or style == 16:
                             wt = 0
                         out[py, px] = tone_idx(RID_WINDOW, wt, rbase, rlen)
                     else:
@@ -689,6 +781,11 @@ RID_BALLAST = RAMP_ID["ballast"]
 RID_WHITE = RAMP_ID["white"]
 RID_BLUE = RAMP_ID["blue"]
 RID_CONC = RAMP_ID["w_conc"]
+RID_STONE = RAMP_ID["w_stone"]
+RID_SHUTW = RAMP_ID["w_shutw"]
+RID_SHUTG = RAMP_ID["w_shutg"]
+RID_WGLASS = RAMP_ID["w_glass"]
+RID_WHITE_W = RAMP_ID["w_white"]
 PAPER_IDX = PAPER
 VIEW_A, VIEW_B = VIEW[0], VIEW[1]
 
@@ -697,14 +794,77 @@ ARENA_EGID = 190457708    # Bossard Arena: bronze expanded-metal skin, grey roof
 UPTOWN_EGID = 190457711   # Uptown tower: bronze skin with window ribbons
 GLASS_TOWERS = {190695249}  # Park Tower: glass curtain wall
 FASCIA = {ARENA_EGID: 2.0}  # roof-edge band depth in m where the roof overhangs the walls
+# historic houses drawn from photographs: (style, wall ramp)
+LANDMARK = {
+    319798: (13, "w_cream"),   # Salesianum / St. Karlshof, Artherstrasse 53 + 55: baroque manor, white shutters
+    319808: (14, "w_white"),   # Kapelle St. Karl Borromaeus: grey stone pilasters, oculi
+    320079: (15, "w_white"),   # Villa Unterer Frauenstein, Artherstrasse 6: classicist, grey shutters, attic frieze
+}
+# hand-modelled parts. Kapelle St. Karl: the tower stands on the chapel's flat-roofed SE bay
+# (swissBUILDINGS3D, top 423.5 m); swissSURFACE3D peaks at 432.8 m over it. White shaft, copper skirt,
+# slate octagonal belfry, copper bell and spire, after photographs (Wikimedia Commons, Zug Borromaeuskapelle).
+CHAPEL_TOWER = dict(c=(11344.85, 13230.2), ang=12.4, side=3.0, z0=423.3, z_shaft=427.4, z_belfry=428.4,
+                    z_bell=430.9, z_spire=432.6, z_top=434.6)
+# the small copper ridge lantern of the Salesianum (a 1.9 m bump over the ridge in swissSURFACE3D)
+SALES_LANTERN = dict(c=(11357.3, 13215.0), z0=434.6)
+# glasshouses in the Salesianum garden, measured on SWISSIMAGE: (a0, b0, a1, b1, spans), ridge along b
+GLASSHOUSES = [(11367.0, 13255.5, 11372.6, 13319.0, 1), (11384.5, 13295.5, 11395.0, 13323.5, 2)]
+# the Salesianum's tartan court (OSM way 429964617), lined for tennis
+COURT = [(11336.0, 13289.2), (11362.1, 13290.3), (11363.3, 13259.4), (11337.3, 13258.3)]
+
+
+def _ring(c, r, n, a0):
+    return [(c[0] + r * math.cos(a0 + 2 * math.pi * i / n), c[1] + r * math.sin(a0 + 2 * math.pi * i / n))
+            for i in range(n)]
+
+
+def _walls(R, z0, z1):
+    n = len(R)
+    return [(1, [(*R[i], z0), (*R[(i + 1) % n], z0), (*R[(i + 1) % n], z1), (*R[i], z1)]) for i in range(n)]
+
+
+def _band(Ra, za, Rb, zb):
+    n = len(Ra)
+    return [(0, [(*Ra[i], za), (*Ra[(i + 1) % n], za), (*Rb[(i + 1) % n], zb), (*Rb[i], zb)]) for i in range(n)]
+
+
+def _cone(R, z, apex, zt):
+    n = len(R)
+    return [(0, [(*R[i], z), (*R[(i + 1) % n], z), (apex[0], apex[1], zt)]) for i in range(n)]
+
+
+def _bell(c, rings, a0):
+    """Octagonal bell roof through (radius, z) rings, closed by a point at the last z."""
+    out = []
+    for (ra, za), (rb, zb) in zip(rings[:-1], rings[1:]):
+        out += _band(_ring(c, ra, 8, a0), za, _ring(c, rb, 8, a0), zb)
+    return out
+
+
+def _gable(a0, b0, a1, b1, z0, ze, zr):
+    """A gabled box over [a0, a1] x [b0, b1], ridge along b."""
+    am = 0.5 * (a0 + a1)
+    return [(1, [(a0, b0, z0), (a0, b1, z0), (a0, b1, ze), (a0, b0, ze)]),
+            (1, [(a1, b0, z0), (a1, b1, z0), (a1, b1, ze), (a1, b0, ze)]),
+            (1, [(a0, b0, z0), (a1, b0, z0), (a1, b0, ze), (am, b0, zr), (a0, b0, ze)]),
+            (1, [(a0, b1, z0), (a1, b1, z0), (a1, b1, ze), (am, b1, zr), (a0, b1, ze)]),
+            (0, [(a0, b0, ze), (a0, b1, ze), (am, b1, zr), (am, b0, zr)]),
+            (0, [(a1, b0, ze), (a1, b1, ze), (am, b1, zr), (am, b0, zr)])]
+
+
 HALL_RE = re.compile(r"(eis|curling|turn|sport|reit|tennis|lager|werk|produktions)halle|hangar", re.I)
+BARN_RE = re.compile(r"scheune|schüür|stall\b", re.I)
 
 
 def wall_style(info):
     """style: 0 punched, 1 old punched+shutters, 2 office ribbon, 3 glass, 4 industrial,
     5 shop ground floor, 6 timber barn, 7 church, 8 garage, 9 residential tower to 2000,
-    10 residential tower from 2001, 11 bronze tower with ribbons, 12 arena."""
+    10 residential tower from 2001, 11 bronze tower with ribbons, 12 arena, 13 baroque manor,
+    14 chapel with pilasters and oculi, 15 classicist villa; parts modelled here: 16 belfry,
+    17 glasshouse, 18 plain render."""
     egid = info["egid"]
+    if egid in LANDMARK:
+        return LANDMARK[egid][0]
     if egid == ARENA_EGID:
         return 12
     if egid == UPTOWN_EGID:
@@ -723,7 +883,7 @@ def wall_style(info):
         if k in (1251, 1252, 1242):
             return 2
         return 3 if era >= 8019 or era == 0 else 2
-    if k in (1271, 1276, 1278):
+    if k in (1271, 1276, 1278) or BARN_RE.search(info["name"] or ""):
         return 6
     if k in (0, 1265, 1274, 1278) and HALL_RE.search(info["name"] or ""):
         return 4
@@ -732,6 +892,9 @@ def wall_style(info):
     if k in (1251, 1252, 1265):
         return 4
     if k in (1220, 1263, 1264, 1211, 1241):
+        # schools, institutes and offices built before 1919: punched windows, not ribbons
+        if era and era <= 8012:
+            return 0
         return 3 if era >= 8020 else 2
     if k == 1230:
         return 5
@@ -751,6 +914,8 @@ WALLS_TOWER_NEW = ["w_white", "w_grey", "w_conc", "w_white", "w_cream"]
 
 def wall_ramp(info, style, i):
     rng = (info["egid"] or i) * 2654435761 % 4294967296
+    if info["egid"] in LANDMARK:
+        return RAMP_ID[LANDMARK[info["egid"]][1]]
     if style in (6, 11, 12):
         return RAMP_ID["w_wood"]   # timber; also the dark bronze of the arena and Uptown
     if style == 7:
@@ -839,7 +1004,9 @@ def wall_tops(bv, bt, b_kind, b_bld, b_n):
     t_u0 = np.where(grp >= 0, g_u0[np.maximum(grp, 0)], 0.0)
     t_off = np.where(grp >= 0, g_off[np.maximum(grp, 0)], 0).astype(np.int64)
     t_n = np.where(grp >= 0, g_n[np.maximum(grp, 0)], 0).astype(np.int64)
-    return t_u0, t_off, t_n, bintop
+    t_ua = np.where(grp >= 0, umin[np.maximum(grp, 0)], 0.0)
+    t_ub = np.where(grp >= 0, umax[np.maximum(grp, 0)], 0.0)
+    return t_u0, t_off, t_n, bintop, t_ua, t_ub
 
 
 class World:
@@ -882,12 +1049,14 @@ class World:
         for egid, depth in FASCIA.items():
             for bi in np.nonzero(egids == egid)[0]:
                 self.add_fascia(bi, depth)
+        self.add_landmark_parts()
         # drop ground surfaces (never visible from above)
         keep = self.b_kind != 2
         self.bt, self.b_kind, self.b_bld, self.b_surf, self.b_n = (self.bt[keep], self.b_kind[keep], self.b_bld[keep],
                                                                    self.b_surf[keep], self.b_n[keep])
         # facade top per metre along each wall, so roof-edge bands follow multi-level roofs
-        self.w_u0, self.w_off, self.w_n, self.w_top = wall_tops(self.bv, self.bt, self.b_kind, self.b_bld, self.b_n)
+        self.w_u0, self.w_off, self.w_n, self.w_top, self.w_ua, self.w_ub = wall_tops(self.bv, self.bt, self.b_kind,
+                                                                                         self.b_bld, self.b_n)
         tri_c = self.bv[self.bt].mean(1)
         self.b_u = tri_c[:, 0] + tri_c[:, 1]
         self.b_v = tri_c[:, 0] - tri_c[:, 1]
@@ -911,6 +1080,7 @@ class World:
         self.lpoly = [shapely.from_wkb(w) for w in L["wkb"]]
         self.lcls = L["cls"].astype(np.int32)
         self.lang = L["ang"].astype(np.float64)
+        self.add_landmark_ground()
         self.ltree = shapely.STRtree(self.lpoly)
         # coarse height for visibility culling (32 m)
         c = 16
@@ -955,6 +1125,112 @@ class World:
             return None
         ua, ub = cu[sel][vis].min() - 50, cu[sel][vis].max() + 50
         return va, vb, ua, ub
+
+    def ground_z(self, a, b):
+        c = int((a + E0 - GX0) / 2)
+        r = int((GY0 - (b + N0)) / 2)
+        return float(self.dtm[r, c])
+
+    def add_part(self, faces, style, wall, roof):
+        """Append a hand-modelled part as its own pseudo-building: faces are (kind, planar polygon in local
+        a, b and absolute z); kind 0 roof (lit from above), 1 wall. Returns the new building index."""
+        bi = len(self.bld_style)
+        allp = np.concatenate([np.asarray(p, np.float64) for _, p in faces])
+        cen = allp.mean(0)
+        self.bld_style = np.append(self.bld_style, style).astype(np.int32)
+        self.bld_wall = np.append(self.bld_wall, RAMP_ID[wall]).astype(np.int32)
+        self.bmin = np.vstack([self.bmin, allp.min(0)])
+        self.bmax = np.vstack([self.bmax, allp.max(0)])
+        verts, tris, kinds, surfs, nrm = [], [], [], [], []
+        nv = len(self.bv)
+        for kind, P in faces:
+            P = np.asarray(P, np.float64)
+            n = np.zeros(3)
+            for i in range(len(P)):     # Newell normal
+                q, r_ = P[i], P[(i + 1) % len(P)]
+                n += [(q[1] - r_[1]) * (q[2] + r_[2]), (q[2] - r_[2]) * (q[0] + r_[0]), (q[0] - r_[0]) * (q[1] + r_[1])]
+            ln = np.linalg.norm(n)
+            if ln < 1e-9:
+                continue
+            n /= ln
+            if kind == 0 and n[2] < 0:
+                n = -n
+            if kind == 1:
+                n[2] = 0.0
+                n /= np.linalg.norm(n) + 1e-12
+                c = P.mean(0)
+                if (c[0] - cen[0]) * n[0] + (c[1] - cen[1]) * n[1] < 0:
+                    n = -n
+            pid = len(self.surf_ramp)
+            self.surf_ramp = np.append(self.surf_ramp, RAMP_ID[roof]).astype(np.int32)
+            b0 = nv + len(verts)
+            verts += list(P)
+            for i in range(1, len(P) - 1):
+                tris.append([b0, b0 + i, b0 + i + 1])
+                kinds.append(kind)
+                surfs.append(pid)
+                nrm.append(n)
+        m = len(tris)
+        self.bv = np.concatenate([self.bv, np.array(verts)])
+        self.bt = np.concatenate([self.bt, np.array(tris, self.bt.dtype)])
+        self.b_kind = np.concatenate([self.b_kind, np.array(kinds, self.b_kind.dtype)])
+        self.b_bld = np.concatenate([self.b_bld, np.full(m, bi, self.b_bld.dtype)])
+        self.b_surf = np.concatenate([self.b_surf, np.array(surfs, self.b_surf.dtype)])
+        self.b_n = np.concatenate([self.b_n, np.array(nrm)])
+        return bi
+
+    def add_landmark_parts(self):
+        # Kapelle St. Karl: shaft and copper skirt, belfry, bell and spire
+        T = CHAPEL_TOWER
+        c, th = T["c"], math.radians(T["ang"])
+        sq = _ring(c, T["side"] / math.sqrt(2), 4, th + math.pi / 4)
+        skirt0 = _ring(c, (T["side"] + 0.5) / math.sqrt(2), 4, th + math.pi / 4)
+        skirt1 = _ring(c, 2.0 / math.sqrt(2), 4, th + math.pi / 4)
+        self.add_part(_walls(sq, T["z0"], T["z_shaft"]) + _band(skirt0, T["z_shaft"] - 0.1, skirt1, T["z_belfry"] + 0.1),
+                      18, "w_white", "r_copper")
+        a8 = th + math.pi / 8
+        oct_ = _ring(c, 1.1 / math.cos(math.pi / 8), 8, a8)
+        bell = _bell(c, [(1.35, T["z_bell"]), (1.1, T["z_bell"] + 0.55), (0.6, T["z_bell"] + 1.2),
+                         (0.16, T["z_spire"])], a8)
+        spire = _cone(_ring(c, 0.12, 8, a8), T["z_spire"], c, T["z_top"])
+        self.add_part(_walls(oct_, T["z_belfry"], T["z_bell"]) + bell + spire, 16, "r_slate", "r_copper")
+        # Salesianum ridge lantern
+        L = SALES_LANTERN
+        c, z = L["c"], L["z0"]
+        self.add_part(_walls(_ring(c, 0.65, 8, 0.0), z, z + 1.3)
+                      + _bell(c, [(0.8, z + 1.3), (0.6, z + 1.7), (0.3, z + 2.15), (0.1, z + 2.4)], 0.0)
+                      + _cone(_ring(c, 0.07, 8, 0.0), z + 2.4, c, z + 3.2), 18, "w_white", "r_copper")
+        # glasshouses
+        for a0, b0, a1, b1, spans in GLASSHOUSES:
+            zg = max(self.ground_z(a, b) for a in (a0, a1) for b in (b0, b1))
+            zl = min(self.ground_z(a, b) for a in (a0, a1) for b in (b0, b1)) - 0.2
+            w = (a1 - a0) / spans
+            faces = []
+            for k in range(spans):
+                faces += _gable(a0 + k * w, b0, a0 + (k + 1) * w, b1, zl, zg + 2.3, zg + 3.4)
+            self.add_part(faces, 17, "w_white", "r_white")
+
+    def add_landmark_ground(self):
+        """The Salesianum's court and its lines, as land-cover polygons drawn over the survey."""
+        P = np.array(COURT)
+        C = P.mean(0)
+        L = 0.5 * (P[0] + P[1]) - 0.5 * (P[3] + P[2])
+        L /= np.linalg.norm(L)
+        Wd = np.array([L[1], -L[0]])
+        ang = math.atan2(L[1], L[0])
+        polys = [(shapely.Polygon(P + [E0, N0]), 102)]
+        hy, hd, hs, sv, lw = 11.885, 5.485, 4.115, 6.40, 0.3
+        segs = [((-hd, hy), (hd, hy)), ((-hd, -hy), (hd, -hy)), ((-hd, -hy), (-hd, hy)), ((hd, -hy), (hd, hy)),
+                ((-hs, -hy), (-hs, hy)), ((hs, -hy), (hs, hy)), ((-hs, sv), (hs, sv)), ((-hs, -sv), (hs, -sv)),
+                ((0, -sv), (0, sv)), ((-6.4, 0), (6.4, 0))]
+        Ca = C + [E0, N0]
+        lines = shapely.union_all([shapely.LineString([Ca + x0 * Wd + y0 * L, Ca + x1 * Wd + y1 * L]).buffer(lw, cap_style="square")
+                                   for (x0, y0), (x1, y1) in segs])
+        polys.append((lines, 103))
+        for g, k in polys:
+            self.lpoly.append(g)
+            self.lcls = np.append(self.lcls, k).astype(np.int32)
+            self.lang = np.append(self.lang, ang)
 
     def add_fascia(self, bi, depth):
         """A vertical skirt `depth` m deep along the outline of building bi's roof, 0.15 m outside it."""
@@ -1102,7 +1378,8 @@ class World:
         win = shapely.box(a_lo + E0, b_lo + N0, a_hi + E0, b_hi + N0)
         ids = self.ltree.query(win)
         trf = from_origin(ga0 + E0, gb1 + N0, GR, GR)
-        order = ids[np.argsort(self.lcls[ids] >= 100, kind="stable")]
+        pri = (self.lcls[ids] >= 100).astype(np.int32) + (self.lcls[ids] == 103)
+        order = ids[np.argsort(pri, kind="stable")]
         if len(order):
             ground = features.rasterize(((self.lpoly[i], int(i)) for i in order), out_shape=(gh, gw),
                                         transform=trf, fill=-1, dtype=np.int32, all_touched=False)
@@ -1145,7 +1422,7 @@ class World:
               nB, b_kind_c, self.b_bld[bsel], self.b_surf[bsel], self.b_n[bsel],
               self.surf_ramp, self.surf_ramp, self.bld_wall, self.bld_style, self.bmin[:, 2], self.bmax[:, 2],
               self.pv, float(E0 - GX0), float(GY0 - N0),
-              self.w_u0[bsel], self.w_off[bsel], self.w_n[bsel], self.w_top,
+              self.w_u0[bsel], self.w_off[bsel], self.w_n[bsel], self.w_top, self.w_ua[bsel], self.w_ub[bsel],
               nS, self.s_kind[ssel], self.s_n[ssel],
               nL, slab_n if nL else np.zeros((1, 3)), slab_top if nL else np.zeros(1), slab_w if nL else np.zeros(1),
               smap, LBASIS, lx0, ly0, SR, SUN,

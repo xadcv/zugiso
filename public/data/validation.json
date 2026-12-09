@@ -5,15 +5,15 @@
   "click_returns_same_egid": 0.9393
  },
  "palette": {
-  "pixels_checked": 97727036,
+  "pixels_checked": 97727799,
   "off_palette": 0
  },
  "seams": {
   "chunk_borders": 301,
   "tile_borders": 301,
-  "step_across_chunk_border": 32.62,
+  "step_across_chunk_border": 32.2,
   "step_across_tile_border": 32.95,
-  "step_within_tile": 33.15
+  "step_within_tile": 33.13
  },
  "coverage": {
   "buildings_3d": 25561,

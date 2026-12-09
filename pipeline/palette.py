@@ -72,6 +72,11 @@ RAMPS = {
     "wood":     ["#2e1e16", "#46301e", "#5e4228", "#785634", "#926a42", "#ac8052"],
     "rail":     ["#1a1a1e", "#2c2c32", "#44444a", "#5e5e64", "#8a8a8e"],
     "paper":    ["#ffffff"],
+    # landmark details, appended so earlier palette indices stay put
+    "w_stone":  ["#45464c", "#5c5d62", "#74747a", "#8c8c8e", "#a4a39f", "#bcbab2", "#d2d0c6"],
+    "w_shutw":  ["#626266", "#8a8a88", "#b6b6b2", "#d8d8d2"],
+    "w_shutg":  ["#3a3634", "#524c48", "#6c645e", "#857c74"],
+    "court":    ["#5c2c24", "#7c3a2c", "#9c4a34", "#b85c40", "#cc7050", "#dc8868"],
 }
 
 PALETTE = []
