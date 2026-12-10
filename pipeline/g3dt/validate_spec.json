@@ -1,0 +1,395 @@
+{
+ "title": "Zug facades from Google Photorealistic 3D Tiles: pre-registered validation",
+ "frozen": "This file is written once, before any Google tile is requested. Changes go in 'amendments' with date, reason and the user's OK; thresholds and samples above are never edited in place.",
+ "seed": 20261210,
+ "camera": {
+  "projection": "x = 2(a - b), y = -(a + b) - 2.449 h; a, b = LV95 - (2 670 000, 1 210 000)",
+  "metres_per_px": 0.354,
+  "view": "to NE, elevation 30 deg",
+  "sun": {
+   "azimuth": 250,
+   "elevation": 38
+  }
+ },
+ "base_data": {
+  "buildings": "swissBUILDINGS3D 3.0",
+  "register": "GWR, canton ZG (public.madd.bfs.admin.ch)",
+  "terrain": "swissALTI3D",
+  "surface": "swissSURFACE3D raster, 0.5 m (the pipeline's product; the classified point cloud is not used)",
+  "ortho": "SWISSIMAGE 10 cm",
+  "survey": "AV (cadastral survey)"
+ },
+ "faces": {
+  "definition": "faces.py: wall triangles of one building key grouped by outward direction (5 deg) and wall line (1 m), as render.wall_tops; camera-facing = outward normal azimuth 135-315 deg",
+  "solids": 25561,
+  "solids_with_egid": 23657,
+  "building_keys": 25560,
+  "faces": 513259,
+  "faces_camera_facing": 245851,
+  "faces_orientation_undecided": 32611,
+  "area_m2_all": 18550593,
+  "area_m2_camera_facing": 9019267,
+  "area_m2_orientation_undecided": 529553,
+  "camera_facing_fit_size": 121800,
+  "faces_sha256": "b4b87a5a1ae6da88442b2657da0d2dd8ca8d0c6b8f0f436fa283c0dba596c838"
+ },
+ "calibration_areas": {
+  "altstadt": {
+   "chunk": [
+    18,
+    13
+   ],
+   "screen_px": [
+    -6144,
+    -27648,
+    2048,
+    2048
+   ],
+   "rule": "the render chunk that holds the Zytturm (EGID 191781411)",
+   "solids": 619,
+   "gbaup_1961_1990": 86,
+   "gbaup_to_1919": 275,
+   "farm": 0,
+   "municipalities": {
+    "Zug": 619
+   }
+  },
+  "suburb_1960_1990": {
+   "chunk": [
+    12,
+    15
+   ],
+   "screen_px": [
+    -18432,
+    -23552,
+    2048,
+    2048
+   ],
+   "rule": "of the chunks with >= 150 solids of which >= 50 % of those with a GWR period are GBAUP 8014-8017 (1961-1990): the one with the most such buildings",
+   "solids": 536,
+   "gbaup_1961_1990": 276,
+   "gbaup_to_1919": 9,
+   "farm": 1,
+   "municipalities": {
+    "Huenenberg": 397,
+    "Cham": 139
+   }
+  },
+  "rural_village": {
+   "chunk": [
+    22,
+    9
+   ],
+   "screen_px": [
+    2048,
+    -35840,
+    2048,
+    2048
+   ],
+   "rule": "of the chunks with 100-400 solids, most of them in Menzingen or Neuheim (the two hill municipalities without a town): the one with the most solids",
+   "solids": 327,
+   "gbaup_1961_1990": 135,
+   "gbaup_to_1919": 61,
+   "farm": 10,
+   "municipalities": {
+    "Menzingen": 327
+   }
+  }
+ },
+ "calibration_set": {
+  "rule": "every solid whose plan centre projects into one of the three chunks, plus the hand-made facades (sites.LANDMARK, GRID, WALL_RAMP, FASCIA; render.LANDMARK), minus the 283 pilot buildings of pose_inputs/pilot.json, which are reserved for the photo test: their tiles are processed with the Altstadt chunk, but no threshold is tuned on them and no diagnostic reads their GWR values",
+  "pilot_reserved": 283,
+  "pilot_sha256": "6243074f52182aaf692307b5d6466f7ee7c2b74de25d2ea9a2070cc20dd71e07",
+  "hand_made_egids": 92,
+  "building_keys": 1291,
+  "keys_sha256": "9ddf13eba1ba6e65897b13327c96f8777e0ee1caa71f00f74fe4d9375c35237f",
+  "use": "tunes parse and fit thresholds; never counted as proof"
+ },
+ "holdouts": {
+  "lidar": {
+   "rule": "swissSURFACE3D raster cells whose centre lies in a held-out 2 m block; 20% of blocks by seeded hash (p0_spec.lidar_holdout)",
+   "enforcement": "Phases 1-6 read the raster through one loader that sets held-out cells to NaN (vegetation masks fill them from the nearest kept cell); only Phase 2's hold-out gate and Phase 7 read them",
+   "checkpoint_2": "held-out cells inside the three chunks are read at checkpoint 2; lidar metrics are therefore reported for the canton and for the canton without the chunks",
+   "share_in_self_test": 0.1995
+  },
+  "gwr": {
+   "rule": "GASTW and entrance coordinates of every building outside the calibration set",
+   "checkpoint_2": "the calibration-area run reports the GWR metrics on calibration buildings as indicative only; the pass is decided on this hold-out at checkpoint 3",
+   "gastw_buildings": 16800,
+   "entrances": 23548,
+   "sha256": "74d136f9afac55393df8bd3286c8a50328f69daca38de91ad4c2ac7c698693db",
+   "list": "WORK/g3dt/gwr_holdout.json",
+   "enforcement": "Phases 1-6 load building records without GASTW and never open the entrance table"
+  },
+  "photos": {
+   "rule": "every photo of pose_inputs/views_lens.json and target_check.json; no photo is a fit input",
+   "photos": 353,
+   "views": 679,
+   "buildings": 235,
+   "buildings_in_calibration_set": 0,
+   "split": {
+    "rule": "pilot buildings by seeded hash h01('photo-split', key) < 0.5",
+    "dev": {
+     "buildings": 127,
+     "views": 298,
+     "target_check_buildings": 5,
+     "opened": "checkpoint 2"
+    },
+    "final": {
+     "buildings": 156,
+     "views": 375,
+     "target_check_buildings": 5,
+     "opened": "checkpoint 3 only"
+    },
+    "note": "photo_lattice passes on the final half alone; photo_identity is scored once, on all 30 pairs, at checkpoint 2 (it has no Google input and no tunable part)"
+   },
+   "target_check": {
+    "yes": 15,
+    "no": 12,
+    "unsure": 3
+   },
+   "files_sha256": {
+    "views_lens.json": "37bb7bfcbdab39f695d2812d168e86ea074bcd5b64cbe7b737008cd2d4359210",
+    "target_check.json": "452d93c32b6bbcb660160d5db9e0a3e70cfea2ab56b5687cf254f7d5a80ebfb5",
+    "faces.json": "8251a4b459a26b537d48c89862abd99d4e1c5ff0ee77fd3dffd0d4fc53e91424",
+    "pilot.json": "106bca6762aa45a07e8813a6598667f1ace426bd890dc27f9972370251cb3c71",
+    "mly_index2.json": "4c11d37d2d77e57c1bbb06cfbe71ff8f0d98d1b17cfa89622cf1485721609e97"
+   },
+   "enforcement": "only p7_validate.py opens pose_inputs/ and RAW/photos"
+  },
+  "raters": {
+   "rule": "draw_raters() in p0_spec.py: 40 per tier (A, B, C), implicit stratification by GKLAS group, GBAUP era, municipality, seeded hash; systematic draw",
+   "n": 120,
+   "frame": "buildings with a camera-facing face of >= 20 m2",
+   "frame_size": 23565,
+   "frame_sha256": "4b93919563cdd9eb986a1809e14f6c1e7839838cb356ca2402aea6be91ac85ee",
+   "list": "WORK/g3dt/rater_frame.json",
+   "building_tier": "A if >= 50 % of camera-facing area is tier A; else B if >= 50 % is A or B; else C",
+   "frame_by_class_and_era": {
+    "none|1946_1980": 265,
+    "none|1981_2000": 240,
+    "none|post2000": 73,
+    "none|pre1946": 289,
+    "none|unknown": 594,
+    "res1|1946_1980": 2237,
+    "res1|1981_2000": 2209,
+    "res1|post2000": 1360,
+    "res1|pre1946": 1133,
+    "resN|1946_1980": 2435,
+    "resN|1981_2000": 2020,
+    "resN|post2000": 2453,
+    "resN|pre1946": 1622,
+    "service|1946_1980": 245,
+    "service|1981_2000": 225,
+    "service|post2000": 282,
+    "service|pre1946": 220,
+    "service|unknown": 53,
+    "work|1946_1980": 1315,
+    "work|1981_2000": 1236,
+    "work|post2000": 1077,
+    "work|pre1946": 1626,
+    "work|unknown": 356
+   },
+   "frame_by_municipality": {
+    "Baar": 4011,
+    "Cham": 2740,
+    "Huenenberg": 2070,
+    "Menzingen": 1474,
+    "Neuheim": 746,
+    "Oberaegeri": 1947,
+    "Risch": 1777,
+    "Steinhausen": 1331,
+    "Unteraegeri": 2174,
+    "Walchwil": 1172,
+    "Zug": 4123
+   }
+  }
+ },
+ "metrics": {
+  "coverage_tiers": {
+   "unit": "camera-facing face (faces.py); weights are visible face area",
+   "visible_area": "face area not hidden from the map camera: 0.5 m samples on the face, rays along the view vector against the swissBUILDINGS3D solids and swissALTI3D; computed in Phase 1 with no Google input",
+   "texel_density": "area-weighted median over the mesh triangles hit by the face's rays of sqrt(3D triangle area / UV triangle area in texels), cm per texel",
+   "valid_fraction": "share of the face's 0.25 m ray samples that hit the mesh within +-1.5 m of the wall plane",
+   "A": {
+    "max_cm_per_texel": 15,
+    "min_valid": 0.7
+   },
+   "B": {
+    "max_cm_per_texel": 35,
+    "min_valid": 0.4
+   },
+   "C": "the rest, and every face with > 20 % of its hits on a tile that fails registration",
+   "stop_if": "tier A + B < 40 % of visible facade area (calibration areas, then canton)"
+  },
+  "registration": {
+   "unit": "registration tile: the leaf tiles under one ancestor whose box side is nearest 200 m",
+   "transform": "rigid, 6 parameters, per tile, after the datum chain ECEF ITRF2014 at the tile epoch -> ETRS89 (plate motion) -> LV95 -> LHN95 (CHGeo2004)",
+   "icp": "Open3D point-to-plane, Tukey loss k = 0.3 m, mesh vertices against LOD2 roof planes and swissALTI3D ground; correspondence distance 1.5 m",
+   "gate_fit": {
+    "roof_rms_m_max": 0.3,
+    "inlier_min": 0.8,
+    "inlier_distance_m": 0.5,
+    "translation_m_max": 3.0,
+    "rotation_deg_max": 0.5,
+    "constraint": ">= 3 roof planes, condition number of the normal covariance <= 50; a tile without them takes the median transform of passing tiles within 1 km"
+   },
+   "gate_holdout": {
+    "data": "held-out swissSURFACE3D cells on LOD2 roofs, 1 m inside the roof outline",
+    "median_abs_dz_m_max": 0.3,
+    "share_within_0.5m_min": 0.8,
+    "horizontal": "the (dx, dy) in +-1.5 m (0.1 m steps) that minimises the robust dz spread of the held-out cells must lie within 0.35 m (one map pixel) of zero",
+    "note": "a tile must pass gate_fit and gate_holdout; neither reads the other's data"
+   }
+  },
+  "identity": {
+   "rule": "a face is usable only if its tile passed registration and >= 60 % of its rays (5 cm grid, from 2 m in front of the wall plane to 1.5 m behind) hit the mesh within +-1.5 m of the plane, after masking rays whose hit is nearer to another solid's wall or roof than to this face, and vegetation",
+   "min_hit_fraction": 0.6,
+   "plane_tolerance_m": 1.5,
+   "min_face": {
+    "length_m": 3.0,
+    "height_m": 2.5
+   },
+   "else": "usable = false, facade fields null, the renderer keeps its prior"
+  },
+  "radiometry": {
+   "roof_split": "roofs of a tile by parity of a seeded hash of the solid key: fit half, test half",
+   "gate": {
+    "heldout_roof_median_dE2000_max": 5.0
+   },
+   "fail": "colour fields of the tile's faces are null; geometry fields may stay",
+   "lit": "report the share of usable faces with < 20 % lit pixels; their colour confidence is multiplied by 0.5"
+  },
+  "lidar_height": {
+   "data": "held-out swissSURFACE3D cells (lidar_holdout) on LOD2 roofs, 1 m inside the roof outline",
+   "statistic": "per building: median of (registered mesh height - cell height) over its held-out roof cells",
+   "population": "buildings with >= 1 usable face and >= 20 held-out roof cells; the count without is reported",
+   "pass": {
+    "abs_delta_m_max": 0.5,
+    "share_min": 0.95
+   },
+   "also_report": [
+    "the same for LOD2 roof height against the held-out cells (baseline)",
+    "the share excluded for < 20 cells",
+    "results split by tier and calibration area"
+   ]
+  },
+  "lidar_relief": {
+   "features": "projecting features the parse reports on usable faces: balcony stacks and oriels, depth >= 0.6 m in front of the LOD2 wall plane, width >= 1.5 m; and recessed ground storeys (arcades)",
+   "evidence": "projections: held-out swissSURFACE3D cells 0.25-1.5 m outside the wall line, over the feature's u range, stand >= 2 m above swissALTI3D. Arcades: the cadastral survey's Einzelobjekt 'uebriger_Gebaeudeteil' or a GWR entrance under the wall line. Neither is read by Phases 1-6",
+   "pass": {
+    "agreement_min": 0.8
+   },
+   "agreement": "balanced: mean of (share of parsed features with evidence) and (share of evidence features, on usable faces, that the parse reports)",
+   "guard": "n >= 50 parsed features, else the metric is 'not assessable' and does not count as a pass"
+  },
+  "gwr_storeys": {
+   "data": "GWR GASTW > 0. Phases 1-6 load building records through a function that drops GASTW and the entrance table; diagnostics on calibration areas may read them, so the test population excludes the calibration areas and the hand-made facades",
+   "statistic": "fitted storey count of a face (ground storey plus window rows on the wall) equals GASTW",
+   "population": "tier A, usable, not propagated, principal faces (face height >= 0.7 x the building's tallest camera-facing face) of buildings in gwr_holdout",
+   "pass": {
+    "exact_share_min": 0.9
+   },
+   "guards": [
+    "the same statistic for today's renderer (storeys implied by the prior style on the same faces) is reported; the fit must exceed it",
+    "confusion matrix fitted x GASTW, and split by roof type (pitched: attic trap) and by GKLAS group",
+    "secondary, not for the pass: exact or GASTW - 1 on pitched roofs; all faces; per building (mode of faces)"
+   ]
+  },
+  "gwr_entrances": {
+   "data": "GWR entrance coordinates (DKODE, DKODN) of buildings in gwr_holdout",
+   "population": "entrances within 2 m of a usable, not propagated camera-facing face (the nearest wall line of their own building); entrances at the building coordinate (within 0.5 m of GKODE, GKODN) are dropped as unlocated",
+   "statistic": "the entrance's position along the wall falls, within +-0.75 m, in a ground-storey bay the record marks door, shop front, arcade or garage",
+   "pass": {
+    "hit_share_min": 0.8
+   },
+   "guards": [
+    "chance rate = share of the same faces' ground-storey length so marked, dilated by 0.75 m; pass also needs hit share - chance rate >= 0.30",
+    "report by tier and GKLAS group"
+   ]
+  },
+  "photo_identity": {
+   "data": "pose_inputs/target_check.json: 30 hand-checked Mapillary photo / building pairs (15 yes, 12 no, 3 unsure)",
+   "rule": "predict yes if, with the photo's SfM pose (computed position, computed compass angle, camera parameters, level horizon, camera 2 m above swissALTI3D), >= 30 % of the area of some camera-side face of the building projects inside the frame unoccluded by other solids and terrain, and the building's visible faces cover >= 2 % of the frame (panoramas: of the 90 deg crop toward the face)",
+   "pass": "all 15 yes kept and all 12 no rejected; the 3 unsure are not scored",
+   "note": "tests the photo instrument (SfM pose + swisstopo geometry), with no Google input. If it fails, photo_lattice is reported as 'instrument failed' and does not count as a pass. The thresholds are fixed here and are not tuned on target_check"
+  },
+  "photo_lattice": {
+   "data": "pose_inputs/views_lens.json: 679 views, 353 photos, 235 buildings. No phase before 7 reads pose_inputs or the photos",
+   "usable_view": "passes the photo_identity rule; the face is usable and not propagated; perspective or fisheye camera; incidence <= 60 deg; the face spans >= 150 px; >= 2 storeys x 2 bays in frame",
+   "statistic": "mean distance (px, capped at 12 px, photo scaled to 1600 px width) from samples on the projected window outlines of the fitted lattice to the nearest Canny edge (sigma 1.5, hysteresis 0.1 / 0.2 of the maximum gradient), minimised over a shift of +-1.5 m along the wall and +-1.0 m in height (0.1 m steps) to absorb pose error",
+   "null": "199 lattices per view: the lattices fitted to other buildings (seeded draw) whose bay pitch or storey pitch differs by >= 15 % from this face's, scored with the same shift search",
+   "beats": "the fitted lattice scores lower than at least 180 of the 199 (rank p <= 0.10)",
+   "pass": {
+    "share_of_usable_views_min": 0.8
+   },
+   "guards": [
+    "n usable views >= 40, else 'not assessable'",
+    "the same test for today's renderer lattice on the same views is reported",
+    "direction of the distance differs from the brief (predicted -> Canny, not Canny -> predicted): street clutter makes most Canny pixels irrelevant to the lattice"
+   ]
+  },
+  "raters": {
+   "kit": "static HTML page from our own renders only: per building one pair of crops (render without and with facades_g3dt.json), same frame, left / right by seeded coin, no labels, one forced choice plus 'same'",
+   "sample": "draw_raters(): 40 buildings per tier, drawn after Phase 2 fixes the tiers, by the rule and frame frozen here (rater_frame_sha256)",
+   "statistic": "over pairs that differ in >= 1 % of the building's wall pixels: mean over buildings of the share of raters who prefer the new render ('same' counts half)",
+   "pass": {
+    "prefer_new_min": 0.7,
+    "ci95_lower_min": 0.5
+   },
+   "ci": "percentile bootstrap, 10 000 resamples of buildings and of raters, seed 20261210",
+   "guards": [
+    ">= 5 raters and >= 60 differing pairs, else 'not assessable'",
+    "identical pairs are counted and reported, not shown",
+    "left-side preference share is reported (position bias)"
+   ],
+   "run_by": "the user; this pass builds the kit only"
+  },
+  "coverage_honesty": {
+   "report": [
+    "share of visible facade area per tier A, B, C",
+    "share usable",
+    "share with a measured record",
+    "share propagated (same building, cluster neighbour)",
+    "share kept at the prior, with the reason (tile failed, identity failed, too small, radiometry failed, low confidence)"
+   ],
+   "pass": "none: abstention is a result"
+  },
+  "parse_fit": {
+   "frozen_at_checkpoint_2": "g3dt/fit_config.json: parse thresholds, loss weight, CMA-ES settings, the confidence function and the confidence a record needs to replace the prior. After checkpoint 2 the code changes only for bugs the reviewer found",
+   "loss": "mean dE2000 over valid pixels + lambda (1 - SSIM on L*), reference area-downsampled to 0.354 m/px",
+   "write_rule": "a record replaces the prior only if the face is usable and the fitted loss is below the loss of today's parameters on the same reference by the margin in fit_config.json",
+   "face_disagreement": {
+    "bay_pitch_rel": 0.15,
+    "storey_pitch_rel": 0.1,
+    "ramp_dE2000": 10.0,
+    "propose_per_face_support_if_share_of_buildings_gt": 0.25
+   },
+   "palette": {
+    "propose_extension_if_p75_dE2000_gt": 10.0
+   }
+  },
+  "vision": {
+   "use": "discrete traits the parse leaves undecided, and the calibration set; 4 x 4 contact sheets, index labels only",
+   "reference": "labels by the 'opus' subagent on the calibration sheets",
+   "first_pass_gate": {
+    "agreement_with_reference_min": 0.85,
+    "cohen_kappa_min": 0.6,
+    "test_retest_min": 0.9,
+    "per": "trait",
+    "test_retest": "every calibration cell appears on two sheets at different positions"
+   },
+   "choice": "the cheaper of haiku and sonnet that passes on every trait; else sonnet first pass and opus escalation",
+   "escalate": "cells with confidence below the lowest confidence bin whose calibration agreement is >= 0.90",
+   "abstain": "still below that confidence after escalation: trait null",
+   "max_sheets_without_asking": 500
+  }
+ },
+ "output": {
+  "file": "pipeline/facades_g3dt.json",
+  "key": "(egid or b-key, face_id)",
+  "source": "google_3dtiles",
+  "rollback": "delete the file and re-render: the map returns to today's"
+ },
+ "amendments": []
+}
