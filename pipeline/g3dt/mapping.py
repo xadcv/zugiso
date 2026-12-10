@@ -231,6 +231,17 @@ def build(res_files, triage=None):
         recs.append(dict(bkey=k, usable=True, grid=grid, ramp=ramp, ramp_dE=st.get("ramp_dE"),
                          why=why, source=(v or {}).get("model"), copyright="Google",
                          conf=(v or {}).get("conf")))
+    # old-versus-new verdicts (compare.py): a record that lost to today's facade is dropped
+    ver = {}
+    for f in sorted((G.GW / "vision").glob("*/verdicts_sonnet.json")):
+        ver.update(json.loads(f.read_text()))
+    for r in recs:
+        v = ver.get(r["bkey"])
+        if v is not None and r.get("usable"):
+            r["check"] = v
+            if v == "old":
+                r["usable"] = False
+                notes["lost_compare"] += 1
     print("mapping notes:", dict(notes))
     return recs
 

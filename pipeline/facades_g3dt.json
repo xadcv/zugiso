@@ -79,7 +79,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "11527910",
@@ -113,7 +114,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "11528043",
@@ -147,7 +149,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "11528088",
@@ -195,7 +198,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "11528201",
@@ -219,7 +223,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "11528209",
@@ -252,7 +257,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "11528223",
@@ -300,7 +306,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "160000645",
@@ -333,7 +340,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "160000646",
@@ -362,7 +370,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "160000651",
@@ -395,11 +404,12 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "160000652",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.99,
 "bay": 4.26,
@@ -428,7 +438,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "160000653",
@@ -461,11 +472,12 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "160000654",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.95,
 "bay": 3.97,
@@ -494,11 +506,12 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "160000655",
-"usable": true,
+"usable": false,
 "grid": null,
 "ramp": "w_white",
 "ramp_dE": 8.3,
@@ -518,7 +531,8 @@
 "sign": 0.7,
 "wall_colour": 0.7,
 "sign_colour": 0.7
-}
+},
+"check": "old"
 },
 {
 "bkey": "160000656",
@@ -551,7 +565,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "160002030",
@@ -584,7 +599,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "160002041",
@@ -608,7 +624,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "160002042",
@@ -641,7 +658,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "160002043",
@@ -675,7 +693,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "160002909",
@@ -714,7 +733,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "160002928",
@@ -752,7 +772,8 @@
 "sign": 0.7,
 "wall_colour": 0.7,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "160002932",
@@ -776,7 +797,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "160002933",
@@ -809,7 +831,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "160002936",
@@ -842,7 +865,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "160002937",
@@ -880,7 +904,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "160004277",
@@ -889,7 +914,7 @@
 },
 {
 "bkey": "160004278",
-"usable": true,
+"usable": false,
 "grid": null,
 "ramp": "w_white",
 "ramp_dE": 7.7,
@@ -909,7 +934,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "160004282",
@@ -942,7 +968,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "160004314",
@@ -971,7 +998,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "160004319",
@@ -995,7 +1023,8 @@
 "sign": 0.8,
 "wall_colour": 0.8,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "160004738",
@@ -1043,7 +1072,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "160004749",
@@ -1072,7 +1102,8 @@
 "sign": 0.6,
 "wall_colour": 0.6,
 "sign_colour": 0.6
-}
+},
+"check": "new"
 },
 {
 "bkey": "160007137",
@@ -1101,7 +1132,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "160007151",
@@ -1125,7 +1157,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "160007153",
@@ -1158,7 +1191,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "160007154",
@@ -1192,7 +1226,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "160007157",
@@ -1250,7 +1285,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "160007655",
@@ -1283,7 +1319,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "160007656",
@@ -1346,7 +1383,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "160007679",
@@ -1380,7 +1418,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "160007693",
@@ -1424,7 +1463,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "160007696",
@@ -1443,7 +1483,7 @@
 },
 {
 "bkey": "160008654",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.96,
 "bay": 4.23,
@@ -1472,7 +1512,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "160008655",
@@ -1505,7 +1546,8 @@
 "sign": 0.7,
 "wall_colour": 0.7,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "160008658",
@@ -1529,7 +1571,8 @@
 "sign": 0.7,
 "wall_colour": 0.7,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "160008661",
@@ -1567,7 +1610,8 @@
 "sign": 0.7,
 "wall_colour": 0.7,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "160008664",
@@ -1591,7 +1635,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "160008665",
@@ -1625,7 +1670,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "160008669",
@@ -1649,7 +1695,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "160008671",
@@ -1721,7 +1768,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "160009606",
@@ -1775,7 +1823,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "160010867",
@@ -1808,7 +1857,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "160010868",
@@ -1841,7 +1891,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "160010869",
@@ -1903,7 +1954,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "160010883",
@@ -1936,7 +1988,8 @@
 "sign": 0.9,
 "wall_colour": 0.5,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "160012735",
@@ -2023,7 +2076,8 @@
 "sign": 0.9,
 "wall_colour": 0.5,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "160013213",
@@ -2061,7 +2115,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "160013228",
@@ -2094,7 +2149,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "160013229",
@@ -2133,7 +2189,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "160013289",
@@ -2190,7 +2247,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "160013291",
@@ -2223,7 +2281,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "160014953",
@@ -2247,7 +2306,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "160014955",
@@ -2320,7 +2380,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "160014970",
@@ -2368,7 +2429,8 @@
 "sign": 0.9,
 "wall_colour": 0.5,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "160016320",
@@ -2401,7 +2463,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "160016321",
@@ -2449,7 +2512,8 @@
 "sign": 0.8,
 "wall_colour": 0.55,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "160016376",
@@ -2482,11 +2546,12 @@
 "sign": 0.9,
 "wall_colour": 0.4,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "160016424",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 3.12,
 "bay": 3.16,
@@ -2515,7 +2580,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "160016425",
@@ -2548,7 +2614,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "160016426",
@@ -2601,7 +2668,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "160018401",
@@ -2635,7 +2703,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "190001801",
@@ -2668,7 +2737,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "190001802",
@@ -2692,7 +2762,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190001803",
@@ -2716,7 +2787,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190001819",
@@ -2759,7 +2831,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "190001824",
@@ -2783,11 +2856,12 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190001825",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 3.46,
 "bay": 5.42,
@@ -2816,7 +2890,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "190001826",
@@ -2849,7 +2924,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190001829",
@@ -2858,7 +2934,7 @@
 },
 {
 "bkey": "190011113",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 3.4,
 "bay": 4.88,
@@ -2887,7 +2963,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "190011260",
@@ -2911,7 +2988,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "190011364",
@@ -2945,7 +3023,8 @@
 "sign": 0.8,
 "wall_colour": 0.8,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190011524",
@@ -2969,7 +3048,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "190011582",
@@ -2993,7 +3073,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "190011594",
@@ -3031,7 +3112,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "190011755",
@@ -3064,7 +3146,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "190012458",
@@ -3093,7 +3176,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "190018793",
@@ -3161,7 +3245,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "190042650",
@@ -3195,7 +3280,7 @@
 },
 {
 "bkey": "190061638",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.8,
 "bay": 8.0,
@@ -3224,7 +3309,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "190061641",
@@ -3327,7 +3413,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "190084200",
@@ -3429,7 +3516,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190122353",
@@ -3473,7 +3561,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "190122375",
@@ -3487,7 +3576,7 @@
 },
 {
 "bkey": "190122388",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 3.42,
 "bay": 3.77,
@@ -3516,7 +3605,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "190122394",
@@ -3540,7 +3630,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190122700",
@@ -3549,7 +3640,7 @@
 },
 {
 "bkey": "190135412",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.92,
 "bay": 7.81,
@@ -3578,7 +3669,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "190135528",
@@ -3622,7 +3714,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "190159232",
@@ -3646,7 +3739,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190159233",
@@ -3670,7 +3764,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "190159234",
@@ -3704,7 +3799,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "190159235",
@@ -3738,7 +3834,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "190159236",
@@ -3772,7 +3869,8 @@
 "sign": 0.9,
 "wall_colour": 0.5,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "190159237",
@@ -3805,7 +3903,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "190159238",
@@ -3829,7 +3928,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190159239",
@@ -3858,7 +3958,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "190159241",
@@ -3901,7 +4002,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "190159336",
@@ -3954,7 +4056,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "190173934",
@@ -4038,7 +4141,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "190191711",
@@ -4096,7 +4200,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "190192964",
@@ -4120,7 +4225,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190195300",
@@ -4178,7 +4284,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "190198501",
@@ -4241,7 +4348,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "190267834",
@@ -4274,7 +4382,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190267848",
@@ -4332,7 +4441,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190294070",
@@ -4365,7 +4475,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "190294071",
@@ -4398,7 +4509,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "190298831",
@@ -4431,7 +4543,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "190358328",
@@ -4469,7 +4582,8 @@
 "sign": 0.9,
 "wall_colour": 0.4,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "190382741",
@@ -4502,7 +4616,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190390520",
@@ -4603,7 +4718,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190448052",
@@ -4636,7 +4752,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "190448053",
@@ -4669,7 +4786,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "190448054",
@@ -4702,7 +4820,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "190448055",
@@ -4735,7 +4854,8 @@
 "sign": 0.7,
 "wall_colour": 0.7,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "190457533",
@@ -4769,7 +4889,8 @@
 "sign": 0.9,
 "wall_colour": 0.5,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "190457988",
@@ -4807,7 +4928,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "190460491",
@@ -4826,7 +4948,7 @@
 },
 {
 "bkey": "190492729",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 4.62,
 "bay": 5.0,
@@ -4855,7 +4977,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "old"
 },
 {
 "bkey": "190492790",
@@ -4879,7 +5002,8 @@
 "sign": 0.5,
 "wall_colour": 0.6,
 "sign_colour": 0.5
-}
+},
+"check": "same"
 },
 {
 "bkey": "190492869",
@@ -4912,11 +5036,12 @@
 "sign": 0.5,
 "wall_colour": 0.7,
 "sign_colour": 0.5
-}
+},
+"check": "same"
 },
 {
 "bkey": "190492949",
-"usable": true,
+"usable": false,
 "grid": null,
 "ramp": "w_cream",
 "ramp_dE": 7.4,
@@ -4936,7 +5061,8 @@
 "sign": 0.9,
 "wall_colour": 0.5,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "190492954",
@@ -4969,7 +5095,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "190493250",
@@ -5007,11 +5134,12 @@
 "sign": 0.9,
 "wall_colour": 0.5,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "190494791",
-"usable": true,
+"usable": false,
 "grid": null,
 "ramp": "w_white",
 "ramp_dE": 7.1,
@@ -5031,7 +5159,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "190494793",
@@ -5055,7 +5184,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "190494868",
@@ -5079,7 +5209,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190494888",
@@ -5108,7 +5239,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190495720",
@@ -5214,7 +5346,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190496189",
@@ -5258,7 +5391,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "190501172",
@@ -5282,7 +5416,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190501175",
@@ -5316,11 +5451,12 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "190518316",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.77,
 "bay": 3.63,
@@ -5349,7 +5485,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "190526389",
@@ -5411,11 +5548,12 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190530475",
-"usable": true,
+"usable": false,
 "grid": null,
 "ramp": "w_cream",
 "ramp_dE": 3.5,
@@ -5435,7 +5573,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "old"
 },
 {
 "bkey": "190530568",
@@ -5459,7 +5598,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "190530572",
@@ -5492,7 +5632,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "190534888",
@@ -5516,7 +5657,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "190534928",
@@ -5540,7 +5682,7 @@
 },
 {
 "bkey": "190557788",
-"usable": true,
+"usable": false,
 "grid": null,
 "ramp": "w_cream",
 "ramp_dE": 8.3,
@@ -5560,7 +5702,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "190558052",
@@ -5584,7 +5727,8 @@
 "sign": 0.8,
 "wall_colour": 0.55,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190558128",
@@ -5598,7 +5742,7 @@
 },
 {
 "bkey": "190563010",
-"usable": true,
+"usable": false,
 "grid": null,
 "ramp": "w_white",
 "ramp_dE": 5.7,
@@ -5618,7 +5762,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "190563249",
@@ -5675,7 +5820,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "190564448",
@@ -5709,7 +5855,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "190565028",
@@ -5738,11 +5885,12 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "190565108",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 5.67,
 "bay": 4.58,
@@ -5771,7 +5919,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "190565128",
@@ -5805,7 +5954,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190566028",
@@ -5839,7 +5989,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190566829",
@@ -5872,11 +6023,12 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "190567568",
-"usable": true,
+"usable": false,
 "grid": null,
 "ramp": "w_dark",
 "ramp_dE": 6.9,
@@ -5896,7 +6048,8 @@
 "sign": 0.6,
 "wall_colour": 0.5,
 "sign_colour": 0.6
-}
+},
+"check": "old"
 },
 {
 "bkey": "190592568",
@@ -5929,7 +6082,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "190592628",
@@ -5962,7 +6116,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "190604554",
@@ -6025,7 +6180,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190611648",
@@ -6049,7 +6205,8 @@
 "sign": 0.7,
 "wall_colour": 0.7,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "190613628",
@@ -6068,7 +6225,7 @@
 },
 {
 "bkey": "190632248",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.86,
 "bay": 6.11,
@@ -6097,7 +6254,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "190643508",
@@ -6106,7 +6264,7 @@
 },
 {
 "bkey": "190648392",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 7.56,
 "bay": 4.67,
@@ -6135,7 +6293,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "190649789",
@@ -6173,7 +6332,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "190674888",
@@ -6265,11 +6425,12 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "190698556",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.85,
 "bay": 5.3,
@@ -6298,7 +6459,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "190698559",
@@ -6336,7 +6498,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190698650",
@@ -6369,7 +6532,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "190698651",
@@ -6402,7 +6566,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "190698654",
@@ -6435,7 +6600,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "190717869",
@@ -6459,7 +6625,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "190717870",
@@ -6483,7 +6650,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "190751910",
@@ -6526,7 +6694,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190758569",
@@ -6550,7 +6719,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190758589",
@@ -6584,7 +6754,8 @@
 "sign": 0.7,
 "wall_colour": 0.7,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "190769709",
@@ -6622,7 +6793,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "190780189",
@@ -6656,7 +6828,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190780209",
@@ -6690,7 +6863,8 @@
 "sign": 0.9,
 "wall_colour": 0.5,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "190780210",
@@ -6714,7 +6888,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "190802449",
@@ -6752,11 +6927,12 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "190804409",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 4.35,
 "bay": 4.03,
@@ -6786,7 +6962,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "190805729",
@@ -6858,7 +7035,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190805809",
@@ -6882,7 +7060,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "190805829",
@@ -6915,7 +7094,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "190805849",
@@ -6954,7 +7134,8 @@
 "sign": 0.9,
 "wall_colour": 0.5,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "190855369",
@@ -6988,7 +7169,8 @@
 "sign": 0.8,
 "wall_colour": 0.55,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190878490",
@@ -7021,7 +7203,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "190878491",
@@ -7054,11 +7237,12 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "190878492",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.74,
 "bay": 3.42,
@@ -7087,7 +7271,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "190878589",
@@ -7120,7 +7305,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190878609",
@@ -7149,7 +7335,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "190878670",
@@ -7182,7 +7369,8 @@
 "sign": 0.8,
 "wall_colour": 0.65,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "190878671",
@@ -7206,7 +7394,8 @@
 "sign": 0.8,
 "wall_colour": 0.55,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "190878672",
@@ -7239,7 +7428,8 @@
 "sign": 0.8,
 "wall_colour": 0.8,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190878673",
@@ -7272,7 +7462,8 @@
 "sign": 0.7,
 "wall_colour": 0.7,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "190878674",
@@ -7305,7 +7496,8 @@
 "sign": 0.8,
 "wall_colour": 0.8,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "190878675",
@@ -7338,7 +7530,8 @@
 "sign": 0.7,
 "wall_colour": 0.7,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "190880849",
@@ -7371,7 +7564,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "190880850",
@@ -7395,7 +7589,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190880952",
@@ -7468,7 +7663,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "190881763",
@@ -7511,7 +7707,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "190881766",
@@ -7535,7 +7732,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190881768",
@@ -7559,7 +7757,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190881852",
@@ -7592,7 +7791,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190881853",
@@ -7625,7 +7825,8 @@
 "sign": 0.7,
 "wall_colour": 0.7,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "190881854",
@@ -7658,7 +7859,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190881855",
@@ -7692,7 +7894,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190881856",
@@ -7725,7 +7928,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "190883330",
@@ -7749,7 +7953,8 @@
 "sign": 0.7,
 "wall_colour": 0.7,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "190883409",
@@ -7783,7 +7988,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "190902450",
@@ -7807,7 +8013,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "190905155",
@@ -7855,7 +8062,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "190922869",
@@ -7879,7 +8087,8 @@
 "sign": 0.7,
 "wall_colour": 0.7,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "190923131",
@@ -7913,7 +8122,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "190944210",
@@ -8039,7 +8249,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "190990493",
@@ -8078,7 +8289,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "190991031",
@@ -8111,7 +8323,8 @@
 "sign": 0.8,
 "wall_colour": 0.65,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "190992811",
@@ -8120,7 +8333,7 @@
 },
 {
 "bkey": "190992832",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.9,
 "bay": 2.08,
@@ -8149,7 +8362,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "190992850",
@@ -8207,7 +8421,8 @@
 "sign": 0.8,
 "wall_colour": 0.55,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191038270",
@@ -8251,7 +8466,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "191069733",
@@ -8284,7 +8500,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191073810",
@@ -8308,7 +8525,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "191077770",
@@ -8337,7 +8555,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191095131",
@@ -8370,7 +8589,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191095132",
@@ -8394,7 +8614,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "191095133",
@@ -8418,7 +8639,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191116510",
@@ -8471,7 +8693,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "191122557",
@@ -8509,7 +8732,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "191122575",
@@ -8533,7 +8757,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191125519",
@@ -8591,7 +8816,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191165511",
@@ -8624,7 +8850,8 @@
 "sign": 0.9,
 "wall_colour": 0.5,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "191165570",
@@ -8711,7 +8938,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "191256870",
@@ -8744,7 +8972,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191264231",
@@ -8782,7 +9011,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "191312790",
@@ -8830,11 +9060,12 @@
 "sign": 0.8,
 "wall_colour": 0.8,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191337771",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 4.43,
 "bay": 2.44,
@@ -8863,7 +9094,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "191337773",
@@ -8906,7 +9138,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "191337854",
@@ -8939,7 +9172,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191337855",
@@ -8972,7 +9206,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "191337871",
@@ -9005,7 +9240,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191337872",
@@ -9029,7 +9265,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "191340431",
@@ -9043,7 +9280,7 @@
 },
 {
 "bkey": "191372550",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.65,
 "bay": 3.0,
@@ -9072,7 +9309,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "191382471",
@@ -9101,7 +9339,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191382534",
@@ -9110,7 +9349,7 @@
 },
 {
 "bkey": "191384231",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 3.77,
 "bay": 3.12,
@@ -9139,7 +9378,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "191397014",
@@ -9172,7 +9412,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191397019",
@@ -9205,7 +9446,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191398092",
@@ -9254,7 +9496,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191471571",
@@ -9283,7 +9526,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "191516194",
@@ -9388,7 +9632,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "191583456",
@@ -9417,7 +9662,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "191595042",
@@ -9450,7 +9696,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "191595314",
@@ -9474,7 +9721,8 @@
 "sign": 0.6,
 "wall_colour": 0.5,
 "sign_colour": 0.6
-}
+},
+"check": "new"
 },
 {
 "bkey": "191597131",
@@ -9522,7 +9770,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "191633871",
@@ -9555,7 +9804,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "191638012",
@@ -9622,7 +9872,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191642331",
@@ -9655,7 +9906,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "191642335",
@@ -9679,7 +9931,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191642336",
@@ -9703,7 +9956,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "191642418",
@@ -9727,7 +9981,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191642432",
@@ -9760,7 +10015,8 @@
 "sign": 0.9,
 "wall_colour": 0.5,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "191642438",
@@ -9793,7 +10049,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191642444",
@@ -9826,7 +10083,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191642752",
@@ -9859,7 +10117,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191642753",
@@ -9892,7 +10151,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "191645562",
@@ -9946,11 +10206,12 @@
 "sign": 0.8,
 "wall_colour": 0.8,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191670159",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 4.36,
 "bay": 3.33,
@@ -9979,7 +10240,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "191673571",
@@ -10003,7 +10265,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191673959",
@@ -10051,7 +10314,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "191675913",
@@ -10084,7 +10348,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "191676883",
@@ -10108,7 +10373,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "191681908",
@@ -10141,7 +10407,8 @@
 "sign": 0.9,
 "wall_colour": 0.5,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "191683993",
@@ -10175,11 +10442,12 @@
 "sign": 0.6,
 "wall_colour": 0.6,
 "sign_colour": 0.6
-}
+},
+"check": "new"
 },
 {
 "bkey": "191690385",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 4.02,
 "bay": 2.5,
@@ -10209,7 +10477,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "191690393",
@@ -10233,7 +10502,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "191701204",
@@ -10257,7 +10527,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "191702873",
@@ -10281,7 +10552,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "191703113",
@@ -10319,7 +10591,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "191703412",
@@ -10353,11 +10626,12 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191703955",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.8,
 "bay": 3.9,
@@ -10386,7 +10660,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "191709096",
@@ -10420,7 +10695,7 @@
 },
 {
 "bkey": "191736807",
-"usable": true,
+"usable": false,
 "grid": null,
 "ramp": "w_cream",
 "ramp_dE": 5.2,
@@ -10440,7 +10715,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "191741571",
@@ -10493,7 +10769,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "191753225",
@@ -10526,7 +10803,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "191753616",
@@ -10630,7 +10908,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "191770277",
@@ -10689,7 +10968,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191770835",
@@ -10718,7 +10998,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191773574",
@@ -10762,7 +11043,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "191774569",
@@ -10806,7 +11088,8 @@
 "sign": 0.9,
 "wall_colour": 0.5,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "191774974",
@@ -10894,7 +11177,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191775697",
@@ -10953,7 +11237,8 @@
 "sign": 0.9,
 "wall_colour": 0.5,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "191776633",
@@ -11037,7 +11322,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "191779401",
@@ -11234,7 +11520,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "191784755",
@@ -11273,7 +11560,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191785836",
@@ -11351,7 +11639,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "191831414",
@@ -11389,7 +11678,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "191831416",
@@ -11413,7 +11703,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "191831417",
@@ -11437,7 +11728,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191851930",
@@ -11471,7 +11763,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "191858875",
@@ -11485,7 +11778,7 @@
 },
 {
 "bkey": "191860119",
-"usable": true,
+"usable": false,
 "grid": null,
 "ramp": "w_cream",
 "ramp_dE": 6.6,
@@ -11505,7 +11798,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "191862911",
@@ -11539,7 +11833,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "191865963",
@@ -11577,7 +11872,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191866819",
@@ -11691,7 +11987,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "191887845",
@@ -11725,7 +12022,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "191887846",
@@ -11769,7 +12067,8 @@
 "sign": 0.6,
 "wall_colour": 0.6,
 "sign_colour": 0.6
-}
+},
+"check": "same"
 },
 {
 "bkey": "191888121",
@@ -11807,7 +12106,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "191889573",
@@ -11895,7 +12195,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "191896511",
@@ -11924,7 +12225,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191922516",
@@ -11948,7 +12250,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "191929132",
@@ -12070,7 +12373,8 @@
 "sign": 0.8,
 "wall_colour": 0.55,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191941264",
@@ -12114,7 +12418,8 @@
 "sign": 0.6,
 "wall_colour": 0.6,
 "sign_colour": 0.6
-}
+},
+"check": "same"
 },
 {
 "bkey": "191948778",
@@ -12163,7 +12468,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "191954375",
@@ -12208,7 +12514,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191962109",
@@ -12237,7 +12544,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "191964242",
@@ -12275,11 +12583,12 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191964911",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 4.08,
 "bay": 2.45,
@@ -12308,7 +12617,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "191965752",
@@ -12346,7 +12656,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "191977312",
@@ -12379,7 +12690,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191977313",
@@ -12412,7 +12724,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191977314",
@@ -12450,7 +12763,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "191979484",
@@ -12489,7 +12803,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "191987834",
@@ -12522,7 +12837,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "191987892",
@@ -12625,7 +12941,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "191990586",
@@ -12663,7 +12980,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191995529",
@@ -12687,7 +13005,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "191998859",
@@ -12725,7 +13044,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "192008061",
@@ -12803,7 +13123,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "192121294",
@@ -12891,7 +13212,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "310020",
@@ -12915,7 +13237,8 @@
 "sign": 0.8,
 "wall_colour": 0.55,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "310021",
@@ -12984,7 +13307,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "310057",
@@ -13033,7 +13357,7 @@
 },
 {
 "bkey": "310082",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.9,
 "bay": 2.83,
@@ -13063,7 +13387,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "310083",
@@ -13097,7 +13422,8 @@
 "sign": 0.6,
 "wall_colour": 0.6,
 "sign_colour": 0.6
-}
+},
+"check": "new"
 },
 {
 "bkey": "310086",
@@ -13130,7 +13456,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "310087",
@@ -13159,7 +13486,7 @@
 },
 {
 "bkey": "310095",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.87,
 "bay": 2.4,
@@ -13188,7 +13515,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "310097",
@@ -13221,7 +13549,8 @@
 "sign": 0.8,
 "wall_colour": 0.55,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "310099",
@@ -13269,7 +13598,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "310112",
@@ -13302,7 +13632,8 @@
 "sign": 0.7,
 "wall_colour": 0.7,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "310114",
@@ -13336,7 +13667,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "310118",
@@ -13360,7 +13692,8 @@
 "sign": 0.7,
 "wall_colour": 0.7,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "310119",
@@ -13384,7 +13717,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "310120",
@@ -13422,7 +13756,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "310122",
@@ -13460,7 +13795,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "310126",
@@ -13508,7 +13844,8 @@
 "sign": 0.8,
 "wall_colour": 0.8,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "310128",
@@ -13541,7 +13878,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "310129",
@@ -13574,7 +13912,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "310130",
@@ -13607,7 +13946,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "310133",
@@ -13640,7 +13980,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "310139",
@@ -13688,7 +14029,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "310149",
@@ -13742,7 +14084,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "310157",
@@ -13800,7 +14143,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "310169",
@@ -13833,7 +14177,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "310170",
@@ -13895,7 +14240,7 @@
 },
 {
 "bkey": "310180",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 3.52,
 "bay": 3.58,
@@ -13924,7 +14269,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "310181",
@@ -13957,7 +14303,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "310182",
@@ -13990,7 +14337,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "310184",
@@ -14043,7 +14391,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "310193",
@@ -14067,7 +14416,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "310195",
@@ -14111,7 +14461,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "310205",
@@ -14135,7 +14486,7 @@
 },
 {
 "bkey": "310216",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 3.15,
 "bay": 4.74,
@@ -14164,7 +14515,8 @@
 "sign": 0.9,
 "wall_colour": 0.5,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "310219",
@@ -14202,7 +14554,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "310225",
@@ -14240,11 +14593,12 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "310227",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.82,
 "bay": 2.42,
@@ -14273,7 +14627,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "310228",
@@ -14311,7 +14666,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "310230",
@@ -14335,7 +14691,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "310231",
@@ -14359,7 +14716,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "310232",
@@ -14407,11 +14765,12 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "310240",
-"usable": true,
+"usable": false,
 "grid": null,
 "ramp": "w_grey",
 "ramp_dE": 5.8,
@@ -14431,7 +14790,8 @@
 "sign": 0.9,
 "wall_colour": 0.5,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "310241",
@@ -14464,7 +14824,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "310244",
@@ -14523,7 +14884,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "310260",
@@ -14585,7 +14947,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "310263",
@@ -14692,7 +15055,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "310298",
@@ -14716,7 +15080,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "310300",
@@ -14749,7 +15114,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "310302",
@@ -14783,7 +15149,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "310303",
@@ -14822,7 +15189,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "310306",
@@ -14856,7 +15224,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "310307",
@@ -14904,7 +15273,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "310322",
@@ -14942,7 +15312,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "310328",
@@ -15019,7 +15390,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "310336",
@@ -15052,7 +15424,8 @@
 "sign": 0.9,
 "wall_colour": 0.5,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "310339",
@@ -15092,7 +15465,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "310344",
@@ -15135,7 +15509,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "310347",
@@ -15173,7 +15548,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "310350",
@@ -15207,7 +15583,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "310351",
@@ -15240,7 +15617,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "310352",
@@ -15273,7 +15651,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "310353",
@@ -15297,7 +15676,8 @@
 "sign": 0.8,
 "wall_colour": 0.8,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "310354",
@@ -15321,7 +15701,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "310355",
@@ -15355,7 +15736,8 @@
 "sign": 0.8,
 "wall_colour": 0.65,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "310356",
@@ -15389,7 +15771,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "310357",
@@ -15446,7 +15829,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "310359",
@@ -15504,7 +15888,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "310373",
@@ -15578,7 +15963,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "310390",
@@ -15597,7 +15983,7 @@
 },
 {
 "bkey": "310395",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 5.36,
 "bay": 1.58,
@@ -15627,7 +16013,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "old"
 },
 {
 "bkey": "310397",
@@ -15660,7 +16047,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "310398",
@@ -15713,7 +16101,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "310405",
@@ -15746,7 +16135,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "310406",
@@ -15780,7 +16170,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "310408",
@@ -15809,7 +16200,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "310410",
@@ -15843,7 +16235,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "310411",
@@ -15876,7 +16269,7 @@
 },
 {
 "bkey": "310413",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.94,
 "bay": 4.26,
@@ -15905,7 +16298,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "310414",
@@ -15968,7 +16362,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "310420",
@@ -16025,7 +16420,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "310425",
@@ -16097,7 +16493,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "310431",
@@ -16121,7 +16518,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "310432",
@@ -16154,7 +16552,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "310433",
@@ -16192,7 +16591,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "310435",
@@ -16225,7 +16625,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "310436",
@@ -16258,7 +16659,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "310438",
@@ -16282,7 +16684,8 @@
 "sign": 0.7,
 "wall_colour": 0.7,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "310440",
@@ -16330,7 +16733,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "310447",
@@ -16383,11 +16787,12 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "310458",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 3.15,
 "bay": 4.73,
@@ -16416,7 +16821,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "310460",
@@ -16459,7 +16865,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "310467",
@@ -16542,7 +16949,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "310484",
@@ -16575,7 +16983,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "310486",
@@ -16618,7 +17027,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "310502",
@@ -16666,7 +17076,7 @@
 },
 {
 "bkey": "310515",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.91,
 "bay": 4.5,
@@ -16695,7 +17105,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "310516",
@@ -16704,7 +17115,7 @@
 },
 {
 "bkey": "310517",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.96,
 "bay": 4.52,
@@ -16734,7 +17145,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "310518",
@@ -16774,11 +17186,12 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "310521",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.86,
 "bay": 3.77,
@@ -16807,7 +17220,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "310523",
@@ -16840,7 +17254,8 @@
 "sign": 0.8,
 "wall_colour": 0.8,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "310524",
@@ -16897,7 +17312,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "310527",
@@ -16935,7 +17351,8 @@
 "sign": 0.7,
 "wall_colour": 0.7,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "310529",
@@ -16959,7 +17376,8 @@
 "sign": 0.7,
 "wall_colour": 0.7,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "310531",
@@ -16998,7 +17416,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "310534",
@@ -17060,7 +17479,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "310543",
@@ -17093,7 +17513,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "310548",
@@ -17166,7 +17587,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "310725",
@@ -17190,7 +17612,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "310726",
@@ -17228,7 +17651,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "310736",
@@ -17252,7 +17676,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "310747",
@@ -17281,11 +17706,12 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "310757",
-"usable": true,
+"usable": false,
 "grid": null,
 "ramp": "w_cream",
 "ramp_dE": 5.6,
@@ -17305,7 +17731,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "old"
 },
 {
 "bkey": "310762",
@@ -17338,7 +17765,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "310767",
@@ -17376,7 +17804,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "310770",
@@ -17410,7 +17839,8 @@
 "sign": 0.8,
 "wall_colour": 0.4,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "310771",
@@ -17444,7 +17874,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "310774",
@@ -17468,7 +17899,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "310776",
@@ -17492,7 +17924,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "310777",
@@ -17521,7 +17954,8 @@
 "sign": 0.7,
 "wall_colour": 0.7,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "310782",
@@ -17564,7 +17998,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "310787",
@@ -17607,7 +18042,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "310793",
@@ -17631,7 +18067,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "310794",
@@ -17655,7 +18092,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "310795",
@@ -17708,11 +18146,12 @@
 "sign": 0.6,
 "wall_colour": 0.5,
 "sign_colour": 0.6
-}
+},
+"check": "new"
 },
 {
 "bkey": "310798",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 3.03,
 "bay": 2.4,
@@ -17741,7 +18180,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "310799",
@@ -17785,11 +18225,12 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "310802",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.92,
 "bay": 3.61,
@@ -17818,7 +18259,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "310804",
@@ -17853,7 +18295,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "310805",
@@ -17887,7 +18330,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "310807",
@@ -17920,7 +18364,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "310809",
@@ -17964,7 +18409,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "310816",
@@ -17997,7 +18443,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "310818",
@@ -18066,7 +18513,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "310833",
@@ -18110,7 +18558,7 @@
 },
 {
 "bkey": "310848",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 3.07,
 "bay": 2.8,
@@ -18139,7 +18587,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "310854",
@@ -18173,7 +18622,8 @@
 "sign": 0.7,
 "wall_colour": 0.7,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "310857",
@@ -18230,7 +18680,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "310861",
@@ -18239,7 +18690,7 @@
 },
 {
 "bkey": "310862",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.81,
 "bay": 3.25,
@@ -18268,7 +18719,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "310863",
@@ -18377,7 +18829,8 @@
 "sign": 0.7,
 "wall_colour": 0.65,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "310884",
@@ -18411,7 +18864,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "310888",
@@ -18470,7 +18924,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "310907",
@@ -18533,7 +18988,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "310922",
@@ -18567,7 +19023,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "310923",
@@ -18600,7 +19057,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "310924",
@@ -18633,7 +19091,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "310925",
@@ -18657,7 +19116,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "310926",
@@ -18690,7 +19150,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "310930",
@@ -18704,7 +19165,7 @@
 },
 {
 "bkey": "310937",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 3.04,
 "bay": 4.28,
@@ -18733,7 +19194,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "310938",
@@ -18757,7 +19219,8 @@
 "sign": 0.7,
 "wall_colour": 0.7,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "310943",
@@ -18790,7 +19253,8 @@
 "sign": 0.9,
 "wall_colour": 0.5,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "310944",
@@ -18833,7 +19297,8 @@
 "sign": 0.9,
 "wall_colour": 0.5,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "310947",
@@ -18857,7 +19322,7 @@
 },
 {
 "bkey": "310974",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.86,
 "bay": 3.06,
@@ -18887,7 +19352,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "311143",
@@ -18925,7 +19391,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "311171",
@@ -18993,7 +19460,8 @@
 "sign": 0.8,
 "wall_colour": 0.55,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "311188",
@@ -19022,7 +19490,7 @@
 },
 {
 "bkey": "311196",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 4.3,
 "bay": 3.3,
@@ -19051,7 +19519,8 @@
 "sign": 0.6,
 "wall_colour": 0.6,
 "sign_colour": 0.6
-}
+},
+"check": "old"
 },
 {
 "bkey": "311197",
@@ -19104,7 +19573,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "311203",
@@ -19137,11 +19607,12 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "311207",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 5.17,
 "bay": 4.26,
@@ -19171,11 +19642,12 @@
 "sign": 0.9,
 "wall_colour": 0.5,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "311208",
-"usable": true,
+"usable": false,
 "grid": null,
 "ramp": "w_cream",
 "ramp_dE": 4.5,
@@ -19195,7 +19667,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "old"
 },
 {
 "bkey": "311209",
@@ -19229,7 +19702,8 @@
 "sign": 0.8,
 "wall_colour": 0.8,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "311213",
@@ -19262,7 +19736,8 @@
 "sign": 0.7,
 "wall_colour": 0.7,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "311214",
@@ -19286,7 +19761,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "311215",
@@ -19358,7 +19834,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "311244",
@@ -19387,7 +19864,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "311246",
@@ -19420,11 +19898,12 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "311247",
-"usable": true,
+"usable": false,
 "grid": null,
 "ramp": "w_cream",
 "ramp_dE": 4.3,
@@ -19444,7 +19923,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "311248",
@@ -19477,7 +19957,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "311249",
@@ -19501,7 +19982,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "311250",
@@ -19585,7 +20067,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "311274",
@@ -19649,7 +20132,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "311290",
@@ -19703,7 +20187,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "311317",
@@ -19727,7 +20212,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "311318",
@@ -19761,7 +20247,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "311319",
@@ -19809,11 +20296,12 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "311364",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.85,
 "bay": 2.64,
@@ -19842,7 +20330,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "311365",
@@ -19875,7 +20364,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "311366",
@@ -19933,7 +20423,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "311372",
@@ -20005,11 +20496,12 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "311378",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 3.01,
 "bay": 3.71,
@@ -20038,7 +20530,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "311388",
@@ -20091,7 +20584,7 @@
 },
 {
 "bkey": "311400",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.99,
 "bay": 5.44,
@@ -20120,7 +20613,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "311401",
@@ -20158,7 +20652,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "311405",
@@ -20206,7 +20701,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "311451",
@@ -20245,7 +20741,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "311456",
@@ -20327,7 +20824,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "311543",
@@ -20361,7 +20859,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "311554",
@@ -20399,7 +20898,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "311556",
@@ -20502,7 +21002,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "311926",
@@ -20556,7 +21057,7 @@
 },
 {
 "bkey": "312043",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 5.7,
 "bay": 1.93,
@@ -20586,7 +21087,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "312045",
@@ -20595,7 +21097,7 @@
 },
 {
 "bkey": "3155157",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 3.84,
 "bay": 3.58,
@@ -20624,7 +21126,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "3155158",
@@ -20683,7 +21186,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "3155190",
@@ -20721,7 +21225,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "3155199",
@@ -20759,7 +21264,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "3155218",
@@ -20783,7 +21289,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "3155224",
@@ -20812,7 +21319,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "3155232",
@@ -20836,7 +21344,8 @@
 "sign": 0.7,
 "wall_colour": 0.7,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "3155236",
@@ -20865,7 +21374,8 @@
 "sign": 0.7,
 "wall_colour": 0.7,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "3155238",
@@ -20889,7 +21399,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "3155242",
@@ -20927,7 +21438,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "3155251",
@@ -20975,7 +21487,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "3155263",
@@ -21019,7 +21532,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "3155267",
@@ -21057,7 +21571,8 @@
 "sign": 0.8,
 "wall_colour": 0.8,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "3155271",
@@ -21090,7 +21605,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "3155273",
@@ -21114,7 +21630,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "3155279",
@@ -21148,7 +21665,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "3155288",
@@ -21181,7 +21699,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "3155290",
@@ -21210,7 +21729,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "3155294",
@@ -21243,7 +21763,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "3155295",
@@ -21276,7 +21797,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "3155296",
@@ -21330,7 +21852,8 @@
 "sign": 0.8,
 "wall_colour": 0.55,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "3155321",
@@ -21354,11 +21877,12 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "3155322",
-"usable": true,
+"usable": false,
 "grid": null,
 "ramp": "w_cream",
 "ramp_dE": 8.0,
@@ -21378,7 +21902,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "3155323",
@@ -21402,7 +21927,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "3155345",
@@ -21461,7 +21987,8 @@
 "sign": 0.7,
 "wall_colour": 0.7,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "3155550",
@@ -21494,7 +22021,8 @@
 "sign": 0.8,
 "wall_colour": 0.65,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "3155551",
@@ -21527,7 +22055,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "3156122",
@@ -21600,7 +22129,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "3156266",
@@ -21639,7 +22169,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "3156286",
@@ -21717,7 +22248,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "3156308",
@@ -21751,7 +22283,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "3156309",
@@ -21770,7 +22303,7 @@
 },
 {
 "bkey": "3156316",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.85,
 "bay": 4.54,
@@ -21799,7 +22332,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "3156318",
@@ -21862,7 +22396,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "3156324",
@@ -21896,7 +22431,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "3156325",
@@ -21929,7 +22465,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "3156326",
@@ -21938,7 +22475,7 @@
 },
 {
 "bkey": "3156327",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 3.09,
 "bay": 4.08,
@@ -21967,7 +22504,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "3156328",
@@ -22000,7 +22538,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "3156329",
@@ -22033,7 +22572,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "3156335",
@@ -22066,7 +22606,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "3156346",
@@ -22080,7 +22621,7 @@
 },
 {
 "bkey": "3156350",
-"usable": true,
+"usable": false,
 "grid": null,
 "ramp": "w_cream",
 "ramp_dE": 7.6,
@@ -22100,7 +22641,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "316676",
@@ -22143,7 +22685,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "316723",
@@ -22177,7 +22720,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "316724",
@@ -22231,7 +22775,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "316753",
@@ -22299,7 +22844,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "316765",
@@ -22348,7 +22894,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "316781",
@@ -22447,7 +22994,8 @@
 "sign": 0.6,
 "wall_colour": 0.6,
 "sign_colour": 0.6
-}
+},
+"check": "new"
 },
 {
 "bkey": "316820",
@@ -22485,7 +23033,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "316839",
@@ -22509,7 +23058,7 @@
 },
 {
 "bkey": "317611",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.75,
 "bay": 3.93,
@@ -22538,11 +23087,12 @@
 "sign": 0.8,
 "wall_colour": 0.4,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "317612",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 3.15,
 "bay": 4.04,
@@ -22572,11 +23122,12 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "317642",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 3.4,
 "bay": 8.0,
@@ -22605,7 +23156,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "old"
 },
 {
 "bkey": "317643",
@@ -22714,7 +23266,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "3186242",
@@ -22813,7 +23366,7 @@
 },
 {
 "bkey": "319631",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 4.15,
 "bay": 7.12,
@@ -22842,7 +23395,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "319632",
@@ -22885,7 +23439,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "319693",
@@ -22904,7 +23459,7 @@
 },
 {
 "bkey": "319699",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.81,
 "bay": 2.51,
@@ -22934,7 +23489,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "319700",
@@ -22968,7 +23524,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "319701",
@@ -23021,7 +23578,8 @@
 "sign": 0.9,
 "wall_colour": 0.5,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "319711",
@@ -23059,7 +23617,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "319713",
@@ -23097,7 +23656,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "319720",
@@ -23146,7 +23706,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "319741",
@@ -23209,7 +23770,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "319766",
@@ -23238,7 +23800,7 @@
 },
 {
 "bkey": "319776",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.78,
 "bay": 2.3,
@@ -23267,7 +23829,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "319777",
@@ -23301,7 +23864,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "319780",
@@ -23335,7 +23899,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "319781",
@@ -23359,7 +23924,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "319784",
@@ -23392,7 +23958,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "319785",
@@ -23416,7 +23983,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "319788",
@@ -23449,7 +24017,8 @@
 "sign": 0.9,
 "wall_colour": 0.5,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "319789",
@@ -23473,7 +24042,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "319790",
@@ -23511,7 +24081,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "319797",
@@ -23589,7 +24160,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "319952",
@@ -23622,7 +24194,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "320075",
@@ -23675,7 +24248,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "320097",
@@ -23713,7 +24287,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "320100",
@@ -23751,7 +24326,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "320103",
@@ -23785,7 +24361,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "320105",
@@ -23824,7 +24401,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "320122",
@@ -23886,7 +24464,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "320125",
@@ -23910,7 +24489,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "320126",
@@ -23943,7 +24523,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "320129",
@@ -23972,7 +24553,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "320132",
@@ -24025,7 +24607,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "320174",
@@ -24058,7 +24641,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "320175",
@@ -24087,7 +24671,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "320187",
@@ -24165,7 +24750,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "320201",
@@ -24189,7 +24775,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "320202",
@@ -24228,7 +24815,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "320216",
@@ -24287,11 +24875,12 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "320252",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 3.31,
 "bay": 1.97,
@@ -24320,7 +24909,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "320254",
@@ -24384,7 +24974,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "320279",
@@ -24487,7 +25078,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "320307",
@@ -24536,7 +25128,8 @@
 "sign": 0.6,
 "wall_colour": 0.5,
 "sign_colour": 0.6
-}
+},
+"check": "new"
 },
 {
 "bkey": "320316",
@@ -24619,7 +25212,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "320331",
@@ -24663,7 +25257,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "320341",
@@ -24736,7 +25331,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "320354",
@@ -24785,7 +25381,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "320361",
@@ -24794,7 +25391,7 @@
 },
 {
 "bkey": "320363",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 3.27,
 "bay": 2.0,
@@ -24824,7 +25421,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "320364",
@@ -24882,7 +25480,8 @@
 "sign": 0.6,
 "wall_colour": 0.4,
 "sign_colour": 0.6
-}
+},
+"check": "same"
 },
 {
 "bkey": "320373",
@@ -25011,7 +25610,8 @@
 "sign": 0.7,
 "wall_colour": 0.7,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "320403",
@@ -25098,7 +25698,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "320420",
@@ -25132,7 +25733,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "320421",
@@ -25156,7 +25758,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "320422",
@@ -25189,7 +25792,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "320423",
@@ -25237,7 +25841,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "320429",
@@ -25300,7 +25905,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "320441",
@@ -25378,7 +25984,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "320460",
@@ -25431,7 +26038,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "320478",
@@ -25479,7 +26087,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "320487",
@@ -25589,7 +26198,8 @@
 "sign": 0.8,
 "wall_colour": 0.65,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "320513",
@@ -25628,7 +26238,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "320516",
@@ -25657,7 +26268,7 @@
 },
 {
 "bkey": "320528",
-"usable": true,
+"usable": false,
 "grid": null,
 "ramp": "w_cream",
 "ramp_dE": 6.4,
@@ -25677,7 +26288,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "old"
 },
 {
 "bkey": "320531",
@@ -25735,7 +26347,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "320543",
@@ -25784,11 +26397,12 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "320552",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.86,
 "bay": 3.33,
@@ -25817,7 +26431,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "320555",
@@ -25850,7 +26465,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "320556",
@@ -25884,7 +26500,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "320557",
@@ -25927,7 +26544,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "320568",
@@ -25985,7 +26603,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "320585",
@@ -26009,7 +26628,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "320588",
@@ -26042,7 +26662,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "320589",
@@ -26066,7 +26687,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "320591",
@@ -26114,7 +26736,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "320596",
@@ -26162,11 +26785,12 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "320603",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.99,
 "bay": 1.4,
@@ -26195,7 +26819,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "320604",
@@ -26228,7 +26853,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "320606",
@@ -26262,7 +26888,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "320613",
@@ -26300,7 +26927,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "320639",
@@ -26357,7 +26985,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "320662",
@@ -26386,7 +27015,7 @@
 },
 {
 "bkey": "320681",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 4.51,
 "bay": 3.01,
@@ -26415,7 +27044,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "320683",
@@ -26434,7 +27064,7 @@
 },
 {
 "bkey": "320686",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 3.04,
 "bay": 2.91,
@@ -26463,7 +27093,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "320687",
@@ -26516,7 +27147,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "320694",
@@ -26549,7 +27181,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "320696",
@@ -26584,7 +27217,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "320697",
@@ -26619,11 +27253,12 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "320698",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 4.2,
 "bay": 3.15,
@@ -26653,11 +27288,12 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "320699",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.58,
 "bay": 2.73,
@@ -26686,7 +27322,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "old"
 },
 {
 "bkey": "320700",
@@ -26735,7 +27372,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "320709",
@@ -26779,7 +27417,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "320712",
@@ -26823,7 +27462,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "320723",
@@ -26847,7 +27487,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "320727",
@@ -26885,7 +27526,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "320729",
@@ -26918,7 +27560,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "320730",
@@ -26956,7 +27599,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "320732",
@@ -26980,7 +27624,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "320733",
@@ -27013,7 +27658,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "320734",
@@ -27056,7 +27702,8 @@
 "sign": 0.8,
 "wall_colour": 0.8,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "320744",
@@ -27065,7 +27712,7 @@
 },
 {
 "bkey": "320745",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 5.79,
 "bay": 4.42,
@@ -27094,7 +27741,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "320746",
@@ -27127,7 +27775,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "320747",
@@ -27151,7 +27800,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "320749",
@@ -27200,7 +27850,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "320755",
@@ -27254,7 +27905,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "320769",
@@ -27287,7 +27939,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "320770",
@@ -27359,7 +28012,7 @@
 },
 {
 "bkey": "320782",
-"usable": true,
+"usable": false,
 "grid": null,
 "ramp": "w_cream",
 "ramp_dE": 4.6,
@@ -27379,7 +28032,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "320783",
@@ -27470,7 +28124,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "320804",
@@ -27494,7 +28149,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "320805",
@@ -27527,7 +28183,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "320807",
@@ -27556,7 +28213,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "320810",
@@ -27580,7 +28238,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "320812",
@@ -27669,7 +28328,8 @@
 "sign": 0.9,
 "wall_colour": 0.9,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "320835",
@@ -27713,7 +28373,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "320839",
@@ -27786,7 +28447,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "320856",
@@ -27831,7 +28493,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "320863",
@@ -27894,7 +28557,7 @@
 },
 {
 "bkey": "320874",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 3.39,
 "bay": 2.24,
@@ -27924,7 +28587,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "320875",
@@ -28021,7 +28685,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "320893",
@@ -28054,7 +28719,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "320897",
@@ -28097,7 +28763,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "320900",
@@ -28121,7 +28788,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "320901",
@@ -28193,7 +28861,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "320908",
@@ -28222,7 +28891,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "320913",
@@ -28270,7 +28940,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "320918",
@@ -28308,7 +28979,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "320921",
@@ -28346,7 +29018,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "320926",
@@ -28418,7 +29091,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "320932",
@@ -28456,7 +29130,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "320940",
@@ -28495,7 +29170,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "320945",
@@ -28538,7 +29214,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "320948",
@@ -28572,7 +29249,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "320949",
@@ -28670,7 +29348,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321002",
@@ -28719,7 +29398,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "321013",
@@ -28752,7 +29432,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "321018",
@@ -28790,7 +29471,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "321021",
@@ -28823,7 +29505,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "321022",
@@ -28866,7 +29549,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "321029",
@@ -28899,7 +29583,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321034",
@@ -28928,7 +29613,7 @@
 },
 {
 "bkey": "321042",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 1.1,
 "bay": 3.18,
@@ -28957,7 +29642,8 @@
 "sign": 0.9,
 "wall_colour": 0.5,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "321044",
@@ -29015,7 +29701,8 @@
 "sign": 0.6,
 "wall_colour": 0.6,
 "sign_colour": 0.6
-}
+},
+"check": "same"
 },
 {
 "bkey": "321051",
@@ -29054,7 +29741,8 @@
 "sign": 0.9,
 "wall_colour": 0.5,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321053",
@@ -29097,7 +29785,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "321056",
@@ -29140,7 +29829,8 @@
 "sign": 0.6,
 "wall_colour": 0.7,
 "sign_colour": 0.6
-}
+},
+"check": "new"
 },
 {
 "bkey": "321060",
@@ -29193,7 +29883,8 @@
 "sign": 0.6,
 "wall_colour": 0.6,
 "sign_colour": 0.6
-}
+},
+"check": "same"
 },
 {
 "bkey": "321065",
@@ -29231,7 +29922,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "321067",
@@ -29255,7 +29947,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "321068",
@@ -29264,7 +29957,7 @@
 },
 {
 "bkey": "321069",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 3.11,
 "bay": 2.76,
@@ -29294,7 +29987,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "321070",
@@ -29327,11 +30021,12 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "321071",
-"usable": true,
+"usable": false,
 "grid": null,
 "ramp": "w_dark",
 "ramp_dE": 11.8,
@@ -29351,7 +30046,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "old"
 },
 {
 "bkey": "321072",
@@ -29389,7 +30085,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "321074",
@@ -29447,7 +30144,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "321083",
@@ -29481,7 +30179,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "321084",
@@ -29515,7 +30214,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "321087",
@@ -29549,7 +30249,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "321091",
@@ -29603,7 +30304,8 @@
 "sign": 0.9,
 "wall_colour": 0.5,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321096",
@@ -29627,7 +30329,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "321097",
@@ -29686,7 +30389,8 @@
 "sign": 0.7,
 "wall_colour": 0.7,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "321110",
@@ -29720,7 +30424,8 @@
 "sign": 0.6,
 "wall_colour": 0.5,
 "sign_colour": 0.6
-}
+},
+"check": "same"
 },
 {
 "bkey": "321115",
@@ -29768,7 +30473,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "321119",
@@ -29807,7 +30513,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "321122",
@@ -29895,7 +30602,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321138",
@@ -29919,7 +30627,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "321139",
@@ -29987,7 +30696,8 @@
 "sign": 0.9,
 "wall_colour": 0.5,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321149",
@@ -30021,11 +30731,12 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "321152",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.82,
 "bay": 3.0,
@@ -30054,7 +30765,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "321153",
@@ -30087,7 +30799,8 @@
 "sign": 0.7,
 "wall_colour": 0.7,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "321156",
@@ -30120,7 +30833,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "321157",
@@ -30129,7 +30843,7 @@
 },
 {
 "bkey": "321158",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.88,
 "bay": 6.81,
@@ -30158,7 +30872,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "321159",
@@ -30207,7 +30922,8 @@
 "sign": 0.6,
 "wall_colour": 0.5,
 "sign_colour": 0.6
-}
+},
+"check": "same"
 },
 {
 "bkey": "321166",
@@ -30241,7 +30957,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321167",
@@ -30274,7 +30991,8 @@
 "sign": 0.9,
 "wall_colour": 0.5,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "321168",
@@ -30307,7 +31025,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321173",
@@ -30361,7 +31080,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321189",
@@ -30394,7 +31114,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "321190",
@@ -30428,7 +31149,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "321194",
@@ -30462,7 +31184,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321198",
@@ -30486,11 +31209,12 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "321199",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 4.31,
 "bay": 6.15,
@@ -30519,7 +31243,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "321201",
@@ -30548,7 +31273,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321203",
@@ -30567,7 +31293,7 @@
 },
 {
 "bkey": "321206",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 5.44,
 "bay": 3.35,
@@ -30596,7 +31322,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "321209",
@@ -30625,7 +31352,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "321212",
@@ -30649,11 +31377,12 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "321213",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 3.12,
 "bay": 3.35,
@@ -30683,7 +31412,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "321214",
@@ -30716,7 +31446,8 @@
 "sign": 0.9,
 "wall_colour": 0.5,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321215",
@@ -30725,7 +31456,7 @@
 },
 {
 "bkey": "321216",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 4.69,
 "bay": 4.02,
@@ -30754,7 +31485,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "old"
 },
 {
 "bkey": "321218",
@@ -30768,7 +31500,7 @@
 },
 {
 "bkey": "321226",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.97,
 "bay": 4.65,
@@ -30798,7 +31530,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "321228",
@@ -30831,7 +31564,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "321230",
@@ -30855,7 +31589,8 @@
 "sign": 0.6,
 "wall_colour": 0.6,
 "sign_colour": 0.6
-}
+},
+"check": "new"
 },
 {
 "bkey": "321231",
@@ -30903,7 +31638,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321235",
@@ -30936,7 +31672,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321236",
@@ -30999,7 +31736,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321244",
@@ -31063,7 +31801,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "321258",
@@ -31087,7 +31826,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "321269",
@@ -31101,7 +31841,7 @@
 },
 {
 "bkey": "321274",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 5.02,
 "bay": 3.96,
@@ -31131,7 +31871,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "321276",
@@ -31155,7 +31896,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "321277",
@@ -31184,7 +31926,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "321282",
@@ -31218,7 +31961,7 @@
 },
 {
 "bkey": "321290",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.86,
 "bay": 3.02,
@@ -31248,7 +31991,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "321291",
@@ -31281,7 +32025,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321292",
@@ -31319,7 +32064,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "321294",
@@ -31352,7 +32098,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321296",
@@ -31434,7 +32181,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "321301",
@@ -31467,7 +32215,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321305",
@@ -31501,7 +32250,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "321310",
@@ -31553,7 +32303,7 @@
 },
 {
 "bkey": "321312",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.76,
 "bay": 1.66,
@@ -31582,11 +32332,12 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "321315",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.44,
 "bay": 1.69,
@@ -31616,7 +32367,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "321322",
@@ -31649,7 +32401,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321323",
@@ -31683,7 +32436,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "321328",
@@ -31716,7 +32470,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "321329",
@@ -31759,7 +32514,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321334",
@@ -31813,7 +32569,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "321344",
@@ -31837,11 +32594,12 @@
 "sign": 0.7,
 "wall_colour": 0.55,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "321345",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 3.71,
 "bay": 3.05,
@@ -31870,7 +32628,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "321347",
@@ -31908,7 +32667,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "321350",
@@ -31932,11 +32692,12 @@
 "sign": 0.6,
 "wall_colour": 0.6,
 "sign_colour": 0.6
-}
+},
+"check": "new"
 },
 {
 "bkey": "321351",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 3.37,
 "bay": 3.57,
@@ -31966,7 +32727,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "321352",
@@ -32009,11 +32771,12 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "321355",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.76,
 "bay": 1.87,
@@ -32043,7 +32806,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "321356",
@@ -32057,7 +32821,7 @@
 },
 {
 "bkey": "321358",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 3.85,
 "bay": 2.68,
@@ -32086,7 +32850,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "321359",
@@ -32120,7 +32885,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321360",
@@ -32154,7 +32920,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "321362",
@@ -32193,7 +32960,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "321365",
@@ -32236,7 +33004,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321369",
@@ -32280,7 +33049,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "321376",
@@ -32313,7 +33083,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "321377",
@@ -32347,7 +33118,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321378",
@@ -32387,7 +33159,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "321381",
@@ -32411,7 +33184,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "321382",
@@ -32435,7 +33209,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "321383",
@@ -32468,7 +33243,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "321385",
@@ -32507,7 +33283,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "321391",
@@ -32560,7 +33337,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321396",
@@ -32584,7 +33362,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "321398",
@@ -32613,7 +33392,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "321400",
@@ -32646,7 +33426,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321401",
@@ -32670,7 +33451,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "321402",
@@ -32709,7 +33491,8 @@
 "sign": 0.6,
 "wall_colour": 0.6,
 "sign_colour": 0.6
-}
+},
+"check": "new"
 },
 {
 "bkey": "321412",
@@ -32753,7 +33536,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321421",
@@ -32796,7 +33580,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321433",
@@ -32913,11 +33698,12 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321445",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.48,
 "bay": 1.4,
@@ -32947,7 +33733,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "321446",
@@ -32991,7 +33778,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321449",
@@ -33029,7 +33817,7 @@
 },
 {
 "bkey": "321453",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 3.52,
 "bay": 4.58,
@@ -33058,7 +33846,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "321454",
@@ -33091,7 +33880,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "321455",
@@ -33130,7 +33920,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "321465",
@@ -33184,7 +33975,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "321475",
@@ -33218,7 +34010,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "321476",
@@ -33252,7 +34045,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "321479",
@@ -33291,7 +34085,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "321484",
@@ -33324,7 +34119,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "321485",
@@ -33358,7 +34154,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321489",
@@ -33397,7 +34194,8 @@
 "sign": 0.9,
 "wall_colour": 0.5,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "321504",
@@ -33421,7 +34219,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "321505",
@@ -33445,7 +34244,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "321508",
@@ -33488,7 +34288,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321511",
@@ -33522,7 +34323,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321512",
@@ -33556,7 +34358,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "321513",
@@ -33580,7 +34383,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "321514",
@@ -33613,7 +34417,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "321516",
@@ -33637,7 +34442,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "321517",
@@ -33670,7 +34476,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "321518",
@@ -33728,7 +34535,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "321538",
@@ -33761,7 +34569,8 @@
 "sign": 0.8,
 "wall_colour": 0.55,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "321539",
@@ -33799,7 +34608,7 @@
 },
 {
 "bkey": "321547",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.92,
 "bay": 3.68,
@@ -33829,7 +34638,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "321552",
@@ -33862,7 +34672,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "321553",
@@ -33886,7 +34697,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "321554",
@@ -33920,7 +34732,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "321557",
@@ -33954,7 +34767,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "321561",
@@ -33978,7 +34792,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "321578",
@@ -34007,7 +34822,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "321583",
@@ -34045,7 +34861,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "321585",
@@ -34078,11 +34895,12 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321586",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 3.68,
 "bay": 5.83,
@@ -34112,7 +34930,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "321588",
@@ -34145,7 +34964,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321589",
@@ -34169,11 +34989,12 @@
 "sign": 0.6,
 "wall_colour": 0.6,
 "sign_colour": 0.6
-}
+},
+"check": "same"
 },
 {
 "bkey": "321595",
-"usable": true,
+"usable": false,
 "grid": null,
 "ramp": "w_gold",
 "ramp_dE": 6.7,
@@ -34193,7 +35014,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "321596",
@@ -34256,7 +35078,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "321789",
@@ -34295,7 +35118,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "321799",
@@ -34319,7 +35143,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "321808",
@@ -34352,7 +35177,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321809",
@@ -34376,7 +35202,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "321810",
@@ -34409,7 +35236,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "321811",
@@ -34433,7 +35261,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "321812",
@@ -34457,7 +35286,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "321815",
@@ -34481,7 +35311,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "321821",
@@ -34553,7 +35384,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321843",
@@ -34591,7 +35423,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321845",
@@ -34624,7 +35457,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "321846",
@@ -34702,7 +35536,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321860",
@@ -34741,7 +35576,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "321868",
@@ -34785,7 +35621,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321872",
@@ -34814,7 +35651,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "321875",
@@ -34853,7 +35691,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "321890",
@@ -34886,7 +35725,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321891",
@@ -34924,11 +35764,12 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "321894",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.99,
 "bay": 2.98,
@@ -34958,7 +35799,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "321896",
@@ -34991,7 +35833,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321897",
@@ -35025,7 +35868,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "321900",
@@ -35087,7 +35931,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "321904",
@@ -35120,7 +35965,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "321905",
@@ -35222,11 +36068,12 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "321936",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 3.01,
 "bay": 3.84,
@@ -35255,7 +36102,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "321937",
@@ -35293,7 +36141,8 @@
 "sign": 0.7,
 "wall_colour": 0.7,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "321940",
@@ -35336,7 +36185,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "321944",
@@ -35369,7 +36219,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "321945",
@@ -35403,7 +36254,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "321947",
@@ -35427,7 +36279,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "321948",
@@ -35505,7 +36358,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "321975",
@@ -35524,7 +36378,7 @@
 },
 {
 "bkey": "321982",
-"usable": true,
+"usable": false,
 "grid": null,
 "ramp": "w_white",
 "ramp_dE": 7.0,
@@ -35544,7 +36398,8 @@
 "sign": 0.6,
 "wall_colour": 0.6,
 "sign_colour": 0.6
-}
+},
+"check": "old"
 },
 {
 "bkey": "321984",
@@ -35553,7 +36408,7 @@
 },
 {
 "bkey": "321986",
-"usable": true,
+"usable": false,
 "grid": null,
 "ramp": "w_cream",
 "ramp_dE": 6.2,
@@ -35573,7 +36428,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "321987",
@@ -35616,7 +36472,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "321999",
@@ -35649,7 +36506,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "322000",
@@ -35673,7 +36531,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "322001",
@@ -35760,7 +36619,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "322028",
@@ -35793,7 +36653,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "322034",
@@ -35946,7 +36807,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "322091",
@@ -36010,7 +36872,7 @@
 },
 {
 "bkey": "322135",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 5.3,
 "bay": 5.53,
@@ -36040,7 +36902,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "322136",
@@ -36079,7 +36942,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "322139",
@@ -36112,7 +36976,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "322140",
@@ -36150,7 +37015,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "322143",
@@ -36193,7 +37059,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "322146",
@@ -36227,7 +37094,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "322161",
@@ -36260,7 +37128,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "322162",
@@ -36284,7 +37153,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "322163",
@@ -36318,7 +37188,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "322164",
@@ -36342,7 +37213,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "322170",
@@ -36375,7 +37247,8 @@
 "sign": 0.9,
 "wall_colour": 0.5,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "322173",
@@ -36408,7 +37281,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "322174",
@@ -36447,11 +37321,12 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "322183",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 3.38,
 "bay": 2.11,
@@ -36480,7 +37355,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "322184",
@@ -36513,11 +37389,12 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "322185",
-"usable": true,
+"usable": false,
 "grid": null,
 "ramp": "w_grey",
 "ramp_dE": 10.2,
@@ -36537,7 +37414,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "old"
 },
 {
 "bkey": "322187",
@@ -36570,7 +37448,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "322189",
@@ -36609,7 +37488,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "322196",
@@ -36638,7 +37518,8 @@
 "sign": 0.6,
 "wall_colour": 0.5,
 "sign_colour": 0.6
-}
+},
+"check": "new"
 },
 {
 "bkey": "322198",
@@ -36686,7 +37567,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "322205",
@@ -36730,7 +37612,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "322218",
@@ -36773,7 +37656,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "322225",
@@ -36812,7 +37696,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "322234",
@@ -36846,11 +37731,12 @@
 "sign": 0.7,
 "wall_colour": 0.7,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "322241",
-"usable": true,
+"usable": false,
 "grid": null,
 "ramp": "w_blue",
 "ramp_dE": 7.8,
@@ -36870,7 +37756,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "old"
 },
 {
 "bkey": "322242",
@@ -36908,7 +37795,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "322248",
@@ -36941,7 +37829,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "322249",
@@ -36992,7 +37881,8 @@
 "sign": 0.9,
 "wall_colour": 0.5,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "322254",
@@ -37031,7 +37921,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "322260",
@@ -37069,7 +37960,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "322270",
@@ -37102,7 +37994,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "322271",
@@ -37116,7 +38009,7 @@
 },
 {
 "bkey": "322277",
-"usable": true,
+"usable": false,
 "grid": null,
 "ramp": "w_cream",
 "ramp_dE": 4.2,
@@ -37136,7 +38029,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "322278",
@@ -37170,7 +38064,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "322305",
@@ -37204,7 +38099,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "322316",
@@ -37228,7 +38124,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "322322",
@@ -37261,7 +38158,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "322325",
@@ -37300,7 +38198,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "322333",
@@ -37333,7 +38232,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "322336",
@@ -37357,7 +38257,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "322337",
@@ -37396,7 +38297,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "322342",
@@ -37430,7 +38332,7 @@
 },
 {
 "bkey": "322354",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 3.09,
 "bay": 3.86,
@@ -37460,7 +38362,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "old"
 },
 {
 "bkey": "322356",
@@ -37546,11 +38449,12 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "322406",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.15,
 "bay": 2.67,
@@ -37579,11 +38483,12 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "old"
 },
 {
 "bkey": "322407",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.67,
 "bay": 5.76,
@@ -37612,7 +38517,8 @@
 "sign": 0.8,
 "wall_colour": 0.8,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "322408",
@@ -37685,7 +38591,7 @@
 },
 {
 "bkey": "322438",
-"usable": true,
+"usable": false,
 "grid": null,
 "ramp": "w_white",
 "ramp_dE": 8.8,
@@ -37705,7 +38611,8 @@
 "sign": 0.3,
 "wall_colour": 0.5,
 "sign_colour": 0.3
-}
+},
+"check": "old"
 },
 {
 "bkey": "322445",
@@ -37740,7 +38647,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "322448",
@@ -37839,7 +38747,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "502205464",
@@ -37923,7 +38832,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "502205808",
@@ -38026,7 +38936,7 @@
 },
 {
 "bkey": "502206210",
-"usable": true,
+"usable": false,
 "grid": null,
 "ramp": "w_grey",
 "ramp_dE": 7.9,
@@ -38046,7 +38956,8 @@
 "sign": 0.3,
 "wall_colour": 0.5,
 "sign_colour": 0.2
-}
+},
+"check": "old"
 },
 {
 "bkey": "502206247",
@@ -38100,7 +39011,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "90000121",
@@ -38114,7 +39026,7 @@
 },
 {
 "bkey": "90000267",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 2.91,
 "bay": 4.17,
@@ -38143,7 +39055,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "old"
 },
 {
 "bkey": "90000338",
@@ -38167,7 +39080,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "90000391",
@@ -38241,7 +39155,8 @@
 "sign": 0.7,
 "wall_colour": 0.7,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "9002150",
@@ -38279,7 +39194,8 @@
 "sign": 0.9,
 "wall_colour": 0.6,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "9002176",
@@ -38303,7 +39219,8 @@
 "sign": 0.6,
 "wall_colour": 0.5,
 "sign_colour": 0.6
-}
+},
+"check": "new"
 },
 {
 "bkey": "9002186",
@@ -38341,7 +39258,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "9002198",
@@ -38365,7 +39283,8 @@
 "sign": 0.7,
 "wall_colour": 0.7,
 "sign_colour": 0.7
-}
+},
+"check": "same"
 },
 {
 "bkey": "9002326",
@@ -38418,7 +39337,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "9003405",
@@ -38456,7 +39376,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "9010875",
@@ -38485,7 +39406,8 @@
 "sign": 0.7,
 "wall_colour": 0.5,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "9010879",
@@ -38524,7 +39446,8 @@
 "sign": 0.8,
 "wall_colour": 0.6,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "9019873",
@@ -38553,7 +39476,8 @@
 "sign": 0.6,
 "wall_colour": 0.5,
 "sign_colour": 0.6
-}
+},
+"check": "new"
 },
 {
 "bkey": "9019877",
@@ -38562,7 +39486,7 @@
 },
 {
 "bkey": "9019878",
-"usable": true,
+"usable": false,
 "grid": {
 "z0": 4.45,
 "bay": 2.88,
@@ -38592,7 +39516,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "old"
 },
 {
 "bkey": "9019886",
@@ -38655,7 +39580,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "9033443",
@@ -38724,7 +39650,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "9033490",
@@ -38757,7 +39684,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "9033498",
@@ -38800,7 +39728,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "9033799",
@@ -38866,7 +39795,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "9033815",
@@ -38900,7 +39830,8 @@
 "sign": 0.9,
 "wall_colour": 0.5,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 },
 {
 "bkey": "9033832",
@@ -38944,7 +39875,8 @@
 "sign": 0.8,
 "wall_colour": 0.55,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "9033844",
@@ -38977,7 +39909,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "9033849",
@@ -39015,7 +39948,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "9036846",
@@ -39048,7 +39982,8 @@
 "sign": 0.8,
 "wall_colour": 0.8,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "9036865",
@@ -39081,7 +40016,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "9036868",
@@ -39105,7 +40041,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "9041065",
@@ -39139,7 +40076,8 @@
 "sign": 0.6,
 "wall_colour": 0.5,
 "sign_colour": 0.6
-}
+},
+"check": "new"
 },
 {
 "bkey": "9041074",
@@ -39182,7 +40120,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "9041090",
@@ -39220,7 +40159,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "9080104",
@@ -39244,7 +40184,8 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "9080114",
@@ -39277,7 +40218,8 @@
 "sign": 0.8,
 "wall_colour": 0.8,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "9080115",
@@ -39339,7 +40281,8 @@
 "sign": 0.7,
 "wall_colour": 0.6,
 "sign_colour": 0.7
-}
+},
+"check": "new"
 },
 {
 "bkey": "9080173",
@@ -39417,7 +40360,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "b2678114_1226187",
@@ -39529,7 +40473,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "new"
 },
 {
 "bkey": "b2681772_1224563",
@@ -39602,7 +40547,8 @@
 "sign": 0.9,
 "wall_colour": 0.8,
 "sign_colour": 0.9
-}
+},
+"check": "new"
 },
 {
 "bkey": "b2682081_1225101",
@@ -39641,7 +40587,8 @@
 "sign": 0.8,
 "wall_colour": 0.7,
 "sign_colour": 0.8
-}
+},
+"check": "same"
 },
 {
 "bkey": "b2682179_1227063",
@@ -39700,7 +40647,8 @@
 "sign": 0.9,
 "wall_colour": 0.7,
 "sign_colour": 0.9
-}
+},
+"check": "same"
 }
 ]
 }
