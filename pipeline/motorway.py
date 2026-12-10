@@ -56,8 +56,8 @@ PBF_URL = "https://download.openstreetmap.fr/extracts/europe/switzerland-latest.
 EXTRACT = RAW / "osm" / "motorway.pkl"
 
 
-def fetch():
-    """OSM motorway ways, junctions and gantries around the canton, from the Swiss extract (ODbL)."""
+def pbf():
+    """The Swiss OpenStreetMap extract (ODbL), downloaded once."""
     if not PBF.exists():
         PBF.parent.mkdir(parents=True, exist_ok=True)
         req = urllib.request.Request(PBF_URL, headers={"User-Agent": "Mozilla/5.0"})
@@ -66,6 +66,12 @@ def fetch():
             while chunk := r.read(1 << 22):
                 f.write(chunk)
         tmp.rename(PBF)
+    return PBF
+
+
+def fetch():
+    """OSM motorway ways, junctions and gantries around the canton, from the Swiss extract (ODbL)."""
+    pbf()
     from pyogrio import raw
     from pyproj import Transformer
     tr = Transformer.from_crs(2056, 4326, always_xy=True)

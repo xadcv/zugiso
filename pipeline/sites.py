@@ -5,11 +5,12 @@ Zug the facades of Johnson & Johnson, Park Tower, the Metalli, the Siemens site,
 the Neuhofstrasse, Partners Group and V-ZUG, St. Oswald's spire, the Stierenmarkt, the Strandbad, the boats in the
 Bootshafen and the lakeside of the Artherstrasse; in Walchwil the Residenz Rigiblick, the fish hatchery and the
 Hörndli halt (the road galleries are in galleries.py); in Cham the Papieri and the Röhrliberg sports ground; in
-Baar the Partners Group campus; and a rubber duck and a Zuger Kirschtorte.
+Baar the Partners Group campus; the Golfpark Holzhäusern (golf.py); and a rubber duck and a Zuger Kirschtorte.
 
-ground(lpoly)     land-cover polygons drawn over the survey: [(geometry in LV95, ground class, stripe angle)]
-parts(ground_z)   hand-modelled parts: [(faces, facade style, wall ramp, roof ramp, mesh, noink)], faces as in
-                  render.World.add_part (kind 0 roof, 1 wall; polygons in local a, b and absolute z)
+ground(lpoly, lcls)  land-cover polygons drawn over the survey (lcls: the survey's classes of lpoly):
+                     [(geometry in LV95, ground class, stripe angle)]
+parts(ground_z)      hand-modelled parts: [(faces, facade style, wall ramp, roof ramp, mesh, noink)], faces as in
+                     render.World.add_part (kind 0 roof, 1 wall; polygons in local a, b and absolute z)
 LANDMARK, WALL_RAMP, ROOF_RAMP, FASCIA   colour and facade overrides by EGID
 """
 import math
@@ -19,6 +20,7 @@ import shapely
 from shapely import affinity
 
 import galleries
+import golf
 from common import E0, N0
 
 # ground classes added to the survey's (render.GROUND_RAMP)
@@ -1236,6 +1238,13 @@ def _roehrli_ground():
     return out
 
 
+# ------------------------------------------------------------------ Golfpark Holzhäusern, Risch (golf.py)
+# The tee building of the driving range (Steiner & Partner, 2018): two decks of open tee bays facing the range,
+# white slab edges over dark bays, a green roof with skylights and a few solar panels (SWISSIMAGE).
+_grid([192083025], "w_white", "r_sedum", bay=3.0, win=2.7, floor=3.4, sill=0.25, wh=2.9, ground=0.0, band=0.35,
+      top=0.6, mode=0)
+
+
 # the Siemens boiler-house chimney (survey: Hochkamin, 51 m): white concrete with a dark band at the top
 CHIMNEYS = [((2681508.55, 1225768.95), 1.45, 468.8, 2.4, "w_dark")]
 
@@ -1245,8 +1254,8 @@ def _chimney_parts():
             for (E, N), r, zt, h, ramp in CHIMNEYS]
 
 
-def ground(lpoly):
-    """Land-cover polygons to draw over the survey's (LV95)."""
+def ground(lpoly, lcls):
+    """Land-cover polygons to draw over the survey's (LV95); lcls are the survey classes of lpoly."""
     tree = shapely.STRtree(lpoly)
 
     def find(pt):
@@ -1254,7 +1263,7 @@ def ground(lpoly):
         return lpoly[int(hit[0])] if len(hit) else None
 
     return (_herti(find) + _montana() + _aegeri_ground() + _bf_ground() + _hoerndli_ground()
-            + _strandbad_ground(find) + _roehrli_ground() + galleries.ground())
+            + _strandbad_ground(find) + _roehrli_ground() + golf.ground(lpoly, lcls) + galleries.ground())
 
 
 def parts(ground_z):
@@ -1268,4 +1277,5 @@ def parts(ground_z):
     out += _hoerndli_parts(ground_z)
     out += _oswald_parts() + _chimney_parts() + _metalli_parts() + _pg_parts(ground_z)
     out += _a186_parts() + _hafen_parts()
+    out += golf.parts(ground_z, _box)
     return out

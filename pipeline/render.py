@@ -66,7 +66,7 @@ _gr = {0: "plaza", 1: "asphalt", 2: "pave", 3: "garden", 4: "ballast", 5: "aspha
        16: "reed", 17: "forest", 18: "forest", 19: "meadow", 20: "garden", 21: "rock", 22: "rock", 23: "rock",
        24: "sand", 25: "rock", 100: "wood", 101: "rail", 102: "court", 103: "white",
        104: "lush", 105: "turf", 106: "tartan", 107: "tartan", 108: "yline", 109: "gravel",
-       110: "pave", 111: "court"}
+       110: "pave", 111: "court", 112: "lush", 113: "lush", 114: "sand"}
 for k, v in _gr.items():
     GROUND_RAMP[k] = RAMP_ID[v]
 CROP_RAMPS = np.array([RAMP_ID[n] for n in ("lush", "meadow", "hay", "wheat", "plough")], np.int32)
@@ -354,6 +354,12 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                         tf -= 0.6
                 elif cls == 107 or cls == 111:
                     tf += 2.0
+                elif cls == 112:
+                    # golf fairways: mown in 5.25 m stripes along the hole
+                    s = (-a * math.sin(ang) + b * math.cos(ang)) / 5.25
+                    tf += 0.75 if (int(math.floor(s)) & 1) == 0 else 0.25
+                elif cls == 113:
+                    tf += 1.2       # greens and tees, close-mown
                 elif cls == 108:
                     tf += 0.6
                 elif cls == 2 or cls == 7 or cls == 0 or cls == 110:
@@ -2354,7 +2360,7 @@ class World:
             self.lcls = np.append(self.lcls, k).astype(np.int32)
             self.lang = np.append(self.lang, ang)
         # sports grounds and courts of sites.py (Herti, Institut Montana, Ägeribad)
-        for g, k, an in sites.ground(self.lpoly):
+        for g, k, an in sites.ground(self.lpoly, self.lcls):
             if g.is_empty:
                 continue
             self.lpoly.append(g)
