@@ -30,6 +30,7 @@ from PIL import Image
 from rasterio import features
 from rasterio.transform import from_origin
 
+import galleries
 import sites
 import sprites
 from common import E0, KH, N0, S, SUN, TILE, VIEW, WORK
@@ -65,7 +66,7 @@ _gr = {0: "plaza", 1: "asphalt", 2: "pave", 3: "garden", 4: "ballast", 5: "aspha
        16: "reed", 17: "forest", 18: "forest", 19: "meadow", 20: "garden", 21: "rock", 22: "rock", 23: "rock",
        24: "sand", 25: "rock", 100: "wood", 101: "rail", 102: "court", 103: "white",
        104: "lush", 105: "turf", 106: "tartan", 107: "tartan", 108: "yline", 109: "gravel",
-       110: "pave"}
+       110: "pave", 111: "court"}
 for k, v in _gr.items():
     GROUND_RAMP[k] = RAMP_ID[v]
 CROP_RAMPS = np.array([RAMP_ID[n] for n in ("lush", "meadow", "hay", "wheat", "plough")], np.int32)
@@ -193,7 +194,7 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
           ground, gr_a0, gr_b1, gr_res, pcls, pang, gdist, gtop,
           crop, cr_a0, cr_b1, ground_ramp, crop_ramps, lk, lk_a0, lk_b1,
           # buildings
-          nB, b_kind, b_bld, b_surf, b_n, bld_roof, surf_ramp, bld_wall, bld_style, bld_base, bld_top,
+          nB, b_kind, b_bld, b_surf, b_n, bld_roof, surf_ramp, bld_wall, bld_style, bld_base, bld_top, bld_grid,
           pv, pv_c0, pv_r0, w_u0, w_off, w_n, w_top, w_ua, w_ub,
           # structures
           nS, s_kind, s_n,
@@ -351,7 +352,7 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                 elif cls == 106:
                     if h32(gx, gy, 13) < 0.1:
                         tf -= 0.6
-                elif cls == 107:
+                elif cls == 107 or cls == 111:
                     tf += 2.0
                 elif cls == 108:
                     tf += 0.6
@@ -467,6 +468,8 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                     pz = int(math.floor(zrel * KH_))
                     win = False
                     lit = False
+                    wramp = RID_WINDOW
+                    wmode = 0
                     t = quant(tf, gx, gy, bayer)
                     if style == 6:
                         # timber barn: vertical boards
@@ -490,6 +493,8 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                             bayw = 3.3
                         elif style == 26:
                             bayw = 4.6
+                        elif style == 31:
+                            bayw = bld_grid[bi, 0]
                         else:
                             bayw = 99.0
                         nbay = max(1, int(fl / bayw + 0.5))
@@ -754,6 +759,92 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                                         lit = True
                             elif pu % 2 == 0:
                                 t -= 1
+                        elif style == 29:
+                            # Residenz Rigiblick, Walchwil: a white slab edge at every floor (3.2 m); between the
+                            # slabs glass ribbons and panels of silver metal with vertical ribs, shifted floor by floor
+                            fz = zrel % 3.2
+                            if ztop < 0.45 or fz < 0.45:
+                                ramp = RID_WHITE_W
+                                t += 1
+                            elif kpx > 0.5 and h32(int(fu / 3.4), int(zrel / 3.2) + 13 * (bi % 997), 41) < 0.42:
+                                win = True
+                                if fz > 2.2 and h32(int(fu / 1.7), int(zrel / 3.2), bi % 9973) < 0.12:
+                                    lit = True
+                            elif pu % 2 == 0:
+                                t -= 1
+                        elif style == 30:
+                            # Fischbrutanlage Walchwil: teal horizontal boards with white fish drawn on them over a
+                            # white rendered plinth, a band of small windows under the eaves
+                            if zrel < 1.7:
+                                ramp = RID_WHITE_W
+                                t += 1
+                            elif 0.55 < ztop < 1.25 and kpx > 0.5 and (fu % 2.6) < 1.5:
+                                win = True
+                            elif kpx > 0.5 and 2.2 < zrel and ztop > 1.6 and h32(int(fu / 1.1), int(zrel / 0.45), bi % 997) < 0.07:
+                                ramp = RID_WHITE_W
+                                t = 5
+                            elif pz % 2 == 0:
+                                t -= 1
+                        elif style == 31:
+                            # parametric grid facade (sites.GRID): a glazed ground floor between piers, then
+                            # floors of bays with a slab band, windows between piers (staggered, arched, blinds)
+                            # and a top band, plain or glazed
+                            G0 = bld_grid[bi]
+                            gfh = G0[5]
+                            fh = G0[2]
+                            if ztop < G0[11]:
+                                if G0[12] >= 0.0:
+                                    ramp = int(G0[12])
+                                if G0[13] > 0.5 and kpx > 0.5 and 0.2 < ztop < G0[11] - 0.25 and abs(cx) < 0.5 * bw - 0.12:
+                                    t = 2 + (1 if lam > 0.4 else 0) - (1 if shadow else 0)
+                                else:
+                                    t += 1
+                            elif gfh > 0.0 and zrel < gfh:
+                                pw = bw - G0[1] if G0[1] < bw - 0.25 else 0.25
+                                if kpx > 0.5 and 0.12 < zrel < gfh - 0.35 and abs(cx) < 0.5 * (bw - pw):
+                                    win = True
+                                    if zrel > 1.0 and h32(ib, bi % 9973, 17) < 0.35:
+                                        lit = True
+                                elif G0[8] >= 0.0:
+                                    ramp = int(G0[8])
+                            else:
+                                zf = zrel - gfh if gfh > 0.0 else zrel
+                                fi = int(math.floor(zf / fh))
+                                fz = zf - fi * fh
+                                us = fu + (fi % 2) * G0[10] * bw
+                                ib2 = int(math.floor(us / bw))
+                                cx2 = us - ib2 * bw - 0.5 * bw
+                                hw = 0.5 * G0[1]
+                                wtop = G0[3] + G0[4]
+                                inw = kpx > 0.5 and abs(cx2) < hw and G0[3] <= fz < wtop and ztop > 0.25
+                                if inw and G0[14] > 0.5 and ztop < fh + 0.6:
+                                    dz = fz - (wtop - hw)
+                                    if dz > 0.0 and dz * dz + cx2 * cx2 > hw * hw:
+                                        inw = False
+                                if fz < G0[6]:
+                                    if G0[7] >= 0.0:
+                                        ramp = int(G0[7])
+                                    t += 1
+                                elif inw and G0[9] > 2.5:
+                                    # a regular checker of two panel colours (no windows)
+                                    if (ib2 + fi) % 2 == 0:
+                                        ramp = int(G0[16])
+                                    elif G0[15] >= 0.0:
+                                        ramp = int(G0[15])
+                                elif inw:
+                                    wmode = int(G0[9])
+                                    if wmode == 2 and h32(ib2, fi + 31 * (bi % 997), 43) < G0[17]:
+                                        # a lowered blind or a closed panel
+                                        ramp = int(G0[16]) if G0[16] >= 0.0 else RID_MESH
+                                        t = (1 if shadow else 2) + (1 if lam > 0.5 else 0)
+                                    else:
+                                        win = True
+                                        if G0[15] >= 0.0:
+                                            wramp = int(G0[15])
+                                        if fz > G0[3] + 0.5 * G0[4] and h32(ib2, fi, bi % 9973) < 0.1:
+                                            lit = True
+                                elif G0[8] >= 0.0:
+                                    ramp = int(G0[8])
                         elif style == 18:
                             # plain render; on the tower's west face the arms of Zug (white, a blue fess)
                             if onx < -0.6 and abs(cx) < 0.5 and 1.2 < zrel < 2.6 and kpx > 0.5:
@@ -935,11 +1026,13 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                         wt = 1 if not shadow else 0
                         if lit:
                             wt = 3
-                        elif style == 3 or style == 2 or style == 11 or style == 21 or style == 22:
+                        elif style == 3 or style == 2 or style == 11 or style == 21 or style == 22 or style == 29:
                             wt = 2 + (1 if lam > 0.5 else 0) - (1 if shadow else 0)
+                        elif style == 31 and wmode >= 1:
+                            wt = 2 + wmode - 1 + (1 if lam > 0.5 else 0) - (1 if shadow else 0)
                         elif style == 12 or style == 16:
                             wt = 0
-                        out[py, px] = tone_idx(RID_WINDOW, wt, rbase, rlen)
+                        out[py, px] = tone_idx(wramp, wt, rbase, rlen)
                     else:
                         out[py, px] = tone_idx(ramp, t, rbase, rlen)
             elif tid < nT + nB + nS:
@@ -1474,7 +1567,9 @@ def wall_style(info):
     17 glasshouse, 18 plain render, 19 Coop City core (frosted glass, shop front, lettering),
     20 Coop City mesh box, 21 Coop City glass box, 22 Coop City top floor, 23 plain (aviaries and the
     parts of sites.py), 24 Regierungsgebäude, 25 Hauptpost, 26 St. Jakob Cham, 27 Ägeribad (timber slats over
-    glazing), 28 painted colour fields with a niche (Katastrophenbucht)."""
+    glazing), 28 painted colour fields with a niche (Katastrophenbucht), 29 white floor slabs, glass ribbons and
+    ribbed metal panels (Residenz Rigiblick, Walchwil), 30 boards over a white plinth, a band of small windows
+    under the eaves (Fischbrutanlage Walchwil), 31 parametric grid (sites.GRID: bays, floors, windows, bands)."""
     egid = info["egid"]
     if egid in LANDMARK:
         return LANDMARK[egid][0]
@@ -1487,6 +1582,8 @@ def wall_style(info):
     k = info["gklas"]
     art = info["art"]
     era = info["gbaup"]
+    if art == "Hochkamin":
+        return 23
     if art in ("Sakrales Gebaeude", "Kapelle", "Sakraler Turm") or k == 1272:
         return 7
     # swissBUILDINGS3D tags some 20 m halls "Hochhaus"; a tower here is 25 m or more
@@ -1525,12 +1622,33 @@ WALLS_TOWER_OLD = ["w_conc", "w_white", "w_cream", "w_grey", "w_white"]
 WALLS_TOWER_NEW = ["w_white", "w_grey", "w_conc", "w_white", "w_cream"]
 
 
+GRID_N = 18
+
+
+def grid_row(g):
+    """sites.GRID entry (a dict) as the kernel's GRID_N parameters, ramps by id (-1: the facade's own ramp).
+    Keys: bay, win (window width), floor (height), sill, wh (window height), ground (glazed ground floor height),
+    band (slab band at the foot of each floor) and band_ramp, pier_ramp, mode (0 dark windows, 1 reflective
+    glass, 2 glass with closed panels or blinds: closed ramp, closed_frac, 3 a checker of glass and closed ramps
+    without windows), stagger (fraction of a bay, every
+    other floor), top (band under the roof edge) with top_ramp and top_glass, arch (round heads on the top floor),
+    glass (window ramp)."""
+    rid = lambda n: float(RAMP_ID[n]) if n else -1.0
+    return np.array([g["bay"], g["win"], g["floor"], g.get("sill", 0.0), g.get("wh", g["floor"]), g.get("ground", 0.0),
+                     g.get("band", 0.0), rid(g.get("band_ramp")), rid(g.get("pier_ramp")), g.get("mode", 0),
+                     g.get("stagger", 0.0), g.get("top", 0.0), rid(g.get("top_ramp")), 1.0 if g.get("top_glass") else 0.0,
+                     1.0 if g.get("arch") else 0.0, rid(g.get("glass")), rid(g.get("closed")), g.get("closed_frac", 0.42)],
+                    np.float64)
+
+
 def wall_ramp(info, style, i):
     rng = (info["egid"] or i) * 2654435761 % 4294967296
     if info["egid"] in LANDMARK:
         return RAMP_ID[LANDMARK[info["egid"]][1]]
     if info["egid"] in sites.WALL_RAMP:
         return RAMP_ID[sites.WALL_RAMP[info["egid"]]]
+    if info["art"] == "Hochkamin":
+        return RAMP_ID["w_conc"]
     if style in (6, 11, 12):
         return RAMP_ID["w_wood"]   # timber; also the dark bronze of the arena and Uptown
     if style == 7:
@@ -1646,10 +1764,20 @@ class World:
         self.b_surf = d["tri_s"]
         self.b_n = d["tri_n"].astype(np.float64)
         info = json.loads(str(d["info"]))
+        # survey buildings without an EGID that sites.py styles: a stand-in EGID by plan centre
+        bc = 0.5 * (d["bmin"][:, :2] + d["bmax"][:, :2]) + [E0, N0]
+        for key, (E, N) in sites.NO_EGID.items():
+            for i in np.nonzero(np.hypot(bc[:, 0] - E, bc[:, 1] - N) < 3.0)[0]:
+                if info[i]["egid"] == 0:
+                    info[i]["egid"] = key
         self.info = info
         nb_ = len(info)
         self.bld_style = np.array([wall_style(b) for b in info], np.int32)
         self.bld_wall = np.array([wall_ramp(b, self.bld_style[i], i) for i, b in enumerate(info)], np.int32)
+        self.bld_grid = np.zeros((nb_, GRID_N), np.float64)
+        for i, b in enumerate(info):
+            if b["egid"] in sites.GRID:
+                self.bld_grid[i] = grid_row(sites.GRID[b["egid"]])
         self.bmin = d["bmin"].astype(np.float64)
         self.bmax = d["bmax"].astype(np.float64)
         surf_ramp = np.load(WORK / "surf_ramp.npy").astype(np.int32)
@@ -1669,18 +1797,20 @@ class World:
                 zt = self.bv[self.bt[rt]][:, :, 2].mean(1)
                 rt = rt[(zt > zmin) & (zt <= zmax)]
                 self.surf_ramp[plane[rt]] = RAMP_ID[ramp]
+        # the house walls that reach down into the road galleries of the Zugerstrasse, Walchwil
+        galleries.clip_walls(self.bv, self.bt, self.b_kind, self.b_bld, info)
         # the arena's roof overhangs its walls; its light grey edge band hangs from the roof outline
         bands = []
-        for egid, (depth, ramp) in FASCIA.items():
+        for egid, (depth, ramp, *sty) in FASCIA.items():
             for bi in np.nonzero(egids == egid)[0]:
                 if egid in sites.FASCIA:
-                    bands.append((self.add_fascia(bi, depth, ramp, as_part=True), ramp))
+                    bands.append((self.add_fascia(bi, depth, ramp, as_part=True), ramp, sty[0] if sty else 6))
                 else:
                     self.add_fascia(bi, depth, ramp)
         self.mesh_bld, self.noink_bld = [], []
-        for faces, ramp in bands:          # timber top storeys (style 6: vertical boards)
+        for faces, ramp, sty in bands:     # timber top storeys (style 6: vertical boards), roof slab edges
             if faces:
-                self.add_part(faces, 6, ramp, "r_brown")
+                self.add_part(faces, sty, ramp, "r_brown")
         self.add_landmark_parts()
         # motorway sign gantries, announcement boards and exit signs (motorway.py)
         f = WORK / "signs.pkl"
@@ -1819,7 +1949,7 @@ class World:
         r = int((GY0 - (b + N0)) / 2)
         return float(self.dtm[r, c])
 
-    def add_part(self, faces, style, wall, roof, mesh=False, noink=False):
+    def add_part(self, faces, style, wall, roof, mesh=False, noink=False, grid=None):
         """Append a hand-modelled part as its own pseudo-building: faces are (kind, planar polygon in local
         a, b and absolute z); kind 0 roof (lit from above), 1 wall. A mesh part is drawn as a see-through
         lattice and casts no shadow; mesh and noink parts get no outline. Returns the new building index."""
@@ -1832,6 +1962,7 @@ class World:
         cen = allp.mean(0)
         self.bld_style = np.append(self.bld_style, style).astype(np.int32)
         self.bld_wall = np.append(self.bld_wall, RAMP_ID[wall]).astype(np.int32)
+        self.bld_grid = np.vstack([self.bld_grid, grid_row(grid) if grid else np.zeros(GRID_N)])
         self.bmin = np.vstack([self.bmin, allp.min(0)])
         self.bmax = np.vstack([self.bmax, allp.max(0)])
         verts, tris, kinds, surfs, nrm = [], [], [], [], []
@@ -2390,7 +2521,7 @@ class World:
         win = shapely.box(a_lo + E0, b_lo + N0, a_hi + E0, b_hi + N0)
         ids = np.sort(self.ltree.query(win))       # survey order: each track's rails over its sleepers
         trf = from_origin(ga0 + E0, gb1 + N0, GR, GR)
-        pri = (self.lcls[ids] >= 100).astype(np.int32) + np.isin(self.lcls[ids], (103, 107, 108))
+        pri = (self.lcls[ids] >= 100).astype(np.int32) + np.isin(self.lcls[ids], (103, 107, 108, 111))
         order = ids[np.argsort(pri, kind="stable")]
         if len(order):
             ground = features.rasterize(((self.lpoly[i], int(i)) for i in order), out_shape=(gh, gw),
@@ -2469,7 +2600,7 @@ class World:
               ground, ga0, gb1, GR, self.lcls, self.lang, dist, gtop,
               crop, cr_a0, cr_b1, GROUND_RAMP, CROP_RAMPS, lk, lk_a0, lk_b1,
               nB, b_kind_c, self.b_bld[bsel], self.b_surf[bsel], self.b_n[bsel],
-              self.surf_ramp, self.surf_ramp, self.bld_wall, self.bld_style, self.bmin[:, 2], self.bmax[:, 2],
+              self.surf_ramp, self.surf_ramp, self.bld_wall, self.bld_style, self.bmin[:, 2], self.bmax[:, 2], self.bld_grid,
               self.pv, float(E0 - GX0), float(GY0 - N0),
               self.w_u0[bsel], self.w_off[bsel], self.w_n[bsel], self.w_top, self.w_ua[bsel], self.w_ub[bsel],
               nS, self.s_kind[ssel], self.s_n[ssel],

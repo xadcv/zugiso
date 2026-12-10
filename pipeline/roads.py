@@ -28,6 +28,7 @@ import numpy as np
 import shapely
 from scipy.spatial import cKDTree
 
+import galleries
 from common import E0, KH, N0, REPO, S, WORK, canton_lv95
 from fetch_rasters import GX0, GY0, open_mm
 
@@ -482,7 +483,7 @@ def covers(parts, extra=()):
     P = b["verts"][b["tris"][keep]].astype(np.float64)
     st = np.load(WORK / "struct.npz")
     D = st["verts"][st["tris"][st["kind"] == 2]].astype(np.float64)
-    P = np.concatenate([P, D])
+    P = np.concatenate([P, D, galleries.tris()])
     print(len(P), "roof, wall and deck triangles")
     _, _, cast = _kernels()
     start, idx, x0, y0, nx, ny = grid_index(P, 16.0)
@@ -583,6 +584,9 @@ def main():
     parts = [r for r in parts if r["cls"] != CLS["3m Strasse"] or r["urban"]]
     for r in parts:
         r["hidden"] = r["art"] in HIDE_ART or r["stufe"] < 0
+        # the open galleries of the Zugerstrasse in Walchwil are drawn: cars show between the columns
+        if r["art"] == "Galerie" and galleries.covers_line(r["xy"][:, 0], r["xy"][:, 1]):
+            r["hidden"] = False
     npos = nodes_of(parts, canton.boundary)
     # one height per junction
     nz = defaultdict(list)

@@ -58,6 +58,8 @@ def prep_trees(dtm):
     kind[(h < 4.5) & (kind != 1)] = 3
     kind[(lc == 18) & (kind == 0)] = 4
     z = dtm_at(dtm, E, N)
+    import galleries
+    z = galleries.tree_z(E, N, z)          # on a gallery's slab, not on the road cut under it
     # the terrain model has no bridges, so the canopy model reads a deck as vegetation: drop crowns
     # inside a bridge outline (1 m around it) that do not rise 3 m clear of the deck
     bp = WORK / "bridges.pkl"
@@ -712,6 +714,21 @@ def prep_grade():
         low = G[rr, cc] < top - 1.0
         G[rr[low], cc[low]] = top
         n += int(low.sum())
+    # narrow platforms that the 2 m terrain smears into the slope behind them: nodes in the pad (and off the
+    # track bed) are set to its level
+    for g, z, keep in sites.pads():
+        x0, y0, x1, y1 = g.bounds
+        cc, rr = np.meshgrid(np.arange(int((x0 - GX0) / 2), int((x1 - GX0) / 2) + 1),
+                             np.arange(int((GY0 - y1) / 2), int((GY0 - y0) / 2) + 1))
+        cc, rr = cc.ravel(), rr.ravel()
+        E, N = GX0 + (cc + 0.5) * 2.0, GY0 - (rr + 0.5) * 2.0
+        inn = shapely.contains_xy(g, E, N) & ~shapely.contains_xy(keep, E, N)
+        n += int((np.abs(G[rr[inn], cc[inn]] - z) > 0.3).sum())
+        G[rr[inn], cc[inn]] = z
+    # the open road galleries of the Zugerstrasse in Walchwil: the terrain model carries the slab of no. 94 as
+    # ground; under it the terrain is cut down to the road
+    import galleries
+    n += galleries.cut(G, GX0, GY0)
     D[:] = G
     D.flush()
     print(len(lines), "TLM lines,", len(zone), "bridge zones,", n, "terrain nodes graded by more than 0.3 m")

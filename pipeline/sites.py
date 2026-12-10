@@ -1,6 +1,11 @@
-"""Places drawn over the survey from the SWISSIMAGE orthophoto, swissSURFACE3D, the cadastral survey and photographs
-(Wikimedia Commons): the Herti sports grounds, Institut Montana, the Ägeribad, the Feldhof estate, the
-Katastrophenbucht and the Reformierte Kirche ("English church"); and a rubber duck and a Zuger Kirschtorte.
+"""Places drawn over the survey from the SWISSIMAGE orthophoto, swissSURFACE3D, the cadastral survey, OpenStreetMap
+and photographs (Wikimedia Commons, KartaView, architects' and owners' pages): the Herti sports grounds, Institut
+Montana, the Ägeribad, the Feldhof estate, the Katastrophenbucht and the Reformierte Kirche ("English church"); in
+Zug the facades of Johnson & Johnson, Park Tower, the Metalli, the Siemens site, the Zug-Schleife, the Untermüli,
+the Neuhofstrasse, Partners Group and V-ZUG, St. Oswald's spire, the Stierenmarkt, the Strandbad, the boats in the
+Bootshafen and the lakeside of the Artherstrasse; in Walchwil the Residenz Rigiblick, the fish hatchery and the
+Hörndli halt (the road galleries are in galleries.py); in Cham the Papieri and the Röhrliberg sports ground; in
+Baar the Partners Group campus; and a rubber duck and a Zuger Kirschtorte.
 
 ground(lpoly)     land-cover polygons drawn over the survey: [(geometry in LV95, ground class, stripe angle)]
 parts(ground_z)   hand-modelled parts: [(faces, facade style, wall ramp, roof ramp, mesh, noink)], faces as in
@@ -13,6 +18,7 @@ import numpy as np
 import shapely
 from shapely import affinity
 
+import galleries
 from common import E0, N0
 
 # ground classes added to the survey's (render.GROUND_RAMP)
@@ -442,6 +448,10 @@ def replaced(V, T, K, Bi, info, bmin, bmax):
     sel = np.isin(Bi[cand], bare) | ((zmx < z1) & (c[:, 0] > a0) & (c[:, 0] < a1) & (c[:, 1] > b0) & (c[:, 1] < b1))
     drop = np.zeros(len(T), bool)
     drop[cand[sel]] = True
+    for e, zmin in DROP:
+        for bi in np.nonzero(egid == e)[0]:
+            t = np.nonzero(Bi == bi)[0]
+            drop[t[V[T[t]][:, :, 2].min(1) > zmin]] = True
     roofs = [p for p, k in zip(P[sel], K[cand[sel]]) if k == 0]
     return drop, roofs
 
@@ -625,6 +635,615 @@ ROOF_RAMP = ([(e, "r_sedum", -1e9, 1e9) for e in FELDHOF]
 # Institut Montana's top storey is dark timber: a band hung from the eaves
 FASCIA = {319516: (3.0, "w_wood")}
 
+# ------------------------------------------------------------------ Walchwil, Zugerstrasse
+# Residenz Rigiblick, Zugerstrasse 48-54 (Atelier Burkhalter Sumi with Oxid Architektur, 2013 competition, finished
+# 2022; photographs espazium.ch 2024): four butterfly-plan houses on the slope, white floor slabs, glass ribbons
+# between silver ribbed metal panels, thin white roof slabs over a planted roof with solar panels.
+RIGIBLICK = [191501152, 191501092, 191501093, 191500972]
+# Fischbrutanlage (EGID 318830; KartaView 2019): teal horizontal boards with white fish on a white plinth, small
+# windows under the eaves, dark brown tiles. Its neighbour to the south (Mehrfamilienhaus, 191475572): dark slate
+# shingles over a white plinth. Zugerstrasse 94 (101494665), the house over the road gallery: white, glazed, a
+# planted flat roof.
+LANDMARK.update({e: (29, "w_mesh") for e in RIGIBLICK})
+LANDMARK.update({318830: (30, "p_teal"), 191475572: (0, "r_slate"), 101494665: (2, "w_white")})
+ROOF_RAMP += ([(e, "r_sedum", -1e9, 1e9) for e in RIGIBLICK]
+              + [(318830, "r_brown", -1e9, 1e9), (101494665, "r_sedum", -1e9, 1e9)])
+# (depth, ramp, facade style): the white edge of the Rigiblick roof slabs
+FASCIA.update({e: (0.4, "w_white", PLAIN) for e in RIGIBLICK})
+
+# ------------------------------------------------------------------ Walchwil, Hörndli halt
+# Haltestelle Walchwil Hörndli (OSM ways 941433093 platform, 941433092 shelter, 1365633195/6 retaining walls;
+# SWISSIMAGE): one side platform, 85 m by 3 m, on the north-east side of the double track, 0.55 m over the rail
+# heads; behind it a retaining wall up to the Oberdorfstrasse sidewalk, 2.5 m higher, with the platform lamps
+# along its foot; a small glass shelter with a flat roof and the ticket machine at the south-east end, steps up
+# to the road. The terrain model smears the 3 m platform into the slope; prep.prep_grade levels it (pads()).
+HOE_PLATFORM = [(2680931.0, 1218043.0), (2680930.6, 1218042.4), (2680934.4, 1218039.5), (2680935.8, 1218041.3),
+                (2680941.9, 1218035.9), (2680941.0, 1218034.7), (2680944.8, 1218031.7), (2680954.2, 1218025.1),
+                (2680953.1, 1218023.3), (2680941.5, 1218031.0), (2680934.4, 1218036.1), (2680922.9, 1218045.3),
+                (2680913.9, 1218052.9), (2680904.0, 1218062.0), (2680891.5, 1218074.5), (2680894.0, 1218076.8),
+                (2680912.2, 1218059.3)]
+HOE_SHELTER_OUTLINE = [(2680934.4, 1218039.5), (2680930.6, 1218042.4), (2680931.0, 1218043.0), (2680932.0, 1218044.3),
+                       (2680935.8, 1218041.3)]
+HOE_Z = 438.2
+HOE_SHELTER = dict(c=(2680933.2, 1218041.9), e=(3.8, -2.9), hu=2.4, hv=1.15)
+HOE_MACHINE = (2680934.8, 1218040.6)
+# the retaining wall behind the platform; the lower side is on the right of the line's direction (track side)
+HOE_WALLS = [[(2680894.0, 1218076.8), (2680912.2, 1218059.3), (2680931.0, 1218043.0)]]
+HOE_SIGN = 24.0             # station name board: metres along the wall from its north-west end
+# The Oberdorfstrasse leaves the Zugerstrasse, enters a curved tunnel (OSM 94173067, swissTLM3D) under the
+# meadow and the double track and comes out on the north-east side, from where it climbs beside the track past
+# the platform. The survey still draws the road over the covered part (an open cutting before the double-track
+# works); the orthophoto shows meadow there. Road levels at the portals from swissTLM3D.
+HOE_TUNNEL = [(2680999.6, 1217961.7), (2681008.9, 1217959.6), (2681015.9, 1217959.1), (2681021.8, 1217960.7),
+              (2681027.8, 1217965.1), (2681031.2, 1217969.2), (2681033.1, 1217973.4), (2681034.6, 1217977.6),
+              (2681035.2, 1217981.4), (2681034.9, 1217984.9), (2681033.1, 1217990.6), (2681031.6, 1217993.0)]
+# the old cutting east of the south-west portal (survey road and sidewalk), now meadow over the tunnel
+HOE_CUT = [(2680999.8, 1217956.0), (2681021.0, 1217953.0), (2681024.5, 1217958.0), (2681018.5, 1217966.0),
+           (2680999.8, 1217971.5)]
+HOE_PORTALS = [(0, 419.8, 427.2), (-1, 426.5, 433.0)]     # (end of HOE_TUNNEL, road level, top of the headwall)
+
+
+def pads():
+    """Flat pads that prep.prep_grade levels the terrain to: (LV95 polygon, z, polygon of nodes to keep): the
+    Hörndli platform and the road at the mouths of the Oberdorfstrasse tunnel."""
+    g = _hoe_platform()
+    out = [(g.buffer(0.7, join_style="mitre"), HOE_Z, _tracks_near(g).buffer(1.5))]
+    # the road in front of the tunnel portals, which the 2 m terrain buries in the slope over the portal
+    T = np.array(HOE_TUNNEL)
+    for end, zr, _ in HOE_PORTALS:
+        q = T[end]
+        t = T[1] - T[0] if end == 0 else T[-2] - T[-1]
+        t /= np.hypot(*t)
+        n = np.array([-t[1], t[0]])
+        mouth = shapely.Polygon([q - 4.0 * t - 2.6 * n, q + 0.3 * t - 2.6 * n, q + 0.3 * t + 2.6 * n, q - 4.0 * t + 2.6 * n])
+        out.append((mouth, zr, shapely.Polygon()))
+    return out
+
+
+def _hoe_platform():
+    """The platform with the shelter's notch filled (LV95)."""
+    return shapely.Polygon(HOE_PLATFORM).union(shapely.Polygon(HOE_SHELTER_OUTLINE).buffer(0.05)).buffer(0)
+
+
+def _tracks_near(g, d=10.0):
+    """Survey track centrelines near g, as one geometry."""
+    import pickle
+    from common import WORK
+    ra = pickle.load(open(WORK / "rails_av.pkl", "rb"))
+    box = g.buffer(d)
+    return shapely.union_all([shapely.LineString(t) for t in ra["tracks"]
+                              if len(t) > 1 and shapely.LineString(t).intersects(box)])
+
+
+def _safety_band(g, trk):
+    """The white line 0.8 to 1.3 m in from the platform edge, where that edge faces a track (within 3.4 m of
+    its centreline; the edge stands 1.65 to 1.8 m from it)."""
+    band = g.buffer(-0.8, join_style="mitre").difference(g.buffer(-1.3, join_style="mitre"))
+    return band.intersection(trk.buffer(3.4))
+
+
+def _hoerndli_ground():
+    g = _hoe_platform()
+    trk = _tracks_near(g)
+    # meadow over the road tunnel, off the track bed
+    tun = shapely.LineString(HOE_TUNNEL)
+    p0, p1 = np.array(HOE_TUNNEL[0]), np.array(HOE_TUNNEL[1])
+    t = (p1 - p0) / np.hypot(*(p1 - p0))
+    beyond = shapely.Polygon([p0 + 60 * np.array([-t[1], t[0]]), p0 - 60 * np.array([-t[1], t[0]]),
+                              p0 - 60 * np.array([-t[1], t[0]]) + 80 * t, p0 + 60 * np.array([-t[1], t[0]]) + 80 * t])
+    cover = (tun.buffer(4.5, cap_style="flat").union(shapely.Polygon(HOE_CUT)).intersection(beyond)
+             .difference(_tracks_near(tun, 30.0).buffer(3.2)))
+    return [(g, PLATFORM, 0.0), (_safety_band(g, trk), WHITE, 0.0), (cover, 13, 0.0)]
+
+
+def _wall_runs(line, ground_z, step=6.0):
+    """A retaining wall along a line, in pieces of at most step m: (a, b, base, top) in local coordinates;
+    the foot from the terrain 1.2 m to the right, the top from the terrain 1.5 m to the left."""
+    out = []
+    ln = shapely.LineString(line)
+    n = max(1, int(math.ceil(ln.length / step)))
+    for i in range(n):
+        a = np.array(ln.interpolate(i * ln.length / n).coords[0]) - [E0, N0]
+        b = np.array(ln.interpolate((i + 1) * ln.length / n).coords[0]) - [E0, N0]
+        t = (b - a) / np.hypot(*(b - a))
+        nl = np.array([-t[1], t[0]])
+        m = (a + b) / 2
+        base = min(ground_z(*(m - 1.2 * nl)), ground_z(*(a - 1.2 * nl)), ground_z(*(b - 1.2 * nl))) - 0.3
+        top = (ground_z(*(m + 1.5 * nl)) + ground_z(*(a + 1.5 * nl)) + ground_z(*(b + 1.5 * nl))) / 3 + 0.25
+        out.append((a, b, base, top))
+    return out
+
+
+def _hoerndli_parts(ground_z):
+    out = []
+    g = affinity.translate(_hoe_platform(), -E0, -N0)
+    P = np.asarray(g.exterior.coords)[:-1]
+    # the concrete platform edge over the track: a 0.3 m kerb from the ballast to the paving
+    trk = affinity.translate(_tracks_near(_hoe_platform()), -E0, -N0)
+    for i in range(len(P)):
+        a, b = P[i], P[(i + 1) % len(P)]
+        L = np.hypot(*(b - a))
+        if L < 1.0 or trk.distance(shapely.Point((a + b) / 2)) > 2.4:
+            continue
+        t = (b - a) / L
+        f = np.array([-t[1], t[0]])
+        if not g.contains(shapely.Point((a + b) / 2 + 0.3 * f)):
+            f = -f
+        out.append((_box((a + b) / 2 + 0.15 * f, t, L / 2, 0.15, HOE_Z - 0.8, HOE_Z + 0.03), PLAIN, "w_conc",
+                    "r_light", False, False))
+    # retaining walls up to the road
+    for line in HOE_WALLS:
+        for a, b, base, top in _wall_runs(line, ground_z):
+            t = (b - a) / np.hypot(*(b - a))
+            nl = np.array([-t[1], t[0]])
+            out.append((_box((a + b) / 2 + 0.2 * nl, t, np.hypot(*(b - a)) / 2 + 0.05, 0.2, base, top), PLAIN,
+                        "w_conc", "r_light", False, False))
+    # lamps along the foot of the wall, every 14 m
+    w = shapely.LineString(np.array(HOE_WALLS[0]) - [E0, N0])
+    for s in np.arange(5.0, w.length, 14.0):
+        p = np.array(w.interpolate(s).coords[0])
+        q = np.array(w.interpolate(min(s + 0.5, w.length)).coords[0]) - np.array(w.interpolate(s - 0.5).coords[0])
+        t = q / np.hypot(*q)
+        nl = np.array([-t[1], t[0]])
+        c = p - 0.45 * nl
+        out.append((_box(c, t, 0.07, 0.07, HOE_Z, HOE_Z + 4.3), PLAIN, "w_grey", "r_light", False, True))
+        out.append((_box(c - 0.25 * nl, t, 0.12, 0.35, HOE_Z + 4.2, HOE_Z + 4.35), PLAIN, "w_grey", "white", False,
+                    True))
+    # the shelter: glass back and ends, a flat dark roof on four posts
+    S = HOE_SHELTER
+    c = np.array(S["c"]) - [E0, N0]
+    e = np.array(S["e"]) / np.hypot(*S["e"])
+    f = np.array([-e[1], e[0]])            # towards the wall
+    if trk.distance(shapely.Point(c + f)) < trk.distance(shapely.Point(c)):
+        f = -f
+    hu, hv, zt = S["hu"], S["hv"], HOE_Z + 2.45
+    out.append((_box(c, e, hu + 0.1, hv + 0.1, zt, zt + 0.18), PLAIN, "w_grey", "r_slate", False, False))
+    out.append((_box(c + (hv - 0.05) * f, e, hu, 0.04, HOE_Z, zt), PLAIN, "w_glass", "r_light", False, False))
+    for s in (-1, 1):
+        out.append((_box(c + s * (hu - 0.05) * e + 0.25 * f, e, 0.04, hv - 0.3, HOE_Z, zt), PLAIN, "w_glass",
+                    "r_light", False, False))
+        for t in (-1, 1):
+            out.append((_box(c + s * hu * e + t * hv * f, e, 0.06, 0.06, HOE_Z, zt), PLAIN, "w_grey", "r_light",
+                        False, True))
+    out.append((_box(c + 0.4 * f, e, hu - 0.5, 0.22, HOE_Z + 0.42, HOE_Z + 0.5), PLAIN, "w_wood", "wood", False,
+                True))
+    m = np.array(HOE_MACHINE) - [E0, N0]
+    out.append((_box(m, e, 0.32, 0.22, HOE_Z, HOE_Z + 1.8), PLAIN, "w_crimson", "r_light", False, False))
+    # station name board on two posts, parallel to the track
+    p = np.array(w.interpolate(HOE_SIGN).coords[0])
+    t = np.array(w.interpolate(HOE_SIGN + 0.5).coords[0]) - np.array(w.interpolate(HOE_SIGN - 0.5).coords[0])
+    t /= np.hypot(*t)
+    nl = np.array([-t[1], t[0]])
+    c = p - 0.9 * nl
+    for s in (-1, 1):
+        out.append((_box(c + s * 0.75 * t, t, 0.05, 0.05, HOE_Z, HOE_Z + 2.0), PLAIN, "w_grey", "r_light", False, True))
+    out.append((_box(c - 0.06 * nl, t, 1.0, 0.04, HOE_Z + 2.0, HOE_Z + 2.5), PLAIN, "w_signb", "r_light", False, True))
+    # tunnel portals of the Oberdorfstrasse: a concrete headwall with the dark opening
+    T = np.array(HOE_TUNNEL) - [E0, N0]
+    for end, zr, ztop in HOE_PORTALS:
+        q = T[end]
+        t = T[1] - T[0] if end == 0 else T[-2] - T[-1]
+        t /= np.hypot(*t)                       # into the tunnel
+        nrm = np.array([-t[1], t[0]])
+        out.append((_box(q + 0.35 * t, nrm, 3.8, 0.35, zr - 0.4, ztop), PLAIN, "w_conc", "r_light", False, False))
+        out.append((_box(q - 0.04 * t, nrm, 2.6, 0.04, zr, zr + 4.3), PLAIN, "ink", "ink", False, True))
+    return out
+
+
+# ------------------------------------------------------------------ Zug, facades by table (render style 31)
+# GRID: egid -> parameters of the parametric grid facade (render.grid_row): bay, win (window width), floor, sill,
+# wh (window height), ground (glazed ground floor), band (slab band), mode (0 dark windows, 1 glass, 2 glass with
+# closed panels, 3 a checker of panels), stagger, top (band under the roof edge), arch, and the ramps of piers,
+# bands, glass and panels.
+# Sources: photographs (Wikimedia Commons, architects' and owners' pages, espazium.ch), the SWISSIMAGE orthophoto.
+GRID = {}
+
+
+def _grid(egids, ramp, roof=None, **g):
+    for e in egids:
+        GRID[e] = g
+        LANDMARK[e] = (31, ramp)
+        if roof:
+            ROOF_RAMP.append((e, roof, -1e9, 1e9))
+
+
+# Johnson & Johnson, Gubelstrasse 34 (2016): warm white limestone grid, 1.9 m bays, dark blinds, stone piers in
+# front of a glazed ground floor; the roofs under solar panels
+_grid([190478868, 190478848], "w_cream", "r_solar", bay=1.9, win=1.3, floor=3.6, sill=0.35, wh=2.85, ground=5.0,
+      band=0.3, top=0.7, mode=0)
+# Park Tower (2014, 81 m): black anthracite grid, one deep near-square window per 2 m bay, light cyan glass with a
+# random scatter of closed grey blinds; a tall dark glazed ground floor; extensive green roof
+_grid([190695249], "w_dark", "r_sedum", bay=2.0, win=1.45, floor=3.2, sill=0.75, wh=1.85, ground=6.5, top=1.6,
+      mode=2, glass="g_cyan", closed="w_mesh", closed_frac=0.3)
+# Metalli (1987-91): warm sandstone with broad piers, window groups two storeys high in dark frames, slab band
+# between them; the top storey set back in stone
+_grid([322230, 321178], "w_cream", "r_light", bay=3.4, win=2.3, floor=6.6, sill=0.7, wh=5.4, ground=4.6, band=0.45,
+      top=1.2, mode=0)
+_grid([322306], "w_ochre", "r_sedum", bay=3.4, win=2.3, floor=6.6, sill=0.7, wh=5.4, ground=4.6, band=0.45, top=1.2,
+      mode=0)
+_grid([321181, 11527953], "w_cream", "r_light", bay=3.2, win=2.0, floor=3.4, sill=0.9, wh=1.9, ground=4.4,
+      band=0.3, top=1.0, mode=0)
+_grid([9033811], "w_stone", "r_white", bay=3.0, win=2.0, floor=3.5, sill=0.9, wh=2.0, ground=4.4, band=0.3,
+      top=1.0, mode=1)
+# Siemens area, OPUS 101-108 (2010-12): pale aqua panels, dark ribbon windows, green roofs
+_grid([90001716, 190091499, 160002925, 160009597, 160007678, 160007658, 400002240, 90001745], "w_aqua", "r_sedum",
+      bay=1.5, win=1.5, floor=3.7, sill=1.05, wh=1.75, ground=4.4, top=0.9, mode=0)
+# B16 (1961): white ribbed metal, continuous ribbon windows; dark roof
+_grid([190091498], "w_white", "r_slate", bay=1.2, win=1.2, floor=4.2, sill=1.1, wh=1.7, top=1.2, mode=0)
+# B6, Zählerweg 3-9 (1950s, under conversion): yellow-buff brick in a concrete grid
+_grid([190989130], "w_ochre", "r_light", bay=3.6, win=2.6, floor=3.9, sill=0.9, wh=2.3, band=0.45, band_ramp="w_conc",
+      top=0.8, mode=0)
+WALL_RAMP.update({190495088: "w_white", 9080828: "w_white", 190799429: "w_white", 190495288: "w_mesh"})
+ROOF_RAMP.extend([(190495088, "r_light", -1e9, 1e9), (190495288, "r_solar", -1e9, 1e9)])
+# Zug-Schleife, Feldpark 8-20 (Valerio Olgiati, 2022): a frame of through-coloured red concrete, projecting slab
+# bands, floor-to-ceiling glazing with oxblood glass panels, a green roof inside the red parapet
+_grid([190478814], "w_brick", "r_sedum", bay=3.0, win=2.45, floor=3.25, sill=0.05, wh=3.2, ground=4.0, band=0.45,
+      top=1.0, mode=2, glass="g_oxblood", closed="w_brick", closed_frac=0.15)
+# Untermüli, Untermüli 1/3 (1897-1902): cream render, red brick bands and window heads, paired tall windows,
+# arched on the top floor; orange-red tiles
+_grid([321630], "w_cream", "r_red", bay=2.7, win=1.5, floor=3.7, sill=0.9, wh=2.1, band=0.35, band_ramp="w_brick",
+      top=0.5, arch=True, mode=0)
+# Quadrolith and Neuhof II, Neuhofstrasse (2008-10): champagne-gold aluminium pilasters in two-storey lengths,
+# staggered by half a bay, dark bronze glazing between, a recessed black ground floor; solar roofs
+_grid([191397093, 191397094], "w_gold", "r_solar", bay=1.4, win=0.85, floor=7.4, sill=0.0, wh=7.4, ground=4.0,
+      stagger=0.5, top=0.6, mode=1, glass="w_dark")
+# Partners Group, Zugerstrasse 57 (2003): clear glass between round stainless columns, the top two storeys a
+# blue-teal glass band, green roof
+_grid([310281], "w_mesh", "r_sedum", bay=7.0, win=6.6, floor=3.6, sill=0.0, wh=3.6, band=0.25, top=7.2,
+      top_ramp="w_petrol", top_glass=True, mode=1, glass="w_glass")
+# Partners Group campus, Baar (2023): the Greenery's white slab edges over clear glass ribbons; the factories of
+# orange-red hand-moulded brick, tall black steel windows, round-headed on the top storey, light precast sills
+_grid([191957120], "w_white", "r_sedum", bay=1.5, win=1.5, floor=3.9, sill=0.0, wh=3.9, band=0.75, top=0.6, mode=1,
+      glass="w_glass")
+_grid([191957121, 191957122], "w_brick", "r_solar", bay=3.75, win=2.2, floor=4.7, sill=0.9, wh=3.3, band=0.3,
+      band_ramp="w_cream", top=0.7, arch=True, mode=0)
+# V-ZUG, Industriestrasse: Zephyr Ost (2022) white with tall narrow slots, grey slat screens round the top storey;
+# Mistral (2014 refit) white fins over dark glass under a dark top band; the high-bay store (ZUGgate) a scatter of
+# petrol and gold panels; the Zephyr hangar black timber slats (Ägeribad style) over a solar sawtooth roof
+_grid([191910960], "w_white", "r_light", bay=1.6, win=0.5, floor=4.2, sill=0.4, wh=3.5, top=4.0, top_ramp="w_slat",
+      mode=0)
+_grid([191277030], "w_white", "r_solar", bay=0.9, win=0.6, floor=4.2, sill=0.0, wh=4.2, top=1.8, top_ramp="w_dark",
+      mode=0)
+_grid([191681994], "w_petrol", "r_solar", bay=3.2, win=3.2, floor=3.2, sill=0.0, wh=3.2, mode=3, glass="w_petrol",
+      closed="w_gold")
+LANDMARK[191847007] = (27, "w_dark")
+ROOF_RAMP.extend([(191847007, "r_solar", -1e9, 1e9), (190882412, "r_light", -1e9, 1e9),
+                  (192098183, "r_slate", -1e9, 1e9), (191775306, "r_red", -1e9, 1e9)])
+WALL_RAMP.update({190882412: "w_grey", 192098183: "w_cream", 191775306: "w_cream", 191659151: "w_cream"})
+# St. Oswald (1478-1558): buff sandstone, brown tiles; the tower's flared skirt green copper, its needle
+# (rebuilt here: the survey's is one thin pyramid) dark grey with a gilt ball and cross, gilt clock faces
+OSWALD = 191781397
+LANDMARK[OSWALD] = (7, "w_cream")
+ROOF_RAMP.extend([(OSWALD, "r_brown", -1e9, 457.0), (OSWALD, "r_copper", 457.0, 1e9)])
+OSWALD_TOWER = dict(c=(2681695.95, 1224361.75), skirt=460.2, tip=484.5,
+                    sq=[(2681692.2, 1224361.5), (2681696.1, 1224358.0), (2681699.7, 1224361.9), (2681695.8, 1224365.5)])
+# survey triangles rebuilt as parts: (egid, lowest z of the triangles to drop)
+DROP = [(OSWALD, 460.0)]
+
+
+def _oswald_parts():
+    T = OSWALD_TOWER
+    c = (T["c"][0] - E0, T["c"][1] - N0)
+    out = []
+    a8 = math.atan2(T["sq"][1][1] - T["sq"][0][1], T["sq"][1][0] - T["sq"][0][0]) + math.pi / 8
+    z0, zt = T["skirt"], T["tip"]
+    R = lambda r: [(c[0] + r * math.cos(a8 + i * math.pi / 4), c[1] + r * math.sin(a8 + i * math.pi / 4)) for i in range(8)]
+    rings = [(1.15, z0 - 0.05), (0.95, z0 + 1.2), (0.55, z0 + 9.0), (0.12, zt - 1.0)]
+    faces = []
+    for (r0, za), (r1, zb) in zip(rings, rings[1:]):
+        A, B = R(r0), R(r1)
+        faces += [(1, [(*A[i], za), (*A[(i + 1) % 8], za), (*B[(i + 1) % 8], zb), (*B[i], zb)]) for i in range(8)]
+    faces += [(1, [(*R(0.12)[i], zt - 1.0), (*R(0.12)[(i + 1) % 8], zt - 1.0), (c[0], c[1], zt)]) for i in range(8)]
+    out.append((faces, PLAIN, "r_slate", "r_slate", False, True))
+    # gilt ball and cross
+    ball = _prism(c, 0.32, 8, zt - 0.2, zt + 0.35, a8)
+    cross = _box(c, (1.0, 1.0), 0.05, 0.05, zt + 0.35, zt + 2.0) + _box((c[0], c[1]), (1.0, -1.0), 0.45, 0.05, zt + 1.3, zt + 1.42)
+    out.append((ball + cross, PLAIN, "w_gold", "w_gold", False, True))
+    # clock faces on the south-west and south-east faces of the shaft
+    Q = [(x - E0, y - N0) for x, y in T["sq"]]
+    for i0, i1 in ((0, 1), (1, 2)):
+        m = ((Q[i0][0] + Q[i1][0]) / 2, (Q[i0][1] + Q[i1][1]) / 2)
+        e = (Q[i1][0] - Q[i0][0], Q[i1][1] - Q[i0][1])
+        n = np.array([e[1], -e[0]]) / math.hypot(*e)
+        out.append((_box((m[0] + 0.06 * n[0], m[1] + 0.06 * n[1]), e, 0.85, 0.06, 452.6, 454.3), PLAIN, "w_gold",
+                    "w_gold", False, True))
+    return out
+
+
+# Metalli: the glass barrel vault over the mall street (1987-91) between the Baarerstrasse block and Metalli 2,
+# 8 m wide, on dark steel ribs (SWISSIMAGE; photographs, Wikimedia Commons); the survey has a flat roof there
+METALLI_VAULT = dict(a=(2681772.4, 1225297.0), b=(2681748.6, 1225137.0), w=8.0, z0=430.4, rise=2.4, rib=6.0)
+# the pitched glass roof over the court of Metallstrasse 2-8
+ROOF_RAMP.append((321181, "r_glass", 431.0, 436.5))
+
+
+def _metalli_parts():
+    V = METALLI_VAULT
+    a = np.array(V["a"]) - [E0, N0]
+    b = np.array(V["b"]) - [E0, N0]
+    L = float(np.hypot(*(b - a)))
+    u = (b - a) / L
+    n = np.array([-u[1], u[0]])
+    hw, z0, rise = 0.5 * V["w"], V["z0"], V["rise"]
+    prof = [(-hw * math.cos(math.pi * k / 8), z0 + rise * math.sin(math.pi * k / 8)) for k in range(9)]
+
+    def pt(s, j, dz=0.0, sc=1.0):
+        x, z = prof[j]
+        p = a + s * u + sc * x * n
+        return (float(p[0]), float(p[1]), z + dz)
+    glass = [(0, [pt(0, j), pt(0, j + 1), pt(L, j + 1), pt(L, j)]) for j in range(8)]
+    ends = [(1, [pt(0, j) for j in range(9)]), (1, [pt(L, j) for j in reversed(range(9))])]
+    ribs = []
+    nr = int(L / V["rib"])
+    for i in range(nr + 1):
+        s = i * L / nr
+        for j in range(8):
+            ribs.append((0, [pt(s - 0.18, j, 0.04, 1.01), pt(s - 0.18, j + 1, 0.04, 1.01),
+                             pt(s + 0.18, j + 1, 0.04, 1.01), pt(s + 0.18, j, 0.04, 1.01)]))
+    return [(glass + ends, PLAIN, "w_glass", "r_glass", False, True), (ribs, PLAIN, "w_dark", "w_dark", False, True)]
+
+
+# Partners Group campus, Baar: two glazed footbridges on dark steel Warren trusses, one storey up between the
+# Greenery and the Entry Factory and between the Entry Factory and the Big Factory (SWISSIMAGE 2025)
+PG_BRIDGES = [((2681584.0, 1226623.8), (2681608.6, 1226623.8), 3.6), ((2681654.0, 1226643.3), (2681677.5, 1226643.3), 3.4)]
+
+
+def _pg_parts(ground_z):
+    out = []
+    for A, B, w in PG_BRIDGES:
+        a = np.array(A) - [E0, N0]
+        b = np.array(B) - [E0, N0]
+        L = float(np.hypot(*(b - a)))
+        u = (b - a) / L
+        n = np.array([-u[1], u[0]])
+        c = 0.5 * (a + b)
+        zd = ground_z(*c) + 9.4
+        h = 3.5
+        out.append((_box(c, u, 0.5 * L, 0.5 * w, zd, zd + h), PLAIN, "w_glass", "w_dark", False, False))
+        # truss: chords and diagonals on both long faces
+        k = max(2, int(round(L / h)))
+        for side in (-1, 1):
+            off = (0.5 * w + 0.06) * side * n
+            zz = [zd + 0.1, zd + h - 0.1]
+            path = [(*(a + off + (L * i / k) * u), zz[i % 2]) for i in range(k + 1)]
+            out.append((_tube(path, 0.09, 4), PLAIN, "w_dark", "w_dark", False, False))
+            for z in zz:
+                out.append((_tube([(*(a + off), z), (*(b + off), z)], 0.11, 4), PLAIN, "w_dark", "w_dark", False, False))
+    return out
+
+
+# Stierenmarkt, Chamerstrasse (SWISSIMAGE 2025): timber halls round the market square under weathered brown tiles;
+# the two north halls under solar panels (from the orthophoto's panel mask)
+STIERENMARKT = [191779401, 191779400, 191779407, 191779403, 191779408, 191779405, 191779406, 191779402, 191779399,
+                192042978, 191779409, 190761889, 191777517]
+ROOF_RAMP.extend([(e, "r_brown", -1e9, 1e9) for e in STIERENMARKT])
+
+
+# ------------------------------------------------------------------ Zug, lakeside of the Artherstrasse
+# survey buildings without an EGID that get one here, by plan centre (within 3 m): stand-in EGIDs from 900000000
+NO_EGID = {900000186: (2680918.0, 1221040.0)}
+# Bootshaus Artherstrasse 186 (KartaView 2017-22, SWISSIMAGE): a boathouse of horizontal larch boards under red-brown
+# beaver-tail tiles, ridge at 120 deg; on the middle of the ridge a wine-red turret with white-framed arched
+# windows (the arms of Zug on the road side) under a flared dark grey spire with a ball, 9.5 m over the road
+LANDMARK[900000186] = (PLAIN, "w_larch")
+ROOF_RAMP.append((900000186, "r_red", -1e9, 1e9))
+# the survey's block (no EGID, all faces typed as roof) is rebuilt: walls to the eaves, the gable roof, the turret
+A186 = dict(c=(2680917.68, 1221040.40), e=(6.32, -4.08), foot=[(2680912.63, 1221039.52), (2680916.39, 1221045.34),
+            (2680922.71, 1221041.25), (2680918.95, 1221035.44)], z_ground=414.94, eaves=418.74, ridge=420.4,
+            z0=419.7, cornice=421.4, skirt=421.9, waist=422.75, tip=424.6)
+DROP.append((900000186, -1e9))
+# Artherstrasse 204 (Einfamilienhaus, 1919-45, and its bathing and boat house): modelled only from open swisstopo
+# data (SWISSIMAGE, swissBUILDINGS3D) and street-level photographs (KartaView 2020); white render and dark brown
+# tiles; the boathouse timber. No other source was used and nothing about the owners or residents.
+LANDMARK.update({319585: (1, "w_white"), 191779417: (6, "w_wood")})
+ROOF_RAMP.extend([(319585, "r_brown", -1e9, 1e9), (191779417, "r_brown", -1e9, 1e9)])
+
+
+def _sq(c, e, h):
+    e = np.asarray(e, np.float64) / np.hypot(*e)
+    f = np.array([-e[1], e[0]])
+    return [tuple(np.asarray(c) + su * h * e + sv * h * f) for su, sv in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+
+
+def _band4(R0, z0, R1, z1, kind):
+    return [(kind, [(*R0[i], z0), (*R0[(i + 1) % 4], z0), (*R1[(i + 1) % 4], z1), (*R1[i], z1)]) for i in range(4)]
+
+
+def _a186_parts():
+    T = A186
+    c = (T["c"][0] - E0, T["c"][1] - N0)
+    e = np.asarray(T["e"]) / np.hypot(*T["e"])
+    f = np.array([-e[1], e[0]])
+    F = [(x - E0, y - N0) for x, y in T["foot"]]
+    zg, ze, zr = T["z_ground"], T["eaves"], T["ridge"]
+    m01 = ((F[0][0] + F[1][0]) / 2, (F[0][1] + F[1][1]) / 2)
+    m23 = ((F[2][0] + F[3][0]) / 2, (F[2][1] + F[3][1]) / 2)
+    walls = [(1, [(*F[i], zg), (*F[(i + 1) % 4], zg), (*F[(i + 1) % 4], ze), (*F[i], ze)]) for i in range(4)]
+    walls += [(1, [(*F[0], ze), (*F[1], ze), (*m01, zr)]), (1, [(*F[2], ze), (*F[3], ze), (*m23, zr)])]
+    roof = [(0, [(*F[1], ze), (*F[2], ze), (*m23, zr), (*m01, zr)]), (0, [(*F[3], ze), (*F[0], ze), (*m01, zr), (*m23, zr)])]
+    out = [(walls + roof, PLAIN, "w_larch", "r_red", False, False)]
+    out.append((_box(c, e, 0.6, 0.6, T["z0"], T["cornice"]), PLAIN, "w_crimson", "r_slate", False, False))
+    # white arched windows on the lake side and the west end
+    for d, ax in ((-f, e), (-e, f)):
+        p = np.asarray(c) + 0.62 * d
+        out.append((_box(p, ax, 0.2, 0.03, 420.5, 421.15), PLAIN, "w_white", "w_white", False, True))
+    spire = (_band4(_sq(c, e, 0.82), T["cornice"] - 0.05, _sq(c, e, 0.42), T["skirt"], 0)
+             + _band4(_sq(c, e, 0.42), T["skirt"], _sq(c, e, 0.24), T["waist"], 1)
+             + [(1, [(*a, T["waist"]), (*b, T["waist"]), (c[0], c[1], T["tip"])])
+                for a, b in zip(_sq(c, e, 0.24), _sq(c, e, 0.24)[1:] + _sq(c, e, 0.24)[:1])]
+             + _prism(c, 0.09, 6, T["tip"] - 0.05, T["tip"] + 0.15))
+    out.append((spire, PLAIN, "r_slate", "r_slate", False, False))
+    return out
+
+
+# ------------------------------------------------------------------ Zug, Strandbad and Bootshafen
+# Strandbad Zug (reopened 9 May 2026): an arc of two timber buildings, changing rooms (B1, north) and restaurant (B2,
+# south), blond larch with silver-grey boards and slat screens under a flat solar roof; the gravel shore in front is
+# now a sandy bay between boulder groynes (photographs, Stadt Zug 2026)
+LANDMARK.update({192118596: (27, "w_larch"), 192118597: (27, "w_larch")})
+ROOF_RAMP.extend([(192118596, "r_solar", -1e9, 1e9), (192118597, "r_solar", -1e9, 1e9)])
+SB_SHORE = (2680654.0, 1225421.0)      # a point in the survey's gravel shore polygon
+SB_WATER = (2680644.0, 1225329.0)      # a point in the lake
+SB_ROCK = (2680663.0, 1225352.0)       # a point in the survey's boulder polygon
+SB_BOX = (2680625.0, 1225295.0, 2680725.0, 1225445.0)
+
+
+def _strandbad_ground(find):
+    shore, lake = find(SB_SHORE), find(SB_WATER)
+    if shore is None or lake is None:
+        return []
+    box = shapely.box(*SB_BOX)
+    sand = shore.intersection(lake.buffer(24.0)).intersection(box)
+    rock = find(SB_ROCK)
+    if rock is not None:
+        sand = sand.union(rock.intersection(box).difference(lake.buffer(2.5)))
+    return [(sand, SAND, 0.0)]
+
+
+# Bootshafen Zug (332 berths; SWISSIMAGE): three floating jetties and the inner side of the breakwater at 127 deg,
+# from the survey's jetty structures, and the quay along the shore; sailing yachts of 7-12 m, about two in three
+# berths taken, white hulls, many under blue covers, silver masts; a few motor boats and dinghies by the quay
+HAFEN_LINES = [((2680837.4, 1225137.2), (2680966.9, 1225039.6), (-1, 1), 2.0),
+               ((2680820.2, 1225103.9), (2680958.1, 1224999.9), (-1, 1), 2.0),
+               ((2680803.5, 1225071.4), (2680948.3, 1224962.3), (-1, 1), 2.0),
+               ((2680805.0, 1225021.0), (2680932.0, 1224926.0), (1,), 3.0),
+               ((2680882.5, 1225147.5), (2680955.0, 1225097.5), (-1,), 1.0)]
+HAFEN_WL = 413.6
+
+
+def _boat(c, d, L, wl, rng, sail=True, cover=False):
+    """A moored boat centred at plan point c (local), bow along unit vector d, length L."""
+    d = np.asarray(d, np.float64)
+    q = np.array([-d[1], d[0]])
+    B = 0.34 * L
+    P = lambda x, y: tuple(np.asarray(c) + x * L * d + y * B * q)
+    hull = [P(-0.5, -0.42), P(-0.1, -0.5), P(0.2, -0.45), P(0.5, 0.0), P(0.2, 0.45), P(-0.1, 0.5), P(-0.5, 0.42)]
+    zd = wl + 0.55 + 0.03 * L
+    n = len(hull)
+    faces = [(1, [(*hull[i], wl), (*hull[(i + 1) % n], wl), (*hull[(i + 1) % n], zd), (*hull[i], zd)]) for i in range(n)]
+    out = [(faces + [(0, [(*p, zd) for p in hull])], PLAIN, "w_white", "p_blue" if cover else "r_white", False, False)]
+    if not cover:
+        cab = P(-0.08, 0.0)
+        out.append((_box(cab, d, 0.2 * L, 0.27 * B, zd, zd + (0.5 if sail else 0.8)), PLAIN, "w_white", "r_white",
+                    False, False))
+    if sail:
+        out.append((_prism(P(0.12, 0.0), 0.06, 4, zd, zd + 1.25 * L + rng.uniform(-0.5, 0.5)), PLAIN, "w_mesh",
+                    "w_mesh", False, True))
+    return out
+
+
+def _hafen_parts():
+    rng = np.random.default_rng(332)
+    out = []
+    for (A, B, sides, gap) in HAFEN_LINES:
+        a = np.array(A) - [E0, N0]
+        b = np.array(B) - [E0, N0]
+        L = float(np.hypot(*(b - a)))
+        u = (b - a) / L
+        n = np.array([-u[1], u[0]])
+        quay = sides == (-1,) and gap < 1.5
+        pitch = 3.0 if quay else 3.6
+        for sd in sides:
+            s = 8.0 if not quay else 2.0
+            while s < L - 2.0:
+                if rng.random() < (0.55 if quay else 0.68):
+                    bl = rng.uniform(5.0, 7.0) if quay else rng.uniform(7.0, 11.5)
+                    c = a + s * u + sd * (gap + 0.5 * bl) * n
+                    sail = rng.random() < (0.3 if quay else 0.8)
+                    out += _boat(c, -sd * n, bl, HAFEN_WL, rng, sail, cover=rng.random() < 0.25)
+                s += pitch
+    return out
+
+
+# Papieri, Cham (paper mill 1657-2015, converted 2020-26; Areal brochure 2026, Chamapedia, SWISSIMAGE): the paper
+# machine halls of 1913 (PM1-4) with white panels between buttresses and planted roofs; Haus A, a 166 m slab of
+# light grey precast elements under solar panels; the Kesselhaus, a concrete frame with large steel windows;
+# the towers L (white cast stone), K (light grey) and I (petrol panels, staggered); the silo (sand-lime brick)
+NO_EGID[900000301] = (2677332.0, 1226651.0)
+_grid([191961439], "w_white", "r_sedum", bay=4.8, win=2.8, floor=3.3, sill=0.6, wh=2.2, top=1.2, mode=0)
+_grid([191961791], "w_grey", "r_solar", bay=2.7, win=1.6, floor=3.0, sill=0.9, wh=1.8, ground=4.0, top=0.6, mode=0)
+_grid([191968366], "w_conc", "r_light", bay=4.2, win=3.0, floor=4.6, sill=0.9, wh=3.2, band=0.5, top=1.0, mode=0)
+_grid([191961411], "w_white", "r_light", bay=2.4, win=1.5, floor=3.05, sill=0.5, wh=2.2, ground=4.2, band=0.25,
+      mode=1, glass="w_glass")
+_grid([191974068], "w_grey", "r_light", bay=2.6, win=1.7, floor=3.05, sill=0.6, wh=2.1, ground=4.0, band=0.3,
+      mode=0)
+_grid([191974065], "w_petrol", "r_sedum", bay=1.8, win=1.2, floor=3.05, sill=0.8, wh=1.8, ground=4.0, stagger=0.5,
+      mode=1, glass="w_glass")
+_grid([900000301], "w_white", "r_light", bay=3.0, win=1.4, floor=3.2, sill=0.9, wh=1.9, top=0.8, mode=0)
+ROOF_RAMP.extend([(191911920, "r_red", -1e9, 1e9), (502217517, "r_sedum", -1e9, 1e9),
+                  (502217304, "r_red", -1e9, 1e9)])
+
+
+# ------------------------------------------------------------------ Sportanlage Röhrliberg, Cham
+# 400 m oval, 4 red lanes round bends on these centres (inner radius 39.9 m, colour profiles across both
+# straights on SWISSIMAGE); the west straight is a 6-lane sprint straight that runs on 38 m past the north
+# bend; beige D-zones; north D: a 4 m javelin runway across the bend and two grey shot-put areas with white
+# circle pads; inside the east straight a 2-lane long-jump strip with a covered pit at each end. Pitch,
+# strip and the red all-weather court from OpenStreetMap (ODbL). The hall to the east (190616187) carries the
+# traffic-training course on its lower roof (asphalt, 429.2-429.9 m) beside a green roof at 433.6 m.
+ROEHRLI = dict(s=(2676937.0, 1226253.9), n=(2676913.2, 1226324.4), r0=39.9, lanes=4, lane=1.22,
+               sprint=(-16.0, 112.0, 6))
+ROEHRLI_PITCH = [(2676938.5, 1226346.2), (2676875.3, 1226324.5), (2676908.4, 1226229.9), (2676971.3, 1226251.1)]
+ROEHRLI_COURT = [(2676955.4, 1226423.8), (2676932.2, 1226377.3), (2676908.8, 1226388.9), (2676932.0, 1226435.4)]
+ROEHRLI_JUMP = [(2676949.9, 1226332.6), (2676947.6, 1226331.8), (2676969.0, 1226268.6), (2676971.4, 1226269.4)]
+ROEHRLI_PITS = [(2676947.1, 1226336.9), (2676971.5, 1226264.4)]
+ROEHRLI_JAVELIN = ((2676900.2, 1226376.0), (2676910.3, 1226341.3), 4.0)
+ROEHRLI_SHOT = [[(2676926.1, 1226360.8), (2676930.8, 1226347.1), (2676914.0, 1226341.3), (2676909.3, 1226355.0)],
+                [(2676883.0, 1226348.5), (2676902.5, 1226355.2), (2676908.0, 1226339.4), (2676888.5, 1226332.6)]]
+ROEHRLI_PADS = [[(2676929.9, 1226359.2), (2676932.9, 1226350.2), (2676930.0, 1226349.2), (2676927.0, 1226358.3)],
+                [(2676884.4, 1226335.0), (2676881.2, 1226344.6), (2676884.1, 1226345.6), (2676887.4, 1226336.0)]]
+ROEHRLI_CIRCLES = [(2676929.9, 1226354.3), (2676884.3, 1226340.4)]
+RLANE = 111         # lane lines on red tartan
+ROOF_RAMP += [(190616187, "asphalt", -1e9, 431.0), (190616187, "r_sedum", 431.0, 1e9)]
+
+
+def _roehrli_ground():
+    T = ROEHRLI
+    cs, cn = np.array(T["s"]), np.array(T["n"])
+    u = (cn - cs) / np.hypot(*(cn - cs))
+    w = np.array([u[1], -u[0]])            # east
+    axis = shapely.LineString([cs, cn])
+    r0, lane = T["r0"], T["lane"]
+    r1 = r0 + T["lanes"] * lane + 0.1
+    inner = axis.buffer(r0, quad_segs=32)
+    lo, hi, ns = T["sprint"]
+    rs = r0 + ns * lane + 0.1
+
+    def band(d0, d1):
+        return shapely.Polygon([cs + lo * u - d0 * w, cs + hi * u - d0 * w, cs + hi * u - d1 * w, cs + lo * u - d1 * w])
+
+    ring = axis.buffer(r1, quad_segs=32).difference(inner).union(band(r0, rs).difference(inner))
+    pitch = shapely.Polygon(ROEHRLI_PITCH)
+    C, L, W, hl, hw = _frame(pitch)
+    out = [(inner.difference(pitch), SAND, 0.0)]
+    out += [(shapely.Polygon(p), 1, 0.0) for p in ROEHRLI_SHOT]
+    out += [(shapely.Point(p).buffer(1.1, quad_segs=12), 1, 0.0) for p in ROEHRLI_CIRCLES]
+    d = np.array(ROEHRLI_JUMP[2]) - np.array(ROEHRLI_JUMP[1])
+    d /= np.hypot(*d)
+    for c in ROEHRLI_PITS:
+        out.append((_place(shapely.box(-4.0, -1.6, 4.0, 1.6), np.array(c), d, np.array([-d[1], d[0]])), 1, 0.0))
+    a, b, wd = ROEHRLI_JAVELIN
+    jav = shapely.LineString([a, b]).buffer(wd / 2, cap_style="flat").union(shapely.Point(b).buffer(wd / 2))
+    out.append((shapely.union_all([ring, jav, shapely.Polygon(ROEHRLI_JUMP)]), COURT, 0.0))
+    out.append((shapely.Polygon(ROEHRLI_COURT), COURT, 0.0))
+    out.append((pitch.intersection(inner), PITCH, math.atan2(L[1], L[0]) + math.pi / 2))
+    out.append((_place(pitch_lines(min(hl - 1.5, 52.5), min(hw - 1.5, 34.0)), C, L, W), WHITE, 0.0))
+    out += [(shapely.Polygon(p), WHITE, 0.0) for p in ROEHRLI_PADS]
+    lines = [axis.buffer(r0 + k * lane, quad_segs=32).exterior.buffer(0.2) for k in range(1, T["lanes"])]
+    lines += [band(r0 + k * lane - 0.2, r0 + k * lane + 0.2) for k in range(1, ns)]
+    out.append((shapely.union_all(lines).intersection(ring), RLANE, 0.0))
+    out.append((inner.exterior.buffer(0.25).intersection(ring.buffer(0.3)), WHITE, 0.0))
+    return out
+
+
+# the Siemens boiler-house chimney (survey: Hochkamin, 51 m): white concrete with a dark band at the top
+CHIMNEYS = [((2681508.55, 1225768.95), 1.45, 468.8, 2.4, "w_dark")]
+
+
+def _chimney_parts():
+    return [(_prism((E - E0, N - N0), r, 12, zt - h, zt + 0.05), PLAIN, ramp, ramp, False, False)
+            for (E, N), r, zt, h, ramp in CHIMNEYS]
+
 
 def ground(lpoly):
     """Land-cover polygons to draw over the survey's (LV95)."""
@@ -634,7 +1253,8 @@ def ground(lpoly):
         hit = tree.query(shapely.Point(pt), predicate="within")
         return lpoly[int(hit[0])] if len(hit) else None
 
-    return _herti(find) + _montana() + _aegeri_ground() + _bf_ground()
+    return (_herti(find) + _montana() + _aegeri_ground() + _bf_ground() + _hoerndli_ground()
+            + _strandbad_ground(find) + _roehrli_ground() + galleries.ground())
 
 
 def parts(ground_z):
@@ -644,4 +1264,8 @@ def parts(ground_z):
     out += _aegeri_parts(ground_z)
     out += _kat_parts()
     out += _duck(ground_z) + _torte(ground_z)
+    out += galleries.parts(ground_z)
+    out += _hoerndli_parts(ground_z)
+    out += _oswald_parts() + _chimney_parts() + _metalli_parts() + _pg_parts(ground_z)
+    out += _a186_parts() + _hafen_parts()
     return out
