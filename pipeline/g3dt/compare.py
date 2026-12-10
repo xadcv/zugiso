@@ -55,6 +55,7 @@ def sheets(run, chunks):
     cd = rd / "cells"
     cd.mkdir(parents=True, exist_ok=True)
     items, order = [], {}
+    recs = {r["bkey"] for r in json.loads((G.PIPE / "facades_g3dt.json").read_text())["records"] if r.get("usable")}
     for cx, cy in chunks:
         c = f"{cx}_{cy}"
         meta = json.loads((G.GW / "ref" / f"{c}.meta.json").read_text()) if (G.GW / "ref" / f"{c}.meta.json").exists() \
@@ -66,7 +67,7 @@ def sheets(run, chunks):
         B = np.asarray(Image.open(G.GW / "render" / NEW / f"{c}.png").convert("RGB"))
         cx0, cy0 = XO + cx * CW, YO + cy * CW
         for r in json.loads((G.GW / "crops" / c / "stats.json").read_text()):
-            if "box" not in r:
+            if "box" not in r or r["bkey"] not in recs:     # only buildings with a new record
                 continue
             x0, y0, x1, y1 = r["box"]
             mx0, my0 = int(np.floor(X0 + x0 / SC)) - cx0, int(np.floor(Y0 + y0 / SC)) - cy0
