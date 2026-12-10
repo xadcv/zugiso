@@ -16,6 +16,7 @@ import colour as C  # noqa: E402
 import gcommon as G  # noqa: E402
 
 CONF = 0.5
+RAMP_DE = 8.0       # change a wall ramp only when the measured colour is this close (dE2000) to it
 READ_CONF = 0.7      # sonnet "clear" at >= 0.7: opus agrees 78 % (100 % at >= 0.8) on the calibration
 SHUTTER = dict(green="shutter", grey_white="w_shutw", brown="wood", red="w_crimson", blue="p_lblue", other="w_shutg")
 SIGN = dict(red="w_crimson", orange="sign", blue="p_blue", green="w_sign", yellow="p_yellow", white="white",
@@ -127,6 +128,8 @@ def build(res_files, triage=None):
         v = vis.get(k)
         grid, why = grid_of(v, st, ftop) if v else (None, "no_extract")
         ramp = st.get("ramp") if v and v.get("readable") in ("clear", "smeared") else None
+        if ramp is not None and (st.get("ramp_dE") or 99) > RAMP_DE:
+            ramp = None   # measured colour far from every ramp (desaturated texture): keep the prior ramp
         if grid is None and ramp is None:
             recs.append(dict(bkey=k, usable=False, why=why if why != "unreadable" else v.get("readable")))
             continue
