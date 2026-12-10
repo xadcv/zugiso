@@ -12,8 +12,9 @@ from PIL import Image, ImageDraw
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[1])]  # python -I
 
-CELL = 320
-N = 4
+import os
+N = int(os.environ.get("G3DT_GRID", "4"))   # cells per side; the sheet stays 1280 px
+CELL = 1280 // N
 
 
 def _cell(path, size=CELL):

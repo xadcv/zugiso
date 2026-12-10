@@ -23,6 +23,7 @@ BATCH = 20
 
 TRIAGE_ENUM = {"readable": ["clear", "trees", "smeared", "wrong_outline", "too_small"]}
 EXTRACT_ENUM = {
+    "readable": ["clear", "trees", "smeared", "wrong_outline", "too_small"],
     "attic": ["none", "dormers", "roof_windows", "attic_storey"],
     "window": ["small", "medium", "large", "ribbon", "glass_wall", "few"],
     "ground": ["same", "shop", "arcade", "garage", "closed", "lobby_glass"],
@@ -36,8 +37,8 @@ EXTRACT_INT = {"storeys": (1, 40), "bays": (1, 60)}
 EXTRACT_FIELDS = list(EXTRACT_INT) + list(EXTRACT_ENUM)
 
 COMMON = """You read contact sheets of 3D aerial views of buildings in a Swiss town, seen from the south-west and
-above (about 30 degrees down). Each sheet is a 4 x 4 grid of cells; the yellow number in a cell's top-left corner is
-its index (0-15). In each cell one building is outlined in thin red: describe only that building, only from what you
+above (about 30 degrees down). Each sheet is a grid of cells; the yellow number in a cell's top-left corner is
+its index. In each cell one building is outlined in thin red: describe only that building, only from what you
 see in the image. The imagery is a photogrammetric mesh, so it can be soft or melted in places. Do not guess names,
 owners or uses. Empty cells (dark, no image) do not exist: skip them."""
 
@@ -60,6 +61,11 @@ Output one JSON object per cell, one per line, no other text:
 EXTRACT_RUBRIC = COMMON + """
 
 Task: describe the facade of the outlined building on the walls that face the viewer. Fields:
+- readable: clear (on at least one wall you can count the storeys and see the window columns, even if the image is
+  soft) | trees (trees or other objects cover more than half of the visible walls) | smeared (walls show but are
+  melted so the storeys cannot be counted) | wrong_outline (the red outline does not sit on one building) |
+  too_small (only the roof shows; no window can be seen on the walls). If readable is not clear, still fill the
+  other fields with your best guess and give them low confidence.
 - storeys (int): full storeys above the ground on its tallest visible wall, counting the ground storey, not counting
   rooms in the roof.
 - attic: none | dormers (windows standing out of a pitched roof) | roof_windows (flat windows in the roof plane) |
@@ -80,9 +86,9 @@ Task: describe the facade of the outlined building on the walls that face the vi
 For every field give a confidence 0-1 in "conf". Be honest: low confidence where the image is soft.
 
 Output one JSON object per cell, one per line, no other text:
-{"sheet": "<sheet name>", "cell": <int>, "storeys": <int>, "attic": "...", "bays": <int>, "window": "...",
+{"sheet": "<sheet name>", "cell": <int>, "readable": "...", "storeys": <int>, "attic": "...", "bays": <int>, "window": "...",
  "ground": "...", "shutters": "...", "balconies": "...", "material": "...", "sign": "...", "sign_colour": "...",
- "conf": {"storeys": <0-1>, "attic": <0-1>, "bays": <0-1>, "window": <0-1>, "ground": <0-1>, "shutters": <0-1>,
+ "conf": {"readable": <0-1>, "storeys": <0-1>, "attic": <0-1>, "bays": <0-1>, "window": <0-1>, "ground": <0-1>, "shutters": <0-1>,
           "balconies": <0-1>, "material": <0-1>, "sign": <0-1>, "sign_colour": <0-1>}}"""
 
 AGENT = """{rubric}
