@@ -62,7 +62,7 @@ def main():
                 raise StopIteration
             npz = ref.build(cx, cy)
             meta = json.loads(str(np.load(npz)["meta"]))
-            st = crops.measure(cx, cy)
+            st = crops.measure(cx, cy, force=True)
             from collections import Counter
             rec.update(status="ok", reg=meta.get("reg"), verdicts=dict(Counter(r["verdict"] for r in st)))
             (G.GW / "ref" / f"{cx}_{cy}.meta.json").write_text(json.dumps(meta))
