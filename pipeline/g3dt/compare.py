@@ -2,7 +2,7 @@
 and the new render in a seeded random order). The vision model says which of A, B looks more like R; Python maps
 that back to old/new. A new facade is kept only where it wins or ties.
 
-    uv run --no-project python -I g3dt/compare.py sheets RUN CX CY [CX CY ...]   # needs render/base and render/g3dt
+    uv run --no-project python -I g3dt/compare.py sheets RUN CX CY [CX CY ...]   # needs render/$G3DT_BASE and render/$G3DT_NEW
     uv run --no-project python -I g3dt/compare.py prompt RUN MODEL
     uv run --no-project python -I g3dt/compare.py ingest RUN MODEL               # writes verdicts.json {bkey: new|old|same}
 """
@@ -25,6 +25,8 @@ VD = G.GW / "vision"
 XO, YO, CW = -43008, -54272, 2048
 MIN_CHANGED = 150     # changed map pixels inside the building's box (and at least MIN_SHARE of it)
 MIN_SHARE = 0.02
+BASE = os.environ.get("G3DT_BASE", "base")   # render tags (render/<tag>/<cx>_<cy>.npy): today and new
+NEW = os.environ.get("G3DT_NEW", "g3dt")
 
 RUBRIC = """You compare renderings of buildings in a Swiss town, seen from the south-west and above. Each sheet is a grid of
 cells; the yellow number in a cell's top-left corner is its index. Each cell shows three panels of the same view
@@ -58,10 +60,10 @@ def sheets(run, chunks):
         meta = json.loads((G.GW / "ref" / f"{c}.meta.json").read_text()) if (G.GW / "ref" / f"{c}.meta.json").exists() \
             else json.loads(str(np.load(G.GW / "ref" / f"{c}.npz")["meta"]))
         X0, Y0 = meta["X0"], meta["Y0"]
-        a = np.load(G.GW / "render" / "base" / f"{c}.npy")
-        b = np.load(G.GW / "render" / "g3dt" / f"{c}.npy")
-        A = np.asarray(Image.open(G.GW / "render" / "base" / f"{c}.png").convert("RGB"))
-        B = np.asarray(Image.open(G.GW / "render" / "g3dt" / f"{c}.png").convert("RGB"))
+        a = np.load(G.GW / "render" / BASE / f"{c}.npy")
+        b = np.load(G.GW / "render" / NEW / f"{c}.npy")
+        A = np.asarray(Image.open(G.GW / "render" / BASE / f"{c}.png").convert("RGB"))
+        B = np.asarray(Image.open(G.GW / "render" / NEW / f"{c}.png").convert("RGB"))
         cx0, cy0 = XO + cx * CW, YO + cy * CW
         for r in json.loads((G.GW / "crops" / c / "stats.json").read_text()):
             if "box" not in r:

@@ -35,7 +35,7 @@ EXTRACT_ENUM = {
                     "stone", "blue_grey", "green", "aqua", "petrol", "brown_wood", "natural_wood", "dark", "glass"],
     "sign_colour": ["none", "red", "blue", "green", "yellow", "orange", "white", "black", "other"],
 }
-EXTRACT_INT = {"storeys": (1, 40), "bays": (1, 60)}
+EXTRACT_INT = {"storeys": (1, 40), "bays": (0, 60)}
 EXTRACT_FIELDS = list(EXTRACT_INT) + list(EXTRACT_ENUM)
 
 COMMON = """You read contact sheets of 3D aerial views of buildings in a Swiss town, seen from the south-west and
