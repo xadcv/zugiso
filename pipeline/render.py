@@ -796,6 +796,7 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                             # floors of bays with a slab band, windows between piers (staggered, arched, blinds)
                             # and a top band, plain or glazed
                             G0 = bld_grid[bi]
+                            gw = G0[25] * bw if G0[25] > 0.0 else G0[1]   # window width: share of this face's bay, or metres
                             gfh = G0[5]
                             fh = G0[2]
                             zr = zrel - G0[18]       # height above the ground at the building (G0[18]: ground above the solid's base)
@@ -807,7 +808,7 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                                 else:
                                     t += 1
                             elif gfh > 0.0 and zr < gfh:
-                                pw = bw - G0[1] if G0[1] < bw - 0.25 else 0.25
+                                pw = bw - gw if gw < bw - 0.25 else 0.25
                                 if kpx > 0.5 and 0.12 < zr < gfh - 0.35 and abs(cx) < 0.5 * (bw - pw):
                                     win = True
                                     if zr > 1.0 and h32(ib, bi % 9973, 17) < 0.35:
@@ -828,7 +829,7 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                                 us = fu + (fi % 2) * G0[10] * bw
                                 ib2 = int(math.floor(us / bw))
                                 cx2 = us - ib2 * bw - 0.5 * bw
-                                hw = 0.5 * G0[1]
+                                hw = 0.5 * gw
                                 wtop = G0[3] + G0[4]
                                 inw = kpx > 0.5 and abs(cx2) < hw and G0[3] <= fz < wtop and ztop > 0.25
                                 if inw and G0[14] > 0.5 and ztop < fh + 0.6:
@@ -1652,7 +1653,7 @@ WALLS_TOWER_OLD = ["w_conc", "w_white", "w_cream", "w_grey", "w_white"]
 WALLS_TOWER_NEW = ["w_white", "w_grey", "w_conc", "w_white", "w_cream"]
 
 
-GRID_N = 25
+GRID_N = 26
 
 
 def grid_row(g):
@@ -1663,14 +1664,16 @@ def grid_row(g):
     without windows), stagger (fraction of a bay, every
     other floor), top (band under the roof edge) with top_ramp and top_glass, arch (round heads on the top floor),
     glass (window ramp); z0 (ground line above the solid's base), shutter (ramp), sign_z, sign_h and sign (a sign
-    band: height above ground, size, ramp), ground_ramp (ground storey and plinth), timber (half-timbering)."""
+    band: height above ground, size, ramp), ground_ramp (ground storey and plinth), timber (half-timbering), win_share (window width as a share
+    of the face's bay; overrides win when > 0, since the kernel fits a whole number of bays to each face)."""
     rid = lambda n: float(RAMP_ID[n]) if n else -1.0
     return np.array([g["bay"], g["win"], g["floor"], g.get("sill", 0.0), g.get("wh", g["floor"]), g.get("ground", 0.0),
                      g.get("band", 0.0), rid(g.get("band_ramp")), rid(g.get("pier_ramp")), g.get("mode", 0),
                      g.get("stagger", 0.0), g.get("top", 0.0), rid(g.get("top_ramp")), 1.0 if g.get("top_glass") else 0.0,
                      1.0 if g.get("arch") else 0.0, rid(g.get("glass")), rid(g.get("closed")), g.get("closed_frac", 0.42),
                      g.get("z0", 0.0), rid(g.get("shutter")), g.get("sign_z", 0.0), g.get("sign_h", 0.0),
-                     rid(g.get("ground_ramp")), rid(g.get("sign")), 1.0 if g.get("timber") else 0.0],
+                     rid(g.get("ground_ramp")), rid(g.get("sign")), 1.0 if g.get("timber") else 0.0,
+                     g.get("win_share", 0.0)],
                     np.float64)
 
 
@@ -1993,7 +1996,8 @@ class World:
             return
         recs = {r["bkey"]: r for r in json.loads(f.read_text())["records"] if r.get("usable")}
         c = 0.5 * (d["bmin"][:, :2] + d["bmax"][:, :2]) + [E0, N0]
-        hand = set(LANDMARK) | set(sites.LANDMARK) | set(sites.GRID) | set(sites.WALL_RAMP) | set(sites.FASCIA)
+        hand = set(LANDMARK) | set(sites.LANDMARK) | set(sites.GRID) | set(sites.WALL_RAMP) | set(sites.FASCIA) | set(FASCIA)
+        hand |= {ARENA_EGID, UPTOWN_EGID} | GLASS_TOWERS     # bespoke styles in facade_style()
         n = 0
         for i, b in enumerate(self.info):
             e = b["egid"]

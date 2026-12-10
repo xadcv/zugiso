@@ -167,6 +167,50 @@ def register(GV, GT, SV, ST, SK):
                 median_abs=round(float(np.median(np.abs(dz[ok]))), 3))
 
 
+def _wall_fit(gz, sz, sface, kind, fE, fN):
+    """Plan shift t of the Google walls from depth differences on wall pixels: g - s = d0 + (n.t)/(n.V)
+    (depth runs along VIEW). Robust: per-face medians, weighted by pixel count. Returns (t, d0, faces used)."""
+    m = (kind == 1) & np.isfinite(gz) & np.isfinite(sz) & (sface >= 0)
+    d = (gz - sz)[m]
+    f = sface[m]
+    ok = np.abs(d) < 3.0
+    d, f = d[ok], f[ok]
+    u, inv, cnt = np.unique(f, return_inverse=True, return_counts=True)
+    keep = cnt >= 30
+    med = np.array([np.median(d[inv == i]) for i in np.nonzero(keep)[0]])
+    nE, nN = fE[u[keep]], fN[u[keep]]
+    nv = nE * VIEW[0] + nN * VIEW[1]
+    use = np.abs(nv) > 0.2
+    A = np.stack([np.ones(use.sum()), nE[use] / nv[use], nN[use] / nv[use]], 1)
+    w = np.sqrt(cnt[keep][use])
+    sol = np.linalg.lstsq(A * w[:, None], med[use] * w, rcond=None)[0]
+    return sol[1:], float(sol[0]), int(use.sum())
+
+
+def refine_walls(GV, GT, X0, Y0, H, W, sz, sface, kind):
+    """Second registration step on the walls; keeps the shift only if it shrinks the fitted wall offset."""
+    f = np.load(G.GW / "faces.npz")
+    fE, fN = f["nE"], f["nN"]
+
+    def depth(V):
+        gx, gy, gd = screen(V, X0, Y0)
+        z = np.full((H, W), np.inf)
+        i = np.full((H, W), -1, np.int64)
+        raster(gx, gy, gd, GT, z, i, 0)
+        return np.where(i >= 0, z, np.nan)
+
+    t0, d00, nf = _wall_fit(depth(GV), sz, sface, kind, fE, fN)
+    best = (float(np.hypot(*t0)), GV, [0.0, 0.0])
+    for sgn in (-1.0, 1.0):
+        V = GV + [sgn * t0[0], sgn * t0[1], 0.0]
+        t1, _, _ = _wall_fit(depth(V), sz, sface, kind, fE, fN)
+        r = float(np.hypot(*t1))
+        if r < best[0]:
+            best = (r, V, [sgn * float(t0[0]), sgn * float(t0[1])])
+    return best[1], dict(fit_before=[round(float(x), 2) for x in t0], applied=[round(x, 2) for x in best[2]],
+                         residual=round(best[0], 2), faces=nf, d0=round(d00, 2))
+
+
 # ------------------------------------------------------------------ main
 def build(cx, cy, force=False):
     out = OUT / f"{cx}_{cy}.npz"
@@ -198,6 +242,18 @@ def build(cx, cy, force=False):
     reg = register(GV, GT, SV, ST[sel], SK[sel])
     if reg is not None:
         GV = GV + [reg["da"], reg["db"], reg["dh"]]
+    # swisstopo depth and faces (needed first: the wall refinement below fits against them)
+    tri_face = np.load(G.GW / "tri_face.npy")
+    sz = np.full((H, W), np.inf)
+    si = np.full((H, W), -1, np.int64)
+    raster(sx, sy, sd, ST[sel], sz, si, 0)
+    ok = si >= 0
+    tsel = np.where(ok, sel[np.maximum(si, 0)], -1)
+    sface = np.where(ok, tri_face[np.maximum(tsel, 0)], -1).astype(np.int32)
+    kind = np.where(ok, SK[np.maximum(tsel, 0)], 255).astype(np.uint8)
+    if reg is not None:
+        GV, wall = refine_walls(GV, GT, X0, Y0, H, W, sz, sface, kind)
+        reg["wall"] = wall
     # Google render
     gx, gy, gd = screen(GV, X0, Y0)
     gz = np.full((H, W), np.inf)
@@ -222,16 +278,7 @@ def build(cx, cy, force=False):
         c = (tex[v0, u0] * (1 - fu) * (1 - fv) + tex[v0, u0 + 1] * fu * (1 - fv) +
              tex[v0 + 1, u0] * (1 - fu) * fv + tex[v0 + 1, u0 + 1] * fu * fv)
         rgb[py[m], px[m]] = np.clip(c + 0.5, 0, 255).astype(np.uint8)
-    # swisstopo render
-    tri_face = np.load(G.GW / "tri_face.npy")
-    sz = np.full((H, W), np.inf)
-    si = np.full((H, W), -1, np.int64)
-    raster(sx, sy, sd, ST[sel], sz, si, 0)
-    ok = si >= 0
-    tsel = np.where(ok, sel[np.maximum(si, 0)], -1)
     sid = np.where(ok, SB[np.maximum(tsel, 0)], -1).astype(np.int32)
-    sface = np.where(ok, tri_face[np.maximum(tsel, 0)], -1).astype(np.int32)
-    kind = np.where(ok, SK[np.maximum(tsel, 0)], 255).astype(np.uint8)
     meta = dict(cx=cx, cy=cy, X0=X0, Y0=Y0, SC=SC, tiles=len(files), prims=len(prims), copyright=cr, reg=reg,
                 seconds=round(time.time() - t0, 1), requests=dict(tiles.COUNT))
     np.savez_compressed(out, rgb=rgb, gdep=np.where(hit, gz, np.nan).astype(np.float32), sid=sid, sface=sface,

@@ -187,7 +187,8 @@ def calibration_areas(info, cx, cy, muni):
 
 
 def landmark_egids():
-    """EGIDs with a hand-made facade: sites.LANDMARK, sites.GRID and render.LANDMARK, read from the source text of
+    """EGIDs with a hand-made facade: sites.LANDMARK, sites.GRID, sites.WALL_RAMP, sites.FASCIA, render.LANDMARK and the
+    bespoke-style EGIDs (ARENA_EGID, UPTOWN_EGID, GLASS_TOWERS), read from the source text of
     render.py (importing it would start the renderer)."""
     import re
     import sites
@@ -196,6 +197,10 @@ def landmark_egids():
     blk = src[src.index("\nLANDMARK = {"):]
     blk = blk[:blk.index("\n}")]
     eg |= {int(x) for x in re.findall(r"^\s*(\d{5,}):", blk, re.M)}
+    for name in ("ARENA_EGID", "UPTOWN_EGID"):                  # bespoke styles outside LANDMARK
+        eg |= {int(x) for x in re.findall(rf"^{name} = (\d+)", src, re.M)}
+    m = re.search(r"^GLASS_TOWERS = \{([^}]*)\}", src, re.M)
+    eg |= {int(x) for x in re.findall(r"\d{5,}", m.group(1))}
     return sorted(eg)
 
 

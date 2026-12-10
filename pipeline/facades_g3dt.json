@@ -29,12 +29,13 @@
 "bkey": "11528165",
 "usable": true,
 "grid": {
-"z0": 3.12,
+"z0": 2.74,
 "bay": 4.96,
 "win": 1.6,
-"floor": 3.96,
+"win_share": 0.322,
+"floor": 2.71,
 "sill": 0.9,
-"wh": 2.06,
+"wh": 1.41,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -83,12 +84,13 @@
 "bkey": "11528379",
 "usable": true,
 "grid": {
-"z0": 3.64,
+"z0": 3.55,
 "bay": 6.77,
-"win": 1.2,
-"floor": 2.75,
-"sill": 0.95,
-"wh": 1.24,
+"win": 1.6,
+"win_share": 0.236,
+"floor": 2.4,
+"sill": 0.05,
+"wh": 0.87,
 "ground": 0.0
 },
 "ramp": null,
@@ -160,12 +162,13 @@
 "bkey": "160000027",
 "usable": true,
 "grid": {
-"z0": 3.25,
-"bay": 2.62,
-"win": 1.7,
-"floor": 2.7,
-"sill": 0.7,
-"wh": 1.67,
+"z0": 3.47,
+"bay": 3.03,
+"win": 1.52,
+"win_share": 0.5,
+"floor": 2.4,
+"sill": 0.32,
+"wh": 1.25,
 "ground": 0.0
 },
 "ramp": null,
@@ -188,20 +191,16 @@
 }
 },
 {
-"bkey": "160000031",
-"usable": false,
-"why": "smeared"
-},
-{
 "bkey": "160001950",
 "usable": true,
 "grid": {
-"z0": 3.58,
-"bay": 4.28,
+"z0": 3.6,
+"bay": 4.29,
 "win": 1.6,
-"floor": 2.7,
-"sill": 0.9,
-"wh": 1.4,
+"win_share": 0.373,
+"floor": 2.4,
+"sill": 0.05,
+"wh": 0.95,
 "ground": 0.0
 },
 "ramp": "w_blue",
@@ -231,10 +230,19 @@
 {
 "bkey": "160004772",
 "usable": true,
-"grid": null,
+"grid": {
+"z0": 2.84,
+"bay": 4.48,
+"win": 1.6,
+"win_share": 0.357,
+"floor": 2.4,
+"sill": 0.26,
+"wh": 1.25,
+"ground": 3.4
+},
 "ramp": "w_conc",
 "ramp_dE": 4.9,
-"why": "low_conf",
+"why": "grid",
 "source": "sonnet",
 "copyright": "Google",
 "conf": {
@@ -255,12 +263,13 @@
 "bkey": "160004773",
 "usable": true,
 "grid": {
-"z0": 2.97,
-"bay": 4.3,
-"win": 2.6,
-"floor": 2.8,
-"sill": 0.7,
-"wh": 1.73,
+"z0": 3.06,
+"bay": 4.31,
+"win": 1.6,
+"win_share": 0.371,
+"floor": 2.5,
+"sill": 0.9,
+"wh": 1.3,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -334,11 +343,6 @@
 "why": "smeared"
 },
 {
-"bkey": "160007561",
-"usable": false,
-"why": "smeared"
-},
-{
 "bkey": "160009606",
 "usable": false,
 "why": "smeared"
@@ -347,12 +351,13 @@
 "bkey": "160009607",
 "usable": true,
 "grid": {
-"z0": 2.85,
+"z0": 2.7,
 "bay": 4.27,
-"win": 2.6,
-"floor": 3.89,
-"sill": 0.7,
-"wh": 2.41,
+"win": 1.6,
+"win_share": 0.375,
+"floor": 3.93,
+"sill": 0.9,
+"wh": 2.05,
 "ground": 0.0,
 "ground_ramp": "w_glass"
 },
@@ -379,10 +384,11 @@
 "bkey": "160010520",
 "usable": true,
 "grid": {
-"z0": 2.87,
+"z0": 2.86,
 "bay": 4.89,
 "win": 1.6,
-"floor": 2.78,
+"win_share": 0.327,
+"floor": 2.79,
 "sill": 0.9,
 "wh": 1.45,
 "ground": 0.0
@@ -410,12 +416,13 @@
 "bkey": "160010521",
 "usable": true,
 "grid": {
-"z0": 2.88,
-"bay": 3.23,
-"win": 2.1,
-"floor": 2.78,
-"sill": 0.7,
-"wh": 1.72,
+"z0": 2.91,
+"bay": 4.96,
+"win": 1.6,
+"win_share": 0.323,
+"floor": 2.77,
+"sill": 0.9,
+"wh": 1.44,
 "ground": 0.0,
 "ground_ramp": "w_dark"
 },
@@ -449,29 +456,6 @@
 "why": "smeared"
 },
 {
-"bkey": "160010524",
-"usable": true,
-"grid": null,
-"ramp": "w_stone",
-"ramp_dE": 7.9,
-"why": "low_conf",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.4,
-"readable": 0.7,
-"attic": 0.5,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.5,
-"balconies": 0.5,
-"material": 0.5,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "160010528",
 "usable": true,
 "grid": null,
@@ -503,12 +487,13 @@
 "bkey": "160012740",
 "usable": true,
 "grid": {
-"z0": 8.72,
-"bay": 2.12,
-"win": 1.38,
-"floor": 2.7,
-"sill": 0.7,
-"wh": 1.67,
+"z0": 12.17,
+"bay": 5.62,
+"win": 1.6,
+"win_share": 0.285,
+"floor": 2.6,
+"sill": 0.9,
+"wh": 1.35,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -531,20 +516,16 @@
 }
 },
 {
-"bkey": "160012741",
-"usable": false,
-"why": "too_small"
-},
-{
 "bkey": "160012742",
 "usable": true,
 "grid": {
-"z0": 9.37,
-"bay": 4.5,
-"win": 2.6,
-"floor": 2.7,
-"sill": 0.7,
-"wh": 1.67,
+"z0": 2.81,
+"bay": 5.22,
+"win": 1.6,
+"win_share": 0.306,
+"floor": 2.78,
+"sill": 0.9,
+"wh": 1.45,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -593,12 +574,13 @@
 "bkey": "160013282",
 "usable": true,
 "grid": {
-"z0": 8.5,
-"bay": 4.97,
-"win": 2.6,
-"floor": 2.7,
-"sill": 0.7,
-"wh": 1.67,
+"z0": 11.03,
+"bay": 5.27,
+"win": 1.6,
+"win_share": 0.304,
+"floor": 2.73,
+"sill": 0.9,
+"wh": 1.42,
 "ground": 0.0
 },
 "ramp": "w_conc",
@@ -624,12 +606,13 @@
 "bkey": "160016374",
 "usable": true,
 "grid": {
-"z0": 3.09,
-"bay": 2.3,
-"win": 1.49,
-"floor": 2.7,
-"sill": 0.7,
-"wh": 1.67,
+"z0": 3.25,
+"bay": 3.72,
+"win": 1.6,
+"win_share": 0.43,
+"floor": 2.4,
+"sill": 0.23,
+"wh": 1.25,
 "ground": 0.0,
 "ground_ramp": "w_glass"
 },
@@ -648,29 +631,6 @@
 "shutters": 0.6,
 "balconies": 0.6,
 "material": 0.75,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
-"bkey": "190004505",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 7.4,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.5,
-"bays": 0.4,
-"readable": 0.6,
-"attic": 0.5,
-"window": 0.4,
-"ground": 0.4,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.7,
 "sign": 0.8,
 "sign_colour": 0.8
 }
@@ -717,29 +677,6 @@
 "shutters": 0.3,
 "balconies": 0.3,
 "material": 0.4,
-"sign": 0.6,
-"sign_colour": 0.6
-}
-},
-{
-"bkey": "190004509",
-"usable": true,
-"grid": null,
-"ramp": "w_conc",
-"ramp_dE": 4.9,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.5,
 "sign": 0.6,
 "sign_colour": 0.6
 }
@@ -978,12 +915,13 @@
 "bkey": "190004522",
 "usable": true,
 "grid": {
-"z0": 2.81,
-"bay": 1.9,
-"win": 0.95,
-"floor": 3.34,
+"z0": 2.83,
+"bay": 2.2,
+"win": 1.1,
+"win_share": 0.5,
+"floor": 2.74,
 "sill": 0.9,
-"wh": 1.74,
+"wh": 1.43,
 "ground": 0.0
 },
 "ramp": "w_conc",
@@ -1009,12 +947,13 @@
 "bkey": "190004523",
 "usable": true,
 "grid": {
-"z0": 2.79,
+"z0": 2.78,
 "bay": 1.93,
 "win": 0.97,
-"floor": 3.35,
+"win_share": 0.5,
+"floor": 2.72,
 "sill": 0.9,
-"wh": 1.74,
+"wh": 1.41,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -1112,9 +1051,10 @@
 "z0": 2.83,
 "bay": 3.83,
 "win": 1.6,
-"floor": 3.27,
+"win_share": 0.417,
+"floor": 2.65,
 "sill": 0.9,
-"wh": 1.7,
+"wh": 1.38,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -1140,12 +1080,13 @@
 "bkey": "190004529",
 "usable": true,
 "grid": {
-"z0": 2.83,
+"z0": 2.81,
 "bay": 1.97,
 "win": 0.98,
-"floor": 3.27,
+"win_share": 0.5,
+"floor": 2.66,
 "sill": 0.9,
-"wh": 1.7,
+"wh": 1.38,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -1163,29 +1104,6 @@
 "shutters": 0.6,
 "balconies": 0.65,
 "material": 0.75,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
-"bkey": "190004530",
-"usable": true,
-"grid": null,
-"ramp": "w_conc",
-"ramp_dE": 4.9,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.5,
-"bays": 0.4,
-"readable": 0.6,
-"attic": 0.5,
-"window": 0.4,
-"ground": 0.4,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.6,
 "sign": 0.8,
 "sign_colour": 0.8
 }
@@ -1224,37 +1142,6 @@
 "why": "too_small"
 },
 {
-"bkey": "190004545",
-"usable": true,
-"grid": {
-"z0": 3.79,
-"bay": 2.34,
-"win": 1.17,
-"floor": 2.99,
-"sill": 0.9,
-"wh": 1.56,
-"ground": 0.0
-},
-"ramp": "w_stone",
-"ramp_dE": 4.4,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.7,
-"bays": 0.5,
-"readable": 0.8,
-"attic": 0.6,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.5,
-"balconies": 0.5,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "190011364",
 "usable": false,
 "why": "smeared"
@@ -1285,29 +1172,6 @@
 "material": 0.55,
 "sign": 0.7,
 "sign_colour": 0.7
-}
-},
-{
-"bkey": "190018630",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 7.4,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.5,
-"sign": 0.6,
-"sign_colour": 0.6
 }
 },
 {
@@ -1365,12 +1229,13 @@
 "bkey": "190018644",
 "usable": true,
 "grid": {
-"z0": 4.34,
+"z0": 4.64,
 "bay": 7.0,
-"win": 2.6,
-"floor": 3.11,
-"sill": 0.7,
-"wh": 1.93,
+"win": 1.6,
+"win_share": 0.228,
+"floor": 2.41,
+"sill": 0.9,
+"wh": 1.25,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -1388,60 +1253,6 @@
 "shutters": 0.55,
 "balconies": 0.5,
 "material": 0.65,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
-"bkey": "190018938",
-"usable": true,
-"grid": {
-"z0": 4.83,
-"bay": 4.73,
-"win": 2.6,
-"floor": 2.7,
-"sill": 0.7,
-"wh": 1.68,
-"ground": 0.0
-},
-"ramp": "w_white",
-"ramp_dE": 7.1,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.5,
-"readable": 0.7,
-"attic": 0.6,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.5,
-"balconies": 0.6,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
-"bkey": "190042642",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 6.3,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.5,
-"bays": 0.4,
-"readable": 0.6,
-"attic": 0.5,
-"window": 0.4,
-"ground": 0.4,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.7,
 "sign": 0.8,
 "sign_colour": 0.8
 }
@@ -1490,20 +1301,16 @@
 "why": "smeared"
 },
 {
-"bkey": "190146810",
-"usable": false,
-"why": "smeared"
-},
-{
 "bkey": "190146811",
 "usable": true,
 "grid": {
-"z0": 3.13,
+"z0": 3.65,
 "bay": 3.2,
-"win": 2.08,
-"floor": 2.88,
-"sill": 0.7,
-"wh": 1.78,
+"win": 1.6,
+"win_share": 0.5,
+"floor": 2.41,
+"sill": 0.9,
+"wh": 1.25,
 "ground": 0.0
 },
 "ramp": null,
@@ -1529,75 +1336,6 @@
 "bkey": "190146815",
 "usable": false,
 "why": "clear"
-},
-{
-"bkey": "190147008",
-"usable": true,
-"grid": null,
-"ramp": "w_blue",
-"ramp_dE": 6.3,
-"why": "low_conf",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.4,
-"readable": 0.7,
-"attic": 0.5,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.5,
-"balconies": 0.5,
-"material": 0.6,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
-"bkey": "190147630",
-"usable": true,
-"grid": null,
-"ramp": "w_glass",
-"ramp_dE": 7.5,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.3,
-"sign": 0.6,
-"sign_colour": 0.6
-}
-},
-{
-"bkey": "190147632",
-"usable": true,
-"grid": null,
-"ramp": "w_blue",
-"ramp_dE": 7.1,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.4,
-"sign": 0.6,
-"sign_colour": 0.6
-}
 },
 {
 "bkey": "190174440",
@@ -1644,11 +1382,6 @@
 "sign": 0.65,
 "sign_colour": 0.65
 }
-},
-{
-"bkey": "190176215",
-"usable": false,
-"why": "too_small"
 },
 {
 "bkey": "190184544",
@@ -1758,38 +1491,16 @@
 }
 },
 {
-"bkey": "190494793",
-"usable": true,
-"grid": null,
-"ramp": "w_conc",
-"ramp_dE": 5.5,
-"why": "low_conf",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.7,
-"bays": 0.4,
-"readable": 0.8,
-"attic": 0.6,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.5,
-"balconies": 0.7,
-"material": 0.6,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "190520834",
 "usable": true,
 "grid": {
-"z0": 3.77,
-"bay": 2.12,
-"win": 1.38,
-"floor": 2.7,
-"sill": 0.7,
-"wh": 1.67,
+"z0": 3.28,
+"bay": 2.23,
+"win": 1.11,
+"win_share": 0.5,
+"floor": 2.48,
+"sill": 0.9,
+"wh": 1.29,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -1930,12 +1641,13 @@
 "bkey": "190557628",
 "usable": true,
 "grid": {
-"z0": 4.2,
+"z0": 4.76,
 "bay": 4.58,
 "win": 1.6,
-"floor": 3.41,
+"win_share": 0.35,
+"floor": 3.27,
 "sill": 0.9,
-"wh": 1.77,
+"wh": 1.7,
 "ground": 0.0
 },
 "ramp": null,
@@ -1961,12 +1673,13 @@
 "bkey": "190613628",
 "usable": true,
 "grid": {
-"z0": 3.97,
-"bay": 3.77,
-"win": 2.45,
-"floor": 3.35,
-"sill": 0.7,
-"wh": 2.08,
+"z0": 4.91,
+"bay": 3.79,
+"win": 1.6,
+"win_share": 0.423,
+"floor": 2.52,
+"sill": 0.9,
+"wh": 1.31,
 "ground": 0.0
 },
 "ramp": "w_stone",
@@ -1992,12 +1705,13 @@
 "bkey": "190632248",
 "usable": true,
 "grid": {
-"z0": 5.77,
-"bay": 3.66,
-"win": 2.38,
-"floor": 2.7,
-"sill": 0.7,
-"wh": 1.67,
+"z0": 2.86,
+"bay": 3.67,
+"win": 1.6,
+"win_share": 0.436,
+"floor": 2.4,
+"sill": 0.19,
+"wh": 1.25,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -2018,11 +1732,6 @@
 "sign": 0.8,
 "sign_colour": 0.8
 }
-},
-{
-"bkey": "190643508",
-"usable": false,
-"why": "clear"
 },
 {
 "bkey": "190649789",
@@ -2048,29 +1757,6 @@
 }
 },
 {
-"bkey": "190649791",
-"usable": true,
-"grid": null,
-"ramp": "w_conc",
-"ramp_dE": 7.4,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.5,
-"bays": 0.4,
-"readable": 0.6,
-"attic": 0.5,
-"window": 0.4,
-"ground": 0.4,
-"shutters": 0.4,
-"balconies": 0.4,
-"material": 0.6,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "190674888",
 "usable": true,
 "grid": null,
@@ -2091,29 +1777,6 @@
 "material": 0.55,
 "sign": 0.7,
 "sign_colour": 0.7
-}
-},
-{
-"bkey": "190703109",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 4.5,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.5,
-"bays": 0.4,
-"readable": 0.6,
-"attic": 0.5,
-"window": 0.4,
-"ground": 0.4,
-"shutters": 0.4,
-"balconies": 0.4,
-"material": 0.6,
-"sign": 0.8,
-"sign_colour": 0.8
 }
 },
 {
@@ -2163,48 +1826,17 @@
 }
 },
 {
-"bkey": "190804309",
-"usable": true,
-"grid": {
-"z0": 5.95,
-"bay": 5.27,
-"win": 1.6,
-"floor": 2.7,
-"sill": 0.9,
-"wh": 1.4,
-"ground": 0.0
-},
-"ramp": "w_cream",
-"ramp_dE": 4.8,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.5,
-"readable": 0.7,
-"attic": 0.5,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.5,
-"balconies": 0.5,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "190855369",
 "usable": true,
 "grid": {
-"z0": 3.68,
+"z0": 1.8,
 "bay": 2.29,
-"win": 2.07,
-"floor": 2.7,
-"sill": 0.95,
-"wh": 1.13,
-"ground": 0.0,
-"band": 0.3
+"win": 1.15,
+"win_share": 0.5,
+"floor": 2.4,
+"sill": 0.72,
+"wh": 1.25,
+"ground": 0.0
 },
 "ramp": "w_white",
 "ramp_dE": 6.8,
@@ -2229,12 +1861,13 @@
 "bkey": "190871049",
 "usable": true,
 "grid": {
-"z0": 3.97,
-"bay": 1.81,
-"win": 0.69,
-"floor": 3.5,
-"sill": 0.95,
-"wh": 1.57,
+"z0": 4.04,
+"bay": 1.98,
+"win": 0.99,
+"win_share": 0.5,
+"floor": 3.08,
+"sill": 0.9,
+"wh": 1.6,
 "ground": 0.0,
 "shutter": "shutter"
 },
@@ -2263,69 +1896,9 @@
 "why": "too_small"
 },
 {
-"bkey": "190989450",
-"usable": false,
-"why": "too_small"
-},
-{
 "bkey": "190990493",
 "usable": false,
 "why": "clear"
-},
-{
-"bkey": "190990550",
-"usable": true,
-"grid": {
-"z0": 4.27,
-"bay": 1.73,
-"win": 0.87,
-"floor": 3.96,
-"sill": 0.9,
-"wh": 2.06,
-"ground": 0.0,
-"ground_ramp": "w_dark"
-},
-"ramp": "w_white",
-"ramp_dE": 5.9,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.7,
-"bays": 0.5,
-"readable": 0.8,
-"attic": 0.6,
-"window": 0.6,
-"ground": 0.6,
-"shutters": 0.5,
-"balconies": 0.6,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
-"bkey": "190992850",
-"usable": true,
-"grid": null,
-"ramp": "w_conc",
-"ramp_dE": 6.2,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.5,
-"bays": 0.4,
-"readable": 0.6,
-"attic": 0.5,
-"window": 0.4,
-"ground": 0.4,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
 },
 {
 "bkey": "191071610",
@@ -2336,38 +1909,6 @@
 "bkey": "191072010",
 "usable": false,
 "why": "smeared"
-},
-{
-"bkey": "191095511",
-"usable": true,
-"grid": {
-"z0": 2.93,
-"bay": 2.33,
-"win": 2.11,
-"floor": 2.99,
-"sill": 0.95,
-"wh": 1.25,
-"ground": 0.0,
-"band": 0.3
-},
-"ramp": "w_white",
-"ramp_dE": 6.1,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.7,
-"bays": 0.5,
-"readable": 0.8,
-"attic": 0.6,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.5,
-"balconies": 0.7,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
 },
 {
 "bkey": "191095530",
@@ -2393,46 +1934,16 @@
 }
 },
 {
-"bkey": "191095691",
-"usable": true,
-"grid": {
-"z0": 2.83,
-"bay": 2.78,
-"win": 1.39,
-"floor": 2.7,
-"sill": 0.9,
-"wh": 1.4,
-"ground": 0.0
-},
-"ramp": "w_white",
-"ramp_dE": 4.4,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.7,
-"bays": 0.5,
-"readable": 0.8,
-"attic": 0.6,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.5,
-"balconies": 0.7,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "191098373",
 "usable": true,
 "grid": {
-"z0": 2.82,
-"bay": 1.67,
-"win": 0.83,
-"floor": 2.7,
+"z0": 2.78,
+"bay": 2.32,
+"win": 1.16,
+"win_share": 0.5,
+"floor": 2.49,
 "sill": 0.9,
-"wh": 1.4,
+"wh": 1.29,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -2458,12 +1969,13 @@
 "bkey": "191138431",
 "usable": true,
 "grid": {
-"z0": 2.84,
+"z0": 2.79,
 "bay": 2.78,
-"win": 1.81,
-"floor": 2.98,
-"sill": 0.7,
-"wh": 1.85,
+"win": 1.39,
+"win_share": 0.5,
+"floor": 3.38,
+"sill": 0.9,
+"wh": 1.76,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -2514,10 +2026,11 @@
 "grid": {
 "z0": 2.84,
 "bay": 2.8,
-"win": 1.82,
+"win": 1.4,
+"win_share": 0.5,
 "floor": 2.95,
-"sill": 0.7,
-"wh": 1.83,
+"sill": 0.9,
+"wh": 1.53,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -2586,38 +2099,6 @@
 }
 },
 {
-"bkey": "191138436",
-"usable": true,
-"grid": {
-"z0": 2.86,
-"bay": 2.0,
-"win": 1.78,
-"floor": 2.96,
-"sill": 0.95,
-"wh": 1.24,
-"ground": 0.0,
-"band": 0.3
-},
-"ramp": "w_white",
-"ramp_dE": 5.0,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.7,
-"bays": 0.5,
-"readable": 0.8,
-"attic": 0.6,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.5,
-"balconies": 0.7,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "191138437",
 "usable": true,
 "grid": null,
@@ -2644,12 +2125,13 @@
 "bkey": "191138438",
 "usable": true,
 "grid": {
-"z0": 2.86,
-"bay": 2.33,
-"win": 1.52,
-"floor": 2.93,
-"sill": 0.7,
-"wh": 1.82,
+"z0": 2.88,
+"bay": 2.67,
+"win": 1.33,
+"win_share": 0.5,
+"floor": 2.48,
+"sill": 0.9,
+"wh": 1.29,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -2667,37 +2149,6 @@
 "shutters": 0.6,
 "balconies": 0.7,
 "material": 0.75,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
-"bkey": "191214731",
-"usable": true,
-"grid": {
-"z0": 3.21,
-"bay": 3.32,
-"win": 1.6,
-"floor": 2.7,
-"sill": 0.9,
-"wh": 1.4,
-"ground": 0.0
-},
-"ramp": "w_white",
-"ramp_dE": 6.4,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.7,
-"bays": 0.5,
-"readable": 0.8,
-"attic": 0.6,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.5,
-"balconies": 0.7,
-"material": 0.7,
 "sign": 0.8,
 "sign_colour": 0.8
 }
@@ -2723,37 +2174,6 @@
 "material": 0.8,
 "sign": 0.85,
 "sign_colour": 0.85
-}
-},
-{
-"bkey": "191337872",
-"usable": true,
-"grid": {
-"z0": 4.49,
-"bay": 4.03,
-"win": 2.6,
-"floor": 3.09,
-"sill": 0.7,
-"wh": 1.91,
-"ground": 0.0
-},
-"ramp": "w_stone",
-"ramp_dE": 5.5,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.5,
-"readable": 0.7,
-"attic": 0.6,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.5,
-"balconies": 0.5,
-"material": 0.5,
-"sign": 0.8,
-"sign_colour": 0.8
 }
 },
 {
@@ -2831,29 +2251,6 @@
 }
 },
 {
-"bkey": "191690385",
-"usable": true,
-"grid": null,
-"ramp": "w_conc",
-"ramp_dE": 7.9,
-"why": "low_conf",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.4,
-"readable": 0.7,
-"attic": 0.5,
-"window": 0.4,
-"ground": 0.4,
-"shutters": 0.5,
-"balconies": 0.6,
-"material": 0.6,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "191703113",
 "usable": true,
 "grid": null,
@@ -2900,11 +2297,6 @@
 }
 },
 {
-"bkey": "191769505",
-"usable": false,
-"why": "too_small"
-},
-{
 "bkey": "191769512",
 "usable": false,
 "why": "smeared"
@@ -2913,34 +2305,6 @@
 "bkey": "191769514",
 "usable": false,
 "why": "too_small"
-},
-{
-"bkey": "191769515",
-"usable": false,
-"why": "too_small"
-},
-{
-"bkey": "191770173",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 4.0,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.5,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.5,
-"window": 0.6,
-"ground": 0.4,
-"shutters": 0.5,
-"balconies": 0.5,
-"material": 0.6,
-"sign": 0.8,
-"sign_colour": 0.8
-}
 },
 {
 "bkey": "191771212",
@@ -2994,34 +2358,6 @@
 }
 },
 {
-"bkey": "191773577",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 5.2,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.3,
-"sign": 0.6,
-"sign_colour": 0.6
-}
-},
-{
-"bkey": "191773585",
-"usable": false,
-"why": "too_small"
-},
-{
 "bkey": "191774974",
 "usable": false,
 "why": "too_small"
@@ -3035,12 +2371,13 @@
 "bkey": "191775697",
 "usable": true,
 "grid": {
-"z0": 4.23,
+"z0": 2.8,
 "bay": 5.2,
-"win": 0.9,
-"floor": 3.75,
-"sill": 1.4,
-"wh": 0.9,
+"win": 1.6,
+"win_share": 0.308,
+"floor": 3.19,
+"sill": 0.9,
+"wh": 1.66,
 "ground": 0.0,
 "ground_ramp": "w_conc"
 },
@@ -3143,29 +2480,6 @@
 "why": "wrong_outline"
 },
 {
-"bkey": "191777514",
-"usable": true,
-"grid": null,
-"ramp": "w_conc",
-"ramp_dE": 7.4,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.3,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.4,
-"material": 0.4,
-"sign": 0.6,
-"sign_colour": 0.6
-}
-},
-{
 "bkey": "191778733",
 "usable": false,
 "why": "wrong_outline"
@@ -3255,11 +2569,6 @@
 }
 },
 {
-"bkey": "191783463",
-"usable": false,
-"why": "trees"
-},
-{
 "bkey": "191783464",
 "usable": true,
 "grid": null,
@@ -3316,11 +2625,6 @@
 }
 },
 {
-"bkey": "191790111",
-"usable": false,
-"why": "too_small"
-},
-{
 "bkey": "191853658",
 "usable": true,
 "grid": null,
@@ -3347,12 +2651,13 @@
 "bkey": "191858870",
 "usable": true,
 "grid": {
-"z0": 3.0,
-"bay": 2.8,
-"win": 1.82,
-"floor": 2.7,
-"sill": 0.7,
-"wh": 1.67,
+"z0": 3.03,
+"bay": 3.33,
+"win": 1.6,
+"win_share": 0.48,
+"floor": 2.4,
+"sill": 0.42,
+"wh": 1.25,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -3421,38 +2726,16 @@
 }
 },
 {
-"bkey": "191858878",
-"usable": true,
-"grid": null,
-"ramp": "w_conc",
-"ramp_dE": 7.0,
-"why": "low_conf",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.4,
-"readable": 0.7,
-"attic": 0.6,
-"window": 0.4,
-"ground": 0.4,
-"shutters": 0.5,
-"balconies": 0.6,
-"material": 0.6,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "191865474",
 "usable": true,
 "grid": {
-"z0": 4.26,
+"z0": 5.64,
 "bay": 5.22,
-"win": 2.6,
-"floor": 3.44,
-"sill": 0.7,
-"wh": 2.14,
+"win": 1.6,
+"win_share": 0.306,
+"floor": 2.83,
+"sill": 0.9,
+"wh": 1.47,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -3480,38 +2763,16 @@
 "why": "too_small"
 },
 {
-"bkey": "191954840",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 7.3,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.4,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.5,
-"sign": 0.7,
-"sign_colour": 0.7
-}
-},
-{
 "bkey": "191962109",
 "usable": true,
 "grid": {
-"z0": 3.0,
+"z0": 3.2,
 "bay": 2.48,
-"win": 1.61,
-"floor": 2.7,
-"sill": 0.7,
-"wh": 1.67,
+"win": 1.24,
+"win_share": 0.5,
+"floor": 2.4,
+"sill": 0.13,
+"wh": 1.25,
 "ground": 0.0,
 "ground_ramp": "w_glass"
 },
@@ -3563,52 +2824,6 @@
 "why": "too_small"
 },
 {
-"bkey": "191987834",
-"usable": true,
-"grid": {
-"z0": 3.18,
-"bay": 3.27,
-"win": 1.6,
-"floor": 2.7,
-"sill": 0.9,
-"wh": 1.4,
-"ground": 0.0
-},
-"ramp": "w_blue",
-"ramp_dE": 7.5,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.7,
-"bays": 0.5,
-"readable": 0.8,
-"attic": 0.6,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.5,
-"balconies": 0.5,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
-"bkey": "191988234",
-"usable": false,
-"why": "too_small"
-},
-{
-"bkey": "191988238",
-"usable": false,
-"why": "too_small"
-},
-{
-"bkey": "191988854",
-"usable": false,
-"why": "too_small"
-},
-{
 "bkey": "191990591",
 "usable": false,
 "why": "wrong_outline"
@@ -3619,43 +2834,16 @@
 "why": "wrong_outline"
 },
 {
-"bkey": "192017565",
-"usable": true,
-"grid": null,
-"ramp": "w_conc",
-"ramp_dE": 7.8,
-"why": "low_conf",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.4,
-"readable": 0.7,
-"attic": 0.5,
-"window": 0.4,
-"ground": 0.4,
-"shutters": 0.5,
-"balconies": 0.6,
-"material": 0.5,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
-"bkey": "192024411",
-"usable": false,
-"why": "clear"
-},
-{
 "bkey": "192032784",
 "usable": true,
 "grid": {
-"z0": 4.73,
-"bay": 3.22,
-"win": 2.09,
-"floor": 3.39,
-"sill": 0.7,
-"wh": 2.1,
+"z0": 5.91,
+"bay": 4.4,
+"win": 1.6,
+"win_share": 0.364,
+"floor": 2.4,
+"sill": 0.05,
+"wh": 1.07,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -3681,12 +2869,13 @@
 "bkey": "3120305",
 "usable": true,
 "grid": {
-"z0": 2.9,
+"z0": 2.81,
 "bay": 2.75,
 "win": 1.38,
-"floor": 3.4,
+"win_share": 0.5,
+"floor": 2.87,
 "sill": 0.9,
-"wh": 1.77,
+"wh": 1.49,
 "ground": 0.0,
 "shutter": "w_crimson"
 },
@@ -3850,29 +3039,6 @@
 "material": 0.55,
 "sign": 0.7,
 "sign_colour": 0.7
-}
-},
-{
-"bkey": "3120318",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 5.3,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.5,
-"sign": 0.6,
-"sign_colour": 0.6
 }
 },
 {
@@ -4067,37 +3233,9 @@
 "why": "too_small"
 },
 {
-"bkey": "3120343",
-"usable": false,
-"why": "smeared"
-},
-{
 "bkey": "3120344",
 "usable": false,
 "why": "smeared"
-},
-{
-"bkey": "3120345",
-"usable": true,
-"grid": null,
-"ramp": "w_blue",
-"ramp_dE": 5.9,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.3,
-"sign": 0.6,
-"sign_colour": 0.6
-}
 },
 {
 "bkey": "3120346",
@@ -4192,149 +3330,6 @@
 }
 },
 {
-"bkey": "3120350",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 5.7,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.5,
-"sign": 0.6,
-"sign_colour": 0.6
-}
-},
-{
-"bkey": "3120351",
-"usable": false,
-"why": "smeared"
-},
-{
-"bkey": "3120352",
-"usable": true,
-"grid": null,
-"ramp": "w_glass",
-"ramp_dE": 4.2,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.3,
-"sign": 0.6,
-"sign_colour": 0.6
-}
-},
-{
-"bkey": "3120353",
-"usable": true,
-"grid": null,
-"ramp": "w_glass",
-"ramp_dE": 7.0,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.3,
-"sign": 0.6,
-"sign_colour": 0.6
-}
-},
-{
-"bkey": "3120354",
-"usable": true,
-"grid": null,
-"ramp": "w_conc",
-"ramp_dE": 5.0,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.3,
-"sign": 0.6,
-"sign_colour": 0.6
-}
-},
-{
-"bkey": "3120355",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 7.3,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.5,
-"bays": 0.4,
-"readable": 0.6,
-"attic": 0.5,
-"window": 0.4,
-"ground": 0.4,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.5,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
-"bkey": "3120357",
-"usable": true,
-"grid": null,
-"ramp": "w_conc",
-"ramp_dE": 4.8,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.4,
-"sign": 0.6,
-"sign_colour": 0.6
-}
-},
-{
 "bkey": "3120358",
 "usable": true,
 "grid": null,
@@ -4363,29 +3358,6 @@
 "why": "too_small"
 },
 {
-"bkey": "3120360",
-"usable": true,
-"grid": null,
-"ramp": "w_blue",
-"ramp_dE": 7.6,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.3,
-"sign": 0.6,
-"sign_colour": 0.6
-}
-},
-{
 "bkey": "3120362",
 "usable": false,
 "why": "too_small"
@@ -4394,12 +3366,13 @@
 "bkey": "3120363",
 "usable": true,
 "grid": {
-"z0": 4.19,
+"z0": 5.61,
 "bay": 3.24,
 "win": 1.6,
-"floor": 2.7,
+"win_share": 0.493,
+"floor": 2.6,
 "sill": 0.9,
-"wh": 1.4,
+"wh": 1.35,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -4425,12 +3398,13 @@
 "bkey": "3120366",
 "usable": true,
 "grid": {
-"z0": 3.4,
-"bay": 2.83,
-"win": 1.42,
-"floor": 2.7,
-"sill": 0.9,
-"wh": 1.4,
+"z0": 3.31,
+"bay": 3.4,
+"win": 1.6,
+"win_share": 0.471,
+"floor": 2.4,
+"sill": 0.05,
+"wh": 1.19,
 "ground": 0.0
 },
 "ramp": "w_aqua",
@@ -4484,12 +3458,13 @@
 "bkey": "3120372",
 "usable": true,
 "grid": {
-"z0": 4.14,
+"z0": 5.5,
 "bay": 2.72,
 "win": 1.36,
-"floor": 3.15,
+"win_share": 0.5,
+"floor": 2.7,
 "sill": 0.9,
-"wh": 1.64,
+"wh": 1.4,
 "ground": 0.0
 },
 "ramp": "w_blue",
@@ -4604,38 +3579,16 @@
 }
 },
 {
-"bkey": "3120377",
-"usable": true,
-"grid": null,
-"ramp": "w_glass",
-"ramp_dE": 5.5,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.3,
-"sign": 0.6,
-"sign_colour": 0.6
-}
-},
-{
 "bkey": "3120378",
 "usable": true,
 "grid": {
-"z0": 4.15,
+"z0": 5.58,
 "bay": 2.7,
 "win": 1.35,
-"floor": 3.19,
+"win_share": 0.5,
+"floor": 2.71,
 "sill": 0.9,
-"wh": 1.66,
+"wh": 1.41,
 "ground": 0.0
 },
 "ramp": "w_blue",
@@ -4827,12 +3780,13 @@
 "bkey": "3120387",
 "usable": true,
 "grid": {
-"z0": 3.13,
-"bay": 1.48,
-"win": 0.74,
-"floor": 3.3,
+"z0": 4.31,
+"bay": 1.62,
+"win": 0.81,
+"win_share": 0.5,
+"floor": 2.66,
 "sill": 0.9,
-"wh": 1.72,
+"wh": 1.38,
 "ground": 0.0,
 "ground_ramp": "w_dark"
 },
@@ -4879,46 +3833,16 @@
 }
 },
 {
-"bkey": "3120389",
-"usable": true,
-"grid": {
-"z0": 3.53,
-"bay": 2.18,
-"win": 1.09,
-"floor": 2.9,
-"sill": 0.9,
-"wh": 1.51,
-"ground": 0.0
-},
-"ramp": "w_glass",
-"ramp_dE": 6.6,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.7,
-"bays": 0.6,
-"readable": 0.8,
-"attic": 0.5,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.5,
-"balconies": 0.7,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "3120390",
 "usable": true,
 "grid": {
-"z0": 2.46,
+"z0": 3.12,
 "bay": 1.4,
 "win": 0.7,
-"floor": 2.85,
-"sill": 0.9,
-"wh": 1.48,
+"win_share": 0.5,
+"floor": 2.4,
+"sill": 0.05,
+"wh": 1.05,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -4944,12 +3868,13 @@
 "bkey": "3120392",
 "usable": true,
 "grid": {
-"z0": 2.28,
-"bay": 2.18,
-"win": 1.09,
-"floor": 3.4,
+"z0": 1.17,
+"bay": 2.58,
+"win": 1.29,
+"win_share": 0.5,
+"floor": 2.87,
 "sill": 0.9,
-"wh": 1.77,
+"wh": 1.49,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -4972,46 +3897,16 @@
 }
 },
 {
-"bkey": "3120394",
-"usable": true,
-"grid": {
-"z0": 3.74,
-"bay": 1.4,
-"win": 0.7,
-"floor": 4.42,
-"sill": 0.9,
-"wh": 2.3,
-"ground": 0.0
-},
-"ramp": "w_white",
-"ramp_dE": 4.4,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.5,
-"readable": 0.7,
-"attic": 0.6,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.4,
-"balconies": 0.6,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "3120395",
 "usable": true,
 "grid": {
-"z0": 3.23,
-"bay": 1.55,
-"win": 0.78,
-"floor": 3.95,
+"z0": 4.24,
+"bay": 1.68,
+"win": 0.84,
+"win_share": 0.5,
+"floor": 2.91,
 "sill": 0.9,
-"wh": 2.05,
+"wh": 1.51,
 "ground": 0.0,
 "ground_ramp": "w_glass"
 },
@@ -5063,100 +3958,6 @@
 "why": "too_small"
 },
 {
-"bkey": "3120400",
-"usable": true,
-"grid": {
-"z0": 4.42,
-"bay": 3.1,
-"win": 1.55,
-"floor": 2.98,
-"sill": 0.9,
-"wh": 1.55,
-"ground": 0.0
-},
-"ramp": "w_white",
-"ramp_dE": 5.9,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.5,
-"readable": 0.7,
-"attic": 0.6,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
-"bkey": "3120421",
-"usable": true,
-"grid": {
-"z0": 3.5,
-"bay": 2.03,
-"win": 1.02,
-"floor": 3.35,
-"sill": 0.9,
-"wh": 1.74,
-"ground": 0.0
-},
-"ramp": "w_white",
-"ramp_dE": 4.4,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.5,
-"readable": 0.7,
-"attic": 0.6,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.4,
-"balconies": 0.6,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
-"bkey": "3120422",
-"usable": true,
-"grid": {
-"z0": 4.13,
-"bay": 2.39,
-"win": 1.19,
-"floor": 4.37,
-"sill": 0.9,
-"wh": 2.27,
-"ground": 0.0,
-"ground_ramp": "w_conc"
-},
-"ramp": null,
-"ramp_dE": 10.9,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.5,
-"readable": 0.7,
-"attic": 0.6,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "3120425",
 "usable": true,
 "grid": null,
@@ -5203,29 +4004,6 @@
 }
 },
 {
-"bkey": "3120430",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 5.2,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.4,
-"sign": 0.6,
-"sign_colour": 0.6
-}
-},
-{
 "bkey": "3120440",
 "usable": true,
 "grid": null,
@@ -5249,55 +4027,9 @@
 }
 },
 {
-"bkey": "3120444",
-"usable": true,
-"grid": null,
-"ramp": "w_blue",
-"ramp_dE": 6.4,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.4,
-"sign": 0.6,
-"sign_colour": 0.6
-}
-},
-{
 "bkey": "3120445",
 "usable": false,
 "why": "too_small"
-},
-{
-"bkey": "3120446",
-"usable": true,
-"grid": null,
-"ramp": "w_glass",
-"ramp_dE": 7.1,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.3,
-"sign": 0.6,
-"sign_colour": 0.6
-}
 },
 {
 "bkey": "3120447",
@@ -5320,29 +4052,6 @@
 "material": 0.7,
 "sign": 0.8,
 "sign_colour": 0.8
-}
-},
-{
-"bkey": "3120448",
-"usable": true,
-"grid": null,
-"ramp": "w_blue",
-"ramp_dE": 6.1,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.3,
-"sign": 0.6,
-"sign_colour": 0.6
 }
 },
 {
@@ -5387,12 +4096,13 @@
 "bkey": "3120456",
 "usable": true,
 "grid": {
-"z0": 4.24,
-"bay": 3.24,
+"z0": 5.71,
+"bay": 3.25,
 "win": 1.6,
-"floor": 2.7,
+"win_share": 0.493,
+"floor": 2.86,
 "sill": 0.9,
-"wh": 1.4,
+"wh": 1.49,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -5428,12 +4138,13 @@
 "bkey": "3120464",
 "usable": true,
 "grid": {
-"z0": 4.16,
-"bay": 2.7,
+"z0": 5.58,
+"bay": 2.71,
 "win": 1.35,
-"floor": 3.2,
+"win_share": 0.5,
+"floor": 2.73,
 "sill": 0.9,
-"wh": 1.66,
+"wh": 1.42,
 "ground": 0.0,
 "ground_ramp": "w_glass"
 },
@@ -5460,12 +4171,13 @@
 "bkey": "312449",
 "usable": true,
 "grid": {
-"z0": 3.28,
+"z0": 2.48,
 "bay": 4.93,
-"win": 1.2,
-"floor": 2.7,
-"sill": 0.95,
-"wh": 1.22,
+"win": 1.6,
+"win_share": 0.324,
+"floor": 2.46,
+"sill": 0.9,
+"wh": 1.28,
 "ground": 0.0,
 "ground_ramp": "w_conc"
 },
@@ -5512,20 +4224,16 @@
 }
 },
 {
-"bkey": "312451",
-"usable": false,
-"why": "trees"
-},
-{
 "bkey": "312452",
 "usable": true,
 "grid": {
-"z0": 2.93,
+"z0": 2.84,
 "bay": 2.8,
-"win": 1.06,
-"floor": 2.97,
-"sill": 0.95,
-"wh": 1.34,
+"win": 1.4,
+"win_share": 0.5,
+"floor": 2.88,
+"sill": 0.9,
+"wh": 1.5,
 "ground": 0.0,
 "shutter": "wood"
 },
@@ -5547,11 +4255,6 @@
 "sign": 0.8,
 "sign_colour": 0.8
 }
-},
-{
-"bkey": "312457",
-"usable": false,
-"why": "smeared"
 },
 {
 "bkey": "312459",
@@ -5597,29 +4300,6 @@
 }
 },
 {
-"bkey": "312466",
-"usable": true,
-"grid": null,
-"ramp": "w_salmon",
-"ramp_dE": 5.5,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.5,
-"sign": 0.6,
-"sign_colour": 0.6
-}
-},
-{
 "bkey": "312532",
 "usable": false,
 "why": "smeared"
@@ -5633,29 +4313,6 @@
 "bkey": "312536",
 "usable": false,
 "why": "too_small"
-},
-{
-"bkey": "312539",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 5.0,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.4,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.5,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.4,
-"material": 0.5,
-"sign": 0.6,
-"sign_colour": 0.6
-}
 },
 {
 "bkey": "312540",
@@ -5681,46 +4338,16 @@
 }
 },
 {
-"bkey": "312543",
-"usable": true,
-"grid": {
-"z0": 3.19,
-"bay": 6.5,
-"win": 1.2,
-"floor": 2.7,
-"sill": 0.95,
-"wh": 1.22,
-"ground": 0.0
-},
-"ramp": "w_white",
-"ramp_dE": 4.5,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.8,
-"bays": 0.7,
-"readable": 0.8,
-"attic": 0.6,
-"window": 0.6,
-"ground": 0.6,
-"shutters": 0.5,
-"balconies": 0.6,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "312544",
 "usable": true,
 "grid": {
-"z0": 3.18,
-"bay": 5.05,
-"win": 1.2,
-"floor": 3.11,
-"sill": 0.95,
-"wh": 1.4,
+"z0": 2.71,
+"bay": 5.06,
+"win": 1.6,
+"win_share": 0.316,
+"floor": 3.17,
+"sill": 0.9,
+"wh": 1.65,
 "ground": 0.0
 },
 "ramp": null,
@@ -5751,12 +4378,13 @@
 "bkey": "312548",
 "usable": true,
 "grid": {
-"z0": 3.46,
-"bay": 4.47,
+"z0": 2.85,
+"bay": 4.48,
 "win": 1.6,
-"floor": 3.57,
-"sill": 0.9,
-"wh": 1.86,
+"win_share": 0.358,
+"floor": 2.4,
+"sill": 0.32,
+"wh": 1.25,
 "ground": 0.0
 },
 "ramp": null,
@@ -5810,12 +4438,13 @@
 "bkey": "312554",
 "usable": true,
 "grid": {
-"z0": 3.29,
+"z0": 3.81,
 "bay": 3.85,
 "win": 1.6,
-"floor": 3.48,
-"sill": 0.9,
-"wh": 1.81,
+"win_share": 0.416,
+"floor": 2.4,
+"sill": 0.05,
+"wh": 0.75,
 "ground": 0.0,
 "ground_ramp": "w_dark"
 },
@@ -5834,37 +4463,6 @@
 "shutters": 0.6,
 "balconies": 0.65,
 "material": 0.75,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
-"bkey": "312555",
-"usable": true,
-"grid": {
-"z0": 3.16,
-"bay": 3.82,
-"win": 1.6,
-"floor": 2.78,
-"sill": 0.9,
-"wh": 1.44,
-"ground": 0.0
-},
-"ramp": null,
-"ramp_dE": 8.2,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.7,
-"bays": 0.6,
-"readable": 0.8,
-"attic": 0.7,
-"window": 0.6,
-"ground": 0.5,
-"shutters": 0.5,
-"balconies": 0.5,
-"material": 0.7,
 "sign": 0.8,
 "sign_colour": 0.8
 }
@@ -5893,60 +4491,6 @@
 }
 },
 {
-"bkey": "312557",
-"usable": true,
-"grid": {
-"z0": 3.33,
-"bay": 3.8,
-"win": 1.6,
-"floor": 2.88,
-"sill": 0.9,
-"wh": 1.5,
-"ground": 0.0
-},
-"ramp": "w_white",
-"ramp_dE": 5.3,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.5,
-"readable": 0.7,
-"attic": 0.7,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
-"bkey": "312558",
-"usable": true,
-"grid": null,
-"ramp": "w_conc",
-"ramp_dE": 4.5,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.4,
-"sign": 0.6,
-"sign_colour": 0.6
-}
-},
-{
 "bkey": "312560",
 "usable": false,
 "why": "too_small"
@@ -5955,29 +4499,6 @@
 "bkey": "312562",
 "usable": false,
 "why": "too_small"
-},
-{
-"bkey": "312563",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 4.9,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.2,
-"readable": 0.6,
-"attic": 0.3,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.4,
-"sign": 0.6,
-"sign_colour": 0.6
-}
 },
 {
 "bkey": "312564",
@@ -6000,29 +4521,6 @@
 "material": 0.45,
 "sign": 0.65,
 "sign_colour": 0.65
-}
-},
-{
-"bkey": "312565",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 4.8,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.5,
-"bays": 0.4,
-"readable": 0.6,
-"attic": 0.5,
-"window": 0.4,
-"ground": 0.4,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.6,
-"sign": 0.8,
-"sign_colour": 0.8
 }
 },
 {
@@ -6049,41 +4547,14 @@
 }
 },
 {
-"bkey": "312567",
-"usable": false,
-"why": "trees"
-},
-{
-"bkey": "312568",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 5.8,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.4,
-"sign": 0.6,
-"sign_colour": 0.6
-}
-},
-{
 "bkey": "312594",
 "usable": true,
 "grid": {
-"z0": 2.82,
+"z0": 2.85,
 "bay": 4.18,
 "win": 1.6,
-"floor": 3.24,
+"win_share": 0.382,
+"floor": 3.22,
 "sill": 0.9,
 "wh": 1.68,
 "ground": 0.0
@@ -6111,12 +4582,13 @@
 "bkey": "312597",
 "usable": true,
 "grid": {
-"z0": 2.87,
+"z0": 2.76,
 "bay": 3.55,
 "win": 1.6,
-"floor": 2.7,
-"sill": 0.9,
-"wh": 1.4,
+"win_share": 0.45,
+"floor": 2.4,
+"sill": 0.05,
+"wh": 1.14,
 "ground": 0.0
 },
 "ramp": "w_conc",
@@ -6159,52 +4631,6 @@
 "material": 0.45,
 "sign": 0.65,
 "sign_colour": 0.65
-}
-},
-{
-"bkey": "312604",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 5.2,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.4,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.5,
-"sign": 0.6,
-"sign_colour": 0.6
-}
-},
-{
-"bkey": "312605",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 5.6,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.5,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.5,
-"sign": 0.6,
-"sign_colour": 0.6
 }
 },
 {
@@ -6254,29 +4680,6 @@
 }
 },
 {
-"bkey": "312608",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 1.9,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.5,
-"sign": 0.6,
-"sign_colour": 0.6
-}
-},
-{
 "bkey": "312611",
 "usable": true,
 "grid": null,
@@ -6321,11 +4724,6 @@
 "sign": 0.7,
 "sign_colour": 0.7
 }
-},
-{
-"bkey": "312614",
-"usable": false,
-"why": "smeared"
 },
 {
 "bkey": "312615",
@@ -6412,68 +4810,6 @@
 }
 },
 {
-"bkey": "312634",
-"usable": true,
-"grid": {
-"z0": 4.69,
-"bay": 1.91,
-"win": 0.96,
-"floor": 2.7,
-"sill": 0.9,
-"wh": 1.4,
-"ground": 0.0
-},
-"ramp": "w_white",
-"ramp_dE": 6.1,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.7,
-"bays": 0.5,
-"readable": 0.8,
-"attic": 0.6,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.5,
-"balconies": 0.7,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
-"bkey": "312635",
-"usable": true,
-"grid": {
-"z0": 4.04,
-"bay": 2.2,
-"win": 1.1,
-"floor": 2.7,
-"sill": 0.9,
-"wh": 1.4,
-"ground": 0.0
-},
-"ramp": "w_white",
-"ramp_dE": 5.5,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.7,
-"bays": 0.5,
-"readable": 0.8,
-"attic": 0.6,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.5,
-"balconies": 0.7,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "312636",
 "usable": true,
 "grid": null,
@@ -6494,29 +4830,6 @@
 "material": 0.7,
 "sign": 0.85,
 "sign_colour": 0.85
-}
-},
-{
-"bkey": "312639",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 6.0,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.4,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.4,
-"material": 0.6,
-"sign": 0.7,
-"sign_colour": 0.7
 }
 },
 {
@@ -6594,37 +4907,9 @@
 }
 },
 {
-"bkey": "313479",
-"usable": false,
-"why": "trees"
-},
-{
 "bkey": "313480",
 "usable": false,
 "why": "trees"
-},
-{
-"bkey": "313481",
-"usable": true,
-"grid": null,
-"ramp": "w_stone",
-"ramp_dE": 3.1,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.5,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.4,
-"sign": 0.6,
-"sign_colour": 0.6
-}
 },
 {
 "bkey": "313482",
@@ -6867,29 +5152,6 @@
 "why": "too_small"
 },
 {
-"bkey": "313495",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 3.9,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.5,
-"bays": 0.4,
-"readable": 0.6,
-"attic": 0.6,
-"window": 0.4,
-"ground": 0.4,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.6,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "313498",
 "usable": false,
 "why": "smeared"
@@ -7043,45 +5305,9 @@
 }
 },
 {
-"bkey": "313522",
-"usable": false,
-"why": "smeared"
-},
-{
 "bkey": "313524",
 "usable": false,
 "why": "smeared"
-},
-{
-"bkey": "313525",
-"usable": true,
-"grid": {
-"z0": 3.41,
-"bay": 3.12,
-"win": 1.56,
-"floor": 2.73,
-"sill": 0.9,
-"wh": 1.42,
-"ground": 0.0
-},
-"ramp": "w_conc",
-"ramp_dE": 3.9,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.5,
-"readable": 0.7,
-"attic": 0.5,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
 },
 {
 "bkey": "313527",
@@ -7115,12 +5341,13 @@
 "bkey": "313530",
 "usable": true,
 "grid": {
-"z0": 3.39,
-"bay": 4.17,
+"z0": 2.65,
+"bay": 4.18,
 "win": 1.6,
-"floor": 2.73,
+"win_share": 0.383,
+"floor": 2.56,
 "sill": 0.9,
-"wh": 1.42,
+"wh": 1.33,
 "ground": 0.0
 },
 "ramp": "w_blue",
@@ -7278,29 +5505,6 @@
 "why": "too_small"
 },
 {
-"bkey": "313544",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 5.3,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.5,
-"bays": 0.4,
-"readable": 0.6,
-"attic": 0.5,
-"window": 0.4,
-"ground": 0.4,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "313545",
 "usable": true,
 "grid": null,
@@ -7367,29 +5571,6 @@
 "material": 0.55,
 "sign": 0.7,
 "sign_colour": 0.7
-}
-},
-{
-"bkey": "313550",
-"usable": true,
-"grid": null,
-"ramp": "w_conc",
-"ramp_dE": 6.0,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.5,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.4,
-"sign": 0.6,
-"sign_colour": 0.6
 }
 },
 {
@@ -7615,29 +5796,6 @@
 }
 },
 {
-"bkey": "313567",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 5.3,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.2,
-"readable": 0.6,
-"attic": 0.3,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.4,
-"sign": 0.6,
-"sign_colour": 0.6
-}
-},
-{
 "bkey": "313568",
 "usable": true,
 "grid": null,
@@ -7687,12 +5845,13 @@
 "bkey": "313571",
 "usable": true,
 "grid": {
-"z0": 2.92,
-"bay": 3.63,
-"win": 1.2,
-"floor": 3.33,
-"sill": 0.95,
-"wh": 1.5,
+"z0": 2.95,
+"bay": 3.8,
+"win": 1.6,
+"win_share": 0.421,
+"floor": 2.55,
+"sill": 0.9,
+"wh": 1.32,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -7845,34 +6004,6 @@
 "why": "trees"
 },
 {
-"bkey": "314098",
-"usable": true,
-"grid": null,
-"ramp": "w_conc",
-"ramp_dE": 4.8,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.5,
-"bays": 0.4,
-"readable": 0.6,
-"attic": 0.5,
-"window": 0.4,
-"ground": 0.4,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
-"bkey": "314099",
-"usable": false,
-"why": "smeared"
-},
-{
 "bkey": "314100",
 "usable": true,
 "grid": null,
@@ -7970,29 +6101,6 @@
 "why": "too_small"
 },
 {
-"bkey": "314108",
-"usable": true,
-"grid": null,
-"ramp": "w_stone",
-"ramp_dE": 7.1,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.5,
-"bays": 0.4,
-"readable": 0.6,
-"attic": 0.6,
-"window": 0.4,
-"ground": 0.4,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.6,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "314109",
 "usable": true,
 "grid": null,
@@ -8062,11 +6170,6 @@
 }
 },
 {
-"bkey": "314112",
-"usable": false,
-"why": "trees"
-},
-{
 "bkey": "314113",
 "usable": true,
 "grid": null,
@@ -8087,29 +6190,6 @@
 "material": 0.55,
 "sign": 0.7,
 "sign_colour": 0.7
-}
-},
-{
-"bkey": "314114",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 1.6,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.2,
-"readable": 0.6,
-"attic": 0.3,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.4,
-"sign": 0.6,
-"sign_colour": 0.6
 }
 },
 {
@@ -8187,11 +6267,6 @@
 }
 },
 {
-"bkey": "314119",
-"usable": false,
-"why": "trees"
-},
-{
 "bkey": "314120",
 "usable": true,
 "grid": null,
@@ -8207,29 +6282,6 @@
 "attic": 0.3,
 "window": 0.3,
 "ground": 0.25,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.4,
-"sign": 0.6,
-"sign_colour": 0.6
-}
-},
-{
-"bkey": "314121",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 7.3,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
 "shutters": 0.3,
 "balconies": 0.3,
 "material": 0.4,
@@ -8317,11 +6369,6 @@
 "why": "too_small"
 },
 {
-"bkey": "314136",
-"usable": false,
-"why": "too_small"
-},
-{
 "bkey": "314138",
 "usable": false,
 "why": "too_small"
@@ -8396,11 +6443,6 @@
 }
 },
 {
-"bkey": "314143",
-"usable": false,
-"why": "too_small"
-},
-{
 "bkey": "314144",
 "usable": true,
 "grid": null,
@@ -8424,29 +6466,6 @@
 }
 },
 {
-"bkey": "314145",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 7.5,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.5,
-"bays": 0.4,
-"readable": 0.6,
-"attic": 0.5,
-"window": 0.4,
-"ground": 0.4,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "314146",
 "usable": false,
 "why": "smeared"
@@ -8465,39 +6484,6 @@
 "bkey": "314149",
 "usable": false,
 "why": "smeared"
-},
-{
-"bkey": "314151",
-"usable": false,
-"why": "too_small"
-},
-{
-"bkey": "314152",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 7.1,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.4,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.6,
-"sign": 0.7,
-"sign_colour": 0.7
-}
-},
-{
-"bkey": "314154",
-"usable": false,
-"why": "too_small"
 },
 {
 "bkey": "314155",
@@ -8630,20 +6616,16 @@
 }
 },
 {
-"bkey": "314163",
-"usable": false,
-"why": "too_small"
-},
-{
 "bkey": "314164",
 "usable": true,
 "grid": {
-"z0": 4.07,
+"z0": 3.68,
 "bay": 2.78,
 "win": 1.39,
-"floor": 2.7,
-"sill": 0.9,
-"wh": 1.4,
+"win_share": 0.5,
+"floor": 2.4,
+"sill": 0.55,
+"wh": 1.25,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -8717,11 +6699,6 @@
 }
 },
 {
-"bkey": "314169",
-"usable": false,
-"why": "too_small"
-},
-{
 "bkey": "314170",
 "usable": true,
 "grid": null,
@@ -8753,12 +6730,13 @@
 "bkey": "314175",
 "usable": true,
 "grid": {
-"z0": 2.91,
+"z0": 2.84,
 "bay": 3.17,
-"win": 1.2,
-"floor": 4.3,
-"sill": 0.95,
-"wh": 1.94,
+"win": 1.58,
+"win_share": 0.5,
+"floor": 3.51,
+"sill": 0.9,
+"wh": 1.83,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -8784,38 +6762,6 @@
 "bkey": "314177",
 "usable": false,
 "why": "too_small"
-},
-{
-"bkey": "314179",
-"usable": true,
-"grid": {
-"z0": 3.2,
-"bay": 2.7,
-"win": 1.35,
-"floor": 3.97,
-"sill": 0.9,
-"wh": 2.06,
-"ground": 0.0,
-"shutter": "w_crimson"
-},
-"ramp": "w_white",
-"ramp_dE": 5.7,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.7,
-"bays": 0.6,
-"readable": 0.8,
-"attic": 0.6,
-"window": 0.6,
-"ground": 0.6,
-"shutters": 0.6,
-"balconies": 0.6,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
 },
 {
 "bkey": "314180",
@@ -8851,29 +6797,6 @@
 "why": "trees"
 },
 {
-"bkey": "314186",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 3.3,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.4,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.5,
-"sign": 0.6,
-"sign_colour": 0.6
-}
-},
-{
 "bkey": "314188",
 "usable": true,
 "grid": null,
@@ -8902,36 +6825,14 @@
 "why": "smeared"
 },
 {
-"bkey": "314192",
-"usable": true,
-"grid": null,
-"ramp": "w_blue",
-"ramp_dE": 5.3,
-"why": "low_conf",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.5,
-"bays": 0.5,
-"readable": 0.7,
-"attic": 0.6,
-"window": 0.4,
-"ground": 0.4,
-"shutters": 0.5,
-"balconies": 0.7,
-"material": 0.6,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "314193",
 "usable": true,
 "grid": {
-"z0": 3.18,
+"z0": 3.22,
 "bay": 3.53,
 "win": 1.6,
-"floor": 2.83,
+"win_share": 0.453,
+"floor": 2.82,
 "sill": 0.9,
 "wh": 1.47,
 "ground": 0.0,
@@ -9041,12 +6942,13 @@
 "bkey": "314213",
 "usable": true,
 "grid": {
-"z0": 4.14,
+"z0": 5.43,
 "bay": 3.13,
 "win": 1.57,
-"floor": 3.7,
-"sill": 0.9,
-"wh": 1.92,
+"win_share": 0.5,
+"floor": 2.4,
+"sill": 0.18,
+"wh": 1.25,
 "ground": 0.0,
 "ground_ramp": "w_conc"
 },
@@ -9106,37 +7008,6 @@
 "bkey": "314220",
 "usable": false,
 "why": "too_small"
-},
-{
-"bkey": "314222",
-"usable": true,
-"grid": {
-"z0": 3.97,
-"bay": 3.0,
-"win": 1.5,
-"floor": 2.7,
-"sill": 0.9,
-"wh": 1.4,
-"ground": 0.0
-},
-"ramp": "w_white",
-"ramp_dE": 1.3,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.5,
-"readable": 0.7,
-"attic": 0.5,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
 },
 {
 "bkey": "314223",
@@ -9203,29 +7074,6 @@
 "bkey": "314229",
 "usable": false,
 "why": "smeared"
-},
-{
-"bkey": "314231",
-"usable": true,
-"grid": null,
-"ramp": "w_grey",
-"ramp_dE": 5.3,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.5,
-"bays": 0.4,
-"readable": 0.6,
-"attic": 0.5,
-"window": 0.4,
-"ground": 0.4,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
 },
 {
 "bkey": "314232",
@@ -9297,12 +7145,13 @@
 "bkey": "314248",
 "usable": true,
 "grid": {
-"z0": 4.13,
+"z0": 4.28,
 "bay": 2.64,
-"win": 1.0,
-"floor": 4.61,
-"sill": 0.95,
-"wh": 2.08,
+"win": 1.32,
+"win_share": 0.5,
+"floor": 3.16,
+"sill": 0.9,
+"wh": 1.65,
 "ground": 0.0,
 "shutter": "wood"
 },
@@ -9323,29 +7172,6 @@
 "material": 0.7,
 "sign": 0.8,
 "sign_colour": 0.8
-}
-},
-{
-"bkey": "314249",
-"usable": true,
-"grid": null,
-"ramp": "w_glass",
-"ramp_dE": 7.1,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.2,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.3,
-"sign": 0.6,
-"sign_colour": 0.6
 }
 },
 {
@@ -9469,12 +7295,13 @@
 "bkey": "314323",
 "usable": true,
 "grid": {
-"z0": 4.13,
+"z0": 5.37,
 "bay": 2.73,
 "win": 1.37,
-"floor": 4.07,
+"win_share": 0.5,
+"floor": 3.22,
 "sill": 0.9,
-"wh": 2.11,
+"wh": 1.68,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -9500,12 +7327,13 @@
 "bkey": "314324",
 "usable": true,
 "grid": {
-"z0": 4.97,
+"z0": 6.18,
 "bay": 2.07,
 "win": 1.03,
-"floor": 4.08,
+"win_share": 0.5,
+"floor": 3.03,
 "sill": 0.9,
-"wh": 2.12,
+"wh": 1.57,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -9531,12 +7359,13 @@
 "bkey": "314325",
 "usable": true,
 "grid": {
-"z0": 4.86,
+"z0": 6.2,
 "bay": 2.48,
 "win": 1.24,
-"floor": 3.09,
-"sill": 0.9,
-"wh": 1.61,
+"win_share": 0.5,
+"floor": 2.4,
+"sill": 0.32,
+"wh": 1.25,
 "ground": 0.0
 },
 "ramp": null,
@@ -9567,12 +7396,13 @@
 "bkey": "314333",
 "usable": true,
 "grid": {
-"z0": 4.12,
+"z0": 5.36,
 "bay": 2.07,
 "win": 1.03,
-"floor": 4.08,
+"win_share": 0.5,
+"floor": 2.96,
 "sill": 0.9,
-"wh": 2.12,
+"wh": 1.54,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -9664,46 +7494,16 @@
 }
 },
 {
-"bkey": "3156311",
-"usable": true,
-"grid": {
-"z0": 6.94,
-"bay": 2.97,
-"win": 1.48,
-"floor": 4.29,
-"sill": 0.9,
-"wh": 2.23,
-"ground": 0.0
-},
-"ramp": "w_white",
-"ramp_dE": 5.3,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.5,
-"readable": 0.7,
-"attic": 0.5,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "3156321",
 "usable": true,
 "grid": {
-"z0": 4.87,
-"bay": 3.2,
+"z0": 2.03,
+"bay": 6.77,
 "win": 1.6,
-"floor": 3.89,
+"win_share": 0.236,
+"floor": 4.0,
 "sill": 0.9,
-"wh": 2.02,
+"wh": 2.08,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -9782,19 +7582,9 @@
 "why": "too_small"
 },
 {
-"bkey": "319914",
-"usable": false,
-"why": "smeared"
-},
-{
 "bkey": "319915",
 "usable": false,
 "why": "too_small"
-},
-{
-"bkey": "319917",
-"usable": false,
-"why": "trees"
 },
 {
 "bkey": "319923",
@@ -9843,52 +7633,6 @@
 }
 },
 {
-"bkey": "319926",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 7.2,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.4,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.4,
-"material": 0.6,
-"sign": 0.7,
-"sign_colour": 0.7
-}
-},
-{
-"bkey": "319927",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 5.1,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.4,
-"sign": 0.6,
-"sign_colour": 0.6
-}
-},
-{
 "bkey": "319941",
 "usable": true,
 "grid": null,
@@ -9909,37 +7653,6 @@
 "material": 0.55,
 "sign": 0.7,
 "sign_colour": 0.7
-}
-},
-{
-"bkey": "319942",
-"usable": true,
-"grid": {
-"z0": 4.04,
-"bay": 3.33,
-"win": 1.6,
-"floor": 2.73,
-"sill": 0.9,
-"wh": 1.42,
-"ground": 0.0
-},
-"ramp": "w_white",
-"ramp_dE": 3.1,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.5,
-"readable": 0.7,
-"attic": 0.5,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
 }
 },
 {
@@ -9974,12 +7687,13 @@
 "bkey": "319952",
 "usable": true,
 "grid": {
-"z0": 4.14,
-"bay": 3.76,
+"z0": 3.46,
+"bay": 3.77,
 "win": 1.6,
-"floor": 2.7,
-"sill": 0.9,
-"wh": 1.4,
+"win_share": 0.425,
+"floor": 2.4,
+"sill": 0.41,
+"wh": 1.25,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -10005,12 +7719,13 @@
 "bkey": "320075",
 "usable": true,
 "grid": {
-"z0": 3.59,
-"bay": 2.24,
+"z0": 3.53,
+"bay": 2.25,
 "win": 1.12,
-"floor": 3.87,
+"win_share": 0.5,
+"floor": 3.33,
 "sill": 0.9,
-"wh": 2.01,
+"wh": 1.73,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -10041,12 +7756,13 @@
 "bkey": "320078",
 "usable": true,
 "grid": {
-"z0": 3.2,
-"bay": 2.67,
-"win": 1.01,
-"floor": 3.84,
-"sill": 0.95,
-"wh": 1.73,
+"z0": 2.38,
+"bay": 3.33,
+"win": 1.6,
+"win_share": 0.48,
+"floor": 2.76,
+"sill": 0.9,
+"wh": 1.44,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -10079,20 +7795,16 @@
 "why": "smeared"
 },
 {
-"bkey": "320087",
-"usable": false,
-"why": "wrong_outline"
-},
-{
 "bkey": "320094",
 "usable": true,
 "grid": {
-"z0": 3.19,
-"bay": 1.4,
-"win": 0.7,
-"floor": 3.87,
+"z0": 3.08,
+"bay": 2.7,
+"win": 1.35,
+"win_share": 0.5,
+"floor": 2.82,
 "sill": 0.9,
-"wh": 2.01,
+"wh": 1.47,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -10169,12 +7881,13 @@
 "bkey": "320099",
 "usable": true,
 "grid": {
-"z0": 4.99,
-"bay": 2.77,
-"win": 1.39,
-"floor": 3.31,
+"z0": 2.83,
+"bay": 3.2,
+"win": 1.6,
+"win_share": 0.5,
+"floor": 2.94,
 "sill": 0.9,
-"wh": 1.72,
+"wh": 1.53,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -10195,11 +7908,6 @@
 "sign": 0.8,
 "sign_colour": 0.8
 }
-},
-{
-"bkey": "320100",
-"usable": false,
-"why": "trees"
 },
 {
 "bkey": "320101",
@@ -10228,12 +7936,13 @@
 "bkey": "320103",
 "usable": true,
 "grid": {
-"z0": 3.51,
+"z0": 2.82,
 "bay": 4.0,
 "win": 1.6,
-"floor": 4.8,
+"win_share": 0.4,
+"floor": 2.96,
 "sill": 0.9,
-"wh": 2.5,
+"wh": 1.54,
 "ground": 0.0,
 "shutter": "shutter"
 },
@@ -10285,47 +7994,16 @@
 "why": "trees"
 },
 {
-"bkey": "320107",
-"usable": true,
-"grid": {
-"z0": 4.53,
-"bay": 3.34,
-"win": 1.6,
-"floor": 4.42,
-"sill": 0.9,
-"wh": 2.3,
-"ground": 0.0,
-"shutter": "w_crimson"
-},
-"ramp": "w_white",
-"ramp_dE": 4.1,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.7,
-"bays": 0.6,
-"readable": 0.8,
-"attic": 0.6,
-"window": 0.6,
-"ground": 0.6,
-"shutters": 0.6,
-"balconies": 0.6,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "320122",
 "usable": true,
 "grid": {
-"z0": 3.88,
-"bay": 4.77,
+"z0": 3.58,
+"bay": 4.78,
 "win": 1.6,
-"floor": 2.7,
+"win_share": 0.335,
+"floor": 2.44,
 "sill": 0.9,
-"wh": 1.4,
+"wh": 1.27,
 "ground": 0.0,
 "ground_ramp": "w_conc"
 },
@@ -10352,12 +8030,13 @@
 "bkey": "320123",
 "usable": true,
 "grid": {
-"z0": 4.87,
-"bay": 5.68,
-"win": 1.2,
-"floor": 4.2,
-"sill": 0.95,
-"wh": 1.89,
+"z0": 3.47,
+"bay": 5.69,
+"win": 1.6,
+"win_share": 0.281,
+"floor": 3.03,
+"sill": 0.9,
+"wh": 1.58,
 "ground": 0.0,
 "timber": true
 },
@@ -10381,109 +8060,16 @@
 }
 },
 {
-"bkey": "320124",
-"usable": true,
-"grid": {
-"z0": 4.17,
-"bay": 3.23,
-"win": 1.6,
-"floor": 2.7,
-"sill": 0.9,
-"wh": 1.4,
-"ground": 0.0
-},
-"ramp": "w_white",
-"ramp_dE": 4.5,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.5,
-"readable": 0.7,
-"attic": 0.5,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
-"bkey": "320125",
-"usable": true,
-"grid": {
-"z0": 5.49,
-"bay": 2.86,
-"win": 1.09,
-"floor": 4.8,
-"sill": 0.95,
-"wh": 2.16,
-"ground": 0.0,
-"shutter": "w_shutw"
-},
-"ramp": "w_white",
-"ramp_dE": 2.6,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.7,
-"bays": 0.6,
-"readable": 0.8,
-"attic": 0.5,
-"window": 0.6,
-"ground": 0.6,
-"shutters": 0.5,
-"balconies": 0.6,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
-"bkey": "320126",
-"usable": true,
-"grid": {
-"z0": 4.04,
-"bay": 4.13,
-"win": 1.6,
-"floor": 2.7,
-"sill": 0.9,
-"wh": 1.4,
-"ground": 0.0
-},
-"ramp": "w_white",
-"ramp_dE": 7.3,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.5,
-"readable": 0.7,
-"attic": 0.5,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "320129",
 "usable": true,
 "grid": {
-"z0": 4.06,
-"bay": 2.17,
-"win": 1.41,
-"floor": 2.86,
-"sill": 0.7,
-"wh": 1.77,
+"z0": 2.84,
+"bay": 2.75,
+"win": 1.38,
+"win_share": 0.5,
+"floor": 2.78,
+"sill": 0.9,
+"wh": 1.45,
 "ground": 0.0
 },
 "ramp": "w_grey",
@@ -10598,25 +8184,16 @@
 }
 },
 {
-"bkey": "320170",
-"usable": false,
-"why": "wrong_outline"
-},
-{
-"bkey": "320172",
-"usable": false,
-"why": "wrong_outline"
-},
-{
 "bkey": "320173",
 "usable": true,
 "grid": {
-"z0": 2.91,
+"z0": 2.81,
 "bay": 1.4,
 "win": 0.7,
-"floor": 4.52,
+"win_share": 0.5,
+"floor": 3.21,
 "sill": 0.9,
-"wh": 2.35,
+"wh": 1.67,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -10685,42 +8262,6 @@
 }
 },
 {
-"bkey": "320177",
-"usable": true,
-"grid": {
-"z0": 4.33,
-"bay": 3.9,
-"win": 1.6,
-"floor": 3.48,
-"sill": 0.9,
-"wh": 1.81,
-"ground": 0.0
-},
-"ramp": "w_white",
-"ramp_dE": 6.1,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.5,
-"readable": 0.7,
-"attic": 0.5,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.5,
-"balconies": 0.5,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
-"bkey": "320178",
-"usable": false,
-"why": "wrong_outline"
-},
-{
 "bkey": "320187",
 "usable": true,
 "grid": null,
@@ -10772,55 +8313,9 @@
 }
 },
 {
-"bkey": "320191",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 4.4,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.5,
-"sign": 0.6,
-"sign_colour": 0.6
-}
-},
-{
 "bkey": "320193",
 "usable": false,
 "why": "smeared"
-},
-{
-"bkey": "320194",
-"usable": true,
-"grid": null,
-"ramp": "w_glass",
-"ramp_dE": 7.0,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.5,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.4,
-"sign": 0.6,
-"sign_colour": 0.6
-}
 },
 {
 "bkey": "320195",
@@ -10895,12 +8390,13 @@
 "bkey": "320199",
 "usable": true,
 "grid": {
-"z0": 4.06,
+"z0": 4.32,
 "bay": 2.3,
-"win": 0.87,
+"win": 1.15,
+"win_share": 0.5,
 "floor": 4.8,
-"sill": 0.95,
-"wh": 2.16,
+"sill": 0.9,
+"wh": 2.5,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -10917,37 +8413,6 @@
 "ground": 0.55,
 "shutters": 0.4,
 "balconies": 0.6,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
-"bkey": "320200",
-"usable": true,
-"grid": {
-"z0": 4.79,
-"bay": 2.51,
-"win": 1.26,
-"floor": 2.7,
-"sill": 0.9,
-"wh": 1.4,
-"ground": 0.0
-},
-"ramp": "w_white",
-"ramp_dE": 6.9,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.5,
-"readable": 0.7,
-"attic": 0.6,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.4,
-"balconies": 0.5,
 "material": 0.7,
 "sign": 0.8,
 "sign_colour": 0.8
@@ -10990,29 +8455,6 @@
 "bkey": "320205",
 "usable": false,
 "why": "smeared"
-},
-{
-"bkey": "320207",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 7.7,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.4,
-"sign": 0.6,
-"sign_colour": 0.6
-}
 },
 {
 "bkey": "320215",
@@ -11145,11 +8587,6 @@
 }
 },
 {
-"bkey": "320250",
-"usable": false,
-"why": "wrong_outline"
-},
-{
 "bkey": "320251",
 "usable": true,
 "grid": null,
@@ -11234,29 +8671,6 @@
 "why": "too_small"
 },
 {
-"bkey": "320261",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 3.7,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.5,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.4,
-"sign": 0.6,
-"sign_colour": 0.6
-}
-},
-{
 "bkey": "320262",
 "usable": true,
 "grid": null,
@@ -11277,37 +8691,6 @@
 "material": 0.55,
 "sign": 0.7,
 "sign_colour": 0.7
-}
-},
-{
-"bkey": "320269",
-"usable": true,
-"grid": {
-"z0": 4.28,
-"bay": 3.08,
-"win": 1.54,
-"floor": 3.45,
-"sill": 0.9,
-"wh": 1.8,
-"ground": 0.0
-},
-"ramp": null,
-"ramp_dE": 8.1,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.5,
-"readable": 0.7,
-"attic": 0.6,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
 }
 },
 {
@@ -11385,29 +8768,6 @@
 }
 },
 {
-"bkey": "320283",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 5.8,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.4,
-"sign": 0.6,
-"sign_colour": 0.6
-}
-},
-{
 "bkey": "320285",
 "usable": false,
 "why": "trees"
@@ -11459,29 +8819,6 @@
 }
 },
 {
-"bkey": "320288",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 7.6,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.4,
-"sign": 0.6,
-"sign_colour": 0.6
-}
-},
-{
 "bkey": "320289",
 "usable": true,
 "grid": null,
@@ -11508,12 +8845,13 @@
 "bkey": "320290",
 "usable": true,
 "grid": {
-"z0": 4.37,
+"z0": 2.85,
 "bay": 2.6,
 "win": 1.3,
-"floor": 2.78,
+"win_share": 0.5,
+"floor": 2.54,
 "sill": 0.9,
-"wh": 1.45,
+"wh": 1.32,
 "ground": 0.0,
 "ground_ramp": "w_blue"
 },
@@ -11573,12 +8911,13 @@
 "bkey": "320300",
 "usable": true,
 "grid": {
-"z0": 4.71,
-"bay": 2.6,
+"z0": 6.15,
+"bay": 2.61,
 "win": 1.3,
-"floor": 4.53,
+"win_share": 0.5,
+"floor": 3.03,
 "sill": 0.9,
-"wh": 2.36,
+"wh": 1.58,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -11596,38 +8935,6 @@
 "shutters": 0.6,
 "balconies": 0.65,
 "material": 0.55,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
-"bkey": "320307",
-"usable": true,
-"grid": {
-"z0": 4.46,
-"bay": 3.08,
-"win": 1.17,
-"floor": 4.8,
-"sill": 0.95,
-"wh": 2.16,
-"ground": 0.0,
-"shutter": "shutter"
-},
-"ramp": "w_white",
-"ramp_dE": 4.9,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.5,
-"readable": 0.7,
-"attic": 0.5,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.5,
-"balconies": 0.5,
-"material": 0.7,
 "sign": 0.8,
 "sign_colour": 0.8
 }
@@ -11653,29 +8960,6 @@
 "material": 0.55,
 "sign": 0.7,
 "sign_colour": 0.7
-}
-},
-{
-"bkey": "320312",
-"usable": true,
-"grid": null,
-"ramp": "w_stone",
-"ramp_dE": 5.7,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.2,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.4,
-"sign": 0.6,
-"sign_colour": 0.6
 }
 },
 {
@@ -11710,12 +8994,13 @@
 "bkey": "320315",
 "usable": true,
 "grid": {
-"z0": 4.0,
-"bay": 1.4,
-"win": 0.7,
-"floor": 3.41,
+"z0": 3.35,
+"bay": 1.98,
+"win": 0.99,
+"win_share": 0.5,
+"floor": 3.18,
 "sill": 0.9,
-"wh": 1.77,
+"wh": 1.65,
 "ground": 0.0
 },
 "ramp": "w_conc",
@@ -11743,129 +9028,21 @@
 "why": "smeared"
 },
 {
-"bkey": "320318",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 7.4,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.4,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.5,
-"sign": 0.6,
-"sign_colour": 0.6
-}
-},
-{
-"bkey": "320319",
-"usable": true,
-"grid": {
-"z0": 3.93,
-"bay": 3.77,
-"win": 1.6,
-"floor": 4.01,
-"sill": 0.9,
-"wh": 2.08,
-"ground": 0.0,
-"timber": true
-},
-"ramp": null,
-"ramp_dE": 9.6,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.5,
-"readable": 0.7,
-"attic": 0.6,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.6,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "320321",
 "usable": false,
 "why": "smeared"
 },
 {
-"bkey": "320322",
-"usable": true,
-"grid": {
-"z0": 3.86,
-"bay": 2.58,
-"win": 1.29,
-"floor": 4.38,
-"sill": 0.9,
-"wh": 2.28,
-"ground": 0.0
-},
-"ramp": "w_white",
-"ramp_dE": 5.1,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.5,
-"readable": 0.7,
-"attic": 0.6,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.6,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
-"bkey": "320323",
-"usable": true,
-"grid": null,
-"ramp": "w_conc",
-"ramp_dE": 6.0,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.4,
-"material": 0.4,
-"sign": 0.6,
-"sign_colour": 0.6
-}
-},
-{
 "bkey": "320324",
 "usable": true,
 "grid": {
-"z0": 3.81,
-"bay": 1.4,
-"win": 0.53,
-"floor": 2.7,
-"sill": 0.95,
-"wh": 1.22,
+"z0": 3.31,
+"bay": 1.45,
+"win": 0.72,
+"win_share": 0.5,
+"floor": 2.4,
+"sill": 0.84,
+"wh": 1.25,
 "ground": 0.0,
 "timber": true
 },
@@ -11889,29 +9066,6 @@
 }
 },
 {
-"bkey": "320328",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 5.8,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.5,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.5,
-"sign": 0.6,
-"sign_colour": 0.6
-}
-},
-{
 "bkey": "320329",
 "usable": false,
 "why": "wrong_outline"
@@ -11920,12 +9074,13 @@
 "bkey": "320330",
 "usable": true,
 "grid": {
-"z0": 3.0,
+"z0": 3.35,
 "bay": 2.62,
 "win": 1.31,
-"floor": 3.65,
+"win_share": 0.5,
+"floor": 2.85,
 "sill": 0.9,
-"wh": 1.9,
+"wh": 1.48,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -11961,16 +9116,6 @@
 "bkey": "320336",
 "usable": false,
 "why": "clear"
-},
-{
-"bkey": "320338",
-"usable": false,
-"why": "wrong_outline"
-},
-{
-"bkey": "320341",
-"usable": false,
-"why": "wrong_outline"
 },
 {
 "bkey": "320342",
@@ -12047,46 +9192,16 @@
 }
 },
 {
-"bkey": "320346",
-"usable": true,
-"grid": {
-"z0": 3.87,
-"bay": 2.17,
-"win": 1.08,
-"floor": 2.7,
-"sill": 0.9,
-"wh": 1.4,
-"ground": 0.0
-},
-"ramp": "w_white",
-"ramp_dE": 5.3,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.5,
-"readable": 0.7,
-"attic": 0.5,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.4,
-"balconies": 0.6,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "320347",
 "usable": true,
 "grid": {
-"z0": 4.47,
+"z0": 2.79,
 "bay": 2.3,
-"win": 1.5,
-"floor": 2.93,
-"sill": 0.7,
-"wh": 1.82,
+"win": 1.15,
+"win_share": 0.5,
+"floor": 2.88,
+"sill": 0.9,
+"wh": 1.5,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -12135,12 +9250,13 @@
 "bkey": "320353",
 "usable": true,
 "grid": {
-"z0": 5.51,
-"bay": 2.77,
+"z0": 3.1,
+"bay": 2.78,
 "win": 1.39,
-"floor": 2.79,
+"win_share": 0.5,
+"floor": 2.94,
 "sill": 0.9,
-"wh": 1.45,
+"wh": 1.53,
 "ground": 0.0,
 "shutter": "w_shutw"
 },
@@ -12292,12 +9408,13 @@
 "bkey": "320363",
 "usable": true,
 "grid": {
-"z0": 8.54,
+"z0": 3.27,
 "bay": 1.71,
-"win": 0.65,
-"floor": 2.7,
-"sill": 0.95,
-"wh": 1.22,
+"win": 0.86,
+"win_share": 0.5,
+"floor": 2.94,
+"sill": 0.9,
+"wh": 1.53,
 "ground": 0.0,
 "shutter": "wood"
 },
@@ -12344,11 +9461,6 @@
 }
 },
 {
-"bkey": "320365",
-"usable": false,
-"why": "smeared"
-},
-{
 "bkey": "320367",
 "usable": false,
 "why": "clear"
@@ -12357,12 +9469,13 @@
 "bkey": "320368",
 "usable": true,
 "grid": {
-"z0": 3.07,
+"z0": 2.88,
 "bay": 2.05,
 "win": 1.02,
-"floor": 2.7,
+"win_share": 0.5,
+"floor": 2.58,
 "sill": 0.9,
-"wh": 1.4,
+"wh": 1.34,
 "ground": 0.0
 },
 "ramp": "w_blue",
@@ -12385,45 +9498,15 @@
 }
 },
 {
-"bkey": "320370",
-"usable": true,
-"grid": {
-"z0": 4.48,
-"bay": 2.54,
-"win": 1.27,
-"floor": 3.0,
-"sill": 0.9,
-"wh": 1.56,
-"ground": 0.0
-},
-"ramp": null,
-"ramp_dE": 13.0,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.5,
-"readable": 0.7,
-"attic": 0.6,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "320372",
 "usable": true,
 "grid": {
-"z0": 3.29,
+"z0": 3.11,
 "bay": 1.42,
-"win": 0.54,
-"floor": 3.39,
-"sill": 0.95,
+"win": 0.71,
+"win_share": 0.5,
+"floor": 2.92,
+"sill": 0.9,
 "wh": 1.52,
 "ground": 0.0
 },
@@ -12445,42 +9528,6 @@
 "sign": 0.8,
 "sign_colour": 0.8
 }
-},
-{
-"bkey": "320373",
-"usable": true,
-"grid": {
-"z0": 3.19,
-"bay": 2.85,
-"win": 1.43,
-"floor": 4.74,
-"sill": 0.9,
-"wh": 2.46,
-"ground": 0.0
-},
-"ramp": "w_white",
-"ramp_dE": 4.8,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.5,
-"readable": 0.7,
-"attic": 0.7,
-"window": 0.5,
-"ground": 0.4,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.7,
-"sign": 0.6,
-"sign_colour": 0.6
-}
-},
-{
-"bkey": "320375",
-"usable": false,
-"why": "wrong_outline"
 },
 {
 "bkey": "320376",
@@ -12597,16 +9644,6 @@
 "why": "smeared"
 },
 {
-"bkey": "320390",
-"usable": false,
-"why": "smeared"
-},
-{
-"bkey": "320391",
-"usable": false,
-"why": "smeared"
-},
-{
 "bkey": "320392",
 "usable": false,
 "why": "too_small"
@@ -12638,34 +9675,6 @@
 "bkey": "320394",
 "usable": false,
 "why": "clear"
-},
-{
-"bkey": "320395",
-"usable": false,
-"why": "wrong_outline"
-},
-{
-"bkey": "320399",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 4.5,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.2,
-"readable": 0.6,
-"attic": 0.3,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.4,
-"sign": 0.6,
-"sign_colour": 0.6
-}
 },
 {
 "bkey": "320401",
@@ -12706,11 +9715,6 @@
 "why": "too_small"
 },
 {
-"bkey": "320408",
-"usable": false,
-"why": "wrong_outline"
-},
-{
 "bkey": "320410",
 "usable": true,
 "grid": null,
@@ -12734,77 +9738,16 @@
 }
 },
 {
-"bkey": "320412",
-"usable": true,
-"grid": {
-"z0": 3.67,
-"bay": 2.88,
-"win": 1.44,
-"floor": 3.29,
-"sill": 0.9,
-"wh": 1.71,
-"ground": 0.0
-},
-"ramp": "w_white",
-"ramp_dE": 5.3,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.7,
-"bays": 0.5,
-"readable": 0.8,
-"attic": 0.6,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.5,
-"balconies": 0.5,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
-"bkey": "320415",
-"usable": true,
-"grid": {
-"z0": 5.8,
-"bay": 3.17,
-"win": 1.59,
-"floor": 2.7,
-"sill": 0.9,
-"wh": 1.4,
-"ground": 0.0
-},
-"ramp": "w_white",
-"ramp_dE": 7.6,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.5,
-"readable": 0.7,
-"attic": 0.6,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.5,
-"balconies": 0.6,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "320419",
 "usable": true,
 "grid": {
-"z0": 4.04,
+"z0": 4.14,
 "bay": 3.77,
 "win": 1.6,
-"floor": 2.7,
+"win_share": 0.424,
+"floor": 2.41,
 "sill": 0.9,
-"wh": 1.4,
+"wh": 1.25,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -12830,12 +9773,13 @@
 "bkey": "320420",
 "usable": true,
 "grid": {
-"z0": 4.35,
-"bay": 4.06,
+"z0": 3.45,
+"bay": 4.07,
 "win": 1.6,
-"floor": 2.7,
-"sill": 0.9,
-"wh": 1.4,
+"win_share": 0.393,
+"floor": 2.4,
+"sill": 0.51,
+"wh": 1.25,
 "ground": 0.0
 },
 "ramp": null,
@@ -12927,37 +9871,6 @@
 }
 },
 {
-"bkey": "320424",
-"usable": true,
-"grid": {
-"z0": 5.34,
-"bay": 1.4,
-"win": 0.53,
-"floor": 3.81,
-"sill": 0.95,
-"wh": 1.72,
-"ground": 0.0
-},
-"ramp": null,
-"ramp_dE": 8.7,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.7,
-"bays": 0.6,
-"readable": 0.8,
-"attic": 0.6,
-"window": 0.6,
-"ground": 0.6,
-"shutters": 0.4,
-"balconies": 0.6,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "320426",
 "usable": true,
 "grid": null,
@@ -12984,12 +9897,13 @@
 "bkey": "320427",
 "usable": true,
 "grid": {
-"z0": 3.94,
+"z0": 0.71,
 "bay": 5.15,
 "win": 1.6,
-"floor": 3.12,
+"win_share": 0.311,
+"floor": 3.86,
 "sill": 0.9,
-"wh": 1.62,
+"wh": 2.01,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -13015,12 +9929,13 @@
 "bkey": "320429",
 "usable": true,
 "grid": {
-"z0": 2.26,
-"bay": 4.43,
+"z0": 2.8,
+"bay": 4.44,
 "win": 1.6,
-"floor": 3.42,
+"win_share": 0.36,
+"floor": 2.85,
 "sill": 0.9,
-"wh": 1.78,
+"wh": 1.48,
 "ground": 0.0
 },
 "ramp": null,
@@ -13069,12 +9984,13 @@
 "bkey": "320432",
 "usable": true,
 "grid": {
-"z0": 3.82,
-"bay": 2.02,
-"win": 1.01,
-"floor": 4.49,
+"z0": 3.25,
+"bay": 4.44,
+"win": 1.6,
+"win_share": 0.36,
+"floor": 3.53,
 "sill": 0.9,
-"wh": 2.34,
+"wh": 1.83,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -13092,38 +10008,6 @@
 "shutters": 0.6,
 "balconies": 0.6,
 "material": 0.75,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
-"bkey": "320434",
-"usable": true,
-"grid": {
-"z0": 4.49,
-"bay": 4.4,
-"win": 1.6,
-"floor": 3.53,
-"sill": 0.9,
-"wh": 1.84,
-"ground": 0.0,
-"ground_ramp": "w_blue"
-},
-"ramp": "w_stone",
-"ramp_dE": 4.9,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.5,
-"readable": 0.7,
-"attic": 0.5,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.7,
 "sign": 0.8,
 "sign_colour": 0.8
 }
@@ -13175,55 +10059,9 @@
 }
 },
 {
-"bkey": "320441",
-"usable": true,
-"grid": null,
-"ramp": "w_blue",
-"ramp_dE": 5.1,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.4,
-"sign": 0.6,
-"sign_colour": 0.6
-}
-},
-{
 "bkey": "320442",
 "usable": false,
 "why": "wrong_outline"
-},
-{
-"bkey": "320443",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 7.9,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.4,
-"sign": 0.6,
-"sign_colour": 0.6
-}
 },
 {
 "bkey": "320445",
@@ -13264,29 +10102,6 @@
 "attic": 0.3,
 "window": 0.3,
 "ground": 0.25,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.4,
-"sign": 0.6,
-"sign_colour": 0.6
-}
-},
-{
-"bkey": "320448",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 6.8,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
 "shutters": 0.3,
 "balconies": 0.3,
 "material": 0.4,
@@ -13413,12 +10228,13 @@
 "bkey": "320459",
 "usable": true,
 "grid": {
-"z0": 5.14,
-"bay": 6.0,
-"win": 2.6,
-"floor": 2.7,
-"sill": 0.7,
-"wh": 1.67,
+"z0": 6.48,
+"bay": 6.38,
+"win": 1.6,
+"win_share": 0.251,
+"floor": 2.6,
+"sill": 0.9,
+"wh": 1.35,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -13469,77 +10285,16 @@
 }
 },
 {
-"bkey": "320465",
-"usable": true,
-"grid": {
-"z0": 5.8,
-"bay": 1.7,
-"win": 0.85,
-"floor": 4.1,
-"sill": 0.9,
-"wh": 2.13,
-"ground": 0.0
-},
-"ramp": null,
-"ramp_dE": 8.6,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.5,
-"readable": 0.7,
-"attic": 0.5,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
-"bkey": "320472",
-"usable": true,
-"grid": {
-"z0": 5.45,
-"bay": 2.22,
-"win": 1.11,
-"floor": 2.7,
-"sill": 0.9,
-"wh": 1.4,
-"ground": 0.0
-},
-"ramp": "w_white",
-"ramp_dE": 7.5,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.7,
-"bays": 0.6,
-"readable": 0.8,
-"attic": 0.6,
-"window": 0.6,
-"ground": 0.5,
-"shutters": 0.5,
-"balconies": 0.5,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "320474",
 "usable": true,
 "grid": {
-"z0": 4.3,
+"z0": 3.74,
 "bay": 3.57,
 "win": 1.6,
-"floor": 3.2,
+"win_share": 0.449,
+"floor": 3.04,
 "sill": 0.9,
-"wh": 1.67,
+"wh": 1.58,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -13557,37 +10312,6 @@
 "shutters": 0.6,
 "balconies": 0.65,
 "material": 0.75,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
-"bkey": "320478",
-"usable": true,
-"grid": {
-"z0": 3.76,
-"bay": 2.3,
-"win": 1.15,
-"floor": 3.05,
-"sill": 0.9,
-"wh": 1.58,
-"ground": 0.0
-},
-"ramp": "w_white",
-"ramp_dE": 6.2,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.6,
-"readable": 0.7,
-"attic": 0.5,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.7,
 "sign": 0.8,
 "sign_colour": 0.8
 }
@@ -13639,38 +10363,16 @@
 }
 },
 {
-"bkey": "320488",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 6.0,
-"why": "low_conf",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.4,
-"readable": 0.8,
-"attic": 0.6,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.5,
-"balconies": 0.7,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "320908",
 "usable": true,
 "grid": {
-"z0": 2.94,
-"bay": 2.67,
-"win": 1.01,
-"floor": 3.93,
-"sill": 0.95,
-"wh": 1.77,
+"z0": 2.97,
+"bay": 2.7,
+"win": 1.35,
+"win_share": 0.5,
+"floor": 3.15,
+"sill": 0.9,
+"wh": 1.64,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -13696,12 +10398,13 @@
 "bkey": "320911",
 "usable": true,
 "grid": {
-"z0": 3.92,
+"z0": 4.96,
 "bay": 2.58,
-"win": 0.98,
-"floor": 3.56,
-"sill": 0.95,
-"wh": 1.6,
+"win": 1.29,
+"win_share": 0.5,
+"floor": 2.41,
+"sill": 0.9,
+"wh": 1.25,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -13721,60 +10424,6 @@
 "material": 0.65,
 "sign": 0.75,
 "sign_colour": 0.75
-}
-},
-{
-"bkey": "320950",
-"usable": true,
-"grid": {
-"z0": 5.41,
-"bay": 2.38,
-"win": 1.19,
-"floor": 3.45,
-"sill": 0.9,
-"wh": 1.79,
-"ground": 0.0
-},
-"ramp": "w_white",
-"ramp_dE": 5.0,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.5,
-"readable": 0.7,
-"attic": 0.5,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
-"bkey": "321083",
-"usable": true,
-"grid": null,
-"ramp": "w_stone",
-"ramp_dE": 6.8,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.4,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.5,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.5,
-"sign": 0.5,
-"sign_colour": 0.5
 }
 },
 {
@@ -13806,20 +10455,16 @@
 }
 },
 {
-"bkey": "322205",
-"usable": false,
-"why": "clear"
-},
-{
 "bkey": "322206",
 "usable": true,
 "grid": {
-"z0": 4.83,
-"bay": 2.6,
+"z0": 2.88,
+"bay": 2.61,
 "win": 1.3,
-"floor": 4.6,
+"win_share": 0.5,
+"floor": 3.88,
 "sill": 0.9,
-"wh": 2.39,
+"wh": 2.02,
 "ground": 0.0
 },
 "ramp": null,
@@ -13842,20 +10487,16 @@
 }
 },
 {
-"bkey": "322208",
-"usable": false,
-"why": "trees"
-},
-{
 "bkey": "322220",
 "usable": true,
 "grid": {
-"z0": 4.48,
-"bay": 3.37,
+"z0": 3.9,
+"bay": 5.3,
 "win": 1.6,
-"floor": 3.39,
+"win_share": 0.302,
+"floor": 2.51,
 "sill": 0.9,
-"wh": 1.76,
+"wh": 1.31,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -13878,11 +10519,6 @@
 }
 },
 {
-"bkey": "322221",
-"usable": false,
-"why": "wrong_outline"
-},
-{
 "bkey": "322247",
 "usable": false,
 "why": "clear"
@@ -13893,75 +10529,21 @@
 "why": "smeared"
 },
 {
-"bkey": "322280",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 6.6,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.5,
-"sign": 0.6,
-"sign_colour": 0.6
-}
-},
-{
 "bkey": "322282",
 "usable": false,
 "why": "smeared"
 },
 {
-"bkey": "322322",
-"usable": true,
-"grid": {
-"z0": 4.15,
-"bay": 4.5,
-"win": 1.2,
-"floor": 4.8,
-"sill": 0.95,
-"wh": 2.16,
-"ground": 0.0,
-"shutter": "wood"
-},
-"ramp": "w_white",
-"ramp_dE": 7.3,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.7,
-"bays": 0.7,
-"readable": 0.8,
-"attic": 0.6,
-"window": 0.6,
-"ground": 0.6,
-"shutters": 0.5,
-"balconies": 0.6,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "322325",
 "usable": true,
 "grid": {
-"z0": 3.84,
+"z0": 4.41,
 "bay": 2.22,
 "win": 1.11,
-"floor": 3.32,
+"win_share": 0.5,
+"floor": 2.83,
 "sill": 0.9,
-"wh": 1.73,
+"wh": 1.47,
 "ground": 0.0,
 "ground_ramp": "w_blue"
 },
@@ -14016,12 +10598,13 @@
 "bkey": "322354",
 "usable": true,
 "grid": {
-"z0": 4.14,
+"z0": 3.09,
 "bay": 4.96,
 "win": 1.6,
-"floor": 3.52,
+"win_share": 0.323,
+"floor": 3.02,
 "sill": 0.9,
-"wh": 1.83,
+"wh": 1.57,
 "ground": 0.0,
 "ground_ramp": "w_glass"
 },
@@ -14050,46 +10633,9 @@
 "why": "smeared"
 },
 {
-"bkey": "322357",
-"usable": false,
-"why": "wrong_outline"
-},
-{
 "bkey": "322358",
 "usable": false,
 "why": "smeared"
-},
-{
-"bkey": "322360",
-"usable": true,
-"grid": {
-"z0": 3.4,
-"bay": 2.05,
-"win": 1.02,
-"floor": 3.64,
-"sill": 0.9,
-"wh": 1.89,
-"ground": 0.0,
-"ground_ramp": "w_dark"
-},
-"ramp": "w_white",
-"ramp_dE": 6.3,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.5,
-"readable": 0.7,
-"attic": 0.5,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
 },
 {
 "bkey": "322361",
@@ -14128,12 +10674,13 @@
 "bkey": "322367",
 "usable": true,
 "grid": {
-"z0": 3.61,
-"bay": 2.46,
-"win": 0.93,
-"floor": 3.24,
-"sill": 0.95,
-"wh": 1.46,
+"z0": 2.83,
+"bay": 2.47,
+"win": 1.23,
+"win_share": 0.5,
+"floor": 2.55,
+"sill": 0.9,
+"wh": 1.32,
 "ground": 0.0
 },
 "ramp": null,
@@ -14154,11 +10701,6 @@
 "sign": 0.8,
 "sign_colour": 0.8
 }
-},
-{
-"bkey": "322368",
-"usable": false,
-"why": "smeared"
 },
 {
 "bkey": "322385",
@@ -14187,12 +10729,13 @@
 "bkey": "322406",
 "usable": true,
 "grid": {
-"z0": 3.13,
-"bay": 2.64,
-"win": 1.32,
-"floor": 4.12,
+"z0": 2.15,
+"bay": 3.2,
+"win": 1.6,
+"win_share": 0.5,
+"floor": 3.79,
 "sill": 0.9,
-"wh": 2.14,
+"wh": 1.97,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -14216,11 +10759,6 @@
 },
 {
 "bkey": "322413",
-"usable": false,
-"why": "smeared"
-},
-{
-"bkey": "322414",
 "usable": false,
 "why": "smeared"
 },
@@ -14297,16 +10835,16 @@
 "bkey": "322438",
 "usable": true,
 "grid": {
-"z0": 3.62,
+"z0": 3.38,
 "bay": 3.47,
-"win": 3.25,
-"floor": 3.45,
-"sill": 0.95,
-"wh": 1.45,
+"win": 1.6,
+"win_share": 0.461,
+"floor": 2.97,
+"sill": 0.9,
+"wh": 1.55,
 "ground": 0.0,
 "mode": 1,
 "glass": "w_glass",
-"band": 0.3,
 "ground_ramp": "w_dark"
 },
 "ramp": null,
@@ -14332,12 +10870,13 @@
 "bkey": "322445",
 "usable": true,
 "grid": {
-"z0": 3.37,
+"z0": 2.65,
 "bay": 1.94,
 "win": 0.97,
-"floor": 2.7,
-"sill": 0.9,
-"wh": 1.4,
+"win_share": 0.5,
+"floor": 2.4,
+"sill": 0.05,
+"wh": 1.14,
 "ground": 0.0,
 "ground_ramp": "w_stone",
 "shutter": "w_crimson"
@@ -14357,29 +10896,6 @@
 "shutters": 0.65,
 "balconies": 0.65,
 "material": 0.75,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
-"bkey": "322448",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 4.3,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.5,
-"bays": 0.4,
-"readable": 0.6,
-"attic": 0.5,
-"window": 0.4,
-"ground": 0.4,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.6,
 "sign": 0.8,
 "sign_colour": 0.8
 }
@@ -14436,29 +10952,6 @@
 }
 },
 {
-"bkey": "502005955",
-"usable": true,
-"grid": null,
-"ramp": "w_grey",
-"ramp_dE": 7.4,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.4,
-"sign": 0.6,
-"sign_colour": 0.6
-}
-},
-{
 "bkey": "502005996",
 "usable": false,
 "why": "too_small"
@@ -14487,55 +10980,14 @@
 }
 },
 {
-"bkey": "502006001",
-"usable": false,
-"why": "trees"
-},
-{
 "bkey": "502006004",
 "usable": false,
 "why": "trees"
 },
 {
-"bkey": "502006007",
-"usable": false,
-"why": "too_small"
-},
-{
 "bkey": "502006044",
 "usable": false,
 "why": "too_small"
-},
-{
-"bkey": "502006045",
-"usable": true,
-"grid": {
-"z0": 3.18,
-"bay": 1.77,
-"win": 0.67,
-"floor": 2.83,
-"sill": 0.95,
-"wh": 1.28,
-"ground": 0.0
-},
-"ramp": "w_white",
-"ramp_dE": 4.4,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.5,
-"readable": 0.7,
-"attic": 0.5,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
 },
 {
 "bkey": "502006046",
@@ -14569,11 +11021,6 @@
 "bkey": "502006048",
 "usable": false,
 "why": "too_small"
-},
-{
-"bkey": "502006053",
-"usable": false,
-"why": "smeared"
 },
 {
 "bkey": "502006061",
@@ -14624,29 +11071,6 @@
 "why": "too_small"
 },
 {
-"bkey": "502006089",
-"usable": true,
-"grid": null,
-"ramp": "w_stone",
-"ramp_dE": 6.7,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.5,
-"bays": 0.4,
-"readable": 0.6,
-"attic": 0.5,
-"window": 0.5,
-"ground": 0.4,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.6,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "502006100",
 "usable": true,
 "grid": null,
@@ -14673,12 +11097,13 @@
 "bkey": "502006136",
 "usable": true,
 "grid": {
-"z0": 3.4,
+"z0": 2.65,
 "bay": 5.73,
-"win": 0.9,
-"floor": 2.99,
-"sill": 1.4,
-"wh": 0.9,
+"win": 1.6,
+"win_share": 0.279,
+"floor": 3.74,
+"sill": 0.9,
+"wh": 1.95,
 "ground": 0.0,
 "ground_ramp": "w_conc"
 },
@@ -14725,11 +11150,6 @@
 }
 },
 {
-"bkey": "502006171",
-"usable": false,
-"why": "too_small"
-},
-{
 "bkey": "502006173",
 "usable": false,
 "why": "too_small"
@@ -14743,12 +11163,13 @@
 "bkey": "502006306",
 "usable": true,
 "grid": {
-"z0": 2.99,
+"z0": 3.09,
 "bay": 4.13,
-"win": 0.9,
-"floor": 3.55,
-"sill": 1.4,
-"wh": 0.9,
+"win": 1.6,
+"win_share": 0.387,
+"floor": 3.45,
+"sill": 0.9,
+"wh": 1.79,
 "ground": 0.0,
 "ground_ramp": "w_conc"
 },
@@ -14772,55 +11193,9 @@
 }
 },
 {
-"bkey": "502006307",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 6.2,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.5,
-"bays": 0.4,
-"readable": 0.6,
-"attic": 0.5,
-"window": 0.4,
-"ground": 0.4,
-"shutters": 0.4,
-"balconies": 0.4,
-"material": 0.6,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "502006354",
 "usable": false,
 "why": "too_small"
-},
-{
-"bkey": "502006355",
-"usable": true,
-"grid": null,
-"ramp": "w_stone",
-"ramp_dE": 7.5,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.3,
-"bays": 0.2,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.3,
-"ground": 0.3,
-"shutters": 0.3,
-"balconies": 0.3,
-"material": 0.4,
-"sign": 0.6,
-"sign_colour": 0.6
-}
 },
 {
 "bkey": "502006447",
@@ -14884,29 +11259,6 @@
 "why": "too_small"
 },
 {
-"bkey": "502006501",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 7.0,
-"why": "low_conf",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.4,
-"readable": 0.7,
-"attic": 0.6,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "502006595",
 "usable": true,
 "grid": null,
@@ -14950,11 +11302,6 @@
 "why": "too_small"
 },
 {
-"bkey": "502217740",
-"usable": false,
-"why": "too_small"
-},
-{
 "bkey": "502217762",
 "usable": false,
 "why": "too_small"
@@ -14968,12 +11315,13 @@
 "bkey": "9002239",
 "usable": true,
 "grid": {
-"z0": 3.39,
+"z0": 3.9,
 "bay": 8.0,
-"win": 1.2,
-"floor": 2.87,
-"sill": 0.95,
-"wh": 1.29,
+"win": 1.6,
+"win_share": 0.2,
+"floor": 2.4,
+"sill": 0.44,
+"wh": 1.25,
 "ground": 0.0
 },
 "ramp": null,
@@ -14996,20 +11344,16 @@
 }
 },
 {
-"bkey": "9003397",
-"usable": false,
-"why": "wrong_outline"
-},
-{
 "bkey": "9003405",
 "usable": true,
 "grid": {
-"z0": 3.42,
-"bay": 3.54,
-"win": 1.2,
-"floor": 4.8,
-"sill": 0.95,
-"wh": 2.16,
+"z0": 3.62,
+"bay": 3.55,
+"win": 1.6,
+"win_share": 0.451,
+"floor": 4.19,
+"sill": 0.9,
+"wh": 2.18,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -15040,14 +11384,14 @@
 "bkey": "9019876",
 "usable": true,
 "grid": {
-"z0": 3.19,
-"bay": 3.37,
-"win": 3.15,
-"floor": 4.29,
-"sill": 0.95,
-"wh": 1.8,
-"ground": 4.6,
-"band": 0.3
+"z0": 2.74,
+"bay": 3.81,
+"win": 1.6,
+"win_share": 0.419,
+"floor": 4.44,
+"sill": 0.9,
+"wh": 2.31,
+"ground": 4.6
 },
 "ramp": "w_conc",
 "ramp_dE": 7.7,
@@ -15072,12 +11416,13 @@
 "bkey": "9019894",
 "usable": true,
 "grid": {
-"z0": 4.91,
-"bay": 3.28,
-"win": 1.2,
-"floor": 3.99,
-"sill": 0.95,
-"wh": 1.79,
+"z0": 2.74,
+"bay": 3.57,
+"win": 1.6,
+"win_share": 0.449,
+"floor": 3.39,
+"sill": 0.9,
+"wh": 1.76,
 "ground": 0.0,
 "ground_ramp": "w_stone"
 },
@@ -15147,29 +11492,6 @@
 }
 },
 {
-"bkey": "9033643",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 7.0,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.5,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.5,
-"window": 0.5,
-"ground": 0.4,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.5,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "9033646",
 "usable": true,
 "grid": null,
@@ -15198,40 +11520,17 @@
 "why": "wrong_outline"
 },
 {
-"bkey": "9033832",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 5.9,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.5,
-"bays": 0.4,
-"readable": 0.6,
-"attic": 0.5,
-"window": 0.4,
-"ground": 0.4,
-"shutters": 0.4,
-"balconies": 0.5,
-"material": 0.7,
-"sign": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "9036901",
 "usable": true,
 "grid": {
-"z0": 3.59,
+"z0": 2.92,
 "bay": 4.84,
-"win": 4.62,
-"floor": 3.87,
-"sill": 0.95,
-"wh": 1.62,
-"ground": 0.0,
-"band": 0.3
+"win": 1.6,
+"win_share": 0.33,
+"floor": 4.09,
+"sill": 0.9,
+"wh": 2.13,
+"ground": 0.0
 },
 "ramp": "w_blue",
 "ramp_dE": 5.4,
@@ -15261,14 +11560,14 @@
 "bkey": "9041082",
 "usable": true,
 "grid": {
-"z0": 5.46,
+"z0": 6.49,
 "bay": 4.76,
-"win": 4.54,
-"floor": 4.1,
-"sill": 0.95,
-"wh": 1.72,
-"ground": 0.0,
-"band": 0.3
+"win": 1.6,
+"win_share": 0.336,
+"floor": 2.54,
+"sill": 0.9,
+"wh": 1.32,
+"ground": 0.0
 },
 "ramp": "w_white",
 "ramp_dE": 5.3,
@@ -15293,12 +11592,13 @@
 "bkey": "9063456",
 "usable": true,
 "grid": {
-"z0": 4.4,
+"z0": 3.4,
 "bay": 2.6,
 "win": 1.3,
-"floor": 2.7,
-"sill": 0.9,
-"wh": 1.4,
+"win_share": 0.5,
+"floor": 2.4,
+"sill": 0.59,
+"wh": 1.25,
 "ground": 0.0
 },
 "ramp": "w_white",
@@ -15324,12 +11624,13 @@
 "bkey": "9080118",
 "usable": true,
 "grid": {
-"z0": 3.27,
-"bay": 1.72,
-"win": 0.86,
-"floor": 4.08,
+"z0": 2.91,
+"bay": 7.96,
+"win": 1.6,
+"win_share": 0.201,
+"floor": 3.85,
 "sill": 0.9,
-"wh": 2.12,
+"wh": 2.0,
 "ground": 0.0,
 "shutter": "w_shutw"
 },
@@ -15358,19 +11659,9 @@
 "why": "wrong_outline"
 },
 {
-"bkey": "b2674936_1224206",
-"usable": false,
-"why": "too_small"
-},
-{
 "bkey": "b2675000_1225063",
 "usable": false,
 "why": "wrong_outline"
-},
-{
-"bkey": "b2675002_1225060",
-"usable": false,
-"why": "too_small"
 },
 {
 "bkey": "b2675008_1225046",
@@ -15381,11 +11672,6 @@
 "bkey": "b2675009_1225043",
 "usable": false,
 "why": "wrong_outline"
-},
-{
-"bkey": "b2676345_1224626",
-"usable": false,
-"why": "too_small"
 },
 {
 "bkey": "b2676349_1224623",
@@ -15419,11 +11705,6 @@
 "sign": 0.7,
 "sign_colour": 0.7
 }
-},
-{
-"bkey": "b2681527_1223692",
-"usable": false,
-"why": "too_small"
 },
 {
 "bkey": "b2681737_1224004",

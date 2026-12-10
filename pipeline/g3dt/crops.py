@@ -1,8 +1,8 @@
 """Per-building crops and Python measurements from a reference chunk (ref.py).
 
 For every solid whose plan centre projects into the chunk proper (not the margin) and that has no hand-made
-facade: the visible wall pixels (swisstopo wall pixel of this solid, Google surface not more than 1.5 m in front
-of it, not vegetation-green), the wall colour, the ground-storey colour, the wall height above ground, and two
+facade: the visible wall pixels (swisstopo wall pixel of this solid, Google surface within 1.5 m in front of or
+behind it, not vegetation-green), the wall colour, the ground-storey colour, the wall height above ground, and two
 crops of one frame: the Google reference with the solid's outline in red, and today's map (public/tiles/0,
 upscaled to the reference scale).
 
@@ -28,7 +28,7 @@ from ref import CW, MARGIN, SC  # noqa: E402
 
 MIN_PX = 500          # ~13 m2 of visible wall at 2x
 MAX_OCC = 0.60
-MAX_BEHIND = 0.50     # share of wall pixels where the Google surface lies > 2.5 m behind the wall: no 3D building
+MAX_BEHIND = 0.50     # share of wall pixels where the Google surface lies > 1.5 m behind the wall (window +-1.5 m after the wall registration in ref.py): no 3D building
 REG_MIN = 0.40        # chunk registration: share of roof cells within 0.3 m; below it the chunk has no usable 3D mesh
 PAD = 12
 TILES = G.PIPE.parent / "public/tiles/0"
@@ -113,8 +113,8 @@ def measure(cx, cy, force=False):
         g, s_ = gd[wy, wx], sd[wy, wx]
         col = rgb[wy, wx].astype(np.int32)
         veg = (col[:, 1] > col[:, 0] + 6) & (col[:, 1] > col[:, 2] + 6)
-        behind = ~np.isfinite(g) | (g > s_ + 2.5)
-        vis = ~behind & (g > s_ - 3.0) & ~veg
+        behind = ~np.isfinite(g) | (g > s_ + 1.5)
+        vis = ~behind & (g > s_ - 1.5) & ~veg
         rec.update(wall_px=int(w.sum()), vis_px=int(vis.sum()),
                    occluded=round(float(1 - vis.mean()), 3) if w.any() else 1.0,
                    behind=round(float(behind.mean()), 3) if w.any() else 1.0)

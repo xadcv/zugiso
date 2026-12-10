@@ -23,7 +23,8 @@ from vision import AGENT, BATCH  # noqa: E402
 
 VD = G.GW / "vision"
 XO, YO, CW = -43008, -54272, 2048
-MIN_CHANGED = 20      # changed map pixels inside the building's box
+MIN_CHANGED = 150     # changed map pixels inside the building's box (and at least MIN_SHARE of it)
+MIN_SHARE = 0.02
 
 RUBRIC = """You compare renderings of buildings in a Swiss town, seen from the south-west and above. Each sheet is a grid of
 cells; the yellow number in a cell's top-left corner is its index. Each cell shows three panels of the same view
@@ -71,7 +72,9 @@ def sheets(run, chunks):
             mx0, my0, mx1, my1 = max(mx0, 0), max(my0, 0), min(mx1, CW), min(my1, CW)
             if mx1 - mx0 < 4 or my1 - my0 < 4:
                 continue
-            if int((a[my0:my1, mx0:mx1] != b[my0:my1, mx0:mx1]).sum()) < MIN_CHANGED:
+            ch = a[my0:my1, mx0:mx1] != b[my0:my1, mx0:mx1]
+            ch = int((ch.any(-1) if ch.ndim == 3 else ch).sum())
+            if ch < max(MIN_CHANGED, MIN_SHARE * (mx1 - mx0) * (my1 - my0)):
                 continue
             # the render over the reference box, at the reference scale, with the solid's outline drawn on it
             rx0, ry0 = int(np.floor(X0 + x0 / SC)) - cx0, int(np.floor(Y0 + y0 / SC)) - cy0
