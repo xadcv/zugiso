@@ -21,6 +21,10 @@ READ_CONF = 0.7      # sonnet "clear" at >= 0.7: opus agrees 78 % (100 % at >= 0
 SHUTTER = dict(green="shutter", grey_white="w_shutw", brown="wood", red="w_crimson", blue="p_lblue", other="w_shutg")
 SIGN = dict(red="w_crimson", orange="sign", blue="p_blue", green="w_sign", yellow="p_yellow", white="white",
             black="ink", other="p_magenta", none="w_signb")
+WALL = dict(white="w_white", cream="w_cream", yellow="w_ochre", ochre="w_gold", salmon="w_salmon", red="w_crimson",
+            brick="w_brick", light_grey="w_grey", concrete="w_conc", stone="w_stone", blue_grey="w_blue",
+            green="w_green", aqua="w_aqua", petrol="w_petrol", brown_wood="w_wood", natural_wood="w_larch",
+            dark="w_dark", glass="w_glass")
 # window class -> (width as share of bay, cap m), (height as share of floor), sill (m)
 WIN = dict(small=(0.38, 1.2, 0.45, 0.95), medium=(0.50, 1.6, 0.52, 0.9), large=(0.65, 2.6, 0.62, 0.7),
            ribbon=(1.0, 99, 0.42, 0.95), glass_wall=(1.0, 99, 0.9, 0.15), few=(0.0, 0.9, 0.0, 1.4))
@@ -127,9 +131,12 @@ def build(res_files, triage=None):
             continue
         v = vis.get(k)
         grid, why = grid_of(v, st, ftop) if v else (None, "no_extract")
-        ramp = st.get("ramp") if v and v.get("readable") in ("clear", "smeared") else None
-        if ramp is not None and (st.get("ramp_dE") or 99) > RAMP_DE:
-            ramp = None   # measured colour far from every ramp (desaturated texture): keep the prior ramp
+        ramp = None
+        if v and v.get("readable") in ("clear", "smeared"):
+            if "wall_colour" in v and v["conf"].get("wall_colour", 0) >= CONF:
+                ramp = WALL[v["wall_colour"]]       # the vision model names the colour (the textures are desaturated)
+            elif "wall_colour" not in v and (st.get("ramp_dE") or 99) <= RAMP_DE:
+                ramp = st.get("ramp")               # older records: Python's nearest ramp, only on a close match
         if grid is None and ramp is None:
             recs.append(dict(bkey=k, usable=False, why=why if why != "unreadable" else v.get("readable")))
             continue

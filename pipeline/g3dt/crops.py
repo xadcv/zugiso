@@ -167,6 +167,7 @@ def measure(cx, cy, force=False):
             e[:, 1:] |= msk[:, 1:] != msk[:, :-1]
             crop[e] = [255, 0, 0]
             Image.fromarray(crop).save(od / f"{key}.png")
+            Image.fromarray((msk * 255).astype(np.uint8)).save(od / f"{key}_mask.png")
             Image.fromarray(old_crop(X0, Y0, x0, y0, x1, y1)).save(od / f"{key}_old.png")
             rec["box"] = [int(x0), int(y0), int(x1), int(y1)]
         out.append(rec)

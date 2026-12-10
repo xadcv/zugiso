@@ -31,6 +31,8 @@ EXTRACT_ENUM = {
     "balconies": ["none", "some", "every_floor", "loggias"],
     "material": ["render", "stone", "brick", "timber", "half_timber", "concrete", "glass", "metal_panel"],
     "sign": ["none", "ground", "top", "both"],
+    "wall_colour": ["white", "cream", "yellow", "ochre", "salmon", "red", "brick", "light_grey", "concrete",
+                    "stone", "blue_grey", "green", "aqua", "petrol", "brown_wood", "natural_wood", "dark", "glass"],
     "sign_colour": ["none", "red", "blue", "green", "yellow", "orange", "white", "black", "other"],
 }
 EXTRACT_INT = {"storeys": (1, 40), "bays": (1, 60)}
@@ -80,6 +82,11 @@ Task: describe the facade of the outlined building on the walls that face the vi
 - shutters: none | green | grey_white | brown | red | blue | other (folding shutters beside the windows).
 - balconies: none | some | every_floor (a balcony or terrace on most storeys) | loggias (recessed balconies).
 - material: render | stone | brick | timber | half_timber | concrete | glass | metal_panel (the main wall surface).
+- wall_colour: the main colour of the wall surface (not windows, not roof), judged as paint in daylight; the
+  imagery is often hazy and bluish in shade, so correct for that: white | cream (off-white, beige) | yellow |
+  ochre (golden yellow-brown) | salmon (pink, peach) | red | brick (red-brown brick) | light_grey | concrete
+  (mid grey) | stone (warm grey natural stone) | blue_grey | green | aqua (pale blue-green) | petrol (dark
+  blue-green) | brown_wood | natural_wood (light timber) | dark (anthracite, black) | glass (the wall is glass).
 - sign: none | ground (a sign or lettering band above the ground storey) | top (lettering near the roof) | both.
 - sign_colour: none | red | blue | green | yellow | orange | white | black | other (the sign's main colour; none if
   sign is none).
@@ -87,8 +94,8 @@ For every field give a confidence 0-1 in "conf". Be honest: low confidence where
 
 Output one JSON object per cell, one per line, no other text:
 {"sheet": "<sheet name>", "cell": <int>, "readable": "...", "storeys": <int>, "attic": "...", "bays": <int>, "window": "...",
- "ground": "...", "shutters": "...", "balconies": "...", "material": "...", "sign": "...", "sign_colour": "...",
- "conf": {"readable": <0-1>, "storeys": <0-1>, "attic": <0-1>, "bays": <0-1>, "window": <0-1>, "ground": <0-1>, "shutters": <0-1>,
+ "ground": "...", "wall_colour": "...", "shutters": "...", "balconies": "...", "material": "...", "sign": "...", "sign_colour": "...",
+ "conf": {"readable": <0-1>, "storeys": <0-1>, "attic": <0-1>, "bays": <0-1>, "window": <0-1>, "ground": <0-1>, "wall_colour": <0-1>, "shutters": <0-1>,
           "balconies": <0-1>, "material": <0-1>, "sign": <0-1>, "sign_colour": <0-1>}}"""
 
 AGENT = """{rubric}
