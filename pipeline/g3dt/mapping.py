@@ -16,6 +16,7 @@ import colour as C  # noqa: E402
 import gcommon as G  # noqa: E402
 
 CONF = 0.5
+READ_CONF = 0.7      # sonnet "clear" at >= 0.7: opus agrees 78 % (100 % at >= 0.8) on the calibration
 SHUTTER = dict(green="shutter", grey_white="w_shutw", brown="wood", red="w_crimson", blue="p_lblue", other="w_shutg")
 SIGN = dict(red="w_crimson", orange="sign", blue="p_blue", green="w_sign", yellow="p_yellow", white="white",
             black="ink", other="p_magenta", none="w_signb")
@@ -37,25 +38,36 @@ def stats_all():
     return out
 
 
+_BMIN = {}
+
+
+def _base(solid):
+    if not _BMIN:
+        _BMIN["z"] = np.load(G.PIPE / ".work/bldg.npz")["bmin"][:, 2].astype(np.float64)
+    return float(_BMIN["z"][solid])
+
+
 def grid_of(v, st, ftop):
     """v: vision record (fields + conf), st: crop stats. Returns (grid dict or None, notes)."""
     cf = v.get("conf", {})
     ok = lambda k: cf.get(k, 0.0) >= CONF and v.get(k) is not None
+    if v.get("readable") != "clear" or cf.get("readable", 0.0) < READ_CONF:
+        return None, "unreadable"
     if not (ok("storeys") and ok("bays") and ok("window")):
         return None, "low_conf"
     gz = st["gz"]
     mf = st.get("main_face") or {}
     top = ftop.get((st["bkey"], mf.get("face_id")))
-    H = (top - gz) if top is not None else 0.8 * st["wall_top_above_ground"]
+    H = max((top - gz) if top is not None else 0.0, 0.85 * st["wall_top_above_ground"])
     H = max(H, 2.6)
     s = max(1, int(v["storeys"]))
     L = float(mf.get("length") or max(st.get("cam_face_lengths") or [8.0]))
     gr = v.get("ground") if ok("ground") else "same"
-    g = {"z0": 0.0}
+    g = {"z0": round(max(0.0, gz - _base(st["solid"])), 2)}
     gfh = 0.0
     if gr in ("shop", "lobby_glass", "arcade") and s >= 2:
         gfh = float(np.clip(H / s + 0.6, 3.4, 4.6))
-    fh = float(np.clip((H - gfh) / max(1, s - (1 if gfh else 0)), 2.5, 4.8))
+    fh = float(np.clip((H - gfh) / max(1, s - (1 if gfh else 0)), 2.7, 4.8))
     win_cls = v["window"]
     bay = float(np.clip(L / max(1, int(v["bays"])), 1.4, 8.0))
     if win_cls == "few":
@@ -75,13 +87,13 @@ def grid_of(v, st, ftop):
              wh=round(wh, 2), ground=round(gfh, 2))
     if win_cls == "glass_wall" or (ok("material") and v["material"] == "glass"):
         g.update(mode=1, glass="w_glass")
-    if win_cls == "ribbon" or (ok("balconies") and v["balconies"] in ("every_floor", "loggias")):
+    if win_cls == "ribbon":
         g["band"] = 0.3
     if gr == "arcade":
         g["pier_ramp"] = None
     if gr in ("garage", "closed"):
         g["ground_ramp"] = "w_conc"
-    elif st.get("ground_dE", 0) > 8 and st.get("ground_lab") and gr not in ("shop", "lobby_glass"):
+    elif st.get("ground_dE", 0) > 12 and st.get("ground_lab") and gr not in ("shop", "lobby_glass"):
         g["ground_ramp"] = C.nearest_ramp(np.array(st["ground_lab"]))[0]
     if ok("shutters") and v["shutters"] in SHUTTER and win_cls in ("small", "medium"):
         g["shutter"] = SHUTTER[v["shutters"]]
@@ -103,16 +115,22 @@ def build(res_files, triage=None):
     recs = []
     vis = {}
     for f in res_files:
-        vis.update(json.loads(Path(f).read_text()))
+        model = Path(f).stem.split("_", 1)[1]
+        for r in json.loads(Path(f).read_text()):
+            vis[r["bkey"]] = dict(r, model=model)
     tri = json.loads(Path(triage).read_text()) if triage else {}
-    keys = set(vis) | {k for k, t in tri.items() if t.get("readable") in ("clear", "smeared")}
+    keys = set(vis)
     for k in sorted(keys):
         st = st_all.get(k)
         if st is None or st.get("handmade"):
             continue
         v = vis.get(k)
         grid, why = grid_of(v, st, ftop) if v else (None, "no_extract")
-        recs.append(dict(bkey=k, usable=True, grid=grid, ramp=st.get("ramp"), ramp_dE=st.get("ramp_dE"),
+        ramp = st.get("ramp") if v and v.get("readable") in ("clear", "smeared") else None
+        if grid is None and ramp is None:
+            recs.append(dict(bkey=k, usable=False, why=why if why != "unreadable" else v.get("readable")))
+            continue
+        recs.append(dict(bkey=k, usable=True, grid=grid, ramp=ramp, ramp_dE=st.get("ramp_dE"),
                          why=why, source=(v or {}).get("model"), copyright="Google",
                          conf=(v or {}).get("conf")))
     return recs
