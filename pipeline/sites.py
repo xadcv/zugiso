@@ -9,8 +9,9 @@ Baar the Partners Group campus; the Golfpark Holzhäusern (golf.py); and a rubbe
 
 ground(lpoly, lcls)  land-cover polygons drawn over the survey (lcls: the survey's classes of lpoly):
                      [(geometry in LV95, ground class, stripe angle)]
-parts(ground_z)      hand-modelled parts: [(faces, facade style, wall ramp, roof ramp, mesh, noink)], faces as in
-                     render.World.add_part (kind 0 roof, 1 wall; polygons in local a, b and absolute z)
+parts(ground_z)      hand-modelled parts: [(faces, facade style, wall ramp, roof ramp, mesh, noink[, grid])], faces
+                     as in render.World.add_part (kind 0 roof, 1 wall; polygons in local a, b and absolute z),
+                     grid a GRID entry for facade style 31
 LANDMARK, WALL_RAMP, ROOF_RAMP, FASCIA   colour and facade overrides by EGID
 """
 import math
@@ -1239,10 +1240,17 @@ def _roehrli_ground():
 
 
 # ------------------------------------------------------------------ Golfpark Holzhäusern, Risch (golf.py)
-# The tee building of the driving range (Steiner & Partner, 2018): two decks of open tee bays facing the range,
-# white slab edges over dark bays, a green roof with skylights and a few solar panels (SWISSIMAGE).
-_grid([192083025], "w_white", "r_sedum", bay=3.0, win=2.7, floor=3.4, sill=0.25, wh=2.9, ground=0.0, band=0.35,
-      top=0.6, mode=0)
+# The tee building of the driving range (Steiner & Partner, 2018; photograph Migros Golf): two storeys of larch
+# boards and glass between slim larch posts, a grey slab edge between them, a thin flat roof with a copper fascia
+# over a green roof with skylights and a few solar panels (SWISSIMAGE); the tee bays face the range to the east.
+_grid([192083025], "w_larch", "r_sedum", bay=3.2, win=1.4, floor=3.0, sill=0.0, wh=2.6, ground=0.0, band=0.4,
+      band_ramp="w_conc", top=0.35, top_ramp="w_brick", mode=0)
+# The restaurant (316655) is rebuilt in golf.py. The Clubhaus beside it (502205325), an old Zug house: white
+# render, white folded shutters, a dark brown half-hipped roof with a pent roof across the gable (rendering
+# Swiss Interactive; SWISSIMAGE).
+DROP.append((316655, -1e9))
+LANDMARK[502205325] = (13, "w_white")
+ROOF_RAMP.append((502205325, "r_brown", -1e9, 1e9))
 
 
 # the Siemens boiler-house chimney (survey: Hochkamin, 51 m): white concrete with a dark band at the top

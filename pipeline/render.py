@@ -2043,8 +2043,8 @@ class World:
         self.add_aviaries()
         self.add_post_dome()
         self.add_frauenthal()
-        for faces, style, wall, roof, mesh, noink in sites.parts(self.ground_z):
-            self.add_part(faces, style, wall, roof, mesh=mesh, noink=noink)
+        for faces, style, wall, roof, mesh, noink, *grid in sites.parts(self.ground_z):
+            self.add_part(faces, style, wall, roof, mesh=mesh, noink=noink, grid=grid[0] if grid else None)
 
     def add_dormers(self, bi, spacing=3.6, w=1.3, wall="w_white", roof="r_brown"):
         """Small gabled dormers along the eaves of every long, steep roof plane of building bi: front wall 1.2 m

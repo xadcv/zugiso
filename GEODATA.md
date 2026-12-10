@@ -19,7 +19,7 @@ isometric.nyc and tiny.london render Google photogrammetry tiles with an orthogr
 | Motorways | OpenStreetMap (lanes, junctions, destinations, sign gantries along the A4 and the A14), ODbL; swissTLM3D carriageway axes | lane markings to SSV / VSS 40 851, direction signs |
 | Walchwil Hörndli halt | OpenStreetMap (platform way 941433093, shelter 941433092, retaining walls 1365633195/6, Oberdorfstrasse tunnel 94173067), ODbL; SWISSIMAGE, swissALTI3D | platform, shelter, wall and tunnel; the platform pad in the graded terrain |
 | Röhrliberg sports ground | OpenStreetMap (pitch way 1504274297, long-jump strip 1504274298, court 188791752, track 20593463), ODbL; colour profiles on SWISSIMAGE | red 400 m track, sprint straight, field events, pitch lines |
-| Golfpark Holzhäusern | OpenStreetMap (course way 34013441 and its golf=fairway, green, tee, bunker, driving_range, hole and pin features), ODbL; SWISSIMAGE | fairways mown in stripes along the hole, greens and tees, bunkers, flags (`pipeline/golf.py`) |
+| Golfpark Holzhäusern | OpenStreetMap (course way 34013441 and its golf=fairway, green, tee, bunker, driving_range, hole and pin features), ODbL; SWISSIMAGE; swissSURFACE3D | fairways mown in stripes along the hole, greens and tees, bunkers, flags; the restaurant rebuilt from its roof outline and heights, its façades and those of the Clubhaus and the tee building from photographs and renderings (`pipeline/golf.py`, `pipeline/sites.py`) |
 | Lake bed | swisstopo swissBATHY3D | water colour by depth; the section where the canton border cuts a lake |
 
 ## Method
