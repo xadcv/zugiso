@@ -43,13 +43,15 @@ owners or uses. Empty cells (dark, no image) do not exist: skip them."""
 
 TRIAGE_RUBRIC = COMMON + """
 
-Task: say for each cell whether the walls of the outlined building that face the viewer can be read.
-- clear: you can see the walls and count the window rows and columns on at least one wall.
-- trees: trees or other objects cover most of the walls.
-- smeared: the walls are melted or blurred so windows cannot be counted.
-- wrong_outline: the red outline does not sit on one building (it covers empty ground, or the building inside it
-  is clearly a different shape).
-- too_small: the visible walls are too small to read.
+Task: say for each cell whether the walls of the outlined building that face the viewer can be read. The cells are
+enlarged, so judge what you see, not the building's size. Check the labels in this order and take the first that fits:
+- wrong_outline: the red outline does not sit on one building (it covers mostly empty ground, or it cuts across
+  several buildings so that no single wall inside it belongs to the outlined one).
+- trees: trees or other objects cover more than half of the visible walls.
+- clear: on at least one wall inside or touching the outline you can count the window rows (storeys) and see the
+  window columns, even if the image is soft. This is the normal case for a house or block whose wall shows.
+- smeared: walls show but are melted or blurred so that the storeys cannot be counted.
+- too_small: only the roof shows and the walls are a thin strip in which no window can be seen.
 Give a confidence 0-1 that your label is right.
 
 Output one JSON object per cell, one per line, no other text:
