@@ -56,6 +56,8 @@ def sheets(run, chunks):
     cd.mkdir(parents=True, exist_ok=True)
     items, order = [], {}
     recs = {r["bkey"] for r in json.loads((G.PIPE / "facades_g3dt.json").read_text())["records"] if r.get("usable")}
+    if os.environ.get("G3DT_ONLY"):                          # a recheck: only these bkeys (a JSON list)
+        recs &= set(json.loads(Path(os.environ["G3DT_ONLY"]).read_text()))
     for cx, cy in chunks:
         c = f"{cx}_{cy}"
         meta = json.loads((G.GW / "ref" / f"{c}.meta.json").read_text()) if (G.GW / "ref" / f"{c}.meta.json").exists() \

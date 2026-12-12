@@ -116,6 +116,8 @@ def _base(solid):
 
 WIN_CONF = 0.7      # window class: sonnet vs opus kappa 0.32 on the gated set; below this use "medium"
 RAMP_CONF = 0.7     # a smeared facade keeps its colour only at this wall_colour confidence
+CREAM_MIN_B = 4.0   # vision "cream" stays cream only if the measured wall b* (crops.py, CIELAB) is at least this;
+                    # below it the c1+c2 checks lost 157 old vs 102 new on w_cream, above it won 84 new vs 41 old
 FH_MIN, FH_MAX = 2.4, 4.8
 EAVE_GAP = 0.25     # top window row ends at least this far under the wall top
 
@@ -212,6 +214,7 @@ def build(res_files, triage=None):
             vis[r["bkey"]] = dict(r, model=model)
     tri = json.loads(Path(triage).read_text()) if triage else {}
     keys = set(vis)
+    c2w = set()
     for k in sorted(keys):
         st = st_all.get(k)
         if st is None or st.get("handmade"):
@@ -223,6 +226,10 @@ def build(res_files, triage=None):
             need = CONF if (v["readable"] == "clear" and v["conf"].get("readable", 0) >= READ_CONF) else RAMP_CONF
             if "wall_colour" in v and v["conf"].get("wall_colour", 0) >= need:
                 ramp = WALL[v["wall_colour"]]       # the vision model names the colour (the textures are desaturated)
+                if ramp == "w_cream" and "wall_lab" in st and st["wall_lab"][2] < CREAM_MIN_B:
+                    ramp = "w_white"
+                    notes["cream_to_white"] += 1
+                    c2w.add(k)
             elif "wall_colour" not in v and (st.get("ramp_dE") or 99) <= RAMP_DE:
                 ramp = st.get("ramp")               # older records: Python's nearest ramp, only on a close match
         if grid is None and ramp is None:
@@ -232,9 +239,11 @@ def build(res_files, triage=None):
                          why=why, source=(v or {}).get("model"), copyright="Google",
                          conf=(v or {}).get("conf")))
     # old-versus-new verdicts (compare.py): a record that lost to today's facade is dropped
+    # c1 and c2 judged cream facades that the CREAM_MIN_B rule now draws white: those verdicts are stale
     ver = {}
     for f in sorted((G.GW / "vision").glob("*/verdicts_sonnet.json")):
-        ver.update(json.loads(f.read_text()))
+        stale = c2w if f.parent.name in ("c1", "c2") else set()
+        ver.update({k: v for k, v in json.loads(f.read_text()).items() if k not in stale})
     for r in recs:
         v = ver.get(r["bkey"])
         if v is not None and r.get("usable"):
@@ -242,6 +251,7 @@ def build(res_files, triage=None):
             if v == "old":
                 r["usable"] = False
                 notes["lost_compare"] += 1
+    (G.GW / "cream_to_white.json").write_text(json.dumps(sorted(c2w)))
     print("mapping notes:", dict(notes))
     return recs
 
