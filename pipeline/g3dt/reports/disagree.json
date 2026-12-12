@@ -1,12 +1,12 @@
 {
 "counts": {
-"built_since_swisstopo": 1091,
-"rough_object": 6320,
-"trees": 4636,
-"unmodelled": 998,
+"built_since_swisstopo": 1226,
+"rough_object": 8579,
+"trees": 7113,
+"unmodelled": 1174,
 "missing_in_google": 285,
 "outline_mismatch": 283,
-"chunks_not_scanned": 48
+"chunks_not_scanned": 0
 },
 "rows": [
 {
@@ -45105,6 +45105,146 @@
 "wall_px": 7050
 },
 {
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+18,
+11
+],
+"E": 2683699.4,
+"N": 1226648.7,
+"area_m2": 123,
+"dz_med": 25.5,
+"dz_max": 28.6,
+"rough": 0.95,
+"green_share": 0.0,
+"swisstopo_obj_h": 24.2,
+"map_xy": [
+-5898,
+-31712
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+18,
+11
+],
+"E": 2683630.1,
+"N": 1226644.8,
+"area_m2": 258,
+"dz_med": 23.2,
+"dz_max": 33.8,
+"rough": 1.12,
+"green_share": 0.05,
+"swisstopo_obj_h": 24.5,
+"map_xy": [
+-6029,
+-31620
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+18,
+11
+],
+"E": 2683519.1,
+"N": 1226478.8,
+"area_m2": 42,
+"dz_med": 5.7,
+"dz_max": 7.8,
+"rough": 0.9,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.9,
+"map_xy": [
+-5919,
+-31284
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+18,
+11
+],
+"E": 2683230.7,
+"N": 1226186.6,
+"area_m2": 128,
+"dz_med": 5.8,
+"dz_max": 11.0,
+"rough": 1.34,
+"green_share": 0.25,
+"swisstopo_obj_h": 6.3,
+"map_xy": [
+-5912,
+-30578
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+18,
+11
+],
+"E": 2683531.9,
+"N": 1225580.0,
+"area_m2": 113,
+"dz_med": 24.4,
+"dz_max": 27.4,
+"rough": 1.2,
+"green_share": 0.08,
+"swisstopo_obj_h": 23.9,
+"map_xy": [
+-4096,
+-30480
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+18,
+11
+],
+"E": 2683170.9,
+"N": 1226124.8,
+"area_m2": 279,
+"dz_med": 6.0,
+"dz_max": 8.7,
+"rough": 1.29,
+"green_share": 0.16,
+"swisstopo_obj_h": 5.6,
+"map_xy": [
+-5908,
+-30426
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+18,
+11
+],
+"E": 2683315.7,
+"N": 1225754.5,
+"area_m2": 106,
+"dz_med": 22.2,
+"dz_max": 28.9,
+"rough": 1.45,
+"green_share": 0.0,
+"swisstopo_obj_h": 25.3,
+"map_xy": [
+-4877,
+-30340
+]
+},
+{
 "kind": "missing_in_google",
 "chunk": [
 18,
@@ -45129,6 +45269,446 @@
 "gbauj": 1934,
 "behind": 0.747,
 "wall_px": 1061
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+18,
+12
+],
+"E": 2682931.0,
+"N": 1225529.2,
+"area_m2": 132,
+"dz_med": 5.5,
+"dz_max": 8.9,
+"rough": 1.14,
+"green_share": 0.18,
+"swisstopo_obj_h": 5.1,
+"map_xy": [
+-5196,
+-29681
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+18,
+12
+],
+"E": 2682777.8,
+"N": 1225721.5,
+"area_m2": 132,
+"dz_med": 6.7,
+"dz_max": 9.8,
+"rough": 1.26,
+"green_share": 0.23,
+"swisstopo_obj_h": 6.7,
+"map_xy": [
+-5887,
+-29615
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+18,
+12
+],
+"E": 2682799.6,
+"N": 1225465.5,
+"area_m2": 225,
+"dz_med": 4.9,
+"dz_max": 8.8,
+"rough": 1.38,
+"green_share": 0.24,
+"swisstopo_obj_h": 4.7,
+"map_xy": [
+-5331,
+-29418
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+18,
+12
+],
+"E": 2682697.4,
+"N": 1224895.7,
+"area_m2": 164,
+"dz_med": 5.7,
+"dz_max": 7.4,
+"rough": 0.72,
+"green_share": 0.15,
+"swisstopo_obj_h": 5.3,
+"map_xy": [
+-4396,
+-28857
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+18,
+12
+],
+"E": 2682356.8,
+"N": 1225388.5,
+"area_m2": 100,
+"dz_med": 11.6,
+"dz_max": 21.0,
+"rough": 1.4,
+"green_share": 0.12,
+"swisstopo_obj_h": 12.3,
+"map_xy": [
+-6063,
+-28838
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+18,
+12
+],
+"E": 2682496.1,
+"N": 1225020.6,
+"area_m2": 48,
+"dz_med": 15.4,
+"dz_max": 31.2,
+"rough": 8.54,
+"green_share": 0.29,
+"swisstopo_obj_h": 0.2,
+"map_xy": [
+-5049,
+-28751
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+18,
+12
+],
+"E": 2682282.2,
+"N": 1225337.0,
+"area_m2": 71,
+"dz_med": 4.8,
+"dz_max": 7.5,
+"rough": 1.73,
+"green_share": 0.01,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+-6109,
+-28699
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+18,
+12
+],
+"E": 2682465.9,
+"N": 1224876.2,
+"area_m2": 195,
+"dz_med": 5.8,
+"dz_max": 8.3,
+"rough": 0.86,
+"green_share": 0.08,
+"swisstopo_obj_h": 5.8,
+"map_xy": [
+-4820,
+-28562
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+18,
+12
+],
+"E": 2682422.4,
+"N": 1224950.1,
+"area_m2": 107,
+"dz_med": 4.4,
+"dz_max": 9.5,
+"rough": 1.12,
+"green_share": 0.01,
+"swisstopo_obj_h": 3.6,
+"map_xy": [
+-5055,
+-28551
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+18,
+12
+],
+"E": 2682411.8,
+"N": 1224838.7,
+"area_m2": 131,
+"dz_med": 6.0,
+"dz_max": 12.8,
+"rough": 1.26,
+"green_share": 0.23,
+"swisstopo_obj_h": 5.6,
+"map_xy": [
+-4853,
+-28462
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+18,
+12
+],
+"E": 2682267.1,
+"N": 1224976.2,
+"area_m2": 111,
+"dz_med": 13.6,
+"dz_max": 15.9,
+"rough": 1.08,
+"green_share": 0.01,
+"swisstopo_obj_h": 13.2,
+"map_xy": [
+-5418,
+-28405
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+18,
+12
+],
+"E": 2682378.3,
+"N": 1224637.9,
+"area_m2": 103,
+"dz_med": 4.3,
+"dz_max": 5.8,
+"rough": 0.62,
+"green_share": 0.0,
+"swisstopo_obj_h": 3.2,
+"map_xy": [
+-4519,
+-28257
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+18,
+12
+],
+"E": 2682337.7,
+"N": 1224584.3,
+"area_m2": 71,
+"dz_med": 26.8,
+"dz_max": 29.1,
+"rough": 0.54,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.3,
+"map_xy": [
+-4493,
+-28217
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+18,
+12
+],
+"E": 2682340.2,
+"N": 1224592.1,
+"area_m2": 178,
+"dz_med": 8.0,
+"dz_max": 10.5,
+"rough": 1.08,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.6,
+"map_xy": [
+-4504,
+-28180
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+18,
+12
+],
+"E": 2682371.5,
+"N": 1224509.8,
+"area_m2": 113,
+"dz_med": 9.6,
+"dz_max": 11.6,
+"rough": 1.09,
+"green_share": 0.05,
+"swisstopo_obj_h": 9.4,
+"map_xy": [
+-4276,
+-28175
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+18,
+12
+],
+"E": 2682351.3,
+"N": 1224441.6,
+"area_m2": 217,
+"dz_med": 8.0,
+"dz_max": 9.7,
+"rough": 1.4,
+"green_share": 0.18,
+"swisstopo_obj_h": 8.0,
+"map_xy": [
+-4180,
+-28101
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+18,
+12
+],
+"E": 2682326.5,
+"N": 1224526.8,
+"area_m2": 50,
+"dz_med": 3.8,
+"dz_max": 4.6,
+"rough": 0.66,
+"green_share": 0.1,
+"swisstopo_obj_h": 1.1,
+"map_xy": [
+-4400,
+-28109
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+18,
+12
+],
+"E": 2682327.7,
+"N": 1224403.9,
+"area_m2": 231,
+"dz_med": 8.8,
+"dz_max": 13.1,
+"rough": 1.16,
+"green_share": 0.16,
+"swisstopo_obj_h": 8.1,
+"map_xy": [
+-4152,
+-28032
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+18,
+12
+],
+"E": 2682181.6,
+"N": 1224480.4,
+"area_m2": 145,
+"dz_med": 4.7,
+"dz_max": 8.2,
+"rough": 0.55,
+"green_share": 0.3,
+"swisstopo_obj_h": 4.3,
+"map_xy": [
+-4597,
+-27867
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+18,
+12
+],
+"E": 2682118.3,
+"N": 1224538.1,
+"area_m2": 125,
+"dz_med": 18.4,
+"dz_max": 20.2,
+"rough": 1.19,
+"green_share": 0.14,
+"swisstopo_obj_h": 18.0,
+"map_xy": [
+-4839,
+-27837
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+18,
+12
+],
+"E": 2681827.3,
+"N": 1224870.7,
+"area_m2": 107,
+"dz_med": 6.2,
+"dz_max": 9.5,
+"rough": 0.63,
+"green_share": 0.09,
+"swisstopo_obj_h": 5.7,
+"map_xy": [
+-6087,
+-27782
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+18,
+12
+],
+"E": 2682008.1,
+"N": 1224586.4,
+"area_m2": 41,
+"dz_med": 10.6,
+"dz_max": 13.2,
+"rough": 1.37,
+"green_share": 0.02,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+-5156,
+-27708
+]
 },
 {
 "kind": "missing_in_google",
@@ -45196,6 +45776,366 @@
 "wall_px": 4004
 },
 {
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+18,
+13
+],
+"E": 2681844.1,
+"N": 1224481.0,
+"area_m2": 131,
+"dz_med": 6.4,
+"dz_max": 10.0,
+"rough": 0.81,
+"green_share": 0.27,
+"swisstopo_obj_h": 6.7,
+"map_xy": [
+-5274,
+-27406
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+18,
+13
+],
+"E": 2681867.5,
+"N": 1224364.5,
+"area_m2": 47,
+"dz_med": 4.2,
+"dz_max": 4.6,
+"rough": 0.3,
+"green_share": 0.21,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+-4994,
+-27335
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+18,
+13
+],
+"E": 2681737.7,
+"N": 1224389.6,
+"area_m2": 128,
+"dz_med": 6.4,
+"dz_max": 8.3,
+"rough": 1.2,
+"green_share": 0.0,
+"swisstopo_obj_h": 3.8,
+"map_xy": [
+-5303,
+-27199
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+18,
+13
+],
+"E": 2681551.5,
+"N": 1224573.0,
+"area_m2": 409,
+"dz_med": 5.1,
+"dz_max": 6.0,
+"rough": 0.63,
+"green_share": 0.01,
+"swisstopo_obj_h": 4.5,
+"map_xy": [
+-6043,
+-27156
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+18,
+13
+],
+"E": 2681540.4,
+"N": 1224513.1,
+"area_m2": 68,
+"dz_med": 4.9,
+"dz_max": 7.2,
+"rough": 0.86,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.1,
+"map_xy": [
+-5945,
+-27080
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+18,
+13
+],
+"E": 2681553.7,
+"N": 1224281.6,
+"area_m2": 139,
+"dz_med": 4.5,
+"dz_max": 13.2,
+"rough": 0.15,
+"green_share": 0.0,
+"swisstopo_obj_h": 4.5,
+"map_xy": [
+-5456,
+-26891
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+18,
+13
+],
+"E": 2681677.2,
+"N": 1224078.1,
+"area_m2": 238,
+"dz_med": 5.8,
+"dz_max": 7.5,
+"rough": 0.31,
+"green_share": 0.18,
+"swisstopo_obj_h": 5.1,
+"map_xy": [
+-4801,
+-26827
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+18,
+13
+],
+"E": 2681548.6,
+"N": 1224074.0,
+"area_m2": 102,
+"dz_med": 8.6,
+"dz_max": 11.9,
+"rough": 1.49,
+"green_share": 0.16,
+"swisstopo_obj_h": 7.4,
+"map_xy": [
+-5051,
+-26686
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+18,
+13
+],
+"E": 2681710.5,
+"N": 1223829.6,
+"area_m2": 95,
+"dz_med": 3.3,
+"dz_max": 8.1,
+"rough": 0.07,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+-4238,
+-26628
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+18,
+13
+],
+"E": 2681603.4,
+"N": 1223902.4,
+"area_m2": 127,
+"dz_med": 7.3,
+"dz_max": 8.0,
+"rough": 0.08,
+"green_share": 0.0,
+"swisstopo_obj_h": 1.5,
+"map_xy": [
+-4598,
+-26577
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+18,
+13
+],
+"E": 2681658.1,
+"N": 1223815.6,
+"area_m2": 124,
+"dz_med": 7.3,
+"dz_max": 11.0,
+"rough": 1.24,
+"green_share": 0.0,
+"swisstopo_obj_h": 6.9,
+"map_xy": [
+-4315,
+-26563
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+18,
+13
+],
+"E": 2681569.9,
+"N": 1223861.6,
+"area_m2": 57,
+"dz_med": 4.1,
+"dz_max": 5.5,
+"rough": 0.78,
+"green_share": 0.3,
+"swisstopo_obj_h": 1.6,
+"map_xy": [
+-4583,
+-26492
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+18,
+13
+],
+"E": 2681553.8,
+"N": 1223818.0,
+"area_m2": 164,
+"dz_med": 5.2,
+"dz_max": 6.1,
+"rough": 0.12,
+"green_share": 0.03,
+"swisstopo_obj_h": 5.5,
+"map_xy": [
+-4528,
+-26427
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+18,
+13
+],
+"E": 2681453.5,
+"N": 1223899.4,
+"area_m2": 124,
+"dz_med": 5.8,
+"dz_max": 16.3,
+"rough": 1.02,
+"green_share": 0.02,
+"swisstopo_obj_h": 5.1,
+"map_xy": [
+-4892,
+-26397
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+18,
+13
+],
+"E": 2681460.7,
+"N": 1223599.1,
+"area_m2": 181,
+"dz_med": 5.6,
+"dz_max": 10.3,
+"rough": 1.33,
+"green_share": 0.3,
+"swisstopo_obj_h": 5.2,
+"map_xy": [
+-4277,
+-26113
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+18,
+13
+],
+"E": 2681461.4,
+"N": 1223510.7,
+"area_m2": 111,
+"dz_med": 3.8,
+"dz_max": 4.3,
+"rough": 0.03,
+"green_share": 0.0,
+"swisstopo_obj_h": 3.4,
+"map_xy": [
+-4098,
+-26029
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+18,
+16
+],
+"E": 2677866.4,
+"N": 1220854.1,
+"area_m2": 47,
+"dz_med": 3.6,
+"dz_max": 4.3,
+"rough": 0.36,
+"green_share": 0.17,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+-5975,
+-19804
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+18,
+16
+],
+"E": 2677767.8,
+"N": 1220598.4,
+"area_m2": 44,
+"dz_med": 4.8,
+"dz_max": 5.8,
+"rough": 0.44,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+-5661,
+-19463
+]
+},
+{
 "kind": "missing_in_google",
 "chunk": [
 18,
@@ -45261,6 +46201,686 @@
 "wall_px": 4718
 },
 {
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+18,
+17
+],
+"E": 2677734.0,
+"N": 1220544.7,
+"area_m2": 415,
+"dz_med": 10.6,
+"dz_max": 17.4,
+"rough": 3.58,
+"green_share": 0.03,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+-5621,
+-19390
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+18,
+17
+],
+"E": 2677625.6,
+"N": 1220624.1,
+"area_m2": 107,
+"dz_med": 4.4,
+"dz_max": 6.0,
+"rough": 0.54,
+"green_share": 0.19,
+"swisstopo_obj_h": 7.2,
+"map_xy": [
+-5997,
+-19385
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+18,
+17
+],
+"E": 2677804.2,
+"N": 1219958.6,
+"area_m2": 194,
+"dz_med": 4.8,
+"dz_max": 8.3,
+"rough": 0.88,
+"green_share": 0.16,
+"swisstopo_obj_h": 2.7,
+"map_xy": [
+-4309,
+-18792
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+18,
+17
+],
+"E": 2677336.8,
+"N": 1220114.2,
+"area_m2": 270,
+"dz_med": 8.6,
+"dz_max": 15.4,
+"rough": 2.59,
+"green_share": 0.15,
+"swisstopo_obj_h": 1.8,
+"map_xy": [
+-5554,
+-18577
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+18,
+17
+],
+"E": 2677657.2,
+"N": 1219872.0,
+"area_m2": 56,
+"dz_med": 6.1,
+"dz_max": 8.5,
+"rough": 1.16,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+-4429,
+-18590
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+18,
+17
+],
+"E": 2677050.6,
+"N": 1219933.1,
+"area_m2": 112,
+"dz_med": 11.4,
+"dz_max": 15.0,
+"rough": 2.15,
+"green_share": 0.28,
+"swisstopo_obj_h": 0.3,
+"map_xy": [
+-5765,
+-18121
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+18,
+17
+],
+"E": 2676996.8,
+"N": 1219955.9,
+"area_m2": 57,
+"dz_med": 4.8,
+"dz_max": 6.2,
+"rough": 0.68,
+"green_share": 0.16,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+-5918,
+-18083
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+18,
+17
+],
+"E": 2676795.5,
+"N": 1219822.9,
+"area_m2": 1063,
+"dz_med": 8.2,
+"dz_max": 14.3,
+"rough": 2.82,
+"green_share": 0.26,
+"swisstopo_obj_h": 1.0,
+"map_xy": [
+-6054,
+-17742
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+19,
+9
+],
+"E": 2686126.2,
+"N": 1227290.1,
+"area_m2": 236,
+"dz_med": 3.8,
+"dz_max": 7.1,
+"rough": 0.63,
+"green_share": 0.19,
+"swisstopo_obj_h": 1.4,
+"map_xy": [
+-2328,
+-35196
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+19,
+9
+],
+"E": 2685992.8,
+"N": 1227484.3,
+"area_m2": 128,
+"dz_med": 4.8,
+"dz_max": 7.6,
+"rough": 1.41,
+"green_share": 0.0,
+"swisstopo_obj_h": 3.8,
+"map_xy": [
+-2983,
+-35169
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+19,
+9
+],
+"E": 2686148.9,
+"N": 1227204.2,
+"area_m2": 104,
+"dz_med": 4.4,
+"dz_max": 6.7,
+"rough": 0.68,
+"green_share": 0.18,
+"swisstopo_obj_h": 3.3,
+"map_xy": [
+-2110,
+-35122
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+19,
+9
+],
+"E": 2685756.9,
+"N": 1227184.4,
+"area_m2": 826,
+"dz_med": 4.2,
+"dz_max": 5.9,
+"rough": 0.58,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+-2855,
+-34653
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+19,
+9
+],
+"E": 2685733.6,
+"N": 1227223.8,
+"area_m2": 359,
+"dz_med": 5.2,
+"dz_max": 9.5,
+"rough": 3.0,
+"green_share": 0.02,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+-2980,
+-34660
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+19,
+9
+],
+"E": 2685506.0,
+"N": 1227477.1,
+"area_m2": 58,
+"dz_med": 3.4,
+"dz_max": 3.8,
+"rough": 0.2,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+-3942,
+-34606
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+19,
+9
+],
+"E": 2685730.7,
+"N": 1227085.3,
+"area_m2": 828,
+"dz_med": 4.0,
+"dz_max": 5.7,
+"rough": 0.78,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+-2709,
+-34549
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+19,
+9
+],
+"E": 2685462.6,
+"N": 1227466.1,
+"area_m2": 42,
+"dz_med": 5.2,
+"dz_max": 5.6,
+"rough": 0.49,
+"green_share": 0.05,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+-4007,
+-34559
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+19,
+9
+],
+"E": 2685685.8,
+"N": 1227086.3,
+"area_m2": 399,
+"dz_med": 3.5,
+"dz_max": 4.2,
+"rough": 0.36,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+-2801,
+-34503
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+19,
+9
+],
+"E": 2685667.5,
+"N": 1227050.6,
+"area_m2": 41,
+"dz_med": 3.3,
+"dz_max": 3.8,
+"rough": 0.22,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+-2766,
+-34435
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+19,
+9
+],
+"E": 2685743.7,
+"N": 1226788.1,
+"area_m2": 90,
+"dz_med": 3.8,
+"dz_max": 5.3,
+"rough": 0.52,
+"green_share": 0.0,
+"swisstopo_obj_h": 1.8,
+"map_xy": [
+-2088,
+-34288
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+19,
+10
+],
+"E": 2684766.0,
+"N": 1226085.5,
+"area_m2": 48,
+"dz_med": 55.7,
+"dz_max": 57.2,
+"rough": 0.69,
+"green_share": 0.23,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+-2639,
+-32505
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+19,
+10
+],
+"E": 2684399.8,
+"N": 1226314.3,
+"area_m2": 100,
+"dz_med": 32.6,
+"dz_max": 35.4,
+"rough": 1.29,
+"green_share": 0.0,
+"swisstopo_obj_h": 30.3,
+"map_xy": [
+-3829,
+-32264
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+19,
+11
+],
+"E": 2684149.0,
+"N": 1225831.2,
+"area_m2": 64,
+"dz_med": 4.2,
+"dz_max": 5.3,
+"rough": 0.63,
+"green_share": 0.08,
+"swisstopo_obj_h": 1.3,
+"map_xy": [
+-3364,
+-31424
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+19,
+11
+],
+"E": 2684127.7,
+"N": 1225809.7,
+"area_m2": 168,
+"dz_med": 4.5,
+"dz_max": 6.8,
+"rough": 1.32,
+"green_share": 0.17,
+"swisstopo_obj_h": 2.2,
+"map_xy": [
+-3364,
+-31388
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+19,
+11
+],
+"E": 2684302.0,
+"N": 1225425.8,
+"area_m2": 67,
+"dz_med": 5.0,
+"dz_max": 6.0,
+"rough": 0.15,
+"green_share": 0.0,
+"swisstopo_obj_h": 1.6,
+"map_xy": [
+-2247,
+-31303
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+19,
+11
+],
+"E": 2684035.3,
+"N": 1225575.6,
+"area_m2": 47,
+"dz_med": 9.4,
+"dz_max": 10.4,
+"rough": 0.36,
+"green_share": 0.17,
+"swisstopo_obj_h": 0.1,
+"map_xy": [
+-3080,
+-31094
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+19,
+11
+],
+"E": 2683733.9,
+"N": 1225608.2,
+"area_m2": 151,
+"dz_med": 5.2,
+"dz_max": 8.2,
+"rough": 1.46,
+"green_share": 0.13,
+"swisstopo_obj_h": 4.7,
+"map_xy": [
+-3748,
+-30734
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+19,
+11
+],
+"E": 2683811.1,
+"N": 1225551.6,
+"area_m2": 79,
+"dz_med": 3.3,
+"dz_max": 3.7,
+"rough": 0.16,
+"green_share": 0.15,
+"swisstopo_obj_h": 1.2,
+"map_xy": [
+-3481,
+-30737
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+19,
+11
+],
+"E": 2683511.7,
+"N": 1224658.9,
+"area_m2": 127,
+"dz_med": 3.9,
+"dz_max": 4.5,
+"rough": 0.09,
+"green_share": 0.0,
+"swisstopo_obj_h": 3.2,
+"map_xy": [
+-2294,
+-29858
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+19,
+12
+],
+"E": 2682847.0,
+"N": 1224859.4,
+"area_m2": 108,
+"dz_med": 5.3,
+"dz_max": 13.3,
+"rough": 0.83,
+"green_share": 0.27,
+"swisstopo_obj_h": 3.7,
+"map_xy": [
+-4025,
+-29032
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+19,
+12
+],
+"E": 2682737.0,
+"N": 1224741.2,
+"area_m2": 112,
+"dz_med": 5.5,
+"dz_max": 7.8,
+"rough": 0.8,
+"green_share": 0.12,
+"swisstopo_obj_h": 4.4,
+"map_xy": [
+-4008,
+-28827
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+19,
+12
+],
+"E": 2682466.4,
+"N": 1224490.8,
+"area_m2": 190,
+"dz_med": 4.9,
+"dz_max": 7.6,
+"rough": 1.97,
+"green_share": 0.27,
+"swisstopo_obj_h": 1.6,
+"map_xy": [
+-4049,
+-28325
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+19,
+12
+],
+"E": 2682688.5,
+"N": 1224008.5,
+"area_m2": 130,
+"dz_med": 10.4,
+"dz_max": 13.8,
+"rough": 1.24,
+"green_share": 0.0,
+"swisstopo_obj_h": 9.6,
+"map_xy": [
+-2640,
+-28281
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+19,
+12
+],
+"E": 2682647.2,
+"N": 1223967.7,
+"area_m2": 114,
+"dz_med": 26.6,
+"dz_max": 32.9,
+"rough": 1.1,
+"green_share": 0.0,
+"swisstopo_obj_h": 27.7,
+"map_xy": [
+-2641,
+-28159
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+19,
+12
+],
+"E": 2682461.7,
+"N": 1224117.3,
+"area_m2": 102,
+"dz_med": 9.0,
+"dz_max": 11.7,
+"rough": 1.41,
+"green_share": 0.24,
+"swisstopo_obj_h": 8.6,
+"map_xy": [
+-3311,
+-27906
+]
+},
+{
 "kind": "missing_in_google",
 "chunk": [
 19,
@@ -45272,6 +46892,386 @@
 "gbauj": 0,
 "behind": 0.634,
 "wall_px": 13033
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+19,
+13
+],
+"E": 2682339.9,
+"N": 1223726.9,
+"area_m2": 102,
+"dz_med": 10.2,
+"dz_max": 13.5,
+"rough": 1.31,
+"green_share": 0.0,
+"swisstopo_obj_h": 11.3,
+"map_xy": [
+-2774,
+-27542
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+19,
+13
+],
+"E": 2682380.1,
+"N": 1223529.5,
+"area_m2": 299,
+"dz_med": 30.7,
+"dz_max": 33.9,
+"rough": 1.34,
+"green_share": 0.19,
+"swisstopo_obj_h": 24.1,
+"map_xy": [
+-2299,
+-27465
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+19,
+13
+],
+"E": 2682169.5,
+"N": 1223692.5,
+"area_m2": 111,
+"dz_med": 25.4,
+"dz_max": 28.3,
+"rough": 1.27,
+"green_share": 0.0,
+"swisstopo_obj_h": 25.0,
+"map_xy": [
+-3046,
+-27234
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+19,
+13
+],
+"E": 2682137.9,
+"N": 1223751.3,
+"area_m2": 242,
+"dz_med": 5.3,
+"dz_max": 24.4,
+"rough": 0.42,
+"green_share": 0.02,
+"swisstopo_obj_h": 4.5,
+"map_xy": [
+-3227,
+-27166
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+19,
+13
+],
+"E": 2682097.4,
+"N": 1223791.4,
+"area_m2": 370,
+"dz_med": 6.5,
+"dz_max": 12.4,
+"rough": 1.14,
+"green_share": 0.06,
+"swisstopo_obj_h": 6.2,
+"map_xy": [
+-3388,
+-27137
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+19,
+13
+],
+"E": 2682018.9,
+"N": 1223887.2,
+"area_m2": 181,
+"dz_med": 5.8,
+"dz_max": 7.0,
+"rough": 0.81,
+"green_share": 0.0,
+"swisstopo_obj_h": 5.5,
+"map_xy": [
+-3736,
+-27112
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+19,
+13
+],
+"E": 2682089.0,
+"N": 1223721.7,
+"area_m2": 267,
+"dz_med": 5.6,
+"dz_max": 10.0,
+"rough": 1.52,
+"green_share": 0.15,
+"swisstopo_obj_h": 0.1,
+"map_xy": [
+-3265,
+-27068
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+19,
+13
+],
+"E": 2681915.3,
+"N": 1223922.6,
+"area_m2": 97,
+"dz_med": 4.1,
+"dz_max": 5.6,
+"rough": 0.55,
+"green_share": 0.04,
+"swisstopo_obj_h": 0.1,
+"map_xy": [
+-4014,
+-26998
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+19,
+13
+],
+"E": 2682128.6,
+"N": 1223482.1,
+"area_m2": 125,
+"dz_med": 4.3,
+"dz_max": 5.7,
+"rough": 0.65,
+"green_share": 0.21,
+"swisstopo_obj_h": 3.7,
+"map_xy": [
+-2707,
+-26992
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+19,
+13
+],
+"E": 2682056.8,
+"N": 1223535.7,
+"area_m2": 145,
+"dz_med": 6.2,
+"dz_max": 8.6,
+"rough": 1.05,
+"green_share": 0.21,
+"swisstopo_obj_h": 5.6,
+"map_xy": [
+-2958,
+-26892
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+19,
+13
+],
+"E": 2681857.1,
+"N": 1223669.3,
+"area_m2": 121,
+"dz_med": 4.4,
+"dz_max": 11.1,
+"rough": 0.79,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+-3624,
+-26698
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+19,
+13
+],
+"E": 2681893.0,
+"N": 1223423.4,
+"area_m2": 456,
+"dz_med": 4.8,
+"dz_max": 6.0,
+"rough": 0.65,
+"green_share": 0.04,
+"swisstopo_obj_h": 3.6,
+"map_xy": [
+-3061,
+-26574
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+19,
+13
+],
+"E": 2681746.9,
+"N": 1223692.7,
+"area_m2": 100,
+"dz_med": 6.3,
+"dz_max": 9.8,
+"rough": 1.08,
+"green_share": 0.02,
+"swisstopo_obj_h": 4.9,
+"map_xy": [
+-3891,
+-26573
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+19,
+13
+],
+"E": 2681929.2,
+"N": 1223365.7,
+"area_m2": 44,
+"dz_med": 4.1,
+"dz_max": 7.8,
+"rough": 0.73,
+"green_share": 0.05,
+"swisstopo_obj_h": 1.6,
+"map_xy": [
+-2873,
+-26560
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+19,
+13
+],
+"E": 2681751.7,
+"N": 1223550.1,
+"area_m2": 154,
+"dz_med": 4.5,
+"dz_max": 15.3,
+"rough": 0.38,
+"green_share": 0.15,
+"swisstopo_obj_h": 4.3,
+"map_xy": [
+-3596,
+-26472
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+19,
+13
+],
+"E": 2681927.3,
+"N": 1223095.4,
+"area_m2": 173,
+"dz_med": 5.0,
+"dz_max": 8.9,
+"rough": 0.98,
+"green_share": 0.0,
+"swisstopo_obj_h": 4.7,
+"map_xy": [
+-2336,
+-26311
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+19,
+13
+],
+"E": 2681802.7,
+"N": 1223177.9,
+"area_m2": 141,
+"dz_med": 4.3,
+"dz_max": 6.9,
+"rough": 1.2,
+"green_share": 0.02,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+-2750,
+-26236
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+19,
+13
+],
+"E": 2681553.8,
+"N": 1223478.9,
+"area_m2": 185,
+"dz_med": 11.8,
+"dz_max": 12.0,
+"rough": 0.15,
+"green_share": 0.04,
+"swisstopo_obj_h": 10.7,
+"map_xy": [
+-3850,
+-26135
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+19,
+13
+],
+"E": 2681470.3,
+"N": 1223142.8,
+"area_m2": 43,
+"dz_med": 5.7,
+"dz_max": 6.9,
+"rough": 0.02,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.8,
+"map_xy": [
+-3345,
+-25705
+]
 },
 {
 "kind": "missing_in_google",
@@ -45300,6 +47300,346 @@
 "wall_px": 4650
 },
 {
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+19,
+14
+],
+"E": 2681608.7,
+"N": 1222645.6,
+"area_m2": 116,
+"dz_med": 4.2,
+"dz_max": 5.5,
+"rough": 0.59,
+"green_share": 0.0,
+"swisstopo_obj_h": 3.8,
+"map_xy": [
+-2074,
+-25418
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+19,
+14
+],
+"E": 2681256.9,
+"N": 1223053.2,
+"area_m2": 172,
+"dz_med": 6.4,
+"dz_max": 11.7,
+"rough": 1.05,
+"green_share": 0.08,
+"swisstopo_obj_h": 5.4,
+"map_xy": [
+-3592,
+-25341
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+19,
+14
+],
+"E": 2681305.4,
+"N": 1222978.4,
+"area_m2": 365,
+"dz_med": 4.1,
+"dz_max": 4.7,
+"rough": 1.36,
+"green_share": 0.16,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+-3346,
+-25339
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+19,
+14
+],
+"E": 2681206.0,
+"N": 1222679.5,
+"area_m2": 133,
+"dz_med": 8.6,
+"dz_max": 8.9,
+"rough": 0.08,
+"green_share": 0.08,
+"swisstopo_obj_h": 5.0,
+"map_xy": [
+-2947,
+-24944
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+19,
+14
+],
+"E": 2681226.0,
+"N": 1222639.2,
+"area_m2": 124,
+"dz_med": 12.0,
+"dz_max": 13.8,
+"rough": 0.65,
+"green_share": 0.18,
+"swisstopo_obj_h": 11.5,
+"map_xy": [
+-2826,
+-24940
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+19,
+14
+],
+"E": 2681395.5,
+"N": 1222445.1,
+"area_m2": 241,
+"dz_med": 6.0,
+"dz_max": 8.8,
+"rough": 0.98,
+"green_share": 0.17,
+"swisstopo_obj_h": 5.8,
+"map_xy": [
+-2099,
+-24929
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+19,
+14
+],
+"E": 2681346.8,
+"N": 1222466.7,
+"area_m2": 168,
+"dz_med": 5.7,
+"dz_max": 8.1,
+"rough": 0.68,
+"green_share": 0.27,
+"swisstopo_obj_h": 5.5,
+"map_xy": [
+-2240,
+-24892
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+19,
+14
+],
+"E": 2681327.7,
+"N": 1222468.9,
+"area_m2": 165,
+"dz_med": 4.6,
+"dz_max": 6.5,
+"rough": 0.98,
+"green_share": 0.22,
+"swisstopo_obj_h": 3.8,
+"map_xy": [
+-2282,
+-24869
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+19,
+14
+],
+"E": 2681304.7,
+"N": 1222465.9,
+"area_m2": 117,
+"dz_med": 5.5,
+"dz_max": 8.5,
+"rough": 0.81,
+"green_share": 0.02,
+"swisstopo_obj_h": 5.1,
+"map_xy": [
+-2322,
+-24841
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+19,
+14
+],
+"E": 2681116.8,
+"N": 1222607.6,
+"area_m2": 45,
+"dz_med": 4.2,
+"dz_max": 9.1,
+"rough": 0.31,
+"green_share": 0.0,
+"swisstopo_obj_h": 1.4,
+"map_xy": [
+-2981,
+-24763
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+19,
+14
+],
+"E": 2681125.5,
+"N": 1222549.5,
+"area_m2": 218,
+"dz_med": 6.6,
+"dz_max": 8.6,
+"rough": 1.44,
+"green_share": 0.23,
+"swisstopo_obj_h": 5.5,
+"map_xy": [
+-2848,
+-24721
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+19,
+14
+],
+"E": 2681185.6,
+"N": 1222443.1,
+"area_m2": 120,
+"dz_med": 6.8,
+"dz_max": 12.3,
+"rough": 1.27,
+"green_share": 0.08,
+"swisstopo_obj_h": 6.3,
+"map_xy": [
+-2515,
+-24690
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+19,
+14
+],
+"E": 2681041.1,
+"N": 1222593.8,
+"area_m2": 140,
+"dz_med": 3.7,
+"dz_max": 4.5,
+"rough": 0.05,
+"green_share": 0.06,
+"swisstopo_obj_h": 3.6,
+"map_xy": [
+-3105,
+-24660
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+19,
+14
+],
+"E": 2681147.7,
+"N": 1222214.5,
+"area_m2": 112,
+"dz_med": 5.3,
+"dz_max": 5.8,
+"rough": 0.04,
+"green_share": 0.02,
+"swisstopo_obj_h": 5.3,
+"map_xy": [
+-2134,
+-24419
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+19,
+14
+],
+"E": 2680930.3,
+"N": 1222327.2,
+"area_m2": 134,
+"dz_med": 5.5,
+"dz_max": 8.9,
+"rough": 1.19,
+"green_share": 0.14,
+"swisstopo_obj_h": 5.1,
+"map_xy": [
+-2793,
+-24290
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+19,
+14
+],
+"E": 2680949.6,
+"N": 1222220.5,
+"area_m2": 58,
+"dz_med": 5.0,
+"dz_max": 7.0,
+"rough": 0.72,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+-2542,
+-24204
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+19,
+14
+],
+"E": 2680917.2,
+"N": 1222179.9,
+"area_m2": 91,
+"dz_med": 4.8,
+"dz_max": 6.8,
+"rough": 0.8,
+"green_share": 0.1,
+"swisstopo_obj_h": 0.1,
+"map_xy": [
+-2525,
+-24126
+]
+},
+{
 "kind": "missing_in_google",
 "chunk": [
 20,
@@ -45326,6 +47666,166 @@
 "wall_px": 19507
 },
 {
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+20,
+9
+],
+"E": 2686057.5,
+"N": 1226665.8,
+"area_m2": 204,
+"dz_med": 5.5,
+"dz_max": 11.0,
+"rough": 1.44,
+"green_share": 0.21,
+"swisstopo_obj_h": 4.5,
+"map_xy": [
+-1216,
+-34531
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+20,
+9
+],
+"E": 2686235.9,
+"N": 1226362.5,
+"area_m2": 156,
+"dz_med": 6.2,
+"dz_max": 8.4,
+"rough": 1.31,
+"green_share": 0.23,
+"swisstopo_obj_h": 6.9,
+"map_xy": [
+-253,
+-34485
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+20,
+9
+],
+"E": 2685957.6,
+"N": 1226321.8,
+"area_m2": 112,
+"dz_med": 5.4,
+"dz_max": 12.0,
+"rough": 1.45,
+"green_share": 0.17,
+"swisstopo_obj_h": 5.4,
+"map_xy": [
+-728,
+-34151
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+20,
+9
+],
+"E": 2686116.0,
+"N": 1226120.4,
+"area_m2": 115,
+"dz_med": 5.2,
+"dz_max": 7.3,
+"rough": 0.78,
+"green_share": 0.1,
+"swisstopo_obj_h": 4.6,
+"map_xy": [
+-9,
+-34076
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+20,
+9
+],
+"E": 2686084.8,
+"N": 1226121.3,
+"area_m2": 114,
+"dz_med": 6.4,
+"dz_max": 8.5,
+"rough": 1.48,
+"green_share": 0.0,
+"swisstopo_obj_h": 6.4,
+"map_xy": [
+-73,
+-34049
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+20,
+9
+],
+"E": 2685779.8,
+"N": 1226432.9,
+"area_m2": 42,
+"dz_med": 5.2,
+"dz_max": 10.3,
+"rough": 0.7,
+"green_share": 0.07,
+"swisstopo_obj_h": 1.5,
+"map_xy": [
+-1306,
+-34024
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+20,
+9
+],
+"E": 2686047.4,
+"N": 1226118.2,
+"area_m2": 271,
+"dz_med": 6.4,
+"dz_max": 10.7,
+"rough": 1.16,
+"green_share": 0.0,
+"swisstopo_obj_h": 5.6,
+"map_xy": [
+-141,
+-34009
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+20,
+9
+],
+"E": 2685767.4,
+"N": 1226370.8,
+"area_m2": 106,
+"dz_med": 9.7,
+"dz_max": 12.1,
+"rough": 0.57,
+"green_share": 0.0,
+"swisstopo_obj_h": 9.1,
+"map_xy": [
+-1207,
+-33954
+]
+},
+{
 "kind": "missing_in_google",
 "chunk": [
 20,
@@ -45337,6 +47837,126 @@
 "gbauj": 0,
 "behind": 0.639,
 "wall_px": 6615
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+20,
+10
+],
+"E": 2685712.3,
+"N": 1226069.8,
+"area_m2": 150,
+"dz_med": 5.4,
+"dz_max": 8.6,
+"rough": 1.17,
+"green_share": 0.14,
+"swisstopo_obj_h": 4.0,
+"map_xy": [
+-715,
+-33595
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+20,
+10
+],
+"E": 2685639.1,
+"N": 1226126.0,
+"area_m2": 124,
+"dz_med": 5.0,
+"dz_max": 8.5,
+"rough": 1.16,
+"green_share": 0.05,
+"swisstopo_obj_h": 6.4,
+"map_xy": [
+-973,
+-33544
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+20,
+10
+],
+"E": 2685642.7,
+"N": 1226046.9,
+"area_m2": 212,
+"dz_med": 4.1,
+"dz_max": 8.9,
+"rough": 0.71,
+"green_share": 0.0,
+"swisstopo_obj_h": 3.7,
+"map_xy": [
+-808,
+-33467
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+20,
+10
+],
+"E": 2685612.0,
+"N": 1225980.5,
+"area_m2": 173,
+"dz_med": 5.7,
+"dz_max": 9.1,
+"rough": 1.31,
+"green_share": 0.03,
+"swisstopo_obj_h": 4.8,
+"map_xy": [
+-737,
+-33376
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+20,
+10
+],
+"E": 2685614.5,
+"N": 1225628.5,
+"area_m2": 287,
+"dz_med": 5.2,
+"dz_max": 7.7,
+"rough": 1.3,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+-28,
+-33051
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+20,
+10
+],
+"E": 2685312.8,
+"N": 1225882.4,
+"area_m2": 102,
+"dz_med": 45.3,
+"dz_max": 55.5,
+"rough": 0.44,
+"green_share": 0.11,
+"swisstopo_obj_h": 0.2,
+"map_xy": [
+-1139,
+-33015
+]
 },
 {
 "kind": "missing_in_google",
@@ -45365,6 +47985,306 @@
 "wall_px": 2347
 },
 {
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+20,
+11
+],
+"E": 2684845.5,
+"N": 1225112.7,
+"area_m2": 68,
+"dz_med": 7.0,
+"dz_max": 7.9,
+"rough": 0.4,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.4,
+"map_xy": [
+-534,
+-31609
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+20,
+11
+],
+"E": 2684540.7,
+"N": 1224773.8,
+"area_m2": 114,
+"dz_med": 5.9,
+"dz_max": 12.4,
+"rough": 1.26,
+"green_share": 0.04,
+"swisstopo_obj_h": 9.8,
+"map_xy": [
+-466,
+-30982
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+20,
+11
+],
+"E": 2684408.3,
+"N": 1224694.7,
+"area_m2": 175,
+"dz_med": 5.0,
+"dz_max": 6.1,
+"rough": 0.57,
+"green_share": 0.09,
+"swisstopo_obj_h": 3.1,
+"map_xy": [
+-573,
+-30767
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+20,
+11
+],
+"E": 2684483.3,
+"N": 1224615.1,
+"area_m2": 51,
+"dz_med": 3.4,
+"dz_max": 3.7,
+"rough": 0.04,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.8,
+"map_xy": [
+-263,
+-30766
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+20,
+11
+],
+"E": 2683865.8,
+"N": 1224774.5,
+"area_m2": 85,
+"dz_med": 4.3,
+"dz_max": 4.6,
+"rough": 0.16,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.7,
+"map_xy": [
+-1817,
+-30315
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+20,
+11
+],
+"E": 2683894.2,
+"N": 1224708.1,
+"area_m2": 42,
+"dz_med": 8.1,
+"dz_max": 14.6,
+"rough": 4.76,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.1,
+"map_xy": [
+-1628,
+-30282
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+20,
+11
+],
+"E": 2684043.2,
+"N": 1224390.6,
+"area_m2": 46,
+"dz_med": 5.0,
+"dz_max": 6.9,
+"rough": 0.63,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.9,
+"map_xy": [
+-694,
+-30217
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+20,
+11
+],
+"E": 2684045.5,
+"N": 1224378.5,
+"area_m2": 44,
+"dz_med": 3.3,
+"dz_max": 3.6,
+"rough": 0.14,
+"green_share": 0.2,
+"swisstopo_obj_h": 1.2,
+"map_xy": [
+-666,
+-30204
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+20,
+11
+],
+"E": 2684000.3,
+"N": 1224394.7,
+"area_m2": 84,
+"dz_med": 6.0,
+"dz_max": 7.8,
+"rough": 1.01,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.2,
+"map_xy": [
+-789,
+-30170
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+20,
+11
+],
+"E": 2683692.4,
+"N": 1224710.0,
+"area_m2": 48,
+"dz_med": 11.5,
+"dz_max": 14.2,
+"rough": 1.81,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.8,
+"map_xy": [
+-2035,
+-30097
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+20,
+11
+],
+"E": 2683925.3,
+"N": 1224164.6,
+"area_m2": 133,
+"dz_med": 6.8,
+"dz_max": 7.5,
+"rough": 0.49,
+"green_share": 0.17,
+"swisstopo_obj_h": 3.5,
+"map_xy": [
+-478,
+-29931
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+20,
+11
+],
+"E": 2683927.5,
+"N": 1224128.4,
+"area_m2": 129,
+"dz_med": 10.7,
+"dz_max": 14.4,
+"rough": 1.28,
+"green_share": 0.29,
+"swisstopo_obj_h": 12.6,
+"map_xy": [
+-401,
+-29906
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+20,
+12
+],
+"E": 2683274.6,
+"N": 1224233.1,
+"area_m2": 177,
+"dz_med": 13.9,
+"dz_max": 15.7,
+"rough": 1.41,
+"green_share": 0.01,
+"swisstopo_obj_h": 12.9,
+"map_xy": [
+-1917,
+-29329
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+20,
+12
+],
+"E": 2682802.6,
+"N": 1223623.4,
+"area_m2": 172,
+"dz_med": 23.6,
+"dz_max": 25.5,
+"rough": 0.94,
+"green_share": 0.25,
+"swisstopo_obj_h": 22.6,
+"map_xy": [
+-1641,
+-28288
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+20,
+12
+],
+"E": 2682821.0,
+"N": 1223564.5,
+"area_m2": 345,
+"dz_med": 18.7,
+"dz_max": 22.8,
+"rough": 1.49,
+"green_share": 0.13,
+"swisstopo_obj_h": 18.5,
+"map_xy": [
+-1487,
+-28271
+]
+},
+{
 "kind": "missing_in_google",
 "chunk": [
 20,
@@ -45376,6 +48296,286 @@
 "gbauj": 0,
 "behind": 0.67,
 "wall_px": 6157
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+20,
+13
+],
+"E": 2682316.0,
+"N": 1223221.5,
+"area_m2": 114,
+"dz_med": 5.9,
+"dz_max": 8.3,
+"rough": 0.36,
+"green_share": 0.0,
+"swisstopo_obj_h": 5.8,
+"map_xy": [
+-1811,
+-27084
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+20,
+13
+],
+"E": 2681997.8,
+"N": 1222801.3,
+"area_m2": 168,
+"dz_med": 5.4,
+"dz_max": 7.9,
+"rough": 0.25,
+"green_share": 0.02,
+"swisstopo_obj_h": 6.4,
+"map_xy": [
+-1607,
+-26151
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+20,
+13
+],
+"E": 2681913.3,
+"N": 1222868.0,
+"area_m2": 116,
+"dz_med": 6.5,
+"dz_max": 8.0,
+"rough": 1.2,
+"green_share": 0.15,
+"swisstopo_obj_h": 6.2,
+"map_xy": [
+-1909,
+-26088
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+20,
+14
+],
+"E": 2681662.1,
+"N": 1222633.9,
+"area_m2": 138,
+"dz_med": 5.9,
+"dz_max": 10.1,
+"rough": 1.32,
+"green_share": 0.25,
+"swisstopo_obj_h": 6.8,
+"map_xy": [
+-1943,
+-25484
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+20,
+14
+],
+"E": 2681693.5,
+"N": 1222557.1,
+"area_m2": 67,
+"dz_med": 22.0,
+"dz_max": 24.2,
+"rough": 0.71,
+"green_share": 0.1,
+"swisstopo_obj_h": 1.2,
+"map_xy": [
+-1727,
+-25481
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+20,
+14
+],
+"E": 2681586.7,
+"N": 1222478.4,
+"area_m2": 62,
+"dz_med": 6.5,
+"dz_max": 12.3,
+"rough": 1.57,
+"green_share": 0.11,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+-1783,
+-25210
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+20,
+14
+],
+"E": 2681512.1,
+"N": 1222404.3,
+"area_m2": 224,
+"dz_med": 6.8,
+"dz_max": 9.1,
+"rough": 0.4,
+"green_share": 0.06,
+"swisstopo_obj_h": 6.4,
+"map_xy": [
+-1784,
+-25034
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+20,
+14
+],
+"E": 2681498.7,
+"N": 1222018.7,
+"area_m2": 168,
+"dz_med": 4.8,
+"dz_max": 7.6,
+"rough": 1.85,
+"green_share": 0.07,
+"swisstopo_obj_h": 1.2,
+"map_xy": [
+-1040,
+-24700
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+20,
+14
+],
+"E": 2681426.7,
+"N": 1221878.1,
+"area_m2": 115,
+"dz_med": 25.5,
+"dz_max": 28.2,
+"rough": 1.27,
+"green_share": 0.0,
+"swisstopo_obj_h": 23.6,
+"map_xy": [
+-903,
+-24514
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+20,
+14
+],
+"E": 2681492.6,
+"N": 1221808.0,
+"area_m2": 131,
+"dz_med": 5.8,
+"dz_max": 7.7,
+"rough": 0.33,
+"green_share": 0.22,
+"swisstopo_obj_h": 5.3,
+"map_xy": [
+-631,
+-24492
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+20,
+14
+],
+"E": 2681223.3,
+"N": 1222041.1,
+"area_m2": 241,
+"dz_med": 5.5,
+"dz_max": 7.6,
+"rough": 0.94,
+"green_share": 0.25,
+"swisstopo_obj_h": 5.3,
+"map_xy": [
+-1635,
+-24353
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+20,
+14
+],
+"E": 2681230.4,
+"N": 1222024.5,
+"area_m2": 105,
+"dz_med": 5.5,
+"dz_max": 7.7,
+"rough": 0.67,
+"green_share": 0.16,
+"swisstopo_obj_h": 5.6,
+"map_xy": [
+-1588,
+-24346
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+20,
+14
+],
+"E": 2681220.1,
+"N": 1221984.4,
+"area_m2": 177,
+"dz_med": 8.2,
+"dz_max": 12.2,
+"rough": 1.48,
+"green_share": 0.16,
+"swisstopo_obj_h": 8.5,
+"map_xy": [
+-1528,
+-24310
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+20,
+14
+],
+"E": 2681106.3,
+"N": 1222064.2,
+"area_m2": 144,
+"dz_med": 5.3,
+"dz_max": 8.3,
+"rough": 0.92,
+"green_share": 0.25,
+"swisstopo_obj_h": 4.5,
+"map_xy": [
+-1915,
+-24240
+]
 },
 {
 "kind": "missing_in_google",
@@ -45391,6 +48591,66 @@
 "wall_px": 6087
 },
 {
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+21,
+7
+],
+"E": 2688971.1,
+"N": 1228317.1,
+"area_m2": 115,
+"dz_med": 24.8,
+"dz_max": 28.3,
+"rough": 1.12,
+"green_share": 0.09,
+"swisstopo_obj_h": 23.8,
+"map_xy": [
+1307,
+-38909
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+21,
+7
+],
+"E": 2688729.2,
+"N": 1228551.2,
+"area_m2": 79,
+"dz_med": 14.7,
+"dz_max": 22.0,
+"rough": 3.95,
+"green_share": 0.0,
+"swisstopo_obj_h": 1.8,
+"map_xy": [
+355,
+-38873
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+21,
+7
+],
+"E": 2688601.5,
+"N": 1228085.2,
+"area_m2": 102,
+"dz_med": 10.3,
+"dz_max": 17.8,
+"rough": 2.97,
+"green_share": 0.27,
+"swisstopo_obj_h": 0.1,
+"map_xy": [
+1032,
+-38396
+]
+},
+{
 "kind": "missing_in_google",
 "chunk": [
 21,
@@ -45402,6 +48662,546 @@
 "gbauj": 0,
 "behind": 0.523,
 "wall_px": 528
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+21,
+9
+],
+"E": 2686971.2,
+"N": 1226756.8,
+"area_m2": 229,
+"dz_med": 3.9,
+"dz_max": 4.6,
+"rough": 1.09,
+"green_share": 0.21,
+"swisstopo_obj_h": 2.0,
+"map_xy": [
+428,
+-35649
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+21,
+9
+],
+"E": 2686710.2,
+"N": 1226471.7,
+"area_m2": 251,
+"dz_med": 5.5,
+"dz_max": 10.9,
+"rough": 1.46,
+"green_share": 0.0,
+"swisstopo_obj_h": 4.7,
+"map_xy": [
+476,
+-35072
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+21,
+9
+],
+"E": 2686763.5,
+"N": 1226203.1,
+"area_m2": 44,
+"dz_med": 3.2,
+"dz_max": 4.2,
+"rough": 0.12,
+"green_share": 0.2,
+"swisstopo_obj_h": 1.2,
+"map_xy": [
+1120,
+-34915
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+21,
+9
+],
+"E": 2686511.5,
+"N": 1226458.5,
+"area_m2": 47,
+"dz_med": 5.8,
+"dz_max": 8.7,
+"rough": 1.64,
+"green_share": 0.0,
+"swisstopo_obj_h": 1.8,
+"map_xy": [
+105,
+-34869
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+21,
+9
+],
+"E": 2686564.7,
+"N": 1226237.3,
+"area_m2": 180,
+"dz_med": 6.0,
+"dz_max": 10.9,
+"rough": 0.97,
+"green_share": 0.06,
+"swisstopo_obj_h": 6.5,
+"map_xy": [
+654,
+-34732
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+21,
+9
+],
+"E": 2686545.2,
+"N": 1226250.1,
+"area_m2": 102,
+"dz_med": 6.2,
+"dz_max": 10.2,
+"rough": 1.09,
+"green_share": 0.0,
+"swisstopo_obj_h": 7.5,
+"map_xy": [
+589,
+-34724
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+21,
+9
+],
+"E": 2686532.2,
+"N": 1226261.5,
+"area_m2": 116,
+"dz_med": 8.6,
+"dz_max": 13.6,
+"rough": 1.36,
+"green_share": 0.0,
+"swisstopo_obj_h": 8.2,
+"map_xy": [
+541,
+-34723
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+21,
+9
+],
+"E": 2686504.5,
+"N": 1226268.4,
+"area_m2": 113,
+"dz_med": 6.9,
+"dz_max": 12.7,
+"rough": 0.99,
+"green_share": 0.0,
+"swisstopo_obj_h": 6.1,
+"map_xy": [
+471,
+-34702
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+21,
+9
+],
+"E": 2686480.2,
+"N": 1226276.5,
+"area_m2": 339,
+"dz_med": 7.0,
+"dz_max": 10.7,
+"rough": 1.34,
+"green_share": 0.04,
+"swisstopo_obj_h": 6.7,
+"map_xy": [
+407,
+-34684
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+21,
+9
+],
+"E": 2686672.4,
+"N": 1225889.4,
+"area_m2": 129,
+"dz_med": 6.2,
+"dz_max": 8.8,
+"rough": 1.17,
+"green_share": 0.02,
+"swisstopo_obj_h": 7.6,
+"map_xy": [
+1565,
+-34505
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+21,
+9
+],
+"E": 2686249.5,
+"N": 1226200.6,
+"area_m2": 110,
+"dz_med": 5.1,
+"dz_max": 7.4,
+"rough": 0.44,
+"green_share": 0.02,
+"swisstopo_obj_h": 3.3,
+"map_xy": [
+97,
+-34341
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+21,
+9
+],
+"E": 2686189.6,
+"N": 1226165.0,
+"area_m2": 104,
+"dz_med": 4.2,
+"dz_max": 5.5,
+"rough": 0.84,
+"green_share": 0.23,
+"swisstopo_obj_h": 3.6,
+"map_xy": [
+48,
+-34212
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+21,
+9
+],
+"E": 2686132.4,
+"N": 1226041.0,
+"area_m2": 45,
+"dz_med": 3.8,
+"dz_max": 5.8,
+"rough": 0.51,
+"green_share": 0.11,
+"swisstopo_obj_h": 0.3,
+"map_xy": [
+182,
+-34033
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+21,
+9
+],
+"E": 2686096.1,
+"N": 1226068.3,
+"area_m2": 70,
+"dz_med": 3.6,
+"dz_max": 5.5,
+"rough": 0.64,
+"green_share": 0.03,
+"swisstopo_obj_h": 1.9,
+"map_xy": [
+55,
+-34018
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+21,
+10
+],
+"E": 2686203.4,
+"N": 1225479.0,
+"area_m2": 123,
+"dz_med": 3.6,
+"dz_max": 3.9,
+"rough": 0.17,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+1448,
+-33641
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+21,
+10
+],
+"E": 2686224.3,
+"N": 1225387.1,
+"area_m2": 95,
+"dz_med": 3.4,
+"dz_max": 4.0,
+"rough": 0.81,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+1674,
+-33577
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+21,
+10
+],
+"E": 2686224.7,
+"N": 1225265.3,
+"area_m2": 602,
+"dz_med": 3.6,
+"dz_max": 4.4,
+"rough": 0.7,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+1918,
+-33444
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+21,
+10
+],
+"E": 2686140.0,
+"N": 1225271.7,
+"area_m2": 4189,
+"dz_med": 4.2,
+"dz_max": 6.6,
+"rough": 4.09,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+1736,
+-33322
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+21,
+10
+],
+"E": 2685980.5,
+"N": 1225406.0,
+"area_m2": 214,
+"dz_med": 5.2,
+"dz_max": 8.0,
+"rough": 1.02,
+"green_share": 0.0,
+"swisstopo_obj_h": 3.8,
+"map_xy": [
+1148,
+-33275
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+21,
+10
+],
+"E": 2686066.5,
+"N": 1225187.3,
+"area_m2": 379,
+"dz_med": 4.9,
+"dz_max": 7.8,
+"rough": 1.08,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+1758,
+-33207
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+21,
+10
+],
+"E": 2685938.3,
+"N": 1225377.9,
+"area_m2": 170,
+"dz_med": 4.4,
+"dz_max": 6.1,
+"rough": 1.08,
+"green_share": 0.02,
+"swisstopo_obj_h": 3.1,
+"map_xy": [
+1120,
+-33196
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+21,
+10
+],
+"E": 2685816.3,
+"N": 1225479.8,
+"area_m2": 231,
+"dz_med": 10.4,
+"dz_max": 16.7,
+"rough": 1.96,
+"green_share": 0.12,
+"swisstopo_obj_h": 0.2,
+"map_xy": [
+672,
+-33136
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+21,
+10
+],
+"E": 2685606.1,
+"N": 1225598.0,
+"area_m2": 342,
+"dz_med": 4.6,
+"dz_max": 7.3,
+"rough": 1.74,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+15,
+-33012
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+21,
+10
+],
+"E": 2685604.2,
+"N": 1225531.3,
+"area_m2": 52,
+"dz_med": 3.5,
+"dz_max": 3.8,
+"rough": 0.03,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+145,
+-32941
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+21,
+10
+],
+"E": 2685657.3,
+"N": 1225288.0,
+"area_m2": 55,
+"dz_med": 3.7,
+"dz_max": 4.3,
+"rough": 0.26,
+"green_share": 0.0,
+"swisstopo_obj_h": 1.8,
+"map_xy": [
+738,
+-32751
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+21,
+10
+],
+"E": 2685532.7,
+"N": 1225393.5,
+"area_m2": 66,
+"dz_med": 3.2,
+"dz_max": 3.4,
+"rough": 0.11,
+"green_share": 0.18,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+278,
+-32663
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+21,
+10
+],
+"E": 2685783.6,
+"N": 1224771.6,
+"area_m2": 124,
+"dz_med": 3.8,
+"dz_max": 4.4,
+"rough": 0.91,
+"green_share": 0.1,
+"swisstopo_obj_h": 2.2,
+"map_xy": [
+2023,
+-32529
+]
 },
 {
 "kind": "missing_in_google",
@@ -45417,6 +49217,1366 @@
 "wall_px": 635
 },
 {
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+21,
+11
+],
+"E": 2684799.0,
+"N": 1224374.5,
+"area_m2": 183,
+"dz_med": 4.9,
+"dz_max": 7.5,
+"rough": 1.08,
+"green_share": 0.05,
+"swisstopo_obj_h": 3.6,
+"map_xy": [
+848,
+-30906
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+21,
+11
+],
+"E": 2684646.7,
+"N": 1224544.1,
+"area_m2": 103,
+"dz_med": 9.3,
+"dz_max": 11.6,
+"rough": 0.11,
+"green_share": 0.09,
+"swisstopo_obj_h": 9.1,
+"map_xy": [
+204,
+-30898
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+21,
+11
+],
+"E": 2684728.9,
+"N": 1224352.0,
+"area_m2": 122,
+"dz_med": 7.6,
+"dz_max": 11.2,
+"rough": 1.33,
+"green_share": 0.0,
+"swisstopo_obj_h": 7.9,
+"map_xy": [
+753,
+-30807
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+21,
+11
+],
+"E": 2684561.1,
+"N": 1224412.3,
+"area_m2": 200,
+"dz_med": 5.5,
+"dz_max": 11.2,
+"rough": 1.46,
+"green_share": 0.17,
+"swisstopo_obj_h": 4.6,
+"map_xy": [
+297,
+-30664
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+21,
+11
+],
+"E": 2684990.7,
+"N": 1223970.3,
+"area_m2": 101,
+"dz_med": 6.9,
+"dz_max": 9.6,
+"rough": 1.25,
+"green_share": 0.19,
+"swisstopo_obj_h": 6.5,
+"map_xy": [
+2040,
+-30599
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+21,
+11
+],
+"E": 2684677.0,
+"N": 1224119.3,
+"area_m2": 179,
+"dz_med": 5.3,
+"dz_max": 9.2,
+"rough": 1.04,
+"green_share": 0.04,
+"swisstopo_obj_h": 4.1,
+"map_xy": [
+1115,
+-30580
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+21,
+11
+],
+"E": 2684552.0,
+"N": 1224121.8,
+"area_m2": 212,
+"dz_med": 4.7,
+"dz_max": 7.1,
+"rough": 0.79,
+"green_share": 0.29,
+"swisstopo_obj_h": 4.8,
+"map_xy": [
+860,
+-30465
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+21,
+11
+],
+"E": 2683999.2,
+"N": 1223900.0,
+"area_m2": 105,
+"dz_med": 4.8,
+"dz_max": 5.8,
+"rough": 0.58,
+"green_share": 0.26,
+"swisstopo_obj_h": 4.7,
+"map_xy": [
+198,
+-29777
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+21,
+12
+],
+"E": 2683753.2,
+"N": 1223315.8,
+"area_m2": 161,
+"dz_med": 26.3,
+"dz_max": 30.9,
+"rough": 1.43,
+"green_share": 0.2,
+"swisstopo_obj_h": 26.4,
+"map_xy": [
+874,
+-29238
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+21,
+12
+],
+"E": 2683909.2,
+"N": 1222990.2,
+"area_m2": 159,
+"dz_med": 13.7,
+"dz_max": 18.8,
+"rough": 1.26,
+"green_share": 0.1,
+"swisstopo_obj_h": 13.1,
+"map_xy": [
+1837,
+-29142
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+21,
+12
+],
+"E": 2683578.4,
+"N": 1223492.4,
+"area_m2": 51,
+"dz_med": 3.8,
+"dz_max": 4.0,
+"rough": 0.15,
+"green_share": 0.0,
+"swisstopo_obj_h": 1.7,
+"map_xy": [
+171,
+-29152
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+21,
+12
+],
+"E": 2683680.4,
+"N": 1222835.4,
+"area_m2": 240,
+"dz_med": 6.0,
+"dz_max": 8.6,
+"rough": 1.18,
+"green_share": 0.2,
+"swisstopo_obj_h": 5.9,
+"map_xy": [
+1689,
+-28759
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+21,
+12
+],
+"E": 2683238.3,
+"N": 1223001.6,
+"area_m2": 100,
+"dz_med": 18.8,
+"dz_max": 21.2,
+"rough": 1.18,
+"green_share": 0.11,
+"swisstopo_obj_h": 18.8,
+"map_xy": [
+473,
+-28413
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+21,
+12
+],
+"E": 2683373.9,
+"N": 1222619.7,
+"area_m2": 66,
+"dz_med": 5.9,
+"dz_max": 8.2,
+"rough": 0.93,
+"green_share": 0.02,
+"swisstopo_obj_h": 1.4,
+"map_xy": [
+1508,
+-28244
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+21,
+12
+],
+"E": 2683100.2,
+"N": 1222365.0,
+"area_m2": 125,
+"dz_med": 15.3,
+"dz_max": 20.8,
+"rough": 1.44,
+"green_share": 0.26,
+"swisstopo_obj_h": 12.7,
+"map_xy": [
+1470,
+-27709
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+21,
+13
+],
+"E": 2683077.2,
+"N": 1222101.0,
+"area_m2": 43,
+"dz_med": 6.1,
+"dz_max": 15.0,
+"rough": 1.36,
+"green_share": 0.02,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+1952,
+-27474
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+21,
+13
+],
+"E": 2682698.5,
+"N": 1222605.0,
+"area_m2": 123,
+"dz_med": 19.6,
+"dz_max": 22.6,
+"rough": 1.42,
+"green_share": 0.0,
+"swisstopo_obj_h": 18.6,
+"map_xy": [
+186,
+-27227
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+21,
+13
+],
+"E": 2682681.8,
+"N": 1222586.5,
+"area_m2": 131,
+"dz_med": 17.1,
+"dz_max": 20.7,
+"rough": 1.34,
+"green_share": 0.0,
+"swisstopo_obj_h": 17.9,
+"map_xy": [
+190,
+-27161
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+21,
+13
+],
+"E": 2682654.9,
+"N": 1222594.2,
+"area_m2": 142,
+"dz_med": 20.1,
+"dz_max": 21.7,
+"rough": 1.1,
+"green_share": 0.0,
+"swisstopo_obj_h": 19.4,
+"map_xy": [
+121,
+-27123
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+21,
+13
+],
+"E": 2682717.0,
+"N": 1222468.7,
+"area_m2": 104,
+"dz_med": 8.9,
+"dz_max": 14.0,
+"rough": 1.29,
+"green_share": 0.04,
+"swisstopo_obj_h": 8.7,
+"map_xy": [
+496,
+-27094
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+21,
+13
+],
+"E": 2682667.3,
+"N": 1221940.0,
+"area_m2": 160,
+"dz_med": 23.7,
+"dz_max": 25.4,
+"rough": 0.89,
+"green_share": 0.12,
+"swisstopo_obj_h": 22.8,
+"map_xy": [
+1454,
+-26753
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+21,
+13
+],
+"E": 2682491.9,
+"N": 1222483.2,
+"area_m2": 131,
+"dz_med": 18.3,
+"dz_max": 24.5,
+"rough": 1.31,
+"green_share": 0.09,
+"swisstopo_obj_h": 16.8,
+"map_xy": [
+17,
+-26712
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+21,
+13
+],
+"E": 2682434.1,
+"N": 1222428.7,
+"area_m2": 114,
+"dz_med": 19.1,
+"dz_max": 24.2,
+"rough": 1.4,
+"green_share": 0.04,
+"swisstopo_obj_h": 20.0,
+"map_xy": [
+10,
+-26599
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+21,
+13
+],
+"E": 2682457.9,
+"N": 1221976.7,
+"area_m2": 102,
+"dz_med": 8.4,
+"dz_max": 10.0,
+"rough": 0.88,
+"green_share": 0.04,
+"swisstopo_obj_h": 8.0,
+"map_xy": [
+962,
+-26444
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+21,
+13
+],
+"E": 2682169.3,
+"N": 1222015.3,
+"area_m2": 115,
+"dz_med": 21.0,
+"dz_max": 23.1,
+"rough": 1.2,
+"green_share": 0.14,
+"swisstopo_obj_h": 20.8,
+"map_xy": [
+307,
+-26061
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+21,
+13
+],
+"E": 2682079.8,
+"N": 1221864.9,
+"area_m2": 117,
+"dz_med": 30.4,
+"dz_max": 31.8,
+"rough": 1.48,
+"green_share": 0.0,
+"swisstopo_obj_h": 29.0,
+"map_xy": [
+429,
+-25683
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+21,
+15
+],
+"E": 2680929.0,
+"N": 1220840.6,
+"area_m2": 77,
+"dz_med": 6.2,
+"dz_max": 11.4,
+"rough": 1.6,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.1,
+"map_xy": [
+176,
+-22891
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+21,
+15
+],
+"E": 2680844.2,
+"N": 1220830.4,
+"area_m2": 257,
+"dz_med": 7.3,
+"dz_max": 10.3,
+"rough": 2.08,
+"green_share": 0.07,
+"swisstopo_obj_h": 0.6,
+"map_xy": [
+27,
+-22721
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+21,
+15
+],
+"E": 2680852.6,
+"N": 1220834.0,
+"area_m2": 140,
+"dz_med": 6.5,
+"dz_max": 7.8,
+"rough": 0.73,
+"green_share": 0.0,
+"swisstopo_obj_h": 1.7,
+"map_xy": [
+36,
+-22743
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+21,
+15
+],
+"E": 2680810.1,
+"N": 1220803.9,
+"area_m2": 110,
+"dz_med": 8.6,
+"dz_max": 10.7,
+"rough": 1.72,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.7,
+"map_xy": [
+12,
+-22647
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+21,
+15
+],
+"E": 2680569.4,
+"N": 1220527.2,
+"area_m2": 217,
+"dz_med": 10.9,
+"dz_max": 14.3,
+"rough": 2.28,
+"green_share": 0.07,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+84,
+-22136
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+21,
+15
+],
+"E": 2680499.5,
+"N": 1220448.1,
+"area_m2": 208,
+"dz_med": 5.3,
+"dz_max": 9.7,
+"rough": 1.5,
+"green_share": 0.28,
+"swisstopo_obj_h": 3.5,
+"map_xy": [
+102,
+-21978
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+22,
+7
+],
+"E": 2689297.9,
+"N": 1228006.9,
+"area_m2": 44,
+"dz_med": 32.8,
+"dz_max": 34.7,
+"rough": 1.07,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.2,
+"map_xy": [
+2581,
+-38830
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+22,
+7
+],
+"E": 2689029.6,
+"N": 1227920.2,
+"area_m2": 106,
+"dz_med": 27.1,
+"dz_max": 31.0,
+"rough": 1.48,
+"green_share": 0.0,
+"swisstopo_obj_h": 27.7,
+"map_xy": [
+2218,
+-38621
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+22,
+7
+],
+"E": 2689058.3,
+"N": 1227905.4,
+"area_m2": 106,
+"dz_med": 33.5,
+"dz_max": 38.3,
+"rough": 1.49,
+"green_share": 0.02,
+"swisstopo_obj_h": 33.3,
+"map_xy": [
+2305,
+-38594
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+22,
+7
+],
+"E": 2689020.1,
+"N": 1227931.0,
+"area_m2": 43,
+"dz_med": 10.1,
+"dz_max": 12.4,
+"rough": 1.44,
+"green_share": 0.14,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+2177,
+-38588
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+22,
+7
+],
+"E": 2688995.1,
+"N": 1227735.7,
+"area_m2": 145,
+"dz_med": 32.0,
+"dz_max": 35.2,
+"rough": 1.29,
+"green_share": 0.14,
+"swisstopo_obj_h": 19.2,
+"map_xy": [
+2518,
+-38388
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+22,
+10
+],
+"E": 2686562.0,
+"N": 1224677.2,
+"area_m2": 158,
+"dz_med": 4.9,
+"dz_max": 6.8,
+"rough": 1.01,
+"green_share": 0.06,
+"swisstopo_obj_h": 3.4,
+"map_xy": [
+3769,
+-33285
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+22,
+10
+],
+"E": 2686575.3,
+"N": 1224630.7,
+"area_m2": 419,
+"dz_med": 4.8,
+"dz_max": 6.1,
+"rough": 0.74,
+"green_share": 0.01,
+"swisstopo_obj_h": 3.7,
+"map_xy": [
+3888,
+-33259
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+22,
+10
+],
+"E": 2686180.2,
+"N": 1224145.1,
+"area_m2": 181,
+"dz_med": 3.9,
+"dz_max": 7.2,
+"rough": 0.21,
+"green_share": 0.0,
+"swisstopo_obj_h": 1.8,
+"map_xy": [
+4069,
+-32561
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+22,
+10
+],
+"E": 2686109.3,
+"N": 1224126.0,
+"area_m2": 159,
+"dz_med": 6.7,
+"dz_max": 10.6,
+"rough": 1.45,
+"green_share": 0.02,
+"swisstopo_obj_h": 6.6,
+"map_xy": [
+3966,
+-32466
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+22,
+10
+],
+"E": 2686138.0,
+"N": 1224106.0,
+"area_m2": 105,
+"dz_med": 5.5,
+"dz_max": 7.6,
+"rough": 1.13,
+"green_share": 0.0,
+"swisstopo_obj_h": 4.9,
+"map_xy": [
+4063,
+-32486
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+22,
+10
+],
+"E": 2685731.7,
+"N": 1224639.3,
+"area_m2": 41,
+"dz_med": 3.9,
+"dz_max": 4.8,
+"rough": 0.64,
+"green_share": 0.0,
+"swisstopo_obj_h": 1.6,
+"map_xy": [
+2184,
+-32351
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+22,
+10
+],
+"E": 2685771.7,
+"N": 1224557.0,
+"area_m2": 48,
+"dz_med": 8.1,
+"dz_max": 11.8,
+"rough": 2.07,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.9,
+"map_xy": [
+2429,
+-32336
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+22,
+10
+],
+"E": 2685950.2,
+"N": 1224045.1,
+"area_m2": 108,
+"dz_med": 5.1,
+"dz_max": 8.7,
+"rough": 0.94,
+"green_share": 0.17,
+"swisstopo_obj_h": 2.3,
+"map_xy": [
+3810,
+-32155
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+22,
+10
+],
+"E": 2685784.8,
+"N": 1224000.7,
+"area_m2": 101,
+"dz_med": 6.4,
+"dz_max": 7.9,
+"rough": 1.17,
+"green_share": 0.2,
+"swisstopo_obj_h": 6.0,
+"map_xy": [
+3568,
+-31759
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+22,
+11
+],
+"E": 2685708.4,
+"N": 1224063.9,
+"area_m2": 264,
+"dz_med": 5.2,
+"dz_max": 6.4,
+"rough": 0.62,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+3288,
+-31707
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+22,
+11
+],
+"E": 2684924.7,
+"N": 1223670.1,
+"area_m2": 53,
+"dz_med": 6.6,
+"dz_max": 7.1,
+"rough": 0.13,
+"green_share": 0.11,
+"swisstopo_obj_h": 0.8,
+"map_xy": [
+2509,
+-30289
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+22,
+11
+],
+"E": 2685020.4,
+"N": 1223258.8,
+"area_m2": 69,
+"dz_med": 3.9,
+"dz_max": 4.2,
+"rough": 0.08,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.5,
+"map_xy": [
+3522,
+-29963
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+22,
+11
+],
+"E": 2684999.3,
+"N": 1223242.2,
+"area_m2": 58,
+"dz_med": 4.1,
+"dz_max": 9.2,
+"rough": 1.4,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+3513,
+-29934
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+22,
+11
+],
+"E": 2684907.0,
+"N": 1223020.1,
+"area_m2": 387,
+"dz_med": 3.8,
+"dz_max": 5.0,
+"rough": 1.08,
+"green_share": 0.09,
+"swisstopo_obj_h": 26.0,
+"map_xy": [
+3773,
+-29759
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+22,
+12
+],
+"E": 2683414.2,
+"N": 1222103.4,
+"area_m2": 77,
+"dz_med": 5.1,
+"dz_max": 13.2,
+"rough": 1.32,
+"green_share": 0.06,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+2621,
+-27829
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+22,
+12
+],
+"E": 2683313.8,
+"N": 1222070.1,
+"area_m2": 473,
+"dz_med": 3.3,
+"dz_max": 6.9,
+"rough": 0.12,
+"green_share": 0.02,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+2487,
+-27677
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+22,
+13
+],
+"E": 2683171.1,
+"N": 1222126.2,
+"area_m2": 55,
+"dz_med": 3.5,
+"dz_max": 3.9,
+"rough": 0.2,
+"green_share": 0.0,
+"swisstopo_obj_h": 1.6,
+"map_xy": [
+2089,
+-27581
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+22,
+13
+],
+"E": 2683105.3,
+"N": 1221651.6,
+"area_m2": 144,
+"dz_med": 6.8,
+"dz_max": 9.9,
+"rough": 1.27,
+"green_share": 0.12,
+"swisstopo_obj_h": 6.2,
+"map_xy": [
+2907,
+-27072
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+22,
+13
+],
+"E": 2683124.5,
+"N": 1221213.9,
+"area_m2": 64,
+"dz_med": 3.7,
+"dz_max": 5.6,
+"rough": 0.45,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+3820,
+-26665
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+22,
+15
+],
+"E": 2681329.3,
+"N": 1219686.1,
+"area_m2": 47,
+"dz_med": 8.1,
+"dz_max": 9.8,
+"rough": 1.27,
+"green_share": 0.3,
+"swisstopo_obj_h": 1.8,
+"map_xy": [
+3286,
+-22914
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+22,
+16
+],
+"E": 2680558.2,
+"N": 1218937.4,
+"area_m2": 66,
+"dz_med": 5.8,
+"dz_max": 9.7,
+"rough": 1.09,
+"green_share": 0.15,
+"swisstopo_obj_h": 0.5,
+"map_xy": [
+3241,
+-20607
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+22,
+16
+],
+"E": 2680552.2,
+"N": 1218950.3,
+"area_m2": 56,
+"dz_med": 7.1,
+"dz_max": 8.8,
+"rough": 1.36,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.1,
+"map_xy": [
+3203,
+-20604
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+22,
+16
+],
+"E": 2680636.7,
+"N": 1218701.4,
+"area_m2": 77,
+"dz_med": 4.1,
+"dz_max": 6.7,
+"rough": 3.58,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.5,
+"map_xy": [
+3870,
+-20434
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+22,
+16
+],
+"E": 2680629.3,
+"N": 1218713.3,
+"area_m2": 141,
+"dz_med": 4.3,
+"dz_max": 6.6,
+"rough": 2.58,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+3831,
+-20418
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+22,
+16
+],
+"E": 2680535.2,
+"N": 1218798.0,
+"area_m2": 138,
+"dz_med": 3.3,
+"dz_max": 11.1,
+"rough": 0.15,
+"green_share": 0.0,
+"swisstopo_obj_h": 3.2,
+"map_xy": [
+3474,
+-20369
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+22,
+16
+],
+"E": 2680599.8,
+"N": 1218667.1,
+"area_m2": 44,
+"dz_med": 3.8,
+"dz_max": 6.5,
+"rough": 0.29,
+"green_share": 0.07,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+3865,
+-20298
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+22,
+16
+],
+"E": 2680621.5,
+"N": 1218588.3,
+"area_m2": 4603,
+"dz_med": 4.3,
+"dz_max": 6.2,
+"rough": 1.63,
+"green_share": 0.03,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+4066,
+-20239
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+22,
+16
+],
+"E": 2680609.8,
+"N": 1218649.7,
+"area_m2": 82,
+"dz_med": 3.3,
+"dz_max": 4.0,
+"rough": 0.18,
+"green_share": 0.06,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+3920,
+-20289
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+22,
+16
+],
+"E": 2680519.5,
+"N": 1218648.2,
+"area_m2": 1212,
+"dz_med": 3.5,
+"dz_max": 4.3,
+"rough": 0.27,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+3742,
+-20190
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+22,
+16
+],
+"E": 2680534.2,
+"N": 1218603.6,
+"area_m2": 559,
+"dz_med": 3.5,
+"dz_max": 4.0,
+"rough": 0.24,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+3860,
+-20159
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+22,
+16
+],
+"E": 2680544.7,
+"N": 1218570.3,
+"area_m2": 51,
+"dz_med": 3.1,
+"dz_max": 3.1,
+"rough": 0.03,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+3948,
+-20136
+]
+},
+{
 "kind": "missing_in_google",
 "chunk": [
 23,
@@ -45430,6 +50590,166 @@
 "wall_px": 2112
 },
 {
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+23,
+10
+],
+"E": 2687343.2,
+"N": 1224348.7,
+"area_m2": 1663,
+"dz_med": 3.7,
+"dz_max": 5.0,
+"rough": 0.23,
+"green_share": 0.26,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+5988,
+-33755
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+23,
+10
+],
+"E": 2687363.9,
+"N": 1224315.5,
+"area_m2": 112,
+"dz_med": 3.1,
+"dz_max": 3.4,
+"rough": 0.04,
+"green_share": 0.09,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+6096,
+-33742
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+23,
+10
+],
+"E": 2686932.4,
+"N": 1223885.3,
+"area_m2": 43,
+"dz_med": 5.1,
+"dz_max": 5.2,
+"rough": 0.05,
+"green_share": 0.02,
+"swisstopo_obj_h": 0.9,
+"map_xy": [
+6093,
+-33113
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+23,
+10
+],
+"E": 2686682.0,
+"N": 1223997.0,
+"area_m2": 43,
+"dz_med": 4.5,
+"dz_max": 6.0,
+"rough": 0.98,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.8,
+"map_xy": [
+5369,
+-32964
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+23,
+10
+],
+"E": 2686757.4,
+"N": 1223792.7,
+"area_m2": 187,
+"dz_med": 4.8,
+"dz_max": 7.8,
+"rough": 0.86,
+"green_share": 0.01,
+"swisstopo_obj_h": 3.3,
+"map_xy": [
+5929,
+-32871
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+23,
+10
+],
+"E": 2686450.9,
+"N": 1224085.9,
+"area_m2": 296,
+"dz_med": 3.9,
+"dz_max": 4.5,
+"rough": 0.45,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+4729,
+-32808
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+23,
+10
+],
+"E": 2686131.4,
+"N": 1224023.7,
+"area_m2": 120,
+"dz_med": 7.1,
+"dz_max": 10.8,
+"rough": 1.45,
+"green_share": 0.05,
+"swisstopo_obj_h": 10.1,
+"map_xy": [
+4215,
+-32403
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+23,
+10
+],
+"E": 2686171.1,
+"N": 1223711.7,
+"area_m2": 48,
+"dz_med": 6.3,
+"dz_max": 7.3,
+"rough": 0.49,
+"green_share": 0.0,
+"swisstopo_obj_h": 1.8,
+"map_xy": [
+4918,
+-31991
+]
+},
+{
 "kind": "missing_in_google",
 "chunk": [
 23,
@@ -45441,6 +50761,106 @@
 "gbauj": 1901,
 "behind": 0.518,
 "wall_px": 1385
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+23,
+11
+],
+"E": 2685549.2,
+"N": 1223500.6,
+"area_m2": 51,
+"dz_med": 3.4,
+"dz_max": 3.6,
+"rough": 0.11,
+"green_share": 0.12,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+4097,
+-30958
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+23,
+11
+],
+"E": 2685220.3,
+"N": 1223138.8,
+"area_m2": 169,
+"dz_med": 5.6,
+"dz_max": 8.7,
+"rough": 1.14,
+"green_share": 0.01,
+"swisstopo_obj_h": 4.3,
+"map_xy": [
+4162,
+-30048
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+23,
+11
+],
+"E": 2685255.5,
+"N": 1222966.7,
+"area_m2": 125,
+"dz_med": 3.9,
+"dz_max": 4.5,
+"rough": 0.35,
+"green_share": 0.0,
+"swisstopo_obj_h": 3.4,
+"map_xy": [
+4577,
+-29918
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+23,
+12
+],
+"E": 2685357.7,
+"N": 1222587.6,
+"area_m2": 47,
+"dz_med": 3.5,
+"dz_max": 4.3,
+"rough": 0.5,
+"green_share": 0.0,
+"swisstopo_obj_h": 1.8,
+"map_xy": [
+5540,
+-29655
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+23,
+12
+],
+"E": 2684651.8,
+"N": 1222483.9,
+"area_m2": 187,
+"dz_med": 5.5,
+"dz_max": 8.0,
+"rough": 1.34,
+"green_share": 0.0,
+"swisstopo_obj_h": 3.9,
+"map_xy": [
+4335,
+-28979
+]
 },
 {
 "kind": "missing_in_google",
@@ -45469,6 +50889,526 @@
 "wall_px": 747
 },
 {
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+24,
+10
+],
+"E": 2687569.1,
+"N": 1223999.1,
+"area_m2": 8356,
+"dz_med": 4.7,
+"dz_max": 6.9,
+"rough": 6.57,
+"green_share": 0.08,
+"swisstopo_obj_h": 0.3,
+"map_xy": [
+7139,
+-33775
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+24,
+10
+],
+"E": 2687549.0,
+"N": 1224146.7,
+"area_m2": 516,
+"dz_med": 3.8,
+"dz_max": 6.0,
+"rough": 1.14,
+"green_share": 0.14,
+"swisstopo_obj_h": 0.7,
+"map_xy": [
+6804,
+-33772
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+24,
+10
+],
+"E": 2687530.0,
+"N": 1223908.6,
+"area_m2": 3164,
+"dz_med": 4.3,
+"dz_max": 6.1,
+"rough": 3.5,
+"green_share": 0.13,
+"swisstopo_obj_h": 0.1,
+"map_xy": [
+7242,
+-33736
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+24,
+10
+],
+"E": 2687606.5,
+"N": 1223789.7,
+"area_m2": 2434,
+"dz_med": 3.4,
+"dz_max": 4.4,
+"rough": 2.99,
+"green_share": 0.14,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+7633,
+-33741
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+24,
+10
+],
+"E": 2687543.3,
+"N": 1223933.3,
+"area_m2": 207,
+"dz_med": 5.6,
+"dz_max": 6.1,
+"rough": 0.7,
+"green_share": 0.25,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+7219,
+-33759
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+24,
+10
+],
+"E": 2687483.0,
+"N": 1224050.6,
+"area_m2": 806,
+"dz_med": 10.8,
+"dz_max": 25.9,
+"rough": 6.63,
+"green_share": 0.13,
+"swisstopo_obj_h": 0.2,
+"map_xy": [
+6864,
+-33715
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+24,
+10
+],
+"E": 2687525.8,
+"N": 1223855.9,
+"area_m2": 849,
+"dz_med": 3.7,
+"dz_max": 6.2,
+"rough": 4.08,
+"green_share": 0.01,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+7339,
+-33726
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+24,
+10
+],
+"E": 2687497.7,
+"N": 1223965.1,
+"area_m2": 71,
+"dz_med": 3.7,
+"dz_max": 4.5,
+"rough": 0.79,
+"green_share": 0.08,
+"swisstopo_obj_h": 0.1,
+"map_xy": [
+7065,
+-33718
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+24,
+10
+],
+"E": 2687434.5,
+"N": 1223661.5,
+"area_m2": 134,
+"dz_med": 6.3,
+"dz_max": 7.2,
+"rough": 0.39,
+"green_share": 0.1,
+"swisstopo_obj_h": 5.6,
+"map_xy": [
+7545,
+-33512
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+24,
+10
+],
+"E": 2687364.1,
+"N": 1223682.8,
+"area_m2": 277,
+"dz_med": 5.1,
+"dz_max": 10.6,
+"rough": 1.12,
+"green_share": 0.05,
+"swisstopo_obj_h": 4.0,
+"map_xy": [
+7362,
+-33453
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+24,
+10
+],
+"E": 2686970.6,
+"N": 1223676.5,
+"area_m2": 130,
+"dz_med": 3.9,
+"dz_max": 4.8,
+"rough": 0.33,
+"green_share": 0.0,
+"swisstopo_obj_h": 1.4,
+"map_xy": [
+6587,
+-32980
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+24,
+10
+],
+"E": 2686976.8,
+"N": 1223662.2,
+"area_m2": 121,
+"dz_med": 4.1,
+"dz_max": 4.9,
+"rough": 0.34,
+"green_share": 0.02,
+"swisstopo_obj_h": 1.5,
+"map_xy": [
+6629,
+-32973
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+24,
+10
+],
+"E": 2686937.4,
+"N": 1223667.7,
+"area_m2": 85,
+"dz_med": 4.2,
+"dz_max": 5.0,
+"rough": 0.38,
+"green_share": 0.0,
+"swisstopo_obj_h": 1.7,
+"map_xy": [
+6539,
+-32937
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+24,
+10
+],
+"E": 2686857.6,
+"N": 1223747.6,
+"area_m2": 199,
+"dz_med": 5.8,
+"dz_max": 8.5,
+"rough": 1.03,
+"green_share": 0.15,
+"swisstopo_obj_h": 4.3,
+"map_xy": [
+6219,
+-32925
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+24,
+10
+],
+"E": 2686895.2,
+"N": 1223679.8,
+"area_m2": 255,
+"dz_med": 5.4,
+"dz_max": 7.3,
+"rough": 0.88,
+"green_share": 0.02,
+"swisstopo_obj_h": 3.0,
+"map_xy": [
+6430,
+-32907
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+24,
+10
+],
+"E": 2686759.2,
+"N": 1223533.6,
+"area_m2": 248,
+"dz_med": 4.6,
+"dz_max": 7.1,
+"rough": 1.11,
+"green_share": 0.0,
+"swisstopo_obj_h": 2.4,
+"map_xy": [
+6450,
+-32642
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+24,
+10
+],
+"E": 2686839.4,
+"N": 1223454.3,
+"area_m2": 147,
+"dz_med": 5.1,
+"dz_max": 7.7,
+"rough": 0.93,
+"green_share": 0.0,
+"swisstopo_obj_h": 3.1,
+"map_xy": [
+6769,
+-32625
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+24,
+10
+],
+"E": 2686778.7,
+"N": 1223452.8,
+"area_m2": 102,
+"dz_med": 5.2,
+"dz_max": 12.2,
+"rough": 1.14,
+"green_share": 0.02,
+"swisstopo_obj_h": 4.0,
+"map_xy": [
+6651,
+-32564
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+24,
+10
+],
+"E": 2686804.8,
+"N": 1223350.9,
+"area_m2": 82,
+"dz_med": 4.0,
+"dz_max": 5.4,
+"rough": 0.23,
+"green_share": 0.0,
+"swisstopo_obj_h": 1.7,
+"map_xy": [
+6907,
+-32458
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+24,
+10
+],
+"E": 2686409.4,
+"N": 1223322.1,
+"area_m2": 128,
+"dz_med": 6.2,
+"dz_max": 8.3,
+"rough": 1.31,
+"green_share": 0.03,
+"swisstopo_obj_h": 4.9,
+"map_xy": [
+6174,
+-31878
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+24,
+11
+],
+"E": 2686370.0,
+"N": 1222489.8,
+"area_m2": 120,
+"dz_med": 4.0,
+"dz_max": 5.0,
+"rough": 0.27,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+7760,
+-30903
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+24,
+11
+],
+"E": 2686264.4,
+"N": 1222492.0,
+"area_m2": 152,
+"dz_med": 6.8,
+"dz_max": 9.3,
+"rough": 1.32,
+"green_share": 0.24,
+"swisstopo_obj_h": 6.4,
+"map_xy": [
+7544,
+-30752
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+24,
+11
+],
+"E": 2685962.0,
+"N": 1222680.8,
+"area_m2": 135,
+"dz_med": 7.4,
+"dz_max": 9.6,
+"rough": 1.48,
+"green_share": 0.06,
+"swisstopo_obj_h": 6.7,
+"map_xy": [
+6562,
+-30606
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+24,
+11
+],
+"E": 2685908.8,
+"N": 1222344.2,
+"area_m2": 169,
+"dz_med": 5.2,
+"dz_max": 10.4,
+"rough": 1.33,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.7,
+"map_xy": [
+7128,
+-30218
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+24,
+11
+],
+"E": 2685557.7,
+"N": 1222469.5,
+"area_m2": 40,
+"dz_med": 4.5,
+"dz_max": 8.0,
+"rough": 0.7,
+"green_share": 0.0,
+"swisstopo_obj_h": 1.8,
+"map_xy": [
+6176,
+-29753
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+24,
+12
+],
+"E": 2685719.0,
+"N": 1222061.9,
+"area_m2": 111,
+"dz_med": 5.8,
+"dz_max": 11.4,
+"rough": 1.4,
+"green_share": 0.04,
+"swisstopo_obj_h": 3.0,
+"map_xy": [
+7313,
+-29566
+]
+},
+{
 "kind": "missing_in_google",
 "chunk": [
 25,
@@ -45493,6 +51433,286 @@
 "gbauj": 2026,
 "behind": 0.747,
 "wall_px": 12964
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+25,
+11
+],
+"E": 2686806.4,
+"N": 1221722.9,
+"area_m2": 116,
+"dz_med": 6.7,
+"dz_max": 9.6,
+"rough": 1.0,
+"green_share": 0.07,
+"swisstopo_obj_h": 5.8,
+"map_xy": [
+10166,
+-30456
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+25,
+11
+],
+"E": 2686223.1,
+"N": 1221906.1,
+"area_m2": 222,
+"dz_med": 4.6,
+"dz_max": 7.0,
+"rough": 0.97,
+"green_share": 0.16,
+"swisstopo_obj_h": 4.0,
+"map_xy": [
+8633,
+-30081
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+25,
+11
+],
+"E": 2686311.9,
+"N": 1221824.2,
+"area_m2": 149,
+"dz_med": 4.5,
+"dz_max": 7.3,
+"rough": 0.63,
+"green_share": 0.17,
+"swisstopo_obj_h": 3.4,
+"map_xy": [
+8975,
+-30036
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+25,
+11
+],
+"E": 2686283.3,
+"N": 1221826.3,
+"area_m2": 193,
+"dz_med": 8.8,
+"dz_max": 9.0,
+"rough": 0.21,
+"green_share": 0.0,
+"swisstopo_obj_h": 7.8,
+"map_xy": [
+8913,
+-30014
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+25,
+11
+],
+"E": 2686225.8,
+"N": 1221845.2,
+"area_m2": 132,
+"dz_med": 6.5,
+"dz_max": 9.3,
+"rough": 1.3,
+"green_share": 0.3,
+"swisstopo_obj_h": 6.2,
+"map_xy": [
+8761,
+-29975
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": true,
+"chunk": [
+25,
+11
+],
+"E": 2686221.5,
+"N": 1221807.2,
+"area_m2": 365,
+"dz_med": 5.7,
+"dz_max": 9.4,
+"rough": 1.38,
+"green_share": 0.08,
+"swisstopo_obj_h": 5.2,
+"map_xy": [
+8828,
+-29915
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+25,
+11
+],
+"E": 2686361.7,
+"N": 1221602.8,
+"area_m2": 50,
+"dz_med": 4.0,
+"dz_max": 6.0,
+"rough": 0.6,
+"green_share": 0.3,
+"swisstopo_obj_h": 1.5,
+"map_xy": [
+9517,
+-29788
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+25,
+11
+],
+"E": 2686312.8,
+"N": 1221630.0,
+"area_m2": 126,
+"dz_med": 3.4,
+"dz_max": 7.8,
+"rough": 0.34,
+"green_share": 0.26,
+"swisstopo_obj_h": 1.6,
+"map_xy": [
+9365,
+-29771
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+25,
+11
+],
+"E": 2686535.0,
+"N": 1221445.0,
+"area_m2": 54,
+"dz_med": 3.4,
+"dz_max": 14.4,
+"rough": 0.18,
+"green_share": 0.0,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+10179,
+-29772
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": true,
+"chunk": [
+27,
+16
+],
+"E": 2682377.6,
+"N": 1216087.1,
+"area_m2": 55,
+"dz_med": 3.8,
+"dz_max": 6.1,
+"rough": 0.58,
+"green_share": 0.02,
+"swisstopo_obj_h": 0.0,
+"map_xy": [
+12580,
+-19526
+]
+},
+{
+"kind": "built_since_swisstopo",
+"touches_solid": false,
+"chunk": [
+27,
+16
+],
+"E": 2682351.7,
+"N": 1216091.8,
+"area_m2": 53,
+"dz_med": 3.5,
+"dz_max": 4.3,
+"rough": 0.76,
+"green_share": 0.09,
+"swisstopo_obj_h": 0.1,
+"map_xy": [
+12519,
+-19498
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+27,
+17
+],
+"E": 2682324.7,
+"N": 1216028.1,
+"area_m2": 182,
+"dz_med": 6.1,
+"dz_max": 8.6,
+"rough": 1.01,
+"green_share": 0.03,
+"swisstopo_obj_h": 6.0,
+"map_xy": [
+12592,
+-19395
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+27,
+17
+],
+"E": 2682304.6,
+"N": 1216026.4,
+"area_m2": 296,
+"dz_med": 4.6,
+"dz_max": 12.5,
+"rough": 0.4,
+"green_share": 0.09,
+"swisstopo_obj_h": 4.3,
+"map_xy": [
+12556,
+-19367
+]
+},
+{
+"kind": "unmodelled",
+"touches_solid": false,
+"chunk": [
+27,
+17
+],
+"E": 2682289.9,
+"N": 1215995.2,
+"area_m2": 100,
+"dz_med": 4.5,
+"dz_max": 5.8,
+"rough": 0.24,
+"green_share": 0.05,
+"swisstopo_obj_h": 4.4,
+"map_xy": [
+12589,
+-19312
+]
 },
 {
 "kind": "outline_mismatch",
