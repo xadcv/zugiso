@@ -1,12 +1,16 @@
 """Buildings where Google 3D Tiles and swisstopo disagree: a list for a person to check. Nothing here edits solids.
 
-Three kinds, from data already on disk (ref.py rasters, crops.py stats, vision records):
+Kinds, from data already on disk (ref.py rasters rebuilt on demand, crops.py stats, vision records):
 - missing_in_google: a swisstopo solid with enough wall pixels where the Google surface lies > 1.5 m behind the
   wall on most of it (crops verdict no_mesh). Demolished, or built after the Google capture.
-- new_in_google: a connected patch of swisstopo ground pixels where the Google surface stands > MIN_DZ above the
-  swisstopo terrain over >= MIN_AREA m2 of plan, not vegetation-green, and not touching a solid. A building that
-  swisstopo lacks, or a large structure (tent, crane, bridge) or dense trees: candidates, ranked by roughness.
-- extended_in_google: the same patch, but touching a solid's pixels: an extension, annex or canopy.
+- Patches: connected pixels with no swisstopo solid where the Google surface stands > MIN_DZ above the swisstopo
+  DTM over >= MIN_AREA m2 of plan, not green in the Google view. Each is classed with the swisstopo orthophoto
+  (green share of its 1 m cells) and surface model (object height above terrain, swisstopo_obj_h):
+  - built_since_swisstopo: not green, swisstopo_obj_h < 2 m: nothing stood there at the swisstopo capture.
+  - unmodelled: both surfaces see a smooth object (median abs deviation < 1.5 m, >= 100 m2) with no solid:
+    an annex, carport, canopy or a building missing from swissBUILDINGS3D.
+  - trees (> 30 % green) and rough_object (both see it, rough): counted only.
+  touches_solid marks a patch next to a solid: an extension rather than a separate building.
 - outline_mismatch: the vision model said the red outline does not sit on one building (readable wrong_outline).
 
 Output g3dt/reports/disagree.json (numbers and ids only, no pixels).
@@ -28,11 +32,35 @@ sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve
 import gcommon as G  # noqa: E402
 from common import E0, KH, N0, S  # noqa: E402
 from crops import REG_MIN, pixel_height  # noqa: E402
+from prep import dtm_at  # noqa: E402
 from ref import CW, MARGIN, SC  # noqa: E402
 
 MIN_DZ = 3.0        # m above swisstopo terrain
 MIN_AREA = 40       # m2 of distinct 1 m plan cells
-MAX_ROUGH = 2.5     # m: median abs deviation of patch heights above which a patch is likely trees
+MAX_SWISSTOPO_H = 2.0   # m: swisstopo surface model object height below which the object is new since its capture
+MAX_ROUGH = 1.5     # m: median abs deviation of patch heights; above it an object both surfaces see is likely trees
+MIN_AREA_UNMODELLED = 100
+MAX_GREEN = 0.30    # share of the patch's 1 m cells that are green on the swisstopo orthophoto: above it, trees
+
+
+_D = {}
+
+
+def _dtm():
+    if not _D:
+        from fetch_rasters import open_mm
+        _D.update(dtm=open_mm("dtm2"), chm=open_mm("chm1"), img=open_mm("img1"))
+    return _D["dtm"]
+
+
+def swisstopo_cells(E, N):
+    """Per 1 m cell: object height above terrain in the swisstopo surface model (m) and orthophoto greenness."""
+    _dtm()
+    from prep import img_at
+    chm = img_at(_D["chm"], E, N) / 10.0
+    rgb = img_at(_D["img"], E, N)
+    green = (rgb[:, 1] > rgb[:, 0] + 4) & (rgb[:, 1] >= rgb[:, 2])
+    return chm, green
 
 
 def plan(py, px, h, X0, Y0):
@@ -62,17 +90,20 @@ def _patches(r, cx, cy):
     if meta["reg"] is None or meta["reg"]["share_0p3"] < REG_MIN:
         return []
     X0, Y0 = meta["X0"], meta["Y0"]
-    gd, sd, sid, kind, rgb = r["gdep"], r["sdep"], r["sid"], r["kind"], r["rgb"]
+    gd, sid, kind, rgb = r["gdep"], r["sid"], r["kind"], r["rgb"]
     H, W = sid.shape
     yy, xx = np.mgrid[0:H, 0:W]
-    ok = (kind == 2) & np.isfinite(gd) & np.isfinite(sd)
+    # pixels with no swisstopo solid (kind 255: the reference raster draws solids only) and a Google surface;
+    # the terrain under each comes from the swisstopo DTM at the plan point the Google surface projects to
+    ok = (kind == 255) & np.isfinite(gd)
     hg = np.full(sid.shape, np.nan, np.float32)
-    hs = np.full(sid.shape, np.nan, np.float32)
+    ter = np.full(sid.shape, np.nan, np.float32)
     hg[ok] = pixel_height(yy[ok], xx[ok], gd[ok], X0, Y0)
-    hs[ok] = pixel_height(yy[ok], xx[ok], sd[ok], X0, Y0)
+    a, b = plan(yy[ok], xx[ok], hg[ok], X0, Y0)
+    ter[ok] = dtm_at(_dtm(), a + E0, b + N0)
     col = rgb.astype(np.int16)
     veg = (col[..., 1] > col[..., 0] + 6) & (col[..., 1] > col[..., 2] + 6)
-    up = ok & (hg - hs > MIN_DZ) & ~veg
+    up = ok & (hg - ter > MIN_DZ) & ~veg
     up = ndimage.binary_opening(up, iterations=2)
     lab, n = ndimage.label(up)
     solid = ndimage.binary_dilation(sid >= 0, iterations=3)
@@ -89,13 +120,26 @@ def _patches(r, cx, cy):
         cyp, cxp = py.mean(), px.mean()
         if not (m0 <= cxp < m1 and m0 <= cyp < m1):   # the neighbour chunk owns it
             continue
-        dz = (h - hs[sl][m])
+        dz = (h - ter[sl][m])
         touch = solid[sl][m].mean()
         rough = float(np.median(np.abs(h - np.median(h))))
-        out.append(dict(kind="extended_in_google" if touch > 0.02 else "new_in_google", chunk=[cx, cy],
+        cell = np.unique(np.stack([np.floor(a), np.floor(b)], 1), axis=0) + 0.5
+        chm, green = swisstopo_cells(cell[:, 0] + E0, cell[:, 1] + N0)
+        green_share = float(green.mean())
+        chm_med = float(np.median(chm))
+        if green_share > MAX_GREEN:
+            cls = "trees"
+        elif chm_med < MAX_SWISSTOPO_H:
+            cls = "built_since_swisstopo"             # Google sees >= 3 m, the swisstopo surface model saw nothing
+        elif rough < MAX_ROUGH and cells >= MIN_AREA_UNMODELLED:
+            cls = "unmodelled"                        # both surfaces see a smooth object with no swisstopo solid
+        else:
+            cls = "rough_object"                      # both see it, rough: most likely trees
+        out.append(dict(kind=cls, touches_solid=bool(touch > 0.02), chunk=[cx, cy],
                         E=round(float(a.mean() + E0), 1), N=round(float(b.mean() + N0), 1), area_m2=cells,
                         dz_med=round(float(np.median(dz)), 1), dz_max=round(float(np.percentile(dz, 95)), 1),
-                        rough=round(rough, 2), likely_trees=rough > MAX_ROUGH,
+                        rough=round(rough, 2), green_share=round(green_share, 2), swisstopo_obj_h=round(chm_med, 1),
+
                         map_xy=[int(cxp / SC + X0), int(cyp / SC + Y0)]))
     return out
 
@@ -125,6 +169,7 @@ def scan(w, nw):
 def report():
     rows = []
     todo = 0
+    keep = {"missing_in_google", "built_since_swisstopo", "unmodelled", "outline_mismatch"}
     for cx, cy in ok_chunks():
         st = json.loads((G.GW / "crops" / f"{cx}_{cy}" / "stats.json").read_text())
         for s in st:
@@ -143,8 +188,8 @@ def report():
                 seen.add(r["bkey"])
                 rows.append(dict(kind="outline_mismatch", bkey=r["bkey"], conf=r.get("readable_conf")))
     c = Counter(r["kind"] for r in rows)
+    rows = [r for r in rows if r["kind"] in keep]      # trees and rough objects are counted, not listed
     c["chunks_not_scanned"] = todo
-    c["new_in_google_not_trees"] = sum(r["kind"] == "new_in_google" and not r["likely_trees"] for r in rows)
     (G.REPORTS / "disagree.json").write_text(json.dumps(dict(counts=c, rows=rows), indent=0))
     print(json.dumps(c))
 
