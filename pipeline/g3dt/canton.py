@@ -38,7 +38,9 @@ def probe_ok(EN):
 def done():
     if not LOG.exists():
         return set()
-    return {tuple(json.loads(line)["chunk"]) for line in LOG.read_text().splitlines() if line.strip()}
+    recs = [json.loads(line) for line in LOG.read_text().splitlines() if line.strip()]
+    last = {tuple(r["chunk"]): r["status"] for r in recs}   # later lines win, so a retried chunk counts once
+    return {k for k, v in last.items() if v != "error"}
 
 
 def main():
