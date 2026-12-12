@@ -15,4 +15,6 @@ dependencies = [
   "pillow",
   "mapbox-earcut>=2.1.0",
   "lxml>=6.2.1",
+  "pygltflib>=1.16.5",
+  "dracopy>=2.2.0",
 ]
