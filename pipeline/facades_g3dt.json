@@ -218,6 +218,77 @@
 }
 },
 {
+"bkey": "101231465",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "101231466",
+"usable": true,
+"grid": {
+"z0": 2.81,
+"bay": 2.78,
+"win": 1.39,
+"win_share": 0.5,
+"floor": 2.8,
+"sill": 0.9,
+"wh": 1.46,
+"ground": 0.0
+},
+"ramp": "w_cream",
+"ramp_dE": 9.5,
+"why": "grid",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.6,
+"bays": 0.5,
+"readable": 0.8,
+"attic": 0.6,
+"window": 0.6,
+"ground": 0.6,
+"shutters": 0.6,
+"balconies": 0.55,
+"material": 0.65,
+"sign": 0.85,
+"wall_colour": 0.6,
+"sign_colour": 0.85
+}
+},
+{
+"bkey": "101231468",
+"usable": true,
+"grid": {
+"z0": 2.82,
+"bay": 3.7,
+"win": 1.6,
+"win_share": 0.432,
+"floor": 2.57,
+"sill": 0.9,
+"wh": 1.34,
+"ground": 0.0
+},
+"ramp": "w_cream",
+"ramp_dE": 3.2,
+"why": "grid",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.6,
+"bays": 0.5,
+"readable": 0.8,
+"attic": 0.6,
+"window": 0.6,
+"ground": 0.6,
+"shutters": 0.6,
+"balconies": 0.55,
+"material": 0.65,
+"sign": 0.85,
+"wall_colour": 0.6,
+"sign_colour": 0.85
+}
+},
+{
 "bkey": "101231477",
 "usable": true,
 "grid": {
@@ -510,6 +581,396 @@
 "sign": 0.8,
 "wall_colour": 0.5,
 "sign_colour": 0.8
+}
+},
+{
+"bkey": "101494202",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 1.8,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.55,
+"bays": 0.45,
+"readable": 0.75,
+"attic": 0.55,
+"window": 0.55,
+"ground": 0.55,
+"shutters": 0.55,
+"balconies": 0.5,
+"material": 0.6,
+"sign": 0.8,
+"wall_colour": 0.55,
+"sign_colour": 0.8
+}
+},
+{
+"bkey": "101494204",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 1.2,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
+"bkey": "101494205",
+"usable": true,
+"grid": null,
+"ramp": "w_cream",
+"ramp_dE": 5.6,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
+"bkey": "101494206",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 2.8,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.55,
+"bays": 0.45,
+"readable": 0.75,
+"attic": 0.55,
+"window": 0.55,
+"ground": 0.55,
+"shutters": 0.55,
+"balconies": 0.5,
+"material": 0.6,
+"sign": 0.8,
+"wall_colour": 0.55,
+"sign_colour": 0.8
+}
+},
+{
+"bkey": "101494207",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 2.2,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
+"bkey": "101494208",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 1.8,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
+"bkey": "101494209",
+"usable": true,
+"grid": null,
+"ramp": "w_cream",
+"ramp_dE": 4.8,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
+"bkey": "101494210",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "101494211",
+"usable": true,
+"grid": null,
+"ramp": "w_grey",
+"ramp_dE": 3.5,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.6,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.4,
+"ground": 0.4,
+"shutters": 0.6,
+"balconies": 0.5,
+"material": 0.5,
+"sign": 0.8,
+"wall_colour": 0.5,
+"sign_colour": 0.8
+}
+},
+{
+"bkey": "101494212",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "101494213",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "101494214",
+"usable": true,
+"grid": null,
+"ramp": "w_cream",
+"ramp_dE": 5.8,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.55,
+"bays": 0.45,
+"readable": 0.75,
+"attic": 0.55,
+"window": 0.55,
+"ground": 0.55,
+"shutters": 0.55,
+"balconies": 0.5,
+"material": 0.6,
+"sign": 0.8,
+"wall_colour": 0.55,
+"sign_colour": 0.8
+}
+},
+{
+"bkey": "101494215",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 3.7,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
+"bkey": "101494217",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "101494218",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 2.0,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
+"bkey": "101494219",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 2.8,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.55,
+"bays": 0.45,
+"readable": 0.75,
+"attic": 0.55,
+"window": 0.55,
+"ground": 0.55,
+"shutters": 0.55,
+"balconies": 0.5,
+"material": 0.6,
+"sign": 0.8,
+"wall_colour": 0.55,
+"sign_colour": 0.8
+}
+},
+{
+"bkey": "101494220",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 4.3,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
+"bkey": "101494221",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "101494222",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "101494223",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 2.8,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.55,
+"bays": 0.45,
+"readable": 0.75,
+"attic": 0.55,
+"window": 0.55,
+"ground": 0.55,
+"shutters": 0.55,
+"balconies": 0.5,
+"material": 0.6,
+"sign": 0.8,
+"wall_colour": 0.55,
+"sign_colour": 0.8
+}
+},
+{
+"bkey": "101494224",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 3.2,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
 }
 },
 {
@@ -3767,6 +4228,11 @@
 }
 },
 {
+"bkey": "160003372",
+"usable": false,
+"why": "clear"
+},
+{
 "bkey": "160004277",
 "usable": false,
 "why": "smeared"
@@ -5101,6 +5567,30 @@
 }
 },
 {
+"bkey": "160006157",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 9.1,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.55,
+"bays": 0.45,
+"readable": 0.75,
+"attic": 0.55,
+"window": 0.55,
+"ground": 0.55,
+"shutters": 0.55,
+"balconies": 0.5,
+"material": 0.6,
+"sign": 0.8,
+"wall_colour": 0.55,
+"sign_colour": 0.8
+}
+},
+{
 "bkey": "160007136",
 "usable": true,
 "grid": null,
@@ -5379,6 +5869,30 @@
 "bkey": "160007318",
 "usable": false,
 "why": "smeared"
+},
+{
+"bkey": "160007319",
+"usable": true,
+"grid": null,
+"ramp": "w_cream",
+"ramp_dE": 1.5,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
 },
 {
 "bkey": "160007548",
@@ -6744,6 +7258,11 @@
 },
 {
 "bkey": "160010526",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "160010527",
 "usable": false,
 "why": "smeared"
 },
@@ -9787,6 +10306,40 @@
 }
 },
 {
+"bkey": "190019617",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 4.8,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.55,
+"bays": 0.45,
+"readable": 0.75,
+"attic": 0.55,
+"window": 0.55,
+"ground": 0.55,
+"shutters": 0.55,
+"balconies": 0.5,
+"material": 0.6,
+"sign": 0.8,
+"wall_colour": 0.55,
+"sign_colour": 0.8
+}
+},
+{
+"bkey": "190019620",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "190019624",
+"usable": false,
+"why": "smeared"
+},
+{
 "bkey": "190020648",
 "usable": false,
 "why": "smeared"
@@ -10650,6 +11203,78 @@
 }
 },
 {
+"bkey": "190066596",
+"usable": true,
+"grid": null,
+"ramp": "w_grey",
+"ramp_dE": 2.3,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
+"bkey": "190066597",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 2.8,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.55,
+"bays": 0.45,
+"readable": 0.75,
+"attic": 0.55,
+"window": 0.55,
+"ground": 0.55,
+"shutters": 0.55,
+"balconies": 0.5,
+"material": 0.6,
+"sign": 0.8,
+"wall_colour": 0.55,
+"sign_colour": 0.8
+}
+},
+{
+"bkey": "190066599",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 2.6,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
 "bkey": "190067326",
 "usable": false,
 "why": "low_conf"
@@ -10840,6 +11465,11 @@
 },
 {
 "bkey": "190084200",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "190084212",
 "usable": false,
 "why": "smeared"
 },
@@ -11752,6 +12382,30 @@
 "bkey": "190122963",
 "usable": false,
 "why": "clear"
+},
+{
+"bkey": "190123676",
+"usable": true,
+"grid": null,
+"ramp": "w_wood",
+"ramp_dE": 6.2,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
 },
 {
 "bkey": "190126191",
@@ -12690,6 +13344,11 @@
 }
 },
 {
+"bkey": "190147051",
+"usable": false,
+"why": "smeared"
+},
+{
 "bkey": "190147108",
 "usable": false,
 "why": "smeared"
@@ -12849,6 +13508,63 @@
 "bkey": "190155961",
 "usable": false,
 "why": "clear"
+},
+{
+"bkey": "190158861",
+"usable": true,
+"grid": {
+"z0": 4.25,
+"bay": 5.03,
+"win": 1.6,
+"win_share": 0.318,
+"floor": 2.92,
+"sill": 0.9,
+"wh": 1.52,
+"ground": 0.0
+},
+"ramp": "w_white",
+"ramp_dE": 4.7,
+"why": "grid",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.6,
+"bays": 0.5,
+"readable": 0.8,
+"attic": 0.6,
+"window": 0.6,
+"ground": 0.6,
+"shutters": 0.6,
+"balconies": 0.55,
+"material": 0.65,
+"sign": 0.85,
+"wall_colour": 0.6,
+"sign_colour": 0.85
+}
+},
+{
+"bkey": "190158952",
+"usable": true,
+"grid": null,
+"ramp": "w_ochre",
+"ramp_dE": 6.9,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.55,
+"bays": 0.45,
+"readable": 0.75,
+"attic": 0.55,
+"window": 0.55,
+"ground": 0.55,
+"shutters": 0.55,
+"balconies": 0.5,
+"material": 0.6,
+"sign": 0.8,
+"wall_colour": 0.55,
+"sign_colour": 0.8
+}
 },
 {
 "bkey": "190158957",
@@ -13152,6 +13868,30 @@
 "bkey": "190159241",
 "usable": false,
 "why": "smeared"
+},
+{
+"bkey": "190159249",
+"usable": true,
+"grid": null,
+"ramp": "w_ochre",
+"ramp_dE": 10.3,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
 },
 {
 "bkey": "190159251",
@@ -14817,6 +15557,11 @@
 "bkey": "190180896",
 "usable": false,
 "why": "smeared"
+},
+{
+"bkey": "190180909",
+"usable": false,
+"why": "too_small"
 },
 {
 "bkey": "190181433",
@@ -16762,6 +17507,30 @@
 }
 },
 {
+"bkey": "190286110",
+"usable": true,
+"grid": null,
+"ramp": "w_wood",
+"ramp_dE": 5.4,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.55,
+"bays": 0.45,
+"readable": 0.75,
+"attic": 0.55,
+"window": 0.55,
+"ground": 0.55,
+"shutters": 0.55,
+"balconies": 0.5,
+"material": 0.6,
+"sign": 0.8,
+"wall_colour": 0.55,
+"sign_colour": 0.8
+}
+},
+{
 "bkey": "190292389",
 "usable": true,
 "grid": null,
@@ -17546,6 +18315,11 @@
 "wall_colour": 0.4,
 "sign_colour": 0.8
 }
+},
+{
+"bkey": "190440848",
+"usable": false,
+"why": "clear"
 },
 {
 "bkey": "190448051",
@@ -18954,6 +19728,11 @@
 }
 },
 {
+"bkey": "190502268",
+"usable": false,
+"why": "clear"
+},
+{
 "bkey": "190506109",
 "usable": false,
 "why": "clear"
@@ -19760,6 +20539,112 @@
 "wall_colour": 0.5,
 "sign_colour": 0.8
 }
+},
+{
+"bkey": "190550909",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "190550917",
+"usable": true,
+"grid": null,
+"ramp": "w_conc",
+"ramp_dE": 4.2,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.55,
+"bays": 0.45,
+"readable": 0.75,
+"attic": 0.55,
+"window": 0.55,
+"ground": 0.55,
+"shutters": 0.55,
+"balconies": 0.5,
+"material": 0.6,
+"sign": 0.8,
+"wall_colour": 0.55,
+"sign_colour": 0.8
+}
+},
+{
+"bkey": "190550918",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 5.2,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.55,
+"bays": 0.45,
+"readable": 0.75,
+"attic": 0.55,
+"window": 0.55,
+"ground": 0.55,
+"shutters": 0.55,
+"balconies": 0.5,
+"material": 0.6,
+"sign": 0.8,
+"wall_colour": 0.55,
+"sign_colour": 0.8
+}
+},
+{
+"bkey": "190550919",
+"usable": true,
+"grid": null,
+"ramp": "w_conc",
+"ramp_dE": 4.2,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.55,
+"bays": 0.45,
+"readable": 0.75,
+"attic": 0.55,
+"window": 0.55,
+"ground": 0.55,
+"shutters": 0.55,
+"balconies": 0.5,
+"material": 0.6,
+"sign": 0.8,
+"wall_colour": 0.55,
+"sign_colour": 0.8
+}
+},
+{
+"bkey": "190550952",
+"usable": true,
+"grid": null,
+"ramp": "w_conc",
+"ramp_dE": 2.7,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
+"bkey": "190550970",
+"usable": false,
+"why": "smeared"
 },
 {
 "bkey": "190557588",
@@ -21322,6 +22207,11 @@
 "sign_colour": 0.9
 },
 "check": "old"
+},
+{
+"bkey": "190648861",
+"usable": false,
+"why": "smeared"
 },
 {
 "bkey": "190649131",
@@ -24843,6 +25733,120 @@
 "why": "clear"
 },
 {
+"bkey": "190913556",
+"usable": true,
+"grid": null,
+"ramp": "w_conc",
+"ramp_dE": 3.2,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.55,
+"bays": 0.45,
+"readable": 0.75,
+"attic": 0.55,
+"window": 0.55,
+"ground": 0.55,
+"shutters": 0.55,
+"balconies": 0.5,
+"material": 0.6,
+"sign": 0.8,
+"wall_colour": 0.55,
+"sign_colour": 0.8
+}
+},
+{
+"bkey": "190913557",
+"usable": true,
+"grid": {
+"z0": 2.8,
+"bay": 1.76,
+"win": 0.88,
+"win_share": 0.5,
+"floor": 2.4,
+"sill": 0.19,
+"wh": 1.25,
+"ground": 0.0
+},
+"ramp": "w_conc",
+"ramp_dE": 3.2,
+"why": "grid",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.6,
+"bays": 0.5,
+"readable": 0.8,
+"attic": 0.6,
+"window": 0.6,
+"ground": 0.6,
+"shutters": 0.6,
+"balconies": 0.55,
+"material": 0.65,
+"sign": 0.85,
+"wall_colour": 0.6,
+"sign_colour": 0.85
+}
+},
+{
+"bkey": "190913558",
+"usable": true,
+"grid": {
+"z0": 2.85,
+"bay": 2.7,
+"win": 1.35,
+"win_share": 0.5,
+"floor": 2.56,
+"sill": 0.9,
+"wh": 1.33,
+"ground": 0.0
+},
+"ramp": "w_conc",
+"ramp_dE": 1.4,
+"why": "grid",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.6,
+"bays": 0.5,
+"readable": 0.8,
+"attic": 0.6,
+"window": 0.6,
+"ground": 0.6,
+"shutters": 0.6,
+"balconies": 0.55,
+"material": 0.65,
+"sign": 0.85,
+"wall_colour": 0.6,
+"sign_colour": 0.85
+}
+},
+{
+"bkey": "190913559",
+"usable": true,
+"grid": null,
+"ramp": "w_conc",
+"ramp_dE": 3.0,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.55,
+"bays": 0.45,
+"readable": 0.75,
+"attic": 0.55,
+"window": 0.55,
+"ground": 0.55,
+"shutters": 0.55,
+"balconies": 0.5,
+"material": 0.6,
+"sign": 0.8,
+"wall_colour": 0.55,
+"sign_colour": 0.8
+}
+},
+{
 "bkey": "190921869",
 "usable": false,
 "why": "too_small"
@@ -26501,6 +27505,11 @@
 "why": "clear"
 },
 {
+"bkey": "191120772",
+"usable": false,
+"why": "trees"
+},
+{
 "bkey": "191121404",
 "usable": false,
 "why": "too_small"
@@ -26850,6 +27859,11 @@
 "wall_colour": 0.5,
 "sign_colour": 0.8
 }
+},
+{
+"bkey": "191135370",
+"usable": false,
+"why": "smeared"
 },
 {
 "bkey": "191136372",
@@ -27792,6 +28806,11 @@
 "wall_colour": 0.55,
 "sign_colour": 0.8
 }
+},
+{
+"bkey": "191248250",
+"usable": false,
+"why": "clear"
 },
 {
 "bkey": "191248951",
@@ -28788,6 +29807,30 @@
 "why": "too_small"
 },
 {
+"bkey": "191348977",
+"usable": true,
+"grid": null,
+"ramp": "w_grey",
+"ramp_dE": 5.1,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.55,
+"bays": 0.45,
+"readable": 0.75,
+"attic": 0.55,
+"window": 0.55,
+"ground": 0.55,
+"shutters": 0.55,
+"balconies": 0.5,
+"material": 0.6,
+"sign": 0.8,
+"wall_colour": 0.55,
+"sign_colour": 0.8
+}
+},
+{
 "bkey": "191351277",
 "usable": false,
 "why": "smeared"
@@ -29710,6 +30753,11 @@
 "why": "clear"
 },
 {
+"bkey": "191426212",
+"usable": false,
+"why": "too_small"
+},
+{
 "bkey": "191429390",
 "usable": false,
 "why": "too_small"
@@ -30250,6 +31298,11 @@
 "bkey": "191560515",
 "usable": false,
 "why": "clear"
+},
+{
+"bkey": "191563171",
+"usable": false,
+"why": "too_small"
 },
 {
 "bkey": "191564231",
@@ -31362,6 +32415,30 @@
 "why": "clear"
 },
 {
+"bkey": "191650934",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 6.2,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.55,
+"bays": 0.45,
+"readable": 0.75,
+"attic": 0.55,
+"window": 0.55,
+"ground": 0.55,
+"shutters": 0.55,
+"balconies": 0.5,
+"material": 0.6,
+"sign": 0.8,
+"wall_colour": 0.55,
+"sign_colour": 0.8
+}
+},
+{
 "bkey": "191653292",
 "usable": true,
 "grid": null,
@@ -32202,6 +33279,11 @@
 "bkey": "191688295",
 "usable": false,
 "why": "clear"
+},
+{
+"bkey": "191689073",
+"usable": false,
+"why": "too_small"
 },
 {
 "bkey": "191690296",
@@ -33462,6 +34544,11 @@
 "why": "smeared"
 },
 {
+"bkey": "191732273",
+"usable": false,
+"why": "smeared"
+},
+{
 "bkey": "191732305",
 "usable": false,
 "why": "too_small"
@@ -33470,6 +34557,11 @@
 "bkey": "191732797",
 "usable": false,
 "why": "smeared"
+},
+{
+"bkey": "191732871",
+"usable": false,
+"why": "too_small"
 },
 {
 "bkey": "191732872",
@@ -35116,6 +36208,11 @@
 "why": "trees"
 },
 {
+"bkey": "191780578",
+"usable": false,
+"why": "smeared"
+},
+{
 "bkey": "191780580",
 "usable": false,
 "why": "wrong_outline"
@@ -35684,6 +36781,11 @@
 },
 {
 "bkey": "191813794",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "191814754",
 "usable": false,
 "why": "clear"
 },
@@ -37132,6 +38234,30 @@
 }
 },
 {
+"bkey": "191885048",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 5.7,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
 "bkey": "191885051",
 "usable": false,
 "why": "too_small"
@@ -37662,6 +38788,16 @@
 }
 },
 {
+"bkey": "191903074",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "191903078",
+"usable": false,
+"why": "too_small"
+},
+{
 "bkey": "191903973",
 "usable": false,
 "why": "clear"
@@ -37672,12 +38808,22 @@
 "why": "smeared"
 },
 {
+"bkey": "191905192",
+"usable": false,
+"why": "too_small"
+},
+{
 "bkey": "191905270",
 "usable": false,
 "why": "too_small"
 },
 {
 "bkey": "191905299",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "191905371",
 "usable": false,
 "why": "smeared"
 },
@@ -37745,6 +38891,26 @@
 "bkey": "191911805",
 "usable": false,
 "why": "clear"
+},
+{
+"bkey": "191911952",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "191911957",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "191911960",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "191912001",
+"usable": false,
+"why": "trees"
 },
 {
 "bkey": "191912015",
@@ -38191,6 +39357,11 @@
 "why": "smeared"
 },
 {
+"bkey": "191947375",
+"usable": false,
+"why": "smeared"
+},
+{
 "bkey": "191947478",
 "usable": true,
 "grid": null,
@@ -38229,6 +39400,30 @@
 "bkey": "191950282",
 "usable": false,
 "why": "clear"
+},
+{
+"bkey": "191950501",
+"usable": true,
+"grid": null,
+"ramp": "w_conc",
+"ramp_dE": 7.5,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
 },
 {
 "bkey": "191950613",
@@ -38397,6 +39592,11 @@
 "bkey": "191951149",
 "usable": false,
 "why": "smeared"
+},
+{
+"bkey": "191952963",
+"usable": false,
+"why": "trees"
 },
 {
 "bkey": "191953276",
@@ -39044,6 +40244,11 @@
 }
 },
 {
+"bkey": "191969896",
+"usable": false,
+"why": "smeared"
+},
+{
 "bkey": "191970112",
 "usable": true,
 "grid": null,
@@ -39598,6 +40803,30 @@
 "why": "clear"
 },
 {
+"bkey": "191992332",
+"usable": true,
+"grid": null,
+"ramp": "w_grey",
+"ramp_dE": 4.2,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
 "bkey": "191993416",
 "usable": true,
 "grid": {
@@ -39706,9 +40935,19 @@
 "why": "too_small"
 },
 {
+"bkey": "192003248",
+"usable": false,
+"why": "too_small"
+},
+{
 "bkey": "192003503",
 "usable": false,
 "why": "smeared"
+},
+{
+"bkey": "192006334",
+"usable": false,
+"why": "too_small"
 },
 {
 "bkey": "192008061",
@@ -40225,6 +41464,16 @@
 "bkey": "192095451",
 "usable": false,
 "why": "smeared"
+},
+{
+"bkey": "192095468",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "192095479",
+"usable": false,
+"why": "too_small"
 },
 {
 "bkey": "192095948",
@@ -54555,6 +55804,11 @@
 "why": "smeared"
 },
 {
+"bkey": "3120432",
+"usable": false,
+"why": "smeared"
+},
+{
 "bkey": "3120433",
 "usable": true,
 "grid": {
@@ -54780,6 +56034,16 @@
 },
 {
 "bkey": "3120468",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "3120470",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "3120479",
 "usable": false,
 "why": "too_small"
 },
@@ -60952,6 +62216,11 @@
 "why": "smeared"
 },
 {
+"bkey": "312939",
+"usable": false,
+"why": "smeared"
+},
+{
 "bkey": "312942",
 "usable": false,
 "why": "smeared"
@@ -61086,6 +62355,121 @@
 "bkey": "312978",
 "usable": false,
 "why": "clear"
+},
+{
+"bkey": "312979",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "312981",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "312985",
+"usable": true,
+"grid": {
+"z0": 5.29,
+"bay": 2.83,
+"win": 1.41,
+"win_share": 0.5,
+"floor": 2.7,
+"sill": 0.9,
+"wh": 1.4,
+"ground": 0.0,
+"shutter": "shutter"
+},
+"ramp": "w_cream",
+"ramp_dE": 9.4,
+"why": "grid",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.6,
+"bays": 0.5,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.5,
+"material": 0.6,
+"sign": 0.8,
+"wall_colour": 0.6,
+"sign_colour": 0.8
+}
+},
+{
+"bkey": "312986",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "312992",
+"usable": true,
+"grid": {
+"z0": 3.02,
+"bay": 3.57,
+"win": 1.6,
+"win_share": 0.449,
+"floor": 2.79,
+"sill": 0.9,
+"wh": 1.45,
+"ground": 0.0
+},
+"ramp": "w_cream",
+"ramp_dE": 7.5,
+"why": "grid",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.6,
+"bays": 0.5,
+"readable": 0.8,
+"attic": 0.6,
+"window": 0.6,
+"ground": 0.6,
+"shutters": 0.6,
+"balconies": 0.55,
+"material": 0.65,
+"sign": 0.85,
+"wall_colour": 0.6,
+"sign_colour": 0.85
+}
+},
+{
+"bkey": "312994",
+"usable": true,
+"grid": {
+"z0": 2.87,
+"bay": 2.43,
+"win": 1.21,
+"win_share": 0.5,
+"floor": 2.4,
+"sill": 0.05,
+"wh": 1.21,
+"ground": 0.0
+},
+"ramp": "w_white",
+"ramp_dE": 4.9,
+"why": "grid",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.6,
+"bays": 0.5,
+"readable": 0.8,
+"attic": 0.6,
+"window": 0.6,
+"ground": 0.6,
+"shutters": 0.6,
+"balconies": 0.55,
+"material": 0.65,
+"sign": 0.85,
+"wall_colour": 0.6,
+"sign_colour": 0.85
+}
 },
 {
 "bkey": "312996",
@@ -62519,6 +63903,11 @@
 "why": "smeared"
 },
 {
+"bkey": "313297",
+"usable": false,
+"why": "smeared"
+},
+{
 "bkey": "313307",
 "usable": true,
 "grid": null,
@@ -62543,6 +63932,11 @@
 }
 },
 {
+"bkey": "313308",
+"usable": false,
+"why": "smeared"
+},
+{
 "bkey": "313317",
 "usable": false,
 "why": "smeared"
@@ -62554,6 +63948,21 @@
 },
 {
 "bkey": "313328",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "313334",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "313335",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "313336",
 "usable": false,
 "why": "smeared"
 },
@@ -62629,9 +64038,262 @@
 "why": "clear"
 },
 {
+"bkey": "313357",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "313359",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "313361",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "313364",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "313365",
+"usable": false,
+"why": "trees"
+},
+{
+"bkey": "313367",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 6.7,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
+"bkey": "313369",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "313370",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "313373",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "313375",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "313376",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "313377",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 9.8,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
+"bkey": "313378",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "313379",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "313380",
+"usable": false,
+"why": "smeared"
+},
+{
 "bkey": "313385",
 "usable": false,
 "why": "wrong_outline"
+},
+{
+"bkey": "313387",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "313388",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "313389",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "313392",
+"usable": true,
+"grid": null,
+"ramp": "w_cream",
+"ramp_dE": 8.0,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
+"bkey": "313394",
+"usable": true,
+"grid": {
+"z0": 2.84,
+"bay": 2.18,
+"win": 1.09,
+"win_share": 0.5,
+"floor": 2.4,
+"sill": 0.82,
+"wh": 1.25,
+"ground": 0.0
+},
+"ramp": "w_white",
+"ramp_dE": 7.0,
+"why": "grid",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.6,
+"bays": 0.5,
+"readable": 0.8,
+"attic": 0.6,
+"window": 0.6,
+"ground": 0.6,
+"shutters": 0.6,
+"balconies": 0.55,
+"material": 0.65,
+"sign": 0.85,
+"wall_colour": 0.6,
+"sign_colour": 0.85
+}
+},
+{
+"bkey": "313395",
+"usable": true,
+"grid": null,
+"ramp": "w_cream",
+"ramp_dE": 8.8,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
+"bkey": "313399",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "313400",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "313402",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 4.7,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.55,
+"bays": 0.45,
+"readable": 0.75,
+"attic": 0.55,
+"window": 0.55,
+"ground": 0.55,
+"shutters": 0.55,
+"balconies": 0.5,
+"material": 0.6,
+"sign": 0.8,
+"wall_colour": 0.55,
+"sign_colour": 0.8
+}
+},
+{
+"bkey": "313406",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "313407",
+"usable": false,
+"why": "smeared"
 },
 {
 "bkey": "313409",
@@ -62642,6 +64304,64 @@
 "bkey": "313414",
 "usable": false,
 "why": "clear"
+},
+{
+"bkey": "313416",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 5.3,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
+"bkey": "313419",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "313422",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 8.3,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
+"bkey": "313425",
+"usable": false,
+"why": "smeared"
 },
 {
 "bkey": "313426",
@@ -71115,7 +72835,153 @@
 "why": "smeared"
 },
 {
+"bkey": "3155881",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "3155883",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "3155903",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 2.8,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
+"bkey": "3155920",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 1.1,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
+"bkey": "3155930",
+"usable": false,
+"why": "trees"
+},
+{
+"bkey": "3155935",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 5.8,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
+"bkey": "3155945",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "3155960",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 6.7,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
+"bkey": "3155965",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "3155968",
+"usable": false,
+"why": "clear"
+},
+{
 "bkey": "3155993",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "3155994",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "3155999",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "3156000",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "3156008",
 "usable": false,
 "why": "smeared"
 },
@@ -72641,12 +74507,101 @@
 "why": "smeared"
 },
 {
+"bkey": "316361",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "316362",
+"usable": false,
+"why": "trees"
+},
+{
+"bkey": "316363",
+"usable": false,
+"why": "trees"
+},
+{
+"bkey": "316367",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "316368",
+"usable": true,
+"grid": null,
+"ramp": "w_cream",
+"ramp_dE": 9.8,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.55,
+"bays": 0.45,
+"readable": 0.75,
+"attic": 0.55,
+"window": 0.55,
+"ground": 0.55,
+"shutters": 0.55,
+"balconies": 0.5,
+"material": 0.6,
+"sign": 0.8,
+"wall_colour": 0.55,
+"sign_colour": 0.8
+}
+},
+{
+"bkey": "316369",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "316370",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "316372",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "316374",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "316375",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "316376",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "316377",
+"usable": false,
+"why": "smeared"
+},
+{
 "bkey": "316379",
 "usable": false,
 "why": "too_small"
 },
 {
 "bkey": "316380",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "316382",
+"usable": false,
+"why": "trees"
+},
+{
+"bkey": "316385",
 "usable": false,
 "why": "clear"
 },
@@ -72995,6 +74950,65 @@
 }
 },
 {
+"bkey": "316429",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "316430",
+"usable": false,
+"why": "trees"
+},
+{
+"bkey": "316433",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "316436",
+"usable": true,
+"grid": null,
+"ramp": "w_cream",
+"ramp_dE": 7.7,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
+"bkey": "316441",
+"usable": false,
+"why": "trees"
+},
+{
+"bkey": "316446",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "316448",
+"usable": false,
+"why": "trees"
+},
+{
+"bkey": "316449",
+"usable": false,
+"why": "trees"
+},
+{
 "bkey": "316454",
 "usable": false,
 "why": "clear"
@@ -73042,6 +75056,316 @@
 "bkey": "316464",
 "usable": false,
 "why": "clear"
+},
+{
+"bkey": "316465",
+"usable": true,
+"grid": null,
+"ramp": "w_cream",
+"ramp_dE": 11.6,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.55,
+"bays": 0.45,
+"readable": 0.75,
+"attic": 0.55,
+"window": 0.55,
+"ground": 0.55,
+"shutters": 0.55,
+"balconies": 0.5,
+"material": 0.6,
+"sign": 0.8,
+"wall_colour": 0.55,
+"sign_colour": 0.8
+}
+},
+{
+"bkey": "316467",
+"usable": true,
+"grid": null,
+"ramp": "w_ochre",
+"ramp_dE": 5.6,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.6,
+"bays": 0.4,
+"readable": 0.8,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.8,
+"balconies": 0.7,
+"material": 0.7,
+"sign": 0.8,
+"wall_colour": 0.8,
+"sign_colour": 0.8
+}
+},
+{
+"bkey": "316471",
+"usable": true,
+"grid": null,
+"ramp": "w_gold",
+"ramp_dE": 7.0,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.55,
+"bays": 0.45,
+"readable": 0.75,
+"attic": 0.55,
+"window": 0.55,
+"ground": 0.55,
+"shutters": 0.55,
+"balconies": 0.5,
+"material": 0.6,
+"sign": 0.8,
+"wall_colour": 0.55,
+"sign_colour": 0.8
+}
+},
+{
+"bkey": "316473",
+"usable": true,
+"grid": null,
+"ramp": "w_brick",
+"ramp_dE": 8.0,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.55,
+"bays": 0.45,
+"readable": 0.75,
+"attic": 0.55,
+"window": 0.55,
+"ground": 0.55,
+"shutters": 0.55,
+"balconies": 0.5,
+"material": 0.6,
+"sign": 0.8,
+"wall_colour": 0.55,
+"sign_colour": 0.8
+}
+},
+{
+"bkey": "316475",
+"usable": true,
+"grid": null,
+"ramp": "w_cream",
+"ramp_dE": 8.8,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
+"bkey": "316477",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 9.9,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
+"bkey": "316481",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "316482",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 5.7,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
+"bkey": "316483",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "316485",
+"usable": false,
+"why": "trees"
+},
+{
+"bkey": "316486",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "316492",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 2.2,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
+"bkey": "316494",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "316495",
+"usable": true,
+"grid": null,
+"ramp": "w_green",
+"ramp_dE": 5.7,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.55,
+"bays": 0.45,
+"readable": 0.75,
+"attic": 0.55,
+"window": 0.55,
+"ground": 0.55,
+"shutters": 0.55,
+"balconies": 0.5,
+"material": 0.6,
+"sign": 0.8,
+"wall_colour": 0.55,
+"sign_colour": 0.8
+}
+},
+{
+"bkey": "316496",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "316499",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "316500",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "316503",
+"usable": false,
+"why": "trees"
+},
+{
+"bkey": "316505",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "316506",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "316509",
+"usable": false,
+"why": "trees"
+},
+{
+"bkey": "316510",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 1.5,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
+"bkey": "316511",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "316512",
+"usable": false,
+"why": "trees"
 },
 {
 "bkey": "316518",
@@ -74637,6 +76961,35 @@
 "bkey": "316936",
 "usable": false,
 "why": "clear"
+},
+{
+"bkey": "316939",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "316940",
+"usable": true,
+"grid": null,
+"ramp": "w_dark",
+"ramp_dE": 8.7,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.4,
+"window": 0.4,
+"ground": 0.4,
+"shutters": 0.4,
+"balconies": 0.4,
+"material": 0.7,
+"sign": 0.8,
+"wall_colour": 0.6,
+"sign_colour": 0.8
+}
 },
 {
 "bkey": "316942",
@@ -79125,6 +81478,11 @@
 "why": "clear"
 },
 {
+"bkey": "317843",
+"usable": false,
+"why": "wrong_outline"
+},
+{
 "bkey": "317855",
 "usable": true,
 "grid": {
@@ -79351,6 +81709,26 @@
 "why": "smeared"
 },
 {
+"bkey": "317895",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "317896",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "317897",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "317898",
+"usable": false,
+"why": "trees"
+},
+{
 "bkey": "317900",
 "usable": true,
 "grid": {
@@ -79394,6 +81772,75 @@
 "why": "too_small"
 },
 {
+"bkey": "317912",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 5.9,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.55,
+"bays": 0.45,
+"readable": 0.75,
+"attic": 0.55,
+"window": 0.55,
+"ground": 0.55,
+"shutters": 0.55,
+"balconies": 0.5,
+"material": 0.6,
+"sign": 0.8,
+"wall_colour": 0.55,
+"sign_colour": 0.8
+}
+},
+{
+"bkey": "317913",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "317915",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "317916",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "317918",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "317919",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "317920",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "317923",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "317924",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "317927",
+"usable": false,
+"why": "trees"
+},
+{
 "bkey": "317928",
 "usable": false,
 "why": "smeared"
@@ -79409,7 +81856,479 @@
 "why": "too_small"
 },
 {
+"bkey": "317933",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 3.8,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.55,
+"bays": 0.45,
+"readable": 0.75,
+"attic": 0.55,
+"window": 0.55,
+"ground": 0.55,
+"shutters": 0.55,
+"balconies": 0.5,
+"material": 0.6,
+"sign": 0.8,
+"wall_colour": 0.55,
+"sign_colour": 0.8
+}
+},
+{
+"bkey": "317934",
+"usable": false,
+"why": "trees"
+},
+{
+"bkey": "317936",
+"usable": true,
+"grid": null,
+"ramp": "w_ochre",
+"ramp_dE": 5.6,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
+"bkey": "317937",
+"usable": false,
+"why": "smeared"
+},
+{
 "bkey": "317938",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "317939",
+"usable": false,
+"why": "trees"
+},
+{
+"bkey": "317941",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "317942",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "317944",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "317945",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "317946",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "317947",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "317949",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "317952",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "317953",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "317954",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "317956",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "317957",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "317961",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "317962",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "317963",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "317964",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "317965",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "317966",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "317967",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "317968",
+"usable": false,
+"why": "trees"
+},
+{
+"bkey": "317969",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "317970",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "317971",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "317972",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "317973",
+"usable": false,
+"why": "trees"
+},
+{
+"bkey": "317974",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "317975",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "317976",
+"usable": false,
+"why": "trees"
+},
+{
+"bkey": "317977",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "317978",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "317979",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "317980",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "317981",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "318001",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "318003",
+"usable": false,
+"why": "trees"
+},
+{
+"bkey": "318005",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "318011",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "318013",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "318018",
+"usable": true,
+"grid": null,
+"ramp": "w_cream",
+"ramp_dE": 3.9,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
+"bkey": "318020",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "318021",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "318022",
+"usable": true,
+"grid": null,
+"ramp": "w_cream",
+"ramp_dE": 4.6,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
+"bkey": "318023",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "318029",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "318030",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "318031",
+"usable": false,
+"why": "trees"
+},
+{
+"bkey": "318032",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "318033",
+"usable": false,
+"why": "wrong_outline"
+},
+{
+"bkey": "318035",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "318036",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "318037",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "318038",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "318039",
+"usable": false,
+"why": "trees"
+},
+{
+"bkey": "318040",
+"usable": true,
+"grid": {
+"z0": 3.27,
+"bay": 2.12,
+"win": 1.06,
+"win_share": 0.5,
+"floor": 2.4,
+"sill": 0.7,
+"wh": 1.25,
+"ground": 0.0
+},
+"ramp": "w_white",
+"ramp_dE": 6.2,
+"why": "grid",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.6,
+"bays": 0.5,
+"readable": 0.7,
+"attic": 0.4,
+"window": 0.5,
+"ground": 0.4,
+"shutters": 0.6,
+"balconies": 0.5,
+"material": 0.7,
+"sign": 0.8,
+"wall_colour": 0.7,
+"sign_colour": 0.8
+}
+},
+{
+"bkey": "318042",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "318043",
+"usable": true,
+"grid": null,
+"ramp": "w_conc",
+"ramp_dE": 5.4,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
+"bkey": "318044",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "318045",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 3.2,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
+"bkey": "318048",
+"usable": false,
+"why": "trees"
+},
+{
+"bkey": "318055",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "318056",
 "usable": false,
 "why": "smeared"
 },
@@ -79683,6 +82602,11 @@
 "why": "smeared"
 },
 {
+"bkey": "3186144",
+"usable": false,
+"why": "clear"
+},
+{
 "bkey": "3186145",
 "usable": false,
 "why": "clear"
@@ -79788,6 +82712,30 @@
 "why": "smeared"
 },
 {
+"bkey": "3186179",
+"usable": true,
+"grid": null,
+"ramp": "w_cream",
+"ramp_dE": 8.2,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
 "bkey": "3186181",
 "usable": false,
 "why": "smeared"
@@ -79871,6 +82819,30 @@
 "bkey": "3186205",
 "usable": false,
 "why": "clear"
+},
+{
+"bkey": "3186207",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 2.0,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
 },
 {
 "bkey": "3186210",
@@ -80136,6 +83108,26 @@
 "why": "clear"
 },
 {
+"bkey": "3186268",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "3186269",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "3186270",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "3186271",
+"usable": false,
+"why": "clear"
+},
+{
 "bkey": "3186272",
 "usable": true,
 "grid": null,
@@ -80158,6 +83150,11 @@
 "wall_colour": 0.5,
 "sign_colour": 0.65
 }
+},
+{
+"bkey": "3186273",
+"usable": false,
+"why": "smeared"
 },
 {
 "bkey": "3186280",
@@ -80232,12 +83229,111 @@
 "why": "smeared"
 },
 {
+"bkey": "319081",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "319082",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "319083",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "319085",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "319089",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "319091",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "319093",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "319097",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "319099",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "319100",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 8.5,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
+"bkey": "319101",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "319102",
+"usable": false,
+"why": "trees"
+},
+{
+"bkey": "319104",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "319105",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "319106",
+"usable": false,
+"why": "smeared"
+},
+{
 "bkey": "319140",
 "usable": false,
 "why": "smeared"
 },
 {
 "bkey": "319141",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "319414",
 "usable": false,
 "why": "smeared"
 },
@@ -100738,6 +103834,16 @@
 "why": "clear"
 },
 {
+"bkey": "502006162",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "502006164",
+"usable": false,
+"why": "too_small"
+},
+{
 "bkey": "502006165",
 "usable": false,
 "why": "too_small"
@@ -100754,6 +103860,91 @@
 },
 {
 "bkey": "502006179",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "502006195",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "502006196",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "502006198",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "502006201",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "502006202",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "502006203",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "502006209",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "502006210",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "502006213",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "502006214",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "502006218",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "502006219",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "502006221",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "502006222",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "502006225",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "502006229",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "502006230",
 "usable": false,
 "why": "smeared"
 },
@@ -100867,6 +104058,21 @@
 "wall_colour": 0.6,
 "sign_colour": 0.7
 }
+},
+{
+"bkey": "502006268",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "502006269",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "502006270",
+"usable": false,
+"why": "wrong_outline"
 },
 {
 "bkey": "502006281",
@@ -101028,6 +104234,66 @@
 "why": "too_small"
 },
 {
+"bkey": "502006393",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "502006395",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "502006397",
+"usable": false,
+"why": "wrong_outline"
+},
+{
+"bkey": "502006398",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "502006401",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "502006405",
+"usable": false,
+"why": "trees"
+},
+{
+"bkey": "502006409",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "502006412",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "502006414",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "502006420",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "502006428",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "502006429",
+"usable": false,
+"why": "too_small"
+},
+{
 "bkey": "502006432",
 "usable": false,
 "why": "smeared"
@@ -101079,6 +104345,11 @@
 },
 {
 "bkey": "502006470",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "502006474",
 "usable": false,
 "why": "smeared"
 },
@@ -101284,6 +104555,31 @@
 "bkey": "502006565",
 "usable": false,
 "why": "smeared"
+},
+{
+"bkey": "502006573",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "502006574",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "502006575",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "502006585",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "502006589",
+"usable": false,
+"why": "too_small"
 },
 {
 "bkey": "502006595",
@@ -101514,6 +104810,21 @@
 "why": "too_small"
 },
 {
+"bkey": "502011093",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "502011094",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "502011095",
+"usable": false,
+"why": "too_small"
+},
+{
 "bkey": "502011114",
 "usable": false,
 "why": "smeared"
@@ -101522,6 +104833,11 @@
 "bkey": "502011120",
 "usable": false,
 "why": "smeared"
+},
+{
+"bkey": "502011133",
+"usable": false,
+"why": "clear"
 },
 {
 "bkey": "502011143",
@@ -101830,12 +105146,22 @@
 "why": "clear"
 },
 {
+"bkey": "502204865",
+"usable": false,
+"why": "too_small"
+},
+{
 "bkey": "502204877",
 "usable": false,
 "why": "clear"
 },
 {
 "bkey": "502204884",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "502204900",
 "usable": false,
 "why": "too_small"
 },
@@ -101922,6 +105248,21 @@
 "why": "clear"
 },
 {
+"bkey": "502204942",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "502204947",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "502204958",
+"usable": false,
+"why": "too_small"
+},
+{
 "bkey": "502204975",
 "usable": false,
 "why": "too_small"
@@ -101989,6 +105330,11 @@
 "wall_colour": 0.6,
 "sign_colour": 0.8
 }
+},
+{
+"bkey": "502205026",
+"usable": false,
+"why": "too_small"
 },
 {
 "bkey": "502205032",
@@ -102215,6 +105561,16 @@
 "bkey": "502205178",
 "usable": false,
 "why": "trees"
+},
+{
+"bkey": "502205180",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "502205181",
+"usable": false,
+"why": "too_small"
 },
 {
 "bkey": "502205183",
@@ -103540,6 +106896,11 @@
 "why": "too_small"
 },
 {
+"bkey": "502216977",
+"usable": false,
+"why": "smeared"
+},
+{
 "bkey": "502216984",
 "usable": false,
 "why": "too_small"
@@ -103629,6 +106990,31 @@
 "why": "smeared"
 },
 {
+"bkey": "502217059",
+"usable": false,
+"why": "wrong_outline"
+},
+{
+"bkey": "502217069",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "502217072",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "502217074",
+"usable": false,
+"why": "smeared"
+},
+{
+"bkey": "502217075",
+"usable": false,
+"why": "too_small"
+},
+{
 "bkey": "502217081",
 "usable": false,
 "why": "smeared"
@@ -103644,6 +107030,11 @@
 "why": "clear"
 },
 {
+"bkey": "502217086",
+"usable": false,
+"why": "too_small"
+},
+{
 "bkey": "502217088",
 "usable": false,
 "why": "too_small"
@@ -103652,6 +107043,16 @@
 "bkey": "502217089",
 "usable": false,
 "why": "smeared"
+},
+{
+"bkey": "502217096",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "502217097",
+"usable": false,
+"why": "too_small"
 },
 {
 "bkey": "502217098",
@@ -103698,9 +107099,24 @@
 }
 },
 {
+"bkey": "502217103",
+"usable": false,
+"why": "too_small"
+},
+{
 "bkey": "502217104",
 "usable": false,
 "why": "smeared"
+},
+{
+"bkey": "502217105",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "502217106",
+"usable": false,
+"why": "too_small"
 },
 {
 "bkey": "502217113",
@@ -103708,7 +107124,41 @@
 "why": "clear"
 },
 {
+"bkey": "502217120",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 7.6,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
+},
+{
 "bkey": "502217121",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "502217125",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "502217126",
 "usable": false,
 "why": "too_small"
 },
@@ -103731,6 +107181,16 @@
 "bkey": "502217151",
 "usable": false,
 "why": "too_small"
+},
+{
+"bkey": "502217158",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "502217163",
+"usable": false,
+"why": "clear"
 },
 {
 "bkey": "502217174",
@@ -103789,6 +107249,11 @@
 },
 {
 "bkey": "502217267",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "502217303",
 "usable": false,
 "why": "too_small"
 },
@@ -103929,6 +107394,11 @@
 "wall_colour": 0.65,
 "sign_colour": 0.8
 }
+},
+{
+"bkey": "502217528",
+"usable": false,
+"why": "too_small"
 },
 {
 "bkey": "502217530",
@@ -104444,6 +107914,11 @@
 "why": "clear"
 },
 {
+"bkey": "502217825",
+"usable": false,
+"why": "too_small"
+},
+{
 "bkey": "502217854",
 "usable": false,
 "why": "smeared"
@@ -104794,6 +108269,11 @@
 "wall_colour": 0.6,
 "sign_colour": 0.8
 }
+},
+{
+"bkey": "90004498",
+"usable": false,
+"why": "clear"
 },
 {
 "bkey": "9002142",
@@ -106753,6 +110233,11 @@
 "why": "smeared"
 },
 {
+"bkey": "9032611",
+"usable": false,
+"why": "clear"
+},
+{
 "bkey": "9032612",
 "usable": false,
 "why": "trees"
@@ -106761,6 +110246,30 @@
 "bkey": "9032616",
 "usable": false,
 "why": "smeared"
+},
+{
+"bkey": "9032631",
+"usable": true,
+"grid": null,
+"ramp": "w_wood",
+"ramp_dE": 8.5,
+"why": "low_conf",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.5,
+"bays": 0.4,
+"readable": 0.7,
+"attic": 0.5,
+"window": 0.5,
+"ground": 0.5,
+"shutters": 0.5,
+"balconies": 0.45,
+"material": 0.55,
+"sign": 0.75,
+"wall_colour": 0.5,
+"sign_colour": 0.75
+}
 },
 {
 "bkey": "9033441",
@@ -107972,6 +111481,11 @@
 }
 },
 {
+"bkey": "9033772",
+"usable": false,
+"why": "smeared"
+},
+{
 "bkey": "9033799",
 "usable": true,
 "grid": {
@@ -109140,6 +112654,46 @@
 "why": "clear"
 },
 {
+"bkey": "b2673090_1230322",
+"usable": false,
+"why": "wrong_outline"
+},
+{
+"bkey": "b2673134_1230370",
+"usable": false,
+"why": "wrong_outline"
+},
+{
+"bkey": "b2673203_1230377",
+"usable": false,
+"why": "wrong_outline"
+},
+{
+"bkey": "b2673256_1230486",
+"usable": false,
+"why": "too_small"
+},
+{
+"bkey": "b2673423_1229060",
+"usable": false,
+"why": "wrong_outline"
+},
+{
+"bkey": "b2673475_1226806",
+"usable": false,
+"why": "wrong_outline"
+},
+{
+"bkey": "b2673633_1228238",
+"usable": false,
+"why": "wrong_outline"
+},
+{
+"bkey": "b2673685_1228287",
+"usable": false,
+"why": "wrong_outline"
+},
+{
 "bkey": "b2673707_1226781",
 "usable": false,
 "why": "too_small"
@@ -109190,6 +112744,21 @@
 "why": "wrong_outline"
 },
 {
+"bkey": "b2674579_1229603",
+"usable": false,
+"why": "wrong_outline"
+},
+{
+"bkey": "b2674657_1229953",
+"usable": false,
+"why": "wrong_outline"
+},
+{
+"bkey": "b2674664_1229955",
+"usable": false,
+"why": "wrong_outline"
+},
+{
 "bkey": "b2674826_1223474",
 "usable": false,
 "why": "too_small"
@@ -109206,6 +112775,11 @@
 },
 {
 "bkey": "b2674936_1224206",
+"usable": false,
+"why": "wrong_outline"
+},
+{
+"bkey": "b2674951_1230181",
 "usable": false,
 "why": "wrong_outline"
 },
@@ -109255,6 +112829,21 @@
 "why": "too_small"
 },
 {
+"bkey": "b2675345_1229221",
+"usable": false,
+"why": "wrong_outline"
+},
+{
+"bkey": "b2675346_1229218",
+"usable": false,
+"why": "wrong_outline"
+},
+{
+"bkey": "b2675347_1229214",
+"usable": false,
+"why": "wrong_outline"
+},
+{
 "bkey": "b2675372_1226162",
 "usable": false,
 "why": "too_small"
@@ -109273,6 +112862,16 @@
 "bkey": "b2675392_1228902",
 "usable": false,
 "why": "smeared"
+},
+{
+"bkey": "b2675405_1229153",
+"usable": false,
+"why": "wrong_outline"
+},
+{
+"bkey": "b2675408_1229150",
+"usable": false,
+"why": "wrong_outline"
 },
 {
 "bkey": "b2675426_1228941",
