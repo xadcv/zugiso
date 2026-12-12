@@ -796,8 +796,10 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                             # floors of bays with a slab band, windows between piers (staggered, arched, blinds)
                             # and a top band, plain or glazed
                             G0 = bld_grid[bi]
+                            gw = G0[25] * bw if G0[25] > 0.0 else G0[1]   # window width: share of this face's bay, or metres
                             gfh = G0[5]
                             fh = G0[2]
+                            zr = zrel - G0[18]       # height above the ground at the building (G0[18]: ground above the solid's base)
                             if ztop < G0[11]:
                                 if G0[12] >= 0.0:
                                     ramp = int(G0[12])
@@ -805,22 +807,29 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                                     t = 2 + (1 if lam > 0.4 else 0) - (1 if shadow else 0)
                                 else:
                                     t += 1
-                            elif gfh > 0.0 and zrel < gfh:
-                                pw = bw - G0[1] if G0[1] < bw - 0.25 else 0.25
-                                if kpx > 0.5 and 0.12 < zrel < gfh - 0.35 and abs(cx) < 0.5 * (bw - pw):
+                            elif gfh > 0.0 and zr < gfh:
+                                pw = bw - gw if gw < bw - 0.25 else 0.25
+                                if kpx > 0.5 and 0.12 < zr < gfh - 0.35 and abs(cx) < 0.5 * (bw - pw):
                                     win = True
-                                    if zrel > 1.0 and h32(ib, bi % 9973, 17) < 0.35:
+                                    if zr > 1.0 and h32(ib, bi % 9973, 17) < 0.35:
                                         lit = True
+                                elif G0[22] >= 0.0:
+                                    ramp = int(G0[22])
                                 elif G0[8] >= 0.0:
                                     ramp = int(G0[8])
+                            elif zr < 0.0:
+                                # plinth below the ground line (seen where the terrain falls away)
+                                if G0[22] >= 0.0:
+                                    ramp = int(G0[22])
+                                t -= 1
                             else:
-                                zf = zrel - gfh if gfh > 0.0 else zrel
+                                zf = zr - gfh if gfh > 0.0 else zr
                                 fi = int(math.floor(zf / fh))
                                 fz = zf - fi * fh
                                 us = fu + (fi % 2) * G0[10] * bw
                                 ib2 = int(math.floor(us / bw))
                                 cx2 = us - ib2 * bw - 0.5 * bw
-                                hw = 0.5 * G0[1]
+                                hw = 0.5 * gw
                                 wtop = G0[3] + G0[4]
                                 inw = kpx > 0.5 and abs(cx2) < hw and G0[3] <= fz < wtop and ztop > 0.25
                                 if inw and G0[14] > 0.5 and ztop < fh + 0.6:
@@ -849,8 +858,24 @@ def shade(zbuf, ibuf, gx0, gy0, S_, KH_, CV, UDEN_,
                                             wramp = int(G0[15])
                                         if fz > G0[3] + 0.5 * G0[4] and h32(ib2, fi, bi % 9973) < 0.1:
                                             lit = True
+                                elif G0[19] >= 0.0 and kpx > 0.5 and G0[3] <= fz < wtop and hw <= abs(cx2) < hw + 0.45 and ztop > 0.25:
+                                    # shutters either side of the window
+                                    ramp = int(G0[19])
+                                    t = 2 if lam > 0.3 else 1
+                                elif G0[24] > 0.5 and (fz < 0.18 or abs(abs(cx2) - 0.5 * bw) < 0.14 or
+                                                       abs(abs(cx2) - (hw + 0.25)) < 0.1):
+                                    # half-timbering: sills, posts and studs beside the windows
+                                    ramp = RID_WOOD
+                                    t = 1
+                                elif G0[22] >= 0.0 and gfh <= 0.0 and zr < fh:
+                                    ramp = int(G0[22])
                                 elif G0[8] >= 0.0:
                                     ramp = int(G0[8])
+                            if G0[23] >= 0.0 and G0[20] <= zr < G0[20] + G0[21] and kpx > 0.5 and 0.6 < fu < fl - 0.6:
+                                # sign band: a field in the sign colour with lighter strokes for the lettering
+                                win = False
+                                ramp = int(G0[23])
+                                t = 4 if h32(int(fu * 2.8), int((zr - G0[20]) * 5.0), bi % 9973) < 0.32 else 1
                         elif style == 18:
                             # plain render; on the tower's west face the arms of Zug (white, a blue fess)
                             if onx < -0.6 and abs(cx) < 0.5 and 1.2 < zrel < 2.6 and kpx > 0.5:
@@ -1628,7 +1653,7 @@ WALLS_TOWER_OLD = ["w_conc", "w_white", "w_cream", "w_grey", "w_white"]
 WALLS_TOWER_NEW = ["w_white", "w_grey", "w_conc", "w_white", "w_cream"]
 
 
-GRID_N = 18
+GRID_N = 26
 
 
 def grid_row(g):
@@ -1638,12 +1663,17 @@ def grid_row(g):
     glass, 2 glass with closed panels or blinds: closed ramp, closed_frac, 3 a checker of glass and closed ramps
     without windows), stagger (fraction of a bay, every
     other floor), top (band under the roof edge) with top_ramp and top_glass, arch (round heads on the top floor),
-    glass (window ramp)."""
+    glass (window ramp); z0 (ground line above the solid's base), shutter (ramp), sign_z, sign_h and sign (a sign
+    band: height above ground, size, ramp), ground_ramp (ground storey and plinth), timber (half-timbering), win_share (window width as a share
+    of the face's bay; overrides win when > 0, since the kernel fits a whole number of bays to each face)."""
     rid = lambda n: float(RAMP_ID[n]) if n else -1.0
     return np.array([g["bay"], g["win"], g["floor"], g.get("sill", 0.0), g.get("wh", g["floor"]), g.get("ground", 0.0),
                      g.get("band", 0.0), rid(g.get("band_ramp")), rid(g.get("pier_ramp")), g.get("mode", 0),
                      g.get("stagger", 0.0), g.get("top", 0.0), rid(g.get("top_ramp")), 1.0 if g.get("top_glass") else 0.0,
-                     1.0 if g.get("arch") else 0.0, rid(g.get("glass")), rid(g.get("closed")), g.get("closed_frac", 0.42)],
+                     1.0 if g.get("arch") else 0.0, rid(g.get("glass")), rid(g.get("closed")), g.get("closed_frac", 0.42),
+                     g.get("z0", 0.0), rid(g.get("shutter")), g.get("sign_z", 0.0), g.get("sign_h", 0.0),
+                     rid(g.get("ground_ramp")), rid(g.get("sign")), 1.0 if g.get("timber") else 0.0,
+                     g.get("win_share", 0.0)],
                     np.float64)
 
 
@@ -1784,6 +1814,7 @@ class World:
         for i, b in enumerate(info):
             if b["egid"] in sites.GRID:
                 self.bld_grid[i] = grid_row(sites.GRID[b["egid"]])
+        self.apply_g3dt(d)
         self.bmin = d["bmin"].astype(np.float64)
         self.bmax = d["bmax"].astype(np.float64)
         surf_ramp = np.load(WORK / "surf_ramp.npy").astype(np.int32)
@@ -1954,6 +1985,33 @@ class World:
         c = int((a + E0 - GX0) / 2)
         r = int((GY0 - (b + N0)) / 2)
         return float(self.dtm[r, c])
+
+    def apply_g3dt(self, d):
+        """Measured facades (pipeline/facades_g3dt.json, from the Google 3D Tiles pass), with ZUG_G3DT=1 only.
+        Records are keyed by building key (EGID, or b<E>_<N> for a solid without one); a usable record sets the
+        solid's facade style 31 and its grid row when it has a grid, and its wall ramp. Hand-made facades are
+        skipped."""
+        f = Path(__file__).resolve().parent / "facades_g3dt.json"
+        if os.environ.get("ZUG_G3DT") != "1" or not f.exists():
+            return
+        recs = {r["bkey"]: r for r in json.loads(f.read_text())["records"] if r.get("usable")}
+        c = 0.5 * (d["bmin"][:, :2] + d["bmax"][:, :2]) + [E0, N0]
+        hand = set(LANDMARK) | set(sites.LANDMARK) | set(sites.GRID) | set(sites.WALL_RAMP) | set(sites.FASCIA) | set(FASCIA)
+        hand |= {ARENA_EGID, UPTOWN_EGID} | GLASS_TOWERS     # bespoke styles in facade_style()
+        n = 0
+        for i, b in enumerate(self.info):
+            e = b["egid"]
+            k = str(e) if e and e < 900000000 else f"b{int(round(c[i, 0]))}_{int(round(c[i, 1]))}"
+            r = recs.get(k)
+            if r is None or e in hand or e >= 900000000:
+                continue
+            if r.get("grid"):
+                self.bld_style[i] = 31
+                self.bld_grid[i] = grid_row(r["grid"])
+            if r.get("ramp"):
+                self.bld_wall[i] = RAMP_ID[r["ramp"]]
+            n += 1
+        print("facades_g3dt:", n, "buildings", flush=True)
 
     def add_part(self, faces, style, wall, roof, mesh=False, noink=False, grid=None):
         """Append a hand-modelled part as its own pseudo-building: faces are (kind, planar polygon in local
