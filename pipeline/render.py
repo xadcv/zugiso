@@ -1828,8 +1828,10 @@ class World:
                    else np.zeros((1, 1), np.uint8))
         # landmarks: Zytturm's blue-and-white glazed tile roof (EGID 191781411)
         egids = np.array([b["egid"] for b in info])
-        for egid, ramp, zmin, zmax in ROOF_RAMP + self.g3dt_roof:
-            for bi in np.nonzero(egids == egid)[0]:
+        roofs = [(np.nonzero(egids == egid)[0], ramp, zmin, zmax) for egid, ramp, zmin, zmax in ROOF_RAMP]
+        roofs += [([bi], ramp, zmin, zmax) for bi, ramp, zmin, zmax in self.g3dt_roof]   # by building index
+        for bis, ramp, zmin, zmax in roofs:
+            for bi in bis:
                 rt = np.nonzero((self.b_bld == bi) & (self.b_kind == 0))[0]
                 zt = self.bv[self.bt[rt]][:, :, 2].mean(1)
                 rt = rt[(zt > zmin) & (zt <= zmax)]
@@ -2015,7 +2017,7 @@ class World:
             if r.get("style") is not None:
                 self.bld_style[i] = int(r["style"])
             for ramp, z0, z1 in r.get("roof") or ():
-                self.g3dt_roof.append((e, ramp, -1e9 if z0 is None else z0, 1e9 if z1 is None else z1))
+                self.g3dt_roof.append((i, ramp, -1e9 if z0 is None else z0, 1e9 if z1 is None else z1))
             n += 1
         print("facades_g3dt:", n, "buildings", flush=True)
 
