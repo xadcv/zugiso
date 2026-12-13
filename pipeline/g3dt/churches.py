@@ -281,8 +281,8 @@ def cmp_sheets(run, tag):
         a0, b0 = max(mx0, 0), max(my0, 0)
         a1, b1 = min(mx1, CW), min(my1, CW)
         new[b0 - my0:b1 - my0, a0 - mx0:a1 - mx0] = img[b0:b1, a0:a1]
-        new = np.repeat(np.repeat(new, SC, 0), SC, 1)
-        old = np.asarray(Image.open(src / f"old_{n}.png"))
+        new = np.repeat(np.repeat(new, SC, 0), SC, 1)[: y1 - y0, : x1 - x0]   # as old_crop is cut in site_crop
+        old = np.asarray(Image.open(src / f"old_{n}.png").convert("RGB"))
         if old.shape[:2] == new.shape[:2] and (old == new).all():
             continue                                    # unchanged
         R = Image.open(src / f"ref_{n}.png")
