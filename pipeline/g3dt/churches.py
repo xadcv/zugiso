@@ -62,8 +62,11 @@ def z_split(d, i, tower=False):
         return float(zc.min()) - 0.01
     allv = V[T[np.nonzero(B == i)[0]]].reshape(-1, 3).astype(np.float64)
     tip = allv[np.argmax(allv[:, 2]), :2]
-    far = np.hypot(*(P[:, :, :2].mean(1) - tip).T) > TIP_R
-    return float(zc[far].max()) + 0.05 if far.any() else float(zc.max()) + 0.05
+    # nave ridge: the highest roof vertex more than TIP_R in plan from the tip; every nave triangle lies at or
+    # below it, so its mean z does too (a mean-z split cut into the nave next to a ridge turret)
+    pv = P.reshape(-1, 3)
+    far = np.hypot(*(pv[:, :2] - tip).T) > TIP_R
+    return float(pv[far, 2].max()) + 0.05 if far.any() else float(zc.max()) + 0.05
 
 
 def _lab(rgb):
