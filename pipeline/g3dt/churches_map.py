@@ -43,6 +43,9 @@ def build(run, model, verdicts=None):
         if r["building_ok"] == "no":
             log.append((n, t["title"], "outline is not a church: " + r["kind"]))
             continue
+        if r["building_ok"] == "unsure" and r["conf"] == "low":
+            log.append((n, t["title"], "building not seen clearly (unsure, low confidence)"))
+            continue
         if verdicts is not None and verdicts.get(n) == "old":
             log.append((n, t["title"], "old render kept (old-vs-new check)"))
             continue
@@ -90,7 +93,7 @@ def write(recs):
     doc = json.loads(f.read_text())
     keys = {r["bkey"] for r in recs}
     doc["records"] = [r for r in doc["records"] if r["bkey"] not in keys] + recs
-    f.write_text(json.dumps(doc, indent=1, ensure_ascii=False))
+    f.write_text(json.dumps(doc, indent=0, ensure_ascii=False))
 
 
 if __name__ == "__main__":
