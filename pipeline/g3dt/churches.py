@@ -13,7 +13,7 @@ For each target solid, from its reference chunk (ref.py):
     uv run --no-project python -I g3dt/churches.py sheets RUN                  # crops + contact sheets, map in Python
     uv run --no-project python -I g3dt/churches.py prompt RUN MODEL
     uv run --no-project python -I g3dt/churches.py ingest RUN MODEL
-    uv run --no-project python -I g3dt/churches.py cmp_sheets RUN TAG          # R | A | B: Google, old map, new render/TAG
+    uv run --no-project python -I g3dt/churches.py cmp_sheets RUN SRC:TAG      # R | A | B: Google, old map, new render/TAG; SRC = run with the site crops
     uv run --no-project python -I g3dt/churches.py cmp_prompt RUN MODEL
     uv run --no-project python -I g3dt/churches.py cmp_ingest RUN MODEL        # verdicts.json {site: new|old|same}
 
@@ -262,6 +262,8 @@ def cmp_sheets(run, tag):
     import sheets as SH
     from ref import CW
     rd = G.GW / "vision" / run
+    if ":" not in tag:
+        sys.exit("cmp_sheets RUN SRC:TAG -- SRC is the run with the site crops (e.g. kp1:kp2)")
     src = G.GW / "vision" / tag.split(":")[0]          # the run whose site crops and boxes to use
     tag = tag.split(":")[-1]
     rd.mkdir(parents=True, exist_ok=True)

@@ -11,7 +11,9 @@ Per site whose red outline the vision model confirms as a church, chapel or conv
     vision categories; "other" falls back to the measured Google roof ramp when within dE 12. A solid tagged
     "Sakraler Turm" takes the tower roof throughout.
 Each record replaces the facade pass's record for the same building key (grid dropped: a church gets no office
-grid). With --verdicts, a site is written only where the old-vs-new check said new or same.
+grid). With --verdicts, a site is dropped where the check said old; a site with no verdict (its render was identical
+to today's map, so nothing was compared) is written. Known limit: z_split takes the highest roof vertex more than
+TIP_R from the tip as the nave ridge; on a short nave that vertex can be an eave corner, and twin spires defeat it.
 """
 import json
 import sys
