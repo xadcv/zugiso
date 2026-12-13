@@ -30277,11 +30277,6 @@
 "why": "smeared"
 },
 {
-"bkey": "191345050",
-"usable": false,
-"why": "smeared"
-},
-{
 "bkey": "191345150",
 "usable": false,
 "why": "clear"
@@ -31318,30 +31313,6 @@
 "sign_colour": 0.8
 },
 "check": "same"
-},
-{
-"bkey": "191466153",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 6.4,
-"why": "low_conf",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.4,
-"readable": 0.8,
-"attic": 0.6,
-"window": 0.5,
-"ground": 0.5,
-"shutters": 0.6,
-"balconies": 0.6,
-"material": 0.6,
-"sign": 0.8,
-"wall_colour": 0.7,
-"sign_colour": 0.8
-}
 },
 {
 "bkey": "191471551",
@@ -32404,11 +32375,6 @@
 "bkey": "191637797",
 "usable": false,
 "why": "smeared"
-},
-{
-"bkey": "191637851",
-"usable": false,
-"why": "clear"
 },
 {
 "bkey": "191638012",
@@ -34403,11 +34369,6 @@
 "bkey": "191719778",
 "usable": false,
 "why": "too_small"
-},
-{
-"bkey": "191719782",
-"usable": false,
-"why": "clear"
 },
 {
 "bkey": "191719783",
@@ -36452,11 +36413,6 @@
 "why": "clear"
 },
 {
-"bkey": "191774976",
-"usable": false,
-"why": "clear"
-},
-{
 "bkey": "191775303",
 "usable": true,
 "grid": null,
@@ -36831,35 +36787,6 @@
 "why": "clear"
 },
 {
-"bkey": "191780963",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 7.6,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.5,
-"bays": 0.4,
-"readable": 0.6,
-"attic": 0.6,
-"window": 0.5,
-"ground": 0.6,
-"shutters": 0.6,
-"balconies": 0.6,
-"material": 0.7,
-"sign": 0.8,
-"wall_colour": 0.7,
-"sign_colour": 0.8
-}
-},
-{
-"bkey": "191780964",
-"usable": false,
-"why": "clear"
-},
-{
 "bkey": "191780965",
 "usable": false,
 "why": "too_small"
@@ -37046,46 +36973,6 @@
 "bkey": "191783463",
 "usable": false,
 "why": "too_small"
-},
-{
-"bkey": "191783464",
-"usable": true,
-"grid": {
-"z0": 3.73,
-"bay": 8.0,
-"win": 1.6,
-"win_share": 0.2,
-"floor": 4.8,
-"sill": 0.9,
-"wh": 2.5,
-"ground": 0.0,
-"ground_ramp": "w_conc"
-},
-"ramp": "w_stone",
-"ramp_dE": 4.0,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.5,
-"bays": 0.5,
-"readable": 0.7,
-"attic": 0.6,
-"window": 0.6,
-"ground": 0.6,
-"shutters": 0.6,
-"balconies": 0.6,
-"material": 0.6,
-"sign": 0.8,
-"wall_colour": 0.6,
-"sign_colour": 0.8
-},
-"check": "same"
-},
-{
-"bkey": "191784755",
-"usable": false,
-"why": "clear"
 },
 {
 "bkey": "191784812",
@@ -39818,54 +39705,6 @@
 "why": "too_small"
 },
 {
-"bkey": "191934615",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 7.9,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.4,
-"bays": 0.3,
-"readable": 0.6,
-"attic": 0.4,
-"window": 0.4,
-"ground": 0.3,
-"shutters": 0.5,
-"balconies": 0.6,
-"material": 0.5,
-"sign": 0.7,
-"wall_colour": 0.7,
-"sign_colour": 0.7
-}
-},
-{
-"bkey": "191934617",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 8.0,
-"why": "unreadable",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.5,
-"bays": 0.4,
-"readable": 0.6,
-"attic": 0.6,
-"window": 0.4,
-"ground": 0.4,
-"shutters": 0.6,
-"balconies": 0.7,
-"material": 0.7,
-"sign": 0.8,
-"wall_colour": 0.7,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "191934622",
 "usable": false,
 "why": "too_small"
@@ -41381,11 +41220,6 @@
 "bkey": "191988854",
 "usable": false,
 "why": "too_small"
-},
-{
-"bkey": "191988877",
-"usable": false,
-"why": "smeared"
 },
 {
 "bkey": "191988954",
@@ -85679,11 +85513,6 @@
 "why": "too_small"
 },
 {
-"bkey": "319753",
-"usable": false,
-"why": "smeared"
-},
-{
 "bkey": "319755",
 "usable": false,
 "why": "smeared"
@@ -88333,11 +88162,6 @@
 "why": "clear"
 },
 {
-"bkey": "320172",
-"usable": false,
-"why": "clear"
-},
-{
 "bkey": "320173",
 "usable": true,
 "grid": {
@@ -89142,11 +88966,6 @@
 },
 {
 "bkey": "320354",
-"usable": false,
-"why": "clear"
-},
-{
-"bkey": "320355",
 "usable": false,
 "why": "clear"
 },
@@ -105407,30 +105226,6 @@
 "check": "same"
 },
 {
-"bkey": "502006237",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 6.0,
-"why": "low_conf",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.5,
-"bays": 0.4,
-"readable": 0.7,
-"attic": 0.6,
-"window": 0.4,
-"ground": 0.5,
-"shutters": 0.6,
-"balconies": 0.7,
-"material": 0.7,
-"sign": 0.8,
-"wall_colour": 0.8,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "502006238",
 "usable": false,
 "why": "smeared"
@@ -105449,40 +105244,6 @@
 "bkey": "502006260",
 "usable": false,
 "why": "smeared"
-},
-{
-"bkey": "502006263",
-"usable": true,
-"grid": {
-"z0": 2.94,
-"bay": 2.63,
-"win": 1.32,
-"win_share": 0.5,
-"floor": 4.8,
-"sill": 0.9,
-"wh": 2.5,
-"ground": 0.0
-},
-"ramp": "w_white",
-"ramp_dE": 5.8,
-"why": "grid",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.7,
-"bays": 0.5,
-"readable": 0.8,
-"attic": 0.6,
-"window": 0.4,
-"ground": 0.5,
-"shutters": 0.5,
-"balconies": 0.5,
-"material": 0.6,
-"sign": 0.7,
-"wall_colour": 0.6,
-"sign_colour": 0.7
-},
-"check": "same"
 },
 {
 "bkey": "502006268",
@@ -107090,35 +106851,6 @@
 "why": "too_small"
 },
 {
-"bkey": "502205261",
-"usable": false,
-"why": "clear"
-},
-{
-"bkey": "502205262",
-"usable": true,
-"grid": null,
-"ramp": "w_white",
-"ramp_dE": 1.8,
-"why": "low_conf",
-"source": "sonnet",
-"copyright": "Google",
-"conf": {
-"storeys": 0.6,
-"bays": 0.3,
-"readable": 0.7,
-"attic": 0.6,
-"window": 0.5,
-"ground": 0.4,
-"shutters": 0.5,
-"balconies": 0.7,
-"material": 0.6,
-"sign": 0.8,
-"wall_colour": 0.7,
-"sign_colour": 0.8
-}
-},
-{
 "bkey": "502205264",
 "usable": false,
 "why": "smeared"
@@ -107266,11 +106998,6 @@
 "bkey": "502205359",
 "usable": false,
 "why": "too_small"
-},
-{
-"bkey": "502205362",
-"usable": false,
-"why": "smeared"
 },
 {
 "bkey": "502205363",
@@ -115212,6 +114939,1027 @@
 "bkey": "b2688641_1228452",
 "usable": false,
 "why": "too_small"
+},
+{
+"bkey": "191637851",
+"usable": true,
+"src": "kulturpunkte",
+"site": 0,
+"grid": null,
+"ramp": "w_white",
+"style": 7,
+"roof": [
+[
+"r_red",
+null,
+716.32
+],
+[
+"r_slate",
+716.32,
+null
+]
+],
+"vision": {
+"kind": "church",
+"walls": "white",
+"nave_roof": "red_tiles",
+"tower": "attached",
+"tower_roof_shape": "needle",
+"tower_roof": "slate_grey",
+"windows": "round_arch",
+"era": "before_1900",
+"conf": "high"
+}
+},
+{
+"bkey": "502206353",
+"usable": true,
+"src": "kulturpunkte",
+"site": 1,
+"grid": null,
+"ramp": "w_white",
+"style": 7,
+"roof": [
+[
+"r_maroon",
+null,
+696.37
+]
+],
+"vision": {
+"kind": "chapel",
+"walls": "white",
+"nave_roof": "dark_tiles",
+"tower": "none",
+"tower_roof_shape": "none",
+"tower_roof": "none",
+"windows": "not_visible",
+"era": "before_1900",
+"conf": "low"
+}
+},
+{
+"bkey": "191934617",
+"usable": true,
+"src": "kulturpunkte",
+"site": 2,
+"grid": null,
+"ramp": "w_white",
+"style": 7,
+"roof": [
+[
+"r_red",
+null,
+448.22
+]
+],
+"vision": {
+"kind": "church",
+"walls": "white",
+"nave_roof": "red_tiles",
+"tower": "none",
+"tower_roof_shape": "none",
+"tower_roof": "none",
+"windows": "round_arch",
+"era": "before_1900",
+"conf": "med"
+}
+},
+{
+"bkey": "191934615",
+"usable": true,
+"src": "kulturpunkte",
+"site": 4,
+"grid": null,
+"ramp": "w_cream",
+"style": 7,
+"roof": [
+[
+"r_red",
+null,
+458.19
+],
+[
+"r_copper",
+458.19,
+null
+]
+],
+"vision": {
+"kind": "church",
+"walls": "cream",
+"nave_roof": "red_tiles",
+"tower": "attached",
+"tower_roof_shape": "onion",
+"tower_roof": "copper_green",
+"windows": "round_arch",
+"era": "1900_1950",
+"conf": "high"
+}
+},
+{
+"bkey": "191345050",
+"usable": true,
+"src": "kulturpunkte",
+"site": 5,
+"grid": null,
+"ramp": "w_conc",
+"roof": [
+[
+"r_slate",
+null,
+462.43
+]
+],
+"vision": {
+"kind": "modern_church",
+"walls": "concrete",
+"nave_roof": "metal_grey",
+"tower": "none",
+"tower_roof_shape": "none",
+"tower_roof": "none",
+"windows": "modern",
+"era": "after_1950",
+"conf": "high"
+}
+},
+{
+"bkey": "502206277",
+"usable": true,
+"src": "kulturpunkte",
+"site": 6,
+"grid": null,
+"ramp": "w_white",
+"style": 7,
+"roof": [
+[
+"r_slate",
+null,
+465.38
+],
+[
+"r_slate",
+465.38,
+null
+]
+],
+"vision": {
+"kind": "church",
+"walls": "white",
+"nave_roof": "slate_grey",
+"tower": "attached",
+"tower_roof_shape": "needle",
+"tower_roof": "slate_grey",
+"windows": "pointed_arch",
+"era": "before_1900",
+"conf": "med"
+}
+},
+{
+"bkey": "502206303",
+"usable": true,
+"src": "kulturpunkte",
+"site": 7,
+"grid": null,
+"ramp": "w_white",
+"style": 7,
+"roof": [
+[
+"r_red",
+null,
+457.1
+],
+[
+"r_slate",
+457.1,
+null
+]
+],
+"vision": {
+"kind": "chapel",
+"walls": "white",
+"nave_roof": "red_tiles",
+"tower": "ridge_turret",
+"tower_roof_shape": "needle",
+"tower_roof": "dark",
+"windows": "round_arch",
+"era": "before_1900",
+"conf": "med"
+}
+},
+{
+"bkey": "502205362",
+"usable": true,
+"src": "kulturpunkte",
+"site": 8,
+"grid": null,
+"ramp": "w_white",
+"style": 7,
+"roof": [
+[
+"r_red",
+null,
+435.78
+],
+[
+"r_red",
+435.78,
+null
+]
+],
+"vision": {
+"kind": "chapel",
+"walls": "white",
+"nave_roof": "red_tiles",
+"tower": "ridge_turret",
+"tower_roof_shape": "needle",
+"tower_roof": "red_tiles",
+"windows": "not_visible",
+"era": "before_1900",
+"conf": "low"
+}
+},
+{
+"bkey": "502217644",
+"usable": true,
+"src": "kulturpunkte",
+"site": 11,
+"grid": null,
+"ramp": "w_white",
+"style": 7,
+"roof": [
+[
+"r_red",
+null,
+438.68
+],
+[
+"r_red",
+438.68,
+null
+]
+],
+"vision": {
+"kind": "church",
+"walls": "white",
+"nave_roof": "red_tiles",
+"tower": "attached",
+"tower_roof_shape": "needle",
+"tower_roof": "red_tiles",
+"windows": "round_arch",
+"era": "before_1900",
+"conf": "med"
+}
+},
+{
+"bkey": "502006237",
+"usable": true,
+"src": "kulturpunkte",
+"site": 14,
+"grid": null,
+"ramp": "w_white",
+"style": 7,
+"roof": [
+[
+"r_red",
+null,
+463.81
+],
+[
+"r_red",
+463.81,
+null
+]
+],
+"vision": {
+"kind": "church",
+"walls": "white",
+"nave_roof": "red_tiles",
+"tower": "attached",
+"tower_roof_shape": "pyramid",
+"tower_roof": "red_tiles",
+"windows": "round_arch",
+"era": "before_1900",
+"conf": "high"
+}
+},
+{
+"bkey": "502006263",
+"usable": true,
+"src": "kulturpunkte",
+"site": 15,
+"grid": null,
+"ramp": "w_white",
+"style": 7,
+"roof": [
+[
+"r_red",
+null,
+455.48
+],
+[
+"r_red",
+455.48,
+null
+]
+],
+"vision": {
+"kind": "chapel",
+"walls": "white",
+"nave_roof": "red_tiles",
+"tower": "ridge_turret",
+"tower_roof_shape": "needle",
+"tower_roof": "red_tiles",
+"windows": "round_arch",
+"era": "before_1900",
+"conf": "high"
+}
+},
+{
+"bkey": "191348891",
+"usable": true,
+"src": "kulturpunkte",
+"site": 18,
+"grid": null,
+"ramp": "w_grey",
+"roof": [
+[
+"r_brown",
+null,
+826.48
+],
+[
+"r_slate",
+826.48,
+null
+]
+],
+"vision": {
+"kind": "church",
+"walls": "grey_render",
+"nave_roof": "brown_tiles",
+"tower": "attached",
+"tower_roof_shape": "needle",
+"tower_roof": "slate_grey",
+"windows": "pointed_arch",
+"era": "after_1950",
+"conf": "low"
+}
+},
+{
+"bkey": "191176013",
+"usable": true,
+"src": "kulturpunkte",
+"site": 20,
+"grid": null,
+"ramp": "w_white",
+"style": 7,
+"roof": [
+[
+"r_red",
+null,
+920.21
+],
+[
+"r_slate",
+920.21,
+null
+]
+],
+"vision": {
+"kind": "church",
+"walls": "white",
+"nave_roof": "red_tiles",
+"tower": "ridge_turret",
+"tower_roof_shape": "needle",
+"tower_roof": "dark",
+"windows": "round_arch",
+"era": "before_1900",
+"conf": "med"
+}
+},
+{
+"bkey": "191719849",
+"usable": true,
+"src": "kulturpunkte",
+"site": 21,
+"grid": null,
+"ramp": "w_white",
+"style": 7,
+"roof": [
+[
+"r_brown",
+null,
+657.77
+]
+],
+"vision": {
+"kind": "chapel",
+"walls": "white",
+"nave_roof": "brown_tiles",
+"tower": "none",
+"tower_roof_shape": "none",
+"tower_roof": "none",
+"windows": "small_rect",
+"era": "before_1900",
+"conf": "med"
+}
+},
+{
+"bkey": "191719782",
+"usable": true,
+"src": "kulturpunkte",
+"site": 22,
+"grid": null,
+"ramp": "w_white",
+"style": 7,
+"roof": [
+[
+"r_red",
+null,
+678.76
+],
+[
+"r_slate",
+678.76,
+null
+]
+],
+"vision": {
+"kind": "church",
+"walls": "white",
+"nave_roof": "red_tiles",
+"tower": "attached",
+"tower_roof_shape": "needle",
+"tower_roof": "slate_grey",
+"windows": "pointed_arch",
+"era": "before_1900",
+"conf": "high"
+}
+},
+{
+"bkey": "191653551",
+"usable": true,
+"src": "kulturpunkte",
+"site": 25,
+"grid": null,
+"ramp": "w_cream",
+"style": 7,
+"roof": [
+[
+"r_brown",
+null,
+756.01
+],
+[
+"r_brown",
+756.01,
+null
+]
+],
+"vision": {
+"kind": "church",
+"walls": "cream",
+"nave_roof": "brown_tiles",
+"tower": "attached",
+"tower_roof_shape": "needle",
+"tower_roof": "brown_tiles",
+"windows": "round_arch",
+"era": "before_1900",
+"conf": "low"
+}
+},
+{
+"bkey": "191780964",
+"usable": true,
+"src": "kulturpunkte",
+"site": 28,
+"grid": null,
+"ramp": "w_white",
+"style": 7,
+"roof": [
+[
+"r_red",
+null,
+427.08
+],
+[
+"r_red",
+427.08,
+null
+]
+],
+"vision": {
+"kind": "church",
+"walls": "white",
+"nave_roof": "red_tiles",
+"tower": "ridge_turret",
+"tower_roof_shape": "pyramid",
+"tower_roof": "red_tiles",
+"windows": "round_arch",
+"era": "before_1900",
+"conf": "med"
+}
+},
+{
+"bkey": "191988877",
+"usable": true,
+"src": "kulturpunkte",
+"site": 29,
+"grid": null,
+"ramp": "w_conc",
+"vision": {
+"kind": "modern_church",
+"walls": "concrete",
+"nave_roof": "brown_tiles",
+"tower": "none",
+"tower_roof_shape": "none",
+"tower_roof": "none",
+"windows": "modern",
+"era": "after_1950",
+"conf": "med"
+}
+},
+{
+"bkey": "319753",
+"usable": true,
+"src": "kulturpunkte",
+"site": 29,
+"grid": null,
+"ramp": "w_conc",
+"roof": [
+[
+"r_brown",
+null,
+430.5
+]
+],
+"vision": {
+"kind": "modern_church",
+"walls": "concrete",
+"nave_roof": "brown_tiles",
+"tower": "none",
+"tower_roof_shape": "none",
+"tower_roof": "none",
+"windows": "modern",
+"era": "after_1950",
+"conf": "med"
+}
+},
+{
+"bkey": "502205261",
+"usable": true,
+"src": "kulturpunkte",
+"site": 31,
+"grid": null,
+"ramp": "w_white",
+"style": 7,
+"roof": [
+[
+"r_maroon",
+null,
+445.55
+]
+],
+"vision": {
+"kind": "chapel",
+"walls": "white",
+"nave_roof": "dark_tiles",
+"tower": "none",
+"tower_roof_shape": "none",
+"tower_roof": "none",
+"windows": "small_rect",
+"era": "before_1900",
+"conf": "med"
+}
+},
+{
+"bkey": "502205262",
+"usable": true,
+"src": "kulturpunkte",
+"site": 32,
+"grid": null,
+"ramp": "w_white",
+"style": 7,
+"roof": [
+[
+"r_red",
+null,
+453.82
+],
+[
+"r_red",
+453.82,
+null
+]
+],
+"vision": {
+"kind": "church",
+"walls": "white",
+"nave_roof": "red_tiles",
+"tower": "ridge_turret",
+"tower_roof_shape": "pyramid",
+"tower_roof": "red_tiles",
+"windows": "round_arch",
+"era": "before_1900",
+"conf": "high"
+}
+},
+{
+"bkey": "502204968",
+"usable": true,
+"src": "kulturpunkte",
+"site": 33,
+"grid": null,
+"ramp": "w_stone",
+"style": 7,
+"roof": [
+[
+"r_brown",
+null,
+454.64
+],
+[
+"r_slate",
+454.64,
+null
+]
+],
+"vision": {
+"kind": "church",
+"walls": "grey_stone",
+"nave_roof": "brown_tiles",
+"tower": "attached",
+"tower_roof_shape": "pyramid",
+"tower_roof": "slate_grey",
+"windows": "round_arch",
+"era": "1900_1950",
+"conf": "high"
+}
+},
+{
+"bkey": "191466153",
+"usable": true,
+"src": "kulturpunkte",
+"site": 34,
+"grid": null,
+"ramp": "w_white",
+"vision": {
+"kind": "modern_church",
+"walls": "white",
+"nave_roof": "flat",
+"tower": "none",
+"tower_roof_shape": "none",
+"tower_roof": "none",
+"windows": "modern",
+"era": "after_1950",
+"conf": "med"
+}
+},
+{
+"bkey": "320172",
+"usable": true,
+"src": "kulturpunkte",
+"site": 36,
+"grid": null,
+"ramp": "w_cream",
+"style": 1,
+"roof": [
+[
+"r_red",
+null,
+495.3
+],
+[
+"r_red",
+495.3,
+null
+]
+],
+"vision": {
+"kind": "convent_or_house",
+"walls": "cream",
+"nave_roof": "red_tiles",
+"tower": "ridge_turret",
+"tower_roof_shape": "needle",
+"tower_roof": "red_tiles",
+"windows": "small_rect",
+"era": "before_1900",
+"conf": "low"
+}
+},
+{
+"bkey": "320355",
+"usable": true,
+"src": "kulturpunkte",
+"site": 37,
+"grid": null,
+"ramp": "w_cream",
+"style": 7,
+"roof": [
+[
+"r_slate",
+null,
+452.08
+],
+[
+"r_red",
+452.08,
+null
+]
+],
+"vision": {
+"kind": "church",
+"walls": "cream",
+"nave_roof": "slate_grey",
+"tower": "ridge_turret",
+"tower_roof_shape": "needle",
+"tower_roof": "red_tiles",
+"windows": "round_arch",
+"era": "1900_1950",
+"conf": "med"
+}
+},
+{
+"bkey": "321793",
+"usable": true,
+"src": "kulturpunkte",
+"site": 38,
+"grid": null,
+"ramp": "w_conc",
+"roof": [
+[
+"r_slate",
+null,
+433.22
+]
+],
+"vision": {
+"kind": "modern_church",
+"walls": "concrete",
+"nave_roof": "metal_grey",
+"tower": "none",
+"tower_roof_shape": "none",
+"tower_roof": "none",
+"windows": "modern",
+"era": "after_1950",
+"conf": "high"
+}
+},
+{
+"bkey": "191783464",
+"usable": true,
+"src": "kulturpunkte",
+"site": 39,
+"grid": null,
+"ramp": "w_stone",
+"style": 7,
+"roof": [
+[
+"r_red",
+null,
+486.63
+],
+[
+"r_red",
+486.63,
+null
+]
+],
+"vision": {
+"kind": "church",
+"walls": "grey_stone",
+"nave_roof": "red_tiles",
+"tower": "attached",
+"tower_roof_shape": "needle",
+"tower_roof": "red_tiles",
+"windows": "pointed_arch",
+"era": "before_1900",
+"conf": "high"
+}
+},
+{
+"bkey": "191784755",
+"usable": true,
+"src": "kulturpunkte",
+"site": 42,
+"grid": null,
+"ramp": "w_white",
+"style": 7,
+"roof": [
+[
+"r_red",
+null,
+462.7
+],
+[
+"r_slate",
+462.7,
+null
+]
+],
+"vision": {
+"kind": "chapel",
+"walls": "white",
+"nave_roof": "red_tiles",
+"tower": "ridge_turret",
+"tower_roof_shape": "needle",
+"tower_roof": "slate_grey",
+"windows": "small_rect",
+"era": "before_1900",
+"conf": "med"
+}
+},
+{
+"bkey": "191780963",
+"usable": true,
+"src": "kulturpunkte",
+"site": 43,
+"grid": null,
+"ramp": "w_white",
+"style": 7,
+"roof": [
+[
+"r_maroon",
+null,
+425.81
+],
+[
+"r_slate",
+425.81,
+null
+]
+],
+"vision": {
+"kind": "chapel",
+"walls": "white",
+"nave_roof": "dark_tiles",
+"tower": "ridge_turret",
+"tower_roof_shape": "needle",
+"tower_roof": "slate_grey",
+"windows": "small_rect",
+"era": "before_1900",
+"conf": "high"
+}
+},
+{
+"bkey": "191774976",
+"usable": true,
+"src": "kulturpunkte",
+"site": 44,
+"grid": null,
+"ramp": "w_white",
+"style": 7,
+"roof": [
+[
+"r_red",
+null,
+591.86
+],
+[
+"r_red",
+591.86,
+null
+]
+],
+"vision": {
+"kind": "chapel",
+"walls": "white",
+"nave_roof": "red_tiles",
+"tower": "ridge_turret",
+"tower_roof_shape": "needle",
+"tower_roof": "red_tiles",
+"windows": "round_arch",
+"era": "before_1900",
+"conf": "high"
+}
+},
+{
+"bkey": "191901772",
+"usable": true,
+"src": "kulturpunkte",
+"site": 49,
+"grid": null,
+"ramp": "w_white",
+"style": 7,
+"roof": [
+[
+"r_slate",
+null,
+749.41
+],
+[
+"r_red",
+749.41,
+null
+]
+],
+"vision": {
+"kind": "church",
+"walls": "white",
+"nave_roof": "slate_grey",
+"tower": "attached",
+"tower_roof_shape": "needle",
+"tower_roof": "red_tiles",
+"windows": "round_arch",
+"era": "before_1900",
+"conf": "med"
+}
+},
+{
+"bkey": "190526998",
+"usable": true,
+"src": "kulturpunkte",
+"site": 50,
+"grid": null,
+"ramp": "w_cream",
+"roof": [
+[
+"r_brown",
+null,
+755.23
+],
+[
+"r_slate",
+755.23,
+null
+]
+],
+"vision": {
+"kind": "church",
+"walls": "cream",
+"nave_roof": "brown_tiles",
+"tower": "attached",
+"tower_roof_shape": "needle",
+"tower_roof": "slate_grey",
+"windows": "modern",
+"era": "after_1950",
+"conf": "low"
+}
+},
+{
+"bkey": "191731946",
+"usable": true,
+"src": "kulturpunkte",
+"site": 52,
+"grid": null,
+"ramp": "w_cream",
+"style": 7,
+"roof": [
+[
+"r_brown",
+null,
+530.89
+],
+[
+"r_brown",
+530.89,
+null
+]
+],
+"vision": {
+"kind": "chapel",
+"walls": "cream",
+"nave_roof": "brown_tiles",
+"tower": "ridge_turret",
+"tower_roof_shape": "needle",
+"tower_roof": "brown_tiles",
+"windows": "small_rect",
+"era": "before_1900",
+"conf": "low"
+}
+},
+{
+"bkey": "191731491",
+"usable": true,
+"src": "kulturpunkte",
+"site": 53,
+"grid": null,
+"ramp": "w_cream",
+"roof": [
+[
+"r_brown",
+null,
+462.73
+],
+[
+"r_slate",
+462.73,
+null
+]
+],
+"vision": {
+"kind": "church",
+"walls": "cream",
+"nave_roof": "brown_tiles",
+"tower": "attached",
+"tower_roof_shape": "pyramid",
+"tower_roof": "slate_grey",
+"windows": "modern",
+"era": "after_1950",
+"conf": "med"
+}
 }
 ]
 }
