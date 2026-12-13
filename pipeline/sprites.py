@@ -18,8 +18,27 @@ L /= np.linalg.norm(L)
 _cache = {}
 
 
+# hash() of these strings under PYTHONHASHSEED=0, the seed the published tiles were rendered with
+_STR_HASH0 = {"round": 2339584977159257404, "con": 7817511081577506573}
+_M64 = (1 << 64) - 1
+
+
+def _hash0(key):
+    """CPython's tuple hash (xxHash lanes) of key as it is under PYTHONHASHSEED=0, in any process:
+    strings take their fixed seed-0 hash, numbers their own (seed-independent) hash."""
+    acc = 2870177450012600261
+    for x in key:
+        lane = (_STR_HASH0[x] if isinstance(x, str) else hash(x)) & _M64
+        acc = (acc + lane * 14029467366897019727) & _M64
+        acc = ((acc << 31) | (acc >> 33)) & _M64
+        acc = (acc * 11400714785074694791) & _M64
+    acc = (acc + (len(key) ^ (2870177450012600261 ^ 3527539))) & _M64
+    h = acc - (1 << 64) if acc >> 63 else acc
+    return 1546275796 if h == -1 else h
+
+
 def _rng(*key):
-    return np.random.default_rng(abs(hash(key)) % (2 ** 32))
+    return np.random.default_rng(abs(_hash0(key)) % (2 ** 32))
 
 
 def _tone(ramp, t):

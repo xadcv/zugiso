@@ -12,7 +12,7 @@ isometric.nyc and tiny.london render Google photogrammetry tiles with an orthogr
 | Register | BFS Gebäude- und Wohnungsregister (GWR), Canton Zug | name, class, year, floors for 22,581 buildings |
 | Land cover | Amtliche Vermessung DM.01-AV-CH via geodienste.ch, INTERLIS 1 | 81 k land-cover polygons; walls, jetties, rail, bridges |
 | Terrain | swissALTI3D 2 m | ground height, slope shading |
-| Canopy | swissSURFACE3D minus swissALTI3D, 1 m | canopy height model → 743,507 individual trees |
+| Canopy | swissSURFACE3D minus swissALTI3D, 1 m | canopy height model → 733,342 individual trees |
 | Colour evidence | SWISSIMAGE 10 cm, resampled to 1 m | roof material per plane, conifer/broadleaf, crop state |
 | Christmas market | OpenStreetMap (deer park way 199085365, tree row on the quay way 376935069, Salesianum tennis court way 429964617), ODbL; site plan and hours from zugerweihnachtsmarkt.ch | where the huts, the carousel, the chalet and the deer fence stand |
 | Zug station platforms | OpenStreetMap (platform outlines 1/2, 3/4, 5/6 and 7), ODbL | platform paving and the white safety line, the terrain under the platforms over the hall |
@@ -51,6 +51,6 @@ isometric.nyc and tiny.london render Google photogrammetry tiles with an orthogr
 | Palette | 97.5 M visible level-0 pixels from 400 random tiles | 0 off-palette pixels |
 | Seams | Mean RGB step across 301 chunk borders (separate render processes) vs 301 in-chunk tile borders vs inside a tile | 32.6 vs 33.0 vs 33.2: chunk borders are statistically invisible |
 | Buildings | AV cadastral building polygons | 25,561 3D solids vs 26,233 AV footprints (97.4 %); 23,657 carry an EGID |
-| Trees | swissSURFACE3D canopy | 743,507 individual trees; forest area in AV 61.9 km² |
+| Trees | swissSURFACE3D canopy | 733,342 individual trees; forest area in AV 61.9 km² |
 
 The decisive visual test is the one any Zuger can run: open the map at the Zytturm, the Landsgemeindeplatz, the Siemens-Areal or a farm you know, and compare it with the street.
