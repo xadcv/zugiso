@@ -1,0 +1,1083 @@
+{
+ "source": [
+  "https://www.kulturpunkte-zug.ch/orte?ccm_paging_p=1",
+  "https://www.kulturpunkte-zug.ch/orte?ccm_paging_p=2",
+  "https://www.kulturpunkte-zug.ch/orte?ccm_paging_p=3",
+  "https://www.kulturpunkte-zug.ch/orte?ccm_paging_p=4"
+ ],
+ "note": "Sites of the Kulturpunkte Zug list. Solids: the OpenStreetMap feature of the same name within 200 m (name similarity >= 0.6), else the nearest sacral solid to the site's pin; five set by hand (St. Jost and the Marienkirche Unteraegeri from OSM, Kapuzinerkirche St. Anna, the Risch cemetery chapel and Bruder Klaus from the survey). Sacral towers within 25 m are added.",
+ "sites": [
+  {
+   "n": 0,
+   "title": "Kirche St. Wendelin",
+   "url": "https://www.kulturpunkte-zug.ch/orte/kirche-st-wendelin-allenwinden",
+   "pin_lv95": [
+    2684797.8,
+    1224283.4
+   ],
+   "solids": [
+    {
+     "egid": 191637851,
+     "art": "Sakrales Gebaeude",
+     "h": 32.8,
+     "chunk": [
+      21,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "n": 1,
+   "title": "St. Meinrad",
+   "url": "https://www.kulturpunkte-zug.ch/orte/kapelle-st-meinrad-allenwinden",
+   "pin_lv95": [
+    2684897.1,
+    1223801.0
+   ],
+   "solids": [
+    {
+     "egid": 502206353,
+     "art": "Gebaeude Einzelhaus",
+     "h": 6.9,
+     "chunk": [
+      22,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Beinhauskapelle St. Anna",
+   "url": "https://www.kulturpunkte-zug.ch/orte/beinhauskapelle-st-anna",
+   "pin_lv95": [
+    2682123.3,
+    1227455.4
+   ],
+   "solids": [
+    {
+     "egid": 191934617,
+     "art": "Kapelle",
+     "h": 20.0,
+     "chunk": [
+      15,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Kapelle St. Sebastian, Inwil",
+   "url": "https://www.kulturpunkte-zug.ch/orte/kapelle-st-sebastian-inwil",
+   "pin_lv95": [
+    2683077.4,
+    1226149.7
+   ],
+   "solids": [
+    {
+     "egid": 502205714,
+     "art": "Kapelle",
+     "h": 14.7,
+     "chunk": [
+      18,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Kirche St. Martin",
+   "url": "https://www.kulturpunkte-zug.ch/orte/kirche-st-martin",
+   "pin_lv95": [
+    2682112.3,
+    1227484.8
+   ],
+   "solids": [
+    {
+     "egid": 191934615,
+     "art": "Sakrales Gebaeude",
+     "h": 41.8,
+     "chunk": [
+      15,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Kirche St. Thomas, Inwil",
+   "url": "https://www.kulturpunkte-zug.ch/orte/kirche-st-thomas-inwil",
+   "pin_lv95": [
+    2683079.8,
+    1226180.0
+   ],
+   "solids": [
+    {
+     "egid": 191345050,
+     "art": "Sakrales Gebaeude",
+     "h": 20.3,
+     "chunk": [
+      17,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Reformierte Kirche",
+   "url": "https://www.kulturpunkte-zug.ch/orte/reformierte-kirche-baar",
+   "pin_lv95": [
+    2683049.2,
+    1227693.0
+   ],
+   "solids": [
+    {
+     "egid": 502206277,
+     "art": "Sakrales Gebaeude",
+     "h": 38.7,
+     "chunk": [
+      16,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Schutzengelkapelle",
+   "url": "https://www.kulturpunkte-zug.ch/orte/schutzengelkapelle-baar",
+   "pin_lv95": [
+    2682994.4,
+    1228202.3
+   ],
+   "solids": [
+    {
+     "egid": 502206303,
+     "art": "Kapelle",
+     "h": 17.9,
+     "chunk": [
+      15,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Kapelle St. German",
+   "url": "https://www.kulturpunkte-zug.ch/orte/kapelle-st-german",
+   "pin_lv95": [
+    2677223.3,
+    1221625.3
+   ],
+   "solids": [
+    {
+     "egid": 502205362,
+     "art": "Kapelle",
+     "h": 13.8,
+     "chunk": [
+      16,
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Kapelle St. Andreas",
+   "url": "https://www.kulturpunkte-zug.ch/orte/kapelle-st-andreas",
+   "pin_lv95": [
+    2677877.1,
+    1225919.1
+   ],
+   "solids": [
+    {
+     "egid": 502217416,
+     "art": "Kapelle",
+     "h": 11.8,
+     "chunk": [
+      13,
+      14
+     ]
+    },
+    {
+     "egid": 502217529,
+     "art": "Kapelle",
+     "h": 21.6,
+     "chunk": [
+      13,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "title": "Kirche St. Jakob",
+   "url": "https://www.kulturpunkte-zug.ch/orte/st-jakob-kirche",
+   "pin_lv95": [
+    2677360.1,
+    1225839.0
+   ],
+   "skip": "hand-made already",
+   "solids": [
+    {
+     "egid": 502217663,
+     "art": "Sakrales Gebaeude",
+     "h": 78.5,
+     "chunk": null
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "title": "Kirche St. Mauritius, Niederwil",
+   "url": "https://www.kulturpunkte-zug.ch/orte/kirche-st-mauritius-niederwil-cham",
+   "pin_lv95": [
+    2676834.6,
+    1229451.4
+   ],
+   "solids": [
+    {
+     "egid": 502217644,
+     "art": "Sakrales Gebaeude",
+     "h": 29.5,
+     "chunk": [
+      8,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Kloster Heiligkreuz",
+   "url": "https://www.kulturpunkte-zug.ch/orte/kloster-heiligkreuz",
+   "pin_lv95": [
+    2675991.4,
+    1227285.0
+   ],
+   "solids": [
+    {
+     "egid": 190111034,
+     "art": "Gebaeude Einzelhaus",
+     "h": 26.4,
+     "chunk": [
+      9,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "title": "Zisterzienserinnen-Abtei Frauenthal",
+   "url": "https://www.kulturpunkte-zug.ch/orte/kloster-frauental",
+   "pin_lv95": [
+    2674609.1,
+    1229627.0
+   ],
+   "skip": "hand-made already",
+   "solids": [
+    {
+     "egid": 502217125,
+     "art": "Gebaeude Einzelhaus",
+     "h": 17.4,
+     "chunk": null
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "title": "Kirche St. Wolfgang",
+   "url": "https://www.kulturpunkte-zug.ch/orte/kirche-st-wolfgang-huenenberg",
+   "pin_lv95": [
+    2674970.1,
+    1226730.0
+   ],
+   "solids": [
+    {
+     "egid": 502006237,
+     "art": "Sakrales Gebaeude",
+     "h": 26.5,
+     "chunk": [
+      9,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "title": "Weinrebenkapelle",
+   "url": "https://www.kulturpunkte-zug.ch/orte/weinrebenkapelle",
+   "pin_lv95": [
+    2674595.5,
+    1225536.8
+   ],
+   "solids": [
+    {
+     "egid": 502006263,
+     "art": "Kapelle",
+     "h": 18.7,
+     "chunk": [
+      10,
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "title": "Kapelle St. Bartholomäus",
+   "url": "https://www.kulturpunkte-zug.ch/orte/kapelle-st-bartholomaus",
+   "pin_lv95": [
+    2685340.0,
+    1225916.1
+   ],
+   "solids": [
+    {
+     "egid": 191730376,
+     "art": "Kapelle",
+     "h": 27.9,
+     "chunk": [
+      20,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "title": "Kapelle St. Wendelin, Stalden",
+   "url": "https://www.kulturpunkte-zug.ch/orte/kapelle-st-wendelin-stalden",
+   "pin_lv95": [
+    2687933.9,
+    1226172.3
+   ],
+   "solids": [
+    {
+     "egid": 191730080,
+     "art": "Kapelle",
+     "h": 17.7,
+     "chunk": [
+      22,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "title": "Kirche St. Johannes der Täufer",
+   "url": "https://www.kulturpunkte-zug.ch/orte/pfarrkirche-st-johannes",
+   "pin_lv95": [
+    2687332.4,
+    1225978.5
+   ],
+   "solids": [
+    {
+     "egid": 191348891,
+     "art": "Sakrales Gebaeude",
+     "h": 44.2,
+     "chunk": [
+      22,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "title": "Kirche St. Karl, Finstersee",
+   "url": "https://www.kulturpunkte-zug.ch/orte/kirche-st-karl-borr-finstersee",
+   "pin_lv95": [
+    2690299.4,
+    1224703.4
+   ],
+   "solids": [
+    {
+     "egid": 191355634,
+     "art": "Sakrales Gebaeude",
+     "h": 37.9,
+     "chunk": [
+      26,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "title": "Kloster Maria Hilf, Gubel",
+   "url": "https://www.kulturpunkte-zug.ch/orte/kapuzinerinnenkloster-maria-hilf-gubel",
+   "pin_lv95": [
+    2686027.2,
+    1224029.6
+   ],
+   "solids": [
+    {
+     "egid": 191176013,
+     "art": "Sakrales Gebaeude",
+     "h": 25.3,
+     "chunk": [
+      22,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "title": "Kapelle St. Wendelin, Hinterburg",
+   "url": "https://www.kulturpunkte-zug.ch/orte/wegkapelle-st-wendelin-hinterburg",
+   "pin_lv95": [
+    2685818.2,
+    1228099.3
+   ],
+   "solids": [
+    {
+     "egid": 191719849,
+     "art": "Kapelle",
+     "h": 7.5,
+     "chunk": [
+      18,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "title": "Kirche Maria Geburt",
+   "url": "https://www.kulturpunkte-zug.ch/orte/kirche-maria-geburt",
+   "pin_lv95": [
+    2686140.8,
+    1228872.6
+   ],
+   "solids": [
+    {
+     "egid": 191719782,
+     "art": "Sakrales Gebaeude",
+     "h": 39.1,
+     "chunk": [
+      18,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "title": "Beinhaus St. Michael",
+   "url": "https://www.kulturpunkte-zug.ch/orte/beinhaus-st-michael",
+   "pin_lv95": [
+    2689267.5,
+    1221106.0
+   ],
+   "solids": [
+    {
+     "egid": 191716687,
+     "art": "Gebaeude Einzelhaus",
+     "h": 11.4,
+     "chunk": [
+      28,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "title": "Chlausenchappeli",
+   "url": "https://www.kulturpunkte-zug.ch/orte/chlausenchappeli",
+   "pin_lv95": [
+    2692567.5,
+    1222950.0
+   ],
+   "solids": [
+    {
+     "egid": 504120988,
+     "art": "Kapelle",
+     "h": 6.0,
+     "chunk": [
+      30,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "title": "Kirche St. Peter und Paul",
+   "url": "https://www.kulturpunkte-zug.ch/orte/kirche-st-peter-und-paul",
+   "pin_lv95": [
+    2689267.5,
+    1221106.0
+   ],
+   "solids": [
+    {
+     "egid": 191653551,
+     "art": "Sakrales Gebaeude",
+     "h": 50.8,
+     "chunk": [
+      28,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "title": "Kirche St. Vit, Morgarten",
+   "url": "https://www.kulturpunkte-zug.ch/orte/kirche-st-vit-morgarten",
+   "pin_lv95": [
+    2691418.0,
+    1218504.9
+   ],
+   "solids": [
+    {
+     "egid": 191680693,
+     "art": "Sakrales Gebaeude",
+     "h": 40.2,
+     "chunk": [
+      33,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "title": "Mitteldorfer Kreuz",
+   "url": "https://www.kulturpunkte-zug.ch/orte/mitteldorfer-kreuz-oberaegeri",
+   "pin_lv95": [
+    2688755.1,
+    1221369.9
+   ],
+   "skip": "wayside cross, not a building"
+  },
+  {
+   "n": 28,
+   "title": "Kapelle St. Nikolaus",
+   "url": "https://www.kulturpunkte-zug.ch/orte/kapelle-st-nikolaus",
+   "pin_lv95": [
+    2681029.4,
+    1222436.7
+   ],
+   "solids": [
+    {
+     "egid": 191780964,
+     "art": "Sakrales Gebaeude",
+     "h": 26.1,
+     "chunk": [
+      19,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "title": "Kirche Bruder Klaus",
+   "url": "https://www.kulturpunkte-zug.ch/orte/oberwil",
+   "pin_lv95": [
+    2681095.6,
+    1222528.3
+   ],
+   "solids": [
+    {
+     "egid": 191988877,
+     "art": "Sakraler Turm",
+     "h": 30.8,
+     "chunk": [
+      19,
+      14
+     ]
+    },
+    {
+     "egid": 319753,
+     "art": "Sakrales Gebaeude",
+     "h": 20.6,
+     "chunk": [
+      19,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "n": 30,
+   "title": "Kapelle St. Jost",
+   "url": "https://www.kulturpunkte-zug.ch/orte/kapelle-st-jost",
+   "pin_lv95": [
+    2692917.7,
+    1221943.3
+   ],
+   "solids": [
+    {
+     "egid": 191717929,
+     "art": "Kapelle",
+     "h": 8.8,
+     "chunk": [
+      32,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "n": 31,
+   "title": "Friedhofkapelle bei St. Verena",
+   "url": "https://www.kulturpunkte-zug.ch/orte/friedhofkapelle-bei-st-verena-risch",
+   "pin_lv95": [
+    2677977.0,
+    1220858.9
+   ],
+   "solids": [
+    {
+     "egid": 502205261,
+     "art": "Gebaeude Einzelhaus",
+     "h": 8.8,
+     "chunk": [
+      18,
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "n": 32,
+   "title": "Kirche St. Verena",
+   "url": "https://www.kulturpunkte-zug.ch/orte/kirche-st-verena",
+   "pin_lv95": [
+    2677977.0,
+    1220858.9
+   ],
+   "solids": [
+    {
+     "egid": 502205262,
+     "art": "Sakrales Gebaeude",
+     "h": 22.2,
+     "chunk": [
+      18,
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "n": 33,
+   "title": "Kirche Unsere liebe Frau vom Rosenkranz",
+   "url": "https://www.kulturpunkte-zug.ch/orte/kirche-unsere-liebe-frau-vom-rosenkranz",
+   "pin_lv95": [
+    2675141.1,
+    1221447.0
+   ],
+   "solids": [
+    {
+     "egid": 502204968,
+     "art": "Sakrales Gebaeude",
+     "h": 33.8,
+     "chunk": [
+      14,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "n": 34,
+   "title": "Abdankungshalle Friedhof St. Michael",
+   "url": "https://www.kulturpunkte-zug.ch/orte/abdankungshalle-friedhof-st-michael-zug",
+   "pin_lv95": [
+    2682094.1,
+    1223851.0
+   ],
+   "solids": [
+    {
+     "egid": 191466153,
+     "art": "Gebaeude Einzelhaus",
+     "h": 16.1,
+     "chunk": [
+      19,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "n": 35,
+   "title": "Afrika Museum der Missions-schwestern vom hl. Petrus Claver",
+   "url": "https://www.kulturpunkte-zug.ch/orte/afrika-museum-der-missionsschwestern",
+   "pin_lv95": [
+    2681630.0,
+    1224307.5
+   ],
+   "solids": [
+    {
+     "egid": 320294,
+     "art": "Gebaeude Einzelhaus",
+     "h": 21.7,
+     "chunk": [
+      18,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "n": 36,
+   "title": "Frauenkloster Maria Opferung",
+   "url": "https://www.kulturpunkte-zug.ch/orte/kapuzinerinnenkloster-maria-opferung-zug",
+   "pin_lv95": [
+    2682020.1,
+    1224143.0
+   ],
+   "solids": [
+    {
+     "egid": 320172,
+     "art": "Sakrales Gebaeude",
+     "h": 31.8,
+     "chunk": [
+      18,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "n": 37,
+   "title": "Kapuzinerklosterkirche St. Anna",
+   "url": "https://www.kulturpunkte-zug.ch/orte/kapuzinerklosterkirche-st-anna-zug",
+   "pin_lv95": [
+    2681778.8,
+    1224490.8
+   ],
+   "solids": [
+    {
+     "egid": 320355,
+     "art": "Sakrales Gebaeude",
+     "h": 31.7,
+     "chunk": [
+      18,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "n": 38,
+   "title": "Kirche St. Johannes der Täufer",
+   "url": "https://www.kulturpunkte-zug.ch/orte/kirche-st-johannes-der-taeufer-zug",
+   "pin_lv95": [
+    2680825.1,
+    1225873.0
+   ],
+   "solids": [
+    {
+     "egid": 321793,
+     "art": "Sakrales Gebaeude",
+     "h": 16.2,
+     "chunk": [
+      16,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "n": 39,
+   "title": "Kirche St. Michael",
+   "url": "https://www.kulturpunkte-zug.ch/orte/kirche-st-maichel",
+   "pin_lv95": [
+    2681829.6,
+    1224090.3
+   ],
+   "solids": [
+    {
+     "egid": 191783464,
+     "art": "Sakrales Gebaeude",
+     "h": 72.2,
+     "chunk": [
+      18,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "n": 40,
+   "title": "Kirche St. Oswald",
+   "url": "https://www.kulturpunkte-zug.ch/orte/kirche-st-oswald-zug",
+   "pin_lv95": [
+    2681639.1,
+    1224341.7
+   ],
+   "skip": "hand-made already",
+   "solids": [
+    {
+     "egid": 191781397,
+     "art": "Sakrales Gebaeude",
+     "h": 57.0,
+     "chunk": null
+    }
+   ]
+  },
+  {
+   "n": 41,
+   "title": "Liebfrauenkapelle",
+   "url": "https://www.kulturpunkte-zug.ch/orte/liebfrauenkapelle",
+   "pin_lv95": [
+    2681556.3,
+    1224401.2
+   ],
+   "solids": [
+    {
+     "egid": 320209,
+     "art": "Gebaeude Einzelhaus",
+     "h": 16.6,
+     "chunk": [
+      18,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "n": 42,
+   "title": "Loretokapelle",
+   "url": "https://www.kulturpunkte-zug.ch/orte/loretokapelle",
+   "pin_lv95": [
+    2682227.0,
+    1225025.0
+   ],
+   "solids": [
+    {
+     "egid": 191784755,
+     "art": "Kapelle",
+     "h": 18.7,
+     "chunk": [
+      18,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "n": 43,
+   "title": "Schutzengelkapelle",
+   "url": "https://www.kulturpunkte-zug.ch/orte/schutzengelkapelle-zug",
+   "pin_lv95": [
+    2680955.5,
+    1225325.9
+   ],
+   "solids": [
+    {
+     "egid": 191780963,
+     "art": "Kapelle",
+     "h": 24.8,
+     "chunk": [
+      16,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "n": 44,
+   "title": "Verenakapelle",
+   "url": "https://www.kulturpunkte-zug.ch/orte/verenakapelle",
+   "pin_lv95": [
+    2682822.1,
+    1224398.7
+   ],
+   "solids": [
+    {
+     "egid": 191774976,
+     "art": "Kapelle",
+     "h": 22.5,
+     "chunk": [
+      19,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "n": 45,
+   "title": "Wegkreuz beim Regierungsgebäude in der Vorstadt",
+   "url": "https://www.kulturpunkte-zug.ch/orte/wegkreuz-regierungsgebaude-zug",
+   "pin_lv95": [
+    2681587.1,
+    1224663.0
+   ],
+   "skip": "wayside cross, not a building"
+  },
+  {
+   "n": 46,
+   "title": "Beinhaus",
+   "url": "https://www.kulturpunkte-zug.ch/orte/beinhaus",
+   "pin_lv95": [
+    2679291.4,
+    1227739.7
+   ],
+   "solids": [
+    {
+     "egid": 191132573,
+     "art": "Kapelle",
+     "h": 9.3,
+     "chunk": [
+      12,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "n": 47,
+   "title": "Ökumenisches Zentrum Chilematt",
+   "url": "https://www.kulturpunkte-zug.ch/orte/zentrum-chilematt",
+   "pin_lv95": [
+    2679242.8,
+    1227744.6
+   ],
+   "solids": [
+    {
+     "egid": 317357,
+     "art": "Gebaeude Einzelhaus",
+     "h": 19.0,
+     "chunk": [
+      12,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "n": 48,
+   "title": "Dreifaltigkeitskapelle",
+   "url": "https://www.kulturpunkte-zug.ch/orte/dreifaltigkeitskapelle-unteraegeri",
+   "pin_lv95": [
+    2687093.0,
+    1221541.7
+   ],
+   "solids": [
+    {
+     "egid": 9033766,
+     "art": "Gebaeude Einzelhaus",
+     "h": 21.9,
+     "chunk": [
+      26,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "n": 49,
+   "title": "Marienkirche (Alte Pfarrkirche)",
+   "url": "https://www.kulturpunkte-zug.ch/orte/marienkirche-alte-pfarrkirche",
+   "pin_lv95": [
+    2686730.5,
+    1221357.7
+   ],
+   "solids": [
+    {
+     "egid": 191901772,
+     "art": "Sakrales Gebaeude",
+     "h": 39.9,
+     "chunk": [
+      26,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "n": 50,
+   "title": "Pfarrkirche Heilige Familie",
+   "url": "https://www.kulturpunkte-zug.ch/orte/pfarrkirche-heilige-familie",
+   "pin_lv95": [
+    2686782.8,
+    1221455.5
+   ],
+   "solids": [
+    {
+     "egid": 190526998,
+     "art": "Sakrales Gebaeude",
+     "h": 69.5,
+     "chunk": [
+      26,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "n": 51,
+   "title": "Buschenchappeli",
+   "url": "https://www.kulturpunkte-zug.ch/orte/buschenchappeli-walchwil",
+   "pin_lv95": [
+    2683889.7,
+    1218505.4
+   ],
+   "solids": [
+    {
+     "egid": 502010969,
+     "art": "Kapelle",
+     "h": 7.6,
+     "chunk": [
+      26,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "n": 52,
+   "title": "Kapelle St. Antonius von Padua",
+   "url": "https://www.kulturpunkte-zug.ch/orte/kapelle-st-antonius-von-padua",
+   "pin_lv95": [
+    2681648.2,
+    1217742.7
+   ],
+   "solids": [
+    {
+     "egid": 191731946,
+     "art": "Kapelle",
+     "h": 16.0,
+     "chunk": [
+      24,
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "n": 53,
+   "title": "Kirche St. Johannes der Täufer",
+   "url": "https://www.kulturpunkte-zug.ch/orte/kirche-johannes-der-taufer",
+   "pin_lv95": [
+    2681614.2,
+    1217122.2
+   ],
+   "solids": [
+    {
+     "egid": 191731491,
+     "art": "Sakrales Gebaeude",
+     "h": 48.2,
+     "chunk": [
+      25,
+      16
+     ]
+    }
+   ]
+  }
+ ]
+}

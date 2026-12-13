@@ -1828,7 +1828,7 @@ class World:
                    else np.zeros((1, 1), np.uint8))
         # landmarks: Zytturm's blue-and-white glazed tile roof (EGID 191781411)
         egids = np.array([b["egid"] for b in info])
-        for egid, ramp, zmin, zmax in ROOF_RAMP:
+        for egid, ramp, zmin, zmax in ROOF_RAMP + self.g3dt_roof:
             for bi in np.nonzero(egids == egid)[0]:
                 rt = np.nonzero((self.b_bld == bi) & (self.b_kind == 0))[0]
                 zt = self.bv[self.bt[rt]][:, :, 2].mean(1)
@@ -1989,9 +1989,11 @@ class World:
     def apply_g3dt(self, d):
         """Measured facades (pipeline/facades_g3dt.json, from the Google 3D Tiles pass), with ZUG_G3DT=1 only.
         Records are keyed by building key (EGID, or b<E>_<N> for a solid without one); a usable record sets the
-        solid's facade style 31 and its grid row when it has a grid, and its wall ramp. Hand-made facades are
-        skipped."""
+        solid's facade style 31 and its grid row when it has a grid, and its wall ramp; a record may also set the
+        style itself ("style") and roof colours by height ("roof": [ramp, z min, z max], null for open ends, mean
+        triangle height as in ROOF_RAMP). Hand-made facades are skipped."""
         f = Path(__file__).resolve().parent / "facades_g3dt.json"
+        self.g3dt_roof = []
         if os.environ.get("ZUG_G3DT") != "1" or not f.exists():
             return
         recs = {r["bkey"]: r for r in json.loads(f.read_text())["records"] if r.get("usable")}
@@ -2010,6 +2012,10 @@ class World:
                 self.bld_grid[i] = grid_row(r["grid"])
             if r.get("ramp"):
                 self.bld_wall[i] = RAMP_ID[r["ramp"]]
+            if r.get("style") is not None:
+                self.bld_style[i] = int(r["style"])
+            for ramp, z0, z1 in r.get("roof") or ():
+                self.g3dt_roof.append((e, ramp, -1e9 if z0 is None else z0, 1e9 if z1 is None else z1))
             n += 1
         print("facades_g3dt:", n, "buildings", flush=True)
 
