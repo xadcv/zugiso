@@ -30277,6 +30277,11 @@
 "why": "smeared"
 },
 {
+"bkey": "191345050",
+"usable": false,
+"why": "smeared"
+},
+{
 "bkey": "191345150",
 "usable": false,
 "why": "clear"
@@ -39705,6 +39710,30 @@
 "why": "too_small"
 },
 {
+"bkey": "191934615",
+"usable": true,
+"grid": null,
+"ramp": "w_white",
+"ramp_dE": 7.9,
+"why": "unreadable",
+"source": "sonnet",
+"copyright": "Google",
+"conf": {
+"storeys": 0.4,
+"bays": 0.3,
+"readable": 0.6,
+"attic": 0.4,
+"window": 0.4,
+"ground": 0.3,
+"shutters": 0.5,
+"balconies": 0.6,
+"material": 0.5,
+"sign": 0.7,
+"wall_colour": 0.7,
+"sign_colour": 0.7
+}
+},
+{
 "bkey": "191934622",
 "usable": false,
 "why": "too_small"
@@ -41220,6 +41249,11 @@
 "bkey": "191988854",
 "usable": false,
 "why": "too_small"
+},
+{
+"bkey": "191988877",
+"usable": false,
+"why": "smeared"
 },
 {
 "bkey": "191988954",
@@ -85513,6 +85547,11 @@
 "why": "too_small"
 },
 {
+"bkey": "319753",
+"usable": false,
+"why": "smeared"
+},
+{
 "bkey": "319755",
 "usable": false,
 "why": "smeared"
@@ -88966,6 +89005,11 @@
 },
 {
 "bkey": "320354",
+"usable": false,
+"why": "clear"
+},
+{
+"bkey": "320355",
 "usable": false,
 "why": "clear"
 },
@@ -115027,64 +115071,6 @@ null,
 }
 },
 {
-"bkey": "191934615",
-"usable": true,
-"src": "kulturpunkte",
-"site": 4,
-"grid": null,
-"ramp": "w_cream",
-"style": 7,
-"roof": [
-[
-"r_red",
-null,
-461.77
-],
-[
-"r_copper",
-461.77,
-null
-]
-],
-"vision": {
-"kind": "church",
-"walls": "cream",
-"nave_roof": "red_tiles",
-"tower": "attached",
-"tower_roof_shape": "onion",
-"tower_roof": "copper_green",
-"windows": "round_arch",
-"era": "1900_1950",
-"conf": "high"
-}
-},
-{
-"bkey": "191345050",
-"usable": true,
-"src": "kulturpunkte",
-"site": 5,
-"grid": null,
-"ramp": "w_conc",
-"roof": [
-[
-"r_slate",
-null,
-462.46
-]
-],
-"vision": {
-"kind": "modern_church",
-"walls": "concrete",
-"nave_roof": "metal_grey",
-"tower": "none",
-"tower_roof_shape": "none",
-"tower_roof": "none",
-"windows": "modern",
-"era": "after_1950",
-"conf": "high"
-}
-},
-{
 "bkey": "502206277",
 "usable": true,
 "src": "kulturpunkte",
@@ -115277,37 +115263,6 @@ null
 }
 },
 {
-"bkey": "191348891",
-"usable": true,
-"src": "kulturpunkte",
-"site": 18,
-"grid": null,
-"ramp": "w_grey",
-"roof": [
-[
-"r_brown",
-null,
-827.83
-],
-[
-"r_slate",
-827.83,
-null
-]
-],
-"vision": {
-"kind": "church",
-"walls": "grey_render",
-"nave_roof": "brown_tiles",
-"tower": "attached",
-"tower_roof_shape": "needle",
-"tower_roof": "slate_grey",
-"windows": "pointed_arch",
-"era": "after_1950",
-"conf": "low"
-}
-},
-{
 "bkey": "191176013",
 "usable": true,
 "src": "kulturpunkte",
@@ -115399,38 +115354,6 @@ null
 }
 },
 {
-"bkey": "191653551",
-"usable": true,
-"src": "kulturpunkte",
-"site": 25,
-"grid": null,
-"ramp": "w_cream",
-"style": 7,
-"roof": [
-[
-"r_brown",
-null,
-757.79
-],
-[
-"r_brown",
-757.79,
-null
-]
-],
-"vision": {
-"kind": "church",
-"walls": "cream",
-"nave_roof": "brown_tiles",
-"tower": "attached",
-"tower_roof_shape": "needle",
-"tower_roof": "brown_tiles",
-"windows": "round_arch",
-"era": "before_1900",
-"conf": "low"
-}
-},
-{
 "bkey": "191780964",
 "usable": true,
 "src": "kulturpunkte",
@@ -115459,51 +115382,6 @@ null
 "tower_roof": "red_tiles",
 "windows": "round_arch",
 "era": "before_1900",
-"conf": "med"
-}
-},
-{
-"bkey": "191988877",
-"usable": true,
-"src": "kulturpunkte",
-"site": 29,
-"grid": null,
-"ramp": "w_conc",
-"vision": {
-"kind": "modern_church",
-"walls": "concrete",
-"nave_roof": "brown_tiles",
-"tower": "none",
-"tower_roof_shape": "none",
-"tower_roof": "none",
-"windows": "modern",
-"era": "after_1950",
-"conf": "med"
-}
-},
-{
-"bkey": "319753",
-"usable": true,
-"src": "kulturpunkte",
-"site": 29,
-"grid": null,
-"ramp": "w_conc",
-"roof": [
-[
-"r_brown",
-null,
-430.58
-]
-],
-"vision": {
-"kind": "modern_church",
-"walls": "concrete",
-"nave_roof": "brown_tiles",
-"tower": "none",
-"tower_roof_shape": "none",
-"tower_roof": "none",
-"windows": "modern",
-"era": "after_1950",
 "conf": "med"
 }
 },
@@ -115647,38 +115525,6 @@ null
 "windows": "small_rect",
 "era": "before_1900",
 "conf": "low"
-}
-},
-{
-"bkey": "320355",
-"usable": true,
-"src": "kulturpunkte",
-"site": 37,
-"grid": null,
-"ramp": "w_cream",
-"style": 7,
-"roof": [
-[
-"r_slate",
-null,
-452.31
-],
-[
-"r_red",
-452.31,
-null
-]
-],
-"vision": {
-"kind": "church",
-"walls": "cream",
-"nave_roof": "slate_grey",
-"tower": "ridge_turret",
-"tower_roof_shape": "needle",
-"tower_roof": "red_tiles",
-"windows": "round_arch",
-"era": "1900_1950",
-"conf": "med"
 }
 },
 {
